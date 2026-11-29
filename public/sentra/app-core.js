@@ -3744,10 +3744,11 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             const tampilkan = appState.evidenceImages.length > 0;
 
             if (tampilkan) {
-                // Tiap lembar folio memuat 1 foto bukti berukuran separuh folio agar besar/jelas.
+                // Tiap lembar folio memuat 2 foto, disusun ATAS BAWAH (1 kolom).
+                // Setiap foto dibesarkan sekitar separuh tinggi folio (130mm).
                 const chunks = [];
-                for (let i = 0; i < appState.evidenceImages.length; i += 1) {
-                    chunks.push(appState.evidenceImages.slice(i, i + 1));
+                for (let i = 0; i < appState.evidenceImages.length; i += 2) {
+                    chunks.push(appState.evidenceImages.slice(i, i + 2));
                 }
                 photoBox.classList.remove('hidden');
                 photoBox.innerHTML = chunks.map((pasangan, sheetIdx) => `
@@ -3756,11 +3757,11 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
                         <div style="font-weight:bold; font-size:12pt; margin-bottom:12px;">LAMPIRAN DOKUMENTASI GAMBAR BUKTI:</div>
                         <div style="display:grid; grid-template-columns:1fr; gap:8px;">
                             ${pasangan.map((img, i) => {
-                                const nomor = sheetIdx + i + 1;
+                                const nomor = sheetIdx * 2 + i + 1;
                                 return `
-                                <div style="border:1px solid #000; padding:8px; text-align:center; break-inside:avoid;">
-                                    <img src="${img.dataUrl}" style="width:100%; height:160mm; max-height:160mm; object-fit:contain; margin:0 auto; display:block;" />
-                                    <div style="font-size:10.5pt; margin-top:8px;">Bukti Gambar ${nomor}: ${img.name}</div>
+                                <div style="border:1px solid #000; padding:6px; text-align:center; break-inside:avoid;">
+                                    <img src="${img.dataUrl}" style="width:100%; height:130mm; max-height:130mm; object-fit:contain; margin:0 auto;" />
+                                    <div style="font-size:10.5pt; margin-top:4px;">Bukti Gambar ${nomor}: ${img.name}</div>
                                 </div>`;
                             }).join('')}
                         </div>
