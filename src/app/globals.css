@@ -1580,9 +1580,7 @@ body.theme-dark .bg-white header.bg-slate-800 {
    oleh Tailwind.
    --------------------------------------------------------------------- */
 .sentra-form-body {
-  background:
-    radial-gradient(circle at top right, rgba(220, 38, 38, 0.04), transparent 42%),
-    #f8fafc;
+  background: #f8fafc;
 }
 
 .sentra-form-section {
@@ -2090,4 +2088,124 @@ select.sentra-form-input {
 /* === REVISI SENTRA: HILANGKAN TOMBOL RESET LEMBAR DI ATAS (OTOMATIS RESET SETELAH SIMPAN) === */
 #view-laporan button[onclick*="resetCurrentSheetToTemplate"] {
   display: none !important;
+}
+
+
+/* === REVISI SENTRA: TATAAN SIMPEL, BERSIH & PROFESIONAL DI SELURUH HALAMAN === */
+#mainAppLayout main {
+  background: #f1f5f9;
+}
+
+#mainAppLayout header {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* Sederhanakan Cetak Laporan: tampilkan 1 panel kontrol bersih (#cetakTwoStepCard) + pratinjau F4 langsung */
+#view-cetak > .no-print:not(#cetakTwoStepCard) {
+  display: none !important;
+}
+
+/* Tataan kartu & tabel lebih lega dan tidak sesak */
+#view-dashboard > div,
+#view-arsip > div,
+#view-pengaturan > div,
+#view-cetak > div {
+  border-radius: 6px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+#view-arsip table th,
+#view-arsip table td,
+#view-dashboard table th,
+#view-dashboard table td {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+/* Ruang cetak bersih untuk pratinjau Cetak Laporan */
+#view-cetak #a4DocumentCanvas {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+
+/* === UPGRADE VISUAL MENYELURUH SENTRA (PROFESIONAL, BERSIH, INSTANSIONAL) === */
+#mainAppLayout aside {
+  background: #0f172a !important;
+  border-right: 1px solid #1e293b !important;
+}
+
+#mainAppLayout aside .nav-item {
+  border-radius: 6px !important;
+  padding-top: 9px !important;
+  padding-bottom: 9px !important;
+  font-size: 12.5px !important;
+  letter-spacing: 0.01em;
+}
+
+#mainAppLayout aside .nav-item.bg-sentra-red {
+  background: #9c1c22 !important;
+  box-shadow: inset 3px 0 0 #fbbf24;
+}
+
+#mainAppLayout header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+
+#mainAppLayout header #pageTitle {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.01em;
+}
+
+/* Kartu & tombol lebih tajam, konsisten, nyaman dipakai seharian */
+#view-dashboard > div,
+#view-laporan > div,
+#view-cetak > div,
+#view-arsip > div,
+#view-pengaturan > div {
+  border-color: #cbd5e1 !important;
+  border-radius: 8px !important;
+}
+
+#view-dashboard .grid > div {
+  border-radius: 8px !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#view-dashboard .grid > div:hover {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+#view-laporan input,
+#view-laporan select,
+#view-cetak select,
+#view-arsip input,
+#view-arsip select,
+#view-pengaturan input,
+#view-pengaturan textarea {
+  border-radius: 6px !important;
+}
+
+#view-laporan button,
+#view-cetak button,
+#view-arsip button,
+#view-pengaturan button,
+#view-dashboard button {
+  border-radius: 6px !important;
+}
+
+/* Modal logout & file picker lebih rapi */
+#logoutModal > div,
+#filePickerModal > div,
+#archivePreviewModal > div {
+  border-radius: 8px !important;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28) !important;
 }

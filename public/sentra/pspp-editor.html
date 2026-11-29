@@ -1555,6 +1555,201 @@
       text-align: center !important;
       width: 100%;
     }
+  
+    /* === GAYA PROFESIONAL INSTANSI PEMERINTAHAN (BERSIH, TANPA KESAN AI) === */
+    :root {
+      --bg-workspace: #e2e8f0;
+      --highlight: transparent;
+    }
+    .right-panel {
+      background: #e2e8f0 !important;
+      padding: 14px 18px 28px !important;
+    }
+    /* Ganti pill gelap & titik hijau menyala menjadi bilah keterangan dokumen formal */
+    .preview-pill {
+      background: #ffffff !important;
+      color: #334155 !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 4px !important;
+      font-size: 11.5px !important;
+      font-weight: 600 !important;
+      padding: 4px 12px !important;
+      margin-bottom: 12px !important;
+      box-shadow: none !important;
+    }
+    .preview-dot {
+      display: none !important;
+    }
+    /* Teks isian pada pratinjau dokumen tampil tinta hitam bersih tanpa blok highlight biru */
+    .hl {
+      background: transparent !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+    }
+    /* Kertas F4 bersih dengan bayangan tipis formal */
+    .a4-page {
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14) !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    /* Panel isian kiri: flat, rapi, sudut tegas 4-6px */
+    .editor-top {
+      background: #f8fafc !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+    }
+    .sec-block {
+      border-radius: 6px !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: none !important;
+    }
+    .next-form-card {
+      border-radius: 6px !important;
+      border: 1px solid #cbd5e1 !important;
+      background: #f8fafc !important;
+    }
+    .btn, .btn-save-archive, .btn-next-seq, .btn-open-picked, .next-picker-select {
+      border-radius: 5px !important;
+    }
+  
+    .edit-mode-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 5px;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      font-size: 11.5px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .edit-mode-banner.active {
+      display: flex;
+    }
+    .btn-cancel-edit {
+      border: 1px solid #d97706;
+      background: #ffffff;
+      color: #92400e;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  
+    /* === LEMBARAN BARU LAMPIRAN FOTO BUKTI F4 (MAKS 2 FOTO ATAS-BAWAH, SETENGAH HALAMAN) === */
+    .evidence-f4-page .a4-inner {
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      min-height: 100% !important;
+    }
+    .evidence-sheet-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: clamp(9.5px, 1.65cqw, 12.5px);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .evidence-sheet-sub {
+      font-weight: 400;
+      font-size: clamp(8px, 1.3cqw, 10px);
+      text-transform: none;
+      color: #334155;
+    }
+    .evidence-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .evidence-slot {
+      border: 1px solid #1e293b;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .evidence-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .evidence-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .evidence-caption {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(8.5px, 1.45cqw, 11px);
+      font-weight: 600;
+      color: #000000;
+      text-align: center;
+      margin-top: 6px;
+      width: 100%;
+    }
+    @media print {
+      .evidence-f4-page {
+        width: 215mm !important;
+        min-height: 330mm !important;
+        height: 330mm !important;
+        page-break-before: always;
+        break-before: page;
+        page-break-after: always;
+        break-after: page;
+      }
+      .evidence-f4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .evidence-sheet-title {
+        font-size: 11.5pt !important;
+        margin-bottom: 5mm !important;
+      }
+      .evidence-stack {
+        gap: 6mm !important;
+      }
+      .evidence-slot {
+        height: 136mm !important;
+        padding: 3mm !important;
+      }
+      .evidence-img-wrap {
+        aspect-ratio: auto !important;
+        height: 122mm !important;
+      }
+      .evidence-img-wrap img {
+        max-height: 122mm !important;
+        width: 100% !important;
+        object-fit: contain !important;
+      }
+      .evidence-caption {
+        font-size: 10pt !important;
+        margin-top: 2mm !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1582,6 +1777,10 @@
             <button type="button" id="btnTogglePreview" class="btn btn-toggle-preview">Tutup Pratinjau</button>
             <button type="button" id="btnPrint" class="btn btn-primary">Cetak PDF</button>
           </div>
+        </div>
+        <div id="editModeBanner" class="edit-mode-banner">
+          <span id="editModeBannerText">Mode Edit Berkas Arsip</span>
+          <button type="button" id="btnCancelEditMode" class="btn-cancel-edit">Batal Edit</button>
         </div>
       </div>
 
@@ -2141,7 +2340,7 @@
       pspp24: { cat: "sengketa", label: "PSPP 24 — Buku Penerimaan Permohonan", title: "Buku Penerimaan Permohonan (PSPP 24)", pages: 1, landscape: true },
       pspp25: { cat: "sengketa", label: "PSPP 25 — Buku Register Permohonan Sengketa", title: "Buku Register Permohonan Sengketa (PSPP 25)", pages: 1, landscape: true },
       pspp26: { cat: "sengketa", label: "PSPP 26 — Tanda Terima Salinan Putusan", title: "Tanda Terima Salinan Putusan (PSPP 26)", pages: 1, landscape: false },
-      pspp27: { cat: "sengketa", label: "PSPP 27 — Buku Pencatatan Sengketa Antarpeserta Pemilu", title: "Buku Pencatatan Sengketa Antarpeserta (PSPP 27)", pages: 1, landscape: true }
+      pspp27: { cat: "sengketa", label: "PSPP 27 — Buku Pencatatan Sengketa Antarpeserta Pemilu", title: "Buku Pencatatan Sengketa Antarpeserta (PSPP 27)", pages: 1, landscape: false }
     };
 
     const STORAGE_KEY = "bawaslu_sentra_input_f4_v1";
@@ -2538,7 +2737,7 @@
       } else if (currentForm === "pspp27") {
         body.innerHTML = `
           <div class="sec-block">
-            <div class="sec-heading">Buku Pencatatan Sengketa Antarpeserta Pemilu (PSPP 27 · F4 Mendatar)</div>
+            <div class="sec-heading">Buku Pencatatan Sengketa Antarpeserta Pemilu (PSPP 27 · F4)</div>
             ${d.rows.map((r, i) => `
               <div class="book-card">
                 <div class="book-card-head">
@@ -3890,7 +4089,7 @@
         `;
       } else if (currentForm === "pspp27") {
         wrap.innerHTML = `
-          <div class="a4-page landscape"><div class="a4-inner">
+          <div class="a4-page"><div class="a4-inner">
             <div style="text-align:right;font-weight:700;margin-bottom:6px;">PSPP 27</div>
             <div class="doc-center" style="font-weight:700;margin-bottom:14px;">BUKU PENCATATAN PENYELESAIAN SENGKETA ANTARPESERTA PEMILU</div>
             <table class="doc-table">
@@ -5091,6 +5290,10 @@
     }
 
     function resetActiveFormBlank(silent) {
+      window.__sentraEditingRecordId = null;
+      window.__sentraEvidenceImages = [];
+      var eb = document.getElementById("editModeBanner");
+      if (eb) eb.classList.remove("active");
       const defs = getDefaultState();
       if (defs[currentForm]) {
         state[currentForm] = blankFormObj(defs[currentForm]);
@@ -5123,10 +5326,10 @@
 
       return `
         <div class="next-form-card">
-          <div class="next-form-title">Simpan &amp; Lanjutkan Mengisi Formulir</div>
-          <div class="next-form-desc">Setelah disimpan ke Arsip, isian formulir ini otomatis direset bersih agar siap untuk berkas berikutnya.</div>
+          <div class="next-form-title">Simpan &amp; Lanjutkan</div>
+          <div class="next-form-desc">Simpan berkas ke Arsip lalu lanjut ke halaman Cetak Laporan, atau buka formulir lainnya.</div>
           <div class="next-form-actions">
-            <button type="button" class="btn-save-archive" id="btnBottomSaveArchive">Simpan ke Arsip (Otomatis Reset)</button>
+            <button type="button" class="btn-save-archive" id="btnBottomSaveArchive">Simpan ke Arsip &amp; Buka Cetak</button>
             ${nextBtn}
           </div>
           <div class="next-picker-row">
@@ -5182,6 +5385,7 @@
               type: "SENTRA_EDITOR_SAVE",
               form: currentForm.toUpperCase(),
               title: (FORM_META[currentForm] && FORM_META[currentForm].title) || currentForm.toUpperCase(),
+              recordId: window.__sentraEditingRecordId || null,
               data: payloadData,
               html: snapHtml
             }, "*");
@@ -5208,6 +5412,62 @@
         // nothing needed, safe
       }
     })();
+
+
+    window.__sentraEvidenceImages = [];
+
+    function buildEvidencePagesHtml() {
+      const imgs = Array.isArray(window.__sentraEvidenceImages) ? window.__sentraEvidenceImages : [];
+      if (imgs.length === 0) return "";
+      const chunks = [];
+      for (let i = 0; i < imgs.length; i += 2) {
+        chunks.push(imgs.slice(i, i + 2));
+      }
+      return chunks.map((pair, pageIdx) => `
+        <div class="a4-page evidence-f4-page">
+          <div class="a4-inner">
+            <div class="evidence-sheet-title">
+              <span>Lampiran Dokumentasi Bukti</span>
+              <span class="evidence-sheet-sub">Lembar Lampiran ${pageIdx + 1} dari ${chunks.length}</span>
+            </div>
+            <div class="evidence-stack">
+              ${pair.map((img, i) => {
+                const num = pageIdx * 2 + i + 1;
+                const safeName = esc(img.name || ("Foto " + num));
+                return `
+                  <div class="evidence-slot">
+                    <div class="evidence-img-wrap">
+                      <img src="${img.dataUrl}" alt="Bukti Foto ${num}">
+                    </div>
+                    <div class="evidence-caption">Bukti Foto ${num}: ${safeName}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    const _origRenderPreviewForEvidence = renderPreview;
+    renderPreview = function () {
+      _origRenderPreviewForEvidence();
+      const extra = buildEvidencePagesHtml();
+      const wrap = document.getElementById("previewPages");
+      if (wrap && extra) {
+        wrap.insertAdjacentHTML("beforeend", extra);
+      }
+      const badge = document.getElementById("previewBadge");
+      const meta = FORM_META[currentForm];
+      if (badge && meta) {
+        const orient = (meta.landscape || currentForm === "pspp22") ? "F4 Mendatar" : "F4";
+        const imgs = Array.isArray(window.__sentraEvidenceImages) ? window.__sentraEvidenceImages : [];
+        const extraPages = Math.ceil(imgs.length / 2);
+        badge.textContent = extraPages > 0
+          ? `Pratinjau Langsung • ${orient} (${meta.pages} Halaman + ${extraPages} Lembar Bukti)`
+          : `Pratinjau Langsung • ${orient} (${meta.pages} Halaman)`;
+      }
+    };
 
     // Initial render
     syncCategoryUI();
@@ -5245,6 +5505,15 @@
         });
       }
 
+
+      document.getElementById("btnCancelEditMode")?.addEventListener("click", function () {
+        window.__sentraEditingRecordId = null;
+        var banner = document.getElementById("editModeBanner");
+        if (banner) banner.classList.remove("active");
+        resetActiveFormBlank(true);
+        try { parent.postMessage({ type: "SENTRA_EDITOR_CANCEL_EDIT" }, "*"); } catch (e) {}
+      });
+
       // Cek parameter ?form=... saat pertama kali dimuat
       try {
         var params = new URLSearchParams(window.location.search);
@@ -5259,7 +5528,34 @@
         if ((d.type === "SENTRA_EDITOR_SELECT_FORM" || d.type === "SENTRA_PSPP_SELECT_FORM") && d.form) {
           pilihFormDariSentra(d.form);
         } else if (d.type === "SENTRA_EDITOR_RESET" || d.type === "SENTRA_PSPP_EDITOR_CLEAR") {
-          resetActiveFormBlank(false);
+          resetActiveFormBlank(true);
+
+        } else if (d.type === "SENTRA_EDITOR_LOAD_RECORD" && d.form) {
+          var target = String(d.form).trim().toLowerCase();
+          if (typeof FORM_META !== "undefined" && FORM_META[target]) {
+            currentForm = target;
+            currentCategory = (target === "b1" || target === "b3" || target === "b3_1" || target === "b4") ? "pelanggaran" : "sengketa";
+            var defs = getDefaultState();
+            var merged = Object.assign({}, defs[target] || {}, d.data || {});
+            delete merged.directSheetHTML;
+            state[target] = merged;
+            window.__sentraEditingRecordId = d.recordId || null;
+            var banner = document.getElementById("editModeBanner");
+            var bText = document.getElementById("editModeBannerText");
+            if (banner) banner.classList.add("active");
+            if (bText) bText.textContent = "Mode Edit Arsip: " + (d.label || target.toUpperCase());
+            if (typeof syncCategoryUI === "function") syncCategoryUI();
+            if (typeof renderEditor === "function") renderEditor();
+            if (typeof renderPreview === "function") renderPreview();
+            var eb = document.getElementById("editorBody");
+            if (eb) eb.scrollTop = 0;
+          }
+        } else if (d.type === "SENTRA_EDITOR_SET_EVIDENCE") {
+          window.__sentraEvidenceImages = Array.isArray(d.images) ? d.images : [];
+          if (typeof renderPreview === "function") renderPreview();
+        } else if (d.type === "SENTRA_EDITOR_TRIGGER_SAVE") {
+          var saveBtn = document.getElementById("btnBottomSaveArchive");
+          if (saveBtn) saveBtn.click();
         } else if (d.type === "SENTRA_EDITOR_PRINT") {
           window.print();
         }
