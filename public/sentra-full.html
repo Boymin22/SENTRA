@@ -14446,9 +14446,7 @@ PSPP23: [S("Petikan Putusan & Pemohon",[T("pspp23_auto_4","Nomor Register",1),T(
             console.warn("[SENTRA Preview] init warning:", err);
           }
         }
-        // Mulai dari halaman Login (kredensial sudah terisi) agar alur penuh Login -> Dashboard -> Input -> Cetak -> Arsip -> Pengaturan -> Logout bisa diuji langsung
-        if (typeof openLaporanCategory === "function") { openLaporanCategory("pelanggaran"); }
-        if (typeof openSpecificForm === "function") { openSpecificForm("B1"); }
+        // Alur dimulai dari halaman Login. Setelah login, pengguna masuk ke Dashboard lalu bisa lanjut ke Input Laporan, Cetak, Arsip, Pengaturan, dan Logout.
       });
     })();
   </script>
