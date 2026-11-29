@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Editor Formulir PSPP Bawaslu Kota Pasuruan</title>
+  <title>Input Laporan SENTRA — Penanganan Pelanggaran (B.1–B.4) &amp; Penyelesaian Sengketa (PSPP 1–27) · F4</title>
   <style>
     @page {
-      size: A4 portrait;
+      size: 215mm 330mm;
       margin: 0;
     }
 
@@ -716,6 +716,845 @@
         background: transparent;
       }
     }
+  
+    /* === TAB KATEGORI (PENANGANAN PELANGGARAN vs PENYELESAIAN SENGKETA) === */
+    .cat-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cat-tab {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cat-tab:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+    .cat-tab.active-pelanggaran {
+      border-color: #9c1c22;
+      background: #fef2f2;
+      color: #7f1d1d;
+      box-shadow: 0 0 0 1px rgba(156, 28, 34, 0.25);
+    }
+    .cat-tab.active-sengketa {
+      border-color: #8a6516;
+      background: #fffbeb;
+      color: #713f12;
+      box-shadow: 0 0 0 1px rgba(138, 101, 22, 0.25);
+    }
+    .cat-tab-title {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.2;
+      display: block;
+    }
+    .cat-tab-sub {
+      font-size: 10.5px;
+      color: #64748b;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* === STANDAR KERTAS F4 (215mm x 330mm) + ANTI-JEBOL + SPASI OTOMATIS === */
+    .a4-page {
+      width: 100%;
+      max-width: 780px;
+      aspect-ratio: auto !important;
+      min-height: 1190px;
+      height: auto !important;
+      overflow-x: hidden;
+    }
+    .a4-page.landscape {
+      max-width: 980px;
+      aspect-ratio: auto !important;
+      min-height: 635px;
+      height: auto !important;
+      overflow-x: hidden;
+    }
+    .a4-page.model-b-page {
+      font-family: Arial, Helvetica, sans-serif !important;
+    }
+    .a4-inner {
+      height: auto !important;
+      min-height: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .a4-page p,
+    .a4-page div,
+    .a4-page span,
+    .a4-page td,
+    .a4-page th {
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+    .doc-kv-val,
+    .b-kv-val,
+    .doc-table td,
+    .box-table td {
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .doc-table,
+    .box-table {
+      width: 100%;
+      max-width: 100%;
+      table-layout: fixed;
+    }
+    .doc-table td,
+    .doc-table th {
+      vertical-align: top;
+    }
+    .doc-kv-row {
+      align-items: flex-start;
+    }
+    .doc-kv-val {
+      min-width: 0;
+    }
+    /* Spasi otomatis di sekitar teks isian inline agar tidak pernah menempel */
+    .hl {
+      display: inline;
+      padding: 0 3px;
+      margin: 0 2px;
+      border-radius: 3px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    /* Gaya khusus dokumen Model B (Penanganan Pelanggaran) */
+    .b-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 3.5%;
+    }
+    .b-kop-img {
+      width: 44%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+    }
+    .b-model-box {
+      border: 2px solid #000000;
+      padding: 4px 14px;
+      font-weight: 700;
+      font-size: clamp(9px, 1.65cqw, 13px);
+      letter-spacing: 0.02em;
+      white-space: nowrap !important;
+      flex-shrink: 0;
+    }
+    .b-title {
+      text-align: center;
+      font-weight: 700;
+      text-decoration: underline;
+      margin-bottom: 4px;
+      font-size: clamp(10px, 1.85cqw, 14px);
+    }
+    .b-nomor {
+      text-align: center;
+      margin-bottom: 4%;
+    }
+    .b-sec-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 2.2%;
+      margin-bottom: 1%;
+    }
+    .b-sec-num {
+      width: 24px;
+      flex-shrink: 0;
+    }
+    .b-kv-list {
+      padding-left: 34px;
+      margin-bottom: 1.5%;
+    }
+    .b-kv {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 3px;
+      line-height: 1.42;
+    }
+    .b-kv-sub {
+      width: 20px;
+      flex-shrink: 0;
+    }
+    .b-kv-label {
+      width: 34%;
+      flex-shrink: 0;
+    }
+    .b-kv-colon {
+      width: 14px;
+      flex-shrink: 0;
+    }
+    .b-kv-val {
+      flex: 1;
+      min-width: 0;
+      border-bottom: 1px dotted #64748b;
+      padding-bottom: 1px;
+    }
+    .b-uraian-box {
+      min-height: 180px;
+      border: 1px dotted #94a3b8;
+      padding: 8px 10px;
+      margin-top: 8px;
+      margin-bottom: 18px;
+      text-align: justify;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .b-cap-circle {
+      width: 58px;
+      height: 46px;
+      border: 1px solid #000000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: clamp(8px, 1.4cqw, 11px);
+      margin: 14px auto 8px;
+    }
+    .b-materai-box {
+      width: 78px;
+      height: 40px;
+      border: 1.2px solid #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      font-size: clamp(8px, 1.35cqw, 10.5px);
+      margin: 10px auto;
+      line-height: 1.15;
+    }
+    .b-ket {
+      margin-top: 22px;
+      font-size: clamp(8px, 1.42cqw, 11px);
+      line-height: 1.45;
+    }
+    .b-ket-row {
+      display: flex;
+      gap: 10px;
+    }
+    .b-ket-star {
+      width: 24px;
+      flex-shrink: 0;
+    }
+    .dyn-cols-b3 {
+      grid-template-columns: 28px 1fr 90px 30px;
+    }
+    .dyn-cols-saksi {
+      grid-template-columns: 26px 1fr 1fr 1fr 30px;
+    }
+    .dyn-cols-book {
+      grid-template-columns: 26px 1fr 1fr 1fr 30px;
+    }
+    .book-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      background: #f8fafc;
+      margin-bottom: 8px;
+    }
+    .book-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+    @media print {
+      @page {
+        size: 215mm 330mm;
+        margin: 0;
+      }
+      .a4-page {
+        width: 215mm !important;
+        max-width: 215mm !important;
+        min-height: 330mm !important;
+        height: auto !important;
+      }
+      .a4-page.landscape {
+        width: 330mm !important;
+        max-width: 330mm !important;
+        min-height: 215mm !important;
+        height: auto !important;
+      }
+      .hl {
+        background: transparent !important;
+        padding: 0 2px;
+        margin: 0 1px;
+      }
+    }
+  
+    /* === PENYESUAIAN TEMA SENTRA + UKURAN KOP STANDAR + KERTAS F4 === */
+    :root {
+      --crimson: #9c1c22;
+      --crimson-hover: #7c151a;
+      --bg-workspace: #cbd5e1;
+    }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", Arial, sans-serif;
+    }
+    .preview-pill {
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+    }
+    /* Ukuran kop surat Bawaslu Kota Pasuruan standar (tidak terlalu besar & tidak terlalu kecil) */
+    .b-kop-img,
+    .doc-kop img {
+      width: 34% !important;
+      max-width: 210px !important;
+      min-width: 145px !important;
+      height: auto !important;
+      object-fit: contain !important;
+      display: block !important;
+    }
+    .doc-kop {
+      margin-bottom: 14px !important;
+    }
+    .b-top-row {
+      align-items: center !important;
+      margin-bottom: 16px !important;
+    }
+    /* Ukuran kertas F4 standar di layar & cetak */
+    @page {
+      size: 215mm 330mm;
+      margin: 0;
+    }
+    @page f4-landscape {
+      size: 330mm 215mm;
+      margin: 0;
+    }
+    @media print {
+      .a4-page {
+        width: 215mm !important;
+        max-width: 215mm !important;
+        min-height: 330mm !important;
+        height: auto !important;
+      }
+      .a4-page.landscape {
+        page: f4-landscape;
+        width: 330mm !important;
+        max-width: 330mm !important;
+        min-height: 215mm !important;
+        height: auto !important;
+      }
+      .b-kop-img,
+      .doc-kop img {
+        width: 58mm !important;
+        max-width: 58mm !important;
+        min-width: 52mm !important;
+        height: auto !important;
+      }
+    }
+    /* Saat tertanam di dalam website SENTRA, sembunyikan tab/dropdown duplikat agar menyatu dengan tataan SENTRA */
+    body.embedded-in-sentra .cat-tabs,
+    body.embedded-in-sentra .selector-row {
+      display: none !important;
+    }
+    body.embedded-in-sentra .editor-top {
+      padding: 12px 16px !important;
+      background: #f8fafc !important;
+    }
+    body.embedded-in-sentra .split-layout {
+      height: 100vh !important;
+    }
+  
+    /* === PENYESUAIAN SPASI RAPI & PROPORSI KERTAS F4 / FOLIO (215mm x 330mm) === */
+    .a4-page {
+      max-width: 760px !important;
+      min-height: 1166px !important;
+      height: auto !important;
+    }
+    .a4-page.landscape {
+      max-width: 960px !important;
+      min-height: 625px !important;
+      height: auto !important;
+    }
+    .a4-inner {
+      padding: 5.2% 7.2% 5.5% 8% !important;
+      line-height: 1.35 !important;
+    }
+    .a4-inner.pad-top-std {
+      padding-top: 6% !important;
+    }
+    /* Spasi inline natural (tidak terlalu jauh) */
+    .hl {
+      display: inline !important;
+      padding: 0 1.5px !important;
+      margin: 0 !important;
+      border-radius: 2px !important;
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+      overflow-wrap: anywhere !important;
+    }
+    /* Jarak baris & bagian yang proporsional untuk F4 */
+    .b-top-row {
+      margin-bottom: 10px !important;
+    }
+    .b-title {
+      margin-bottom: 2px !important;
+    }
+    .b-nomor {
+      margin-bottom: 12px !important;
+    }
+    .b-sec-row {
+      margin-top: 10px !important;
+      margin-bottom: 3px !important;
+      line-height: 1.35 !important;
+    }
+    .b-kv-list {
+      padding-left: 28px !important;
+      margin-bottom: 6px !important;
+    }
+    .b-kv {
+      margin-bottom: 1.5px !important;
+      line-height: 1.32 !important;
+    }
+    .b-kv-label {
+      width: 31% !important;
+    }
+    .b-kv-colon {
+      width: 10px !important;
+    }
+    .b-uraian-box {
+      min-height: 140px !important;
+      padding: 6px 8px !important;
+      margin-top: 5px !important;
+      margin-bottom: 12px !important;
+      line-height: 1.42 !important;
+    }
+    .b-ket {
+      margin-top: 14px !important;
+      line-height: 1.35 !important;
+    }
+    .doc-kop {
+      margin-bottom: 10px !important;
+    }
+    .doc-kv-row {
+      margin-bottom: 1.5px !important;
+      line-height: 1.34 !important;
+    }
+    .doc-kv-colon {
+      width: 10px !important;
+    }
+    .doc-table,
+    .box-table {
+      margin: 8px 0 10px !important;
+      line-height: 1.28 !important;
+    }
+    .doc-table th,
+    .doc-table td,
+    .box-table th,
+    .box-table td {
+      padding: 3px 5px !important;
+    }
+    .doc-sig-grid {
+      margin-top: 18px !important;
+    }
+    @media print {
+      .a4-inner {
+        padding: 16mm 18mm 16mm 20mm !important;
+      }
+      .a4-page.landscape .a4-inner {
+        padding: 14mm 16mm 14mm 16mm !important;
+      }
+      .hl {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+      }
+    }
+  
+    /* === MODE TUTUP PRATINJAU (PANEL ISIAN LEBAR PENUH) === */
+    .split-layout.preview-hidden .right-panel {
+      display: none !important;
+    }
+    .split-layout.preview-hidden .left-panel {
+      width: 100% !important;
+      max-width: none !important;
+      border-right: none !important;
+    }
+    .btn-toggle-preview {
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .btn-toggle-preview:hover {
+      background: #e2e8f0;
+    }
+    .btn-toggle-preview.is-closed {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    /* === PENYESUAIAN PRESISI PDF B.1 & PSPP 1 === */
+    .b-uraian-box {
+      border: none !important;
+      min-height: 210px !important;
+      padding: 2px 2px !important;
+      line-height: 24px !important;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 22px,
+        #334155 22px,
+        #334155 23px,
+        transparent 23px,
+        transparent 24px
+      );
+      background-size: 100% 24px;
+    }
+    .b1-cap-sig-wrap {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .b1-cap-sig-wrap .b-cap-circle {
+      margin: 0 -10px 0 0 !important;
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+    }
+    .b1-cap-sig-line {
+      min-width: 115px;
+      border-bottom: 1px dotted #000000;
+      padding: 0 4px 2px 14px;
+      text-align: center;
+    }
+    .pspp1-roman-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 2px;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+    .pspp1-roman-num {
+      width: 34px;
+      flex-shrink: 0;
+    }
+  
+    /* === BAR AKSI BAWAH: SIMPAN OTOMATIS RESET & LANJUTKAN FORMULIR === */
+    .next-form-card {
+      margin-top: 16px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .next-form-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #334155;
+    }
+    .next-form-desc {
+      font-size: 11.5px;
+      color: #64748b;
+      line-height: 1.45;
+    }
+    .next-form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-save-archive {
+      flex: 1;
+      min-width: 170px;
+      height: 38px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 8px;
+      background: #9c1c22;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-save-archive:hover {
+      background: #7c151a;
+    }
+    .btn-next-seq {
+      flex: 1;
+      min-width: 170px;
+      height: 38px;
+      padding: 0 14px;
+      border: 1.5px solid #0f172a;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-next-seq:hover {
+      background: #1e293b;
+    }
+    .next-picker-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .next-picker-select {
+      flex: 1;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .btn-open-picked {
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid #9c1c22;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #9c1c22;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-open-picked:hover {
+      background: #fef2f2;
+    }
+  
+    /* =====================================================================
+       FINAL CLEAN F4 / FOLIO LAYOUT & SPACING FIX
+       - Proporsi F4 sejati (215/330 portrait, 330/215 landscape) di semua lebar layar
+       - Tanpa min-height 1166px/1190px yang memicu ruang kosong panjang sebelum halaman 2
+       - Tanpa white-space: pre-wrap pada wadah HTML (hanya pre-line pada isi yang diketik)
+       ===================================================================== */
+    body.embedded-in-sentra .left-panel {
+      width: 42% !important;
+      min-width: 320px !important;
+    }
+    .right-panel {
+      padding: 16px 18px 32px !important;
+    }
+    .preview-pages {
+      gap: 18px !important;
+    }
+    .a4-page {
+      width: 100% !important;
+      max-width: 760px !important;
+      aspect-ratio: 215 / 330 !important;
+      min-height: 0 !important;
+      height: auto !important;
+      container-type: inline-size;
+      overflow-x: hidden !important;
+    }
+    .a4-page.landscape {
+      width: 100% !important;
+      max-width: 960px !important;
+      aspect-ratio: 330 / 215 !important;
+      min-height: 0 !important;
+      height: auto !important;
+      container-type: inline-size;
+      overflow-x: hidden !important;
+    }
+    .a4-inner {
+      width: 100% !important;
+      height: auto !important;
+      min-height: 100% !important;
+      padding: 5.5% 7.5% 5.5% 8% !important;
+      font-size: clamp(8px, 1.55cqw, 12px) !important;
+      line-height: 1.38 !important;
+    }
+    .a4-page.landscape .a4-inner {
+      padding: 4.5% 5.5% 4.5% 5.5% !important;
+      font-size: clamp(7.5px, 1.28cqw, 11.5px) !important;
+      line-height: 1.32 !important;
+    }
+
+    /* Pastikan wadah HTML memakai white-space: normal agar indentasi HTML tidak jadi spasi/baris kosong */
+    .a4-page p,
+    .a4-page div,
+    .a4-page span,
+    .a4-page td,
+    .a4-page th,
+    .doc-kv-val,
+    .b-kv-val,
+    .doc-table td,
+    .doc-table th,
+    .box-table td,
+    .box-table th {
+      white-space: normal !important;
+      word-break: break-word !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    /* Hanya teks hasil ketikan (.hl) dan uraian kronologis (.b-uraian-box) yang mempertahankan Enter pengguna */
+    .hl {
+      display: inline !important;
+      padding: 0 1px !important;
+      margin: 0 !important;
+      border-radius: 2px !important;
+      white-space: pre-line !important;
+      word-break: break-word !important;
+      overflow-wrap: anywhere !important;
+    }
+    .b-uraian-box {
+      white-space: pre-line !important;
+      min-height: 185px !important;
+      line-height: 22px !important;
+      background-size: 100% 22px !important;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 20px,
+        #334155 20px,
+        #334155 21px,
+        transparent 21px,
+        transparent 22px
+      ) !important;
+    }
+
+    /* Spasi Model B yang proporsional persis PDF */
+    .b-top-row {
+      margin-bottom: 12px !important;
+    }
+    .b-kop-img,
+    .doc-kop img {
+      width: 34% !important;
+      max-width: 205px !important;
+      min-width: 130px !important;
+    }
+    .b-nomor {
+      margin-bottom: 14px !important;
+    }
+    .b-sec-row {
+      margin-top: 8px !important;
+      margin-bottom: 2px !important;
+    }
+    .b-kv-list {
+      padding-left: 24px !important;
+      margin-bottom: 4px !important;
+    }
+    .b-kv {
+      margin-bottom: 2px !important;
+      line-height: 1.35 !important;
+    }
+    .b-kv-val {
+      border-bottom: 1px dotted #475569 !important;
+      min-height: 1.2em;
+    }
+
+    /* Cetak PDF: tepat kertas F4 (215mm x 330mm portrait / 330mm x 215mm landscape) */
+    @media print {
+      @page {
+        size: 215mm 330mm;
+        margin: 0;
+      }
+      @page f4-landscape {
+        size: 330mm 215mm;
+        margin: 0;
+      }
+      .a4-page {
+        width: 215mm !important;
+        max-width: 215mm !important;
+        aspect-ratio: auto !important;
+        min-height: 330mm !important;
+        height: auto !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .a4-page.landscape {
+        page: f4-landscape;
+        width: 330mm !important;
+        max-width: 330mm !important;
+        aspect-ratio: auto !important;
+        min-height: 215mm !important;
+        height: auto !important;
+      }
+      .a4-inner {
+        padding: 15mm 18mm 15mm 20mm !important;
+        font-size: 11.5pt !important;
+        line-height: 1.38 !important;
+      }
+      .a4-page.landscape .a4-inner {
+        padding: 12mm 14mm 12mm 14mm !important;
+        font-size: 10pt !important;
+      }
+      .hl {
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  
+    /* === REVISI BERSIH: TANPA GARIS ISIAN, TANPA LOGO CAP, SEMUA TTD RATA TENGAH === */
+    .b-kv-val {
+      border-bottom: none !important;
+      padding-bottom: 0 !important;
+    }
+    .b-uraian-box {
+      border: none !important;
+      background-image: none !important;
+      background: transparent !important;
+      min-height: 110px !important;
+      line-height: 1.65 !important;
+      padding: 4px 0 !important;
+      white-space: pre-line !important;
+    }
+    .b-cap-circle {
+      display: none !important;
+    }
+    .doc-sig-grid {
+      display: flex !important;
+      justify-content: space-around !important;
+      align-items: flex-start !important;
+      gap: 24px !important;
+      width: 100% !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    .doc-sig-box {
+      flex: 1 !important;
+      max-width: 46% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+    }
+    .doc-sig-box > div {
+      text-align: center !important;
+      width: 100%;
+    }
   </style>
 </head>
 <body>
@@ -724,34 +1563,23 @@
     <!-- PANEL KIRI: FORM EDITOR -->
     <aside class="left-panel">
       <div class="editor-top">
+        <div class="cat-tabs" role="tablist" aria-label="Kategori Input Laporan">
+          <button type="button" id="tabPelanggaran" class="cat-tab active-pelanggaran" data-cat="pelanggaran">
+            <span class="cat-tab-title">1. Penanganan Pelanggaran</span>
+            <span class="cat-tab-sub">Formulir Model B.1 – B.4 (4 Blangko)</span>
+          </button>
+          <button type="button" id="tabSengketa" class="cat-tab" data-cat="sengketa">
+            <span class="cat-tab-title">2. Penyelesaian Sengketa</span>
+            <span class="cat-tab-sub">PSPP 1–7 &amp; 10–27 (25 Blangko)</span>
+          </button>
+        </div>
         <div class="selector-row">
-          <select id="formSelector" class="form-select" aria-label="Pilih Formulir PSPP">
-            <option value="pspp2">PSPP 2 — Surat Kuasa Khusus</option>
-            <option value="pspp3">PSPP 3 — Tanda Terima Dokumen</option>
-            <option value="pspp4" selected>PSPP 4 — Berita Acara Verifikasi Permohonan</option>
-            <option value="pspp5">PSPP 5 — Berita Acara Verifikasi Hasil Perbaikan</option>
-            <option value="pspp6">PSPP 6 — Pemberitahuan Registrasi Permohonan</option>
-            <option value="pspp7">PSPP 7 — Pemberitahuan Tidak Dapat Diterima</option>
-            <option value="pspp10">PSPP 10 — Daftar Alat Bukti</option>
-            <option value="pspp11">PSPP 11 — Putusan Gugur Pihak Terkait</option>
-            <option value="pspp12">PSPP 12 — Status Permohonan Pihak Terkait</option>
-            <option value="pspp13">PSPP 13 — Surat Panggilan Mediasi/Adjudikasi</option>
-            <option value="pspp14">PSPP 14 — Jadwal Pelaksanaan Penyelesaian Sengketa</option>
-            <option value="pspp15">PSPP 15 — BA Keterangan Ahli di Bawah Sumpah/Janji</option>
-            <option value="pspp16">PSPP 16 — BA Keterangan Saksi di Bawah Sumpah/Janji</option>
-            <option value="pspp17">PSPP 17 — Berita Acara Mediasi</option>
-            <option value="pspp18">PSPP 18 — Berita Acara Adjudikasi</option>
-            <option value="pspp19">PSPP 19 — Putusan Terjadinya Kesepakatan</option>
-            <option value="pspp20">PSPP 20 — Putusan Gugur Penyelesaian Sengketa</option>
-            <option value="pspp21">PSPP 21 — Putusan Penyelesaian Sengketa</option>
-            <option value="pspp22">PSPP 22 — Formulir Sengketa Antarpeserta Pemilu</option>
-            <option value="pspp23">PSPP 23 — Petikan Putusan</option>
-          </select>
+          <select id="formSelector" class="form-select" aria-label="Pilih Formulir"></select>
         </div>
         <div class="editor-meta">
           <div id="editorTitle" class="editor-title">Berita Acara Verifikasi Permohonan</div>
           <div class="editor-actions">
-            <button type="button" id="btnReset" class="btn btn-outline">Reset</button>
+            <button type="button" id="btnTogglePreview" class="btn btn-toggle-preview">Tutup Pratinjau</button>
             <button type="button" id="btnPrint" class="btn btn-primary">Cetak PDF</button>
           </div>
         </div>
@@ -764,7 +1592,7 @@
     <main class="right-panel">
       <div class="preview-pill">
         <span class="preview-dot"></span>
-        <span id="previewBadge">Pratinjau Langsung • A4 (2 Halaman)</span>
+        <span id="previewBadge">Pratinjau Langsung • F4 (2 Halaman)</span>
       </div>
       <div id="previewPages" class="preview-pages"></div>
     </main>
@@ -800,6 +1628,89 @@
 
     function getDefaultState() {
       return {
+        b1: {
+          nomor: "001/LP/PL/Kota-Pasuruan/16.05/XI/2026",
+          pelapor_nama: "", pelapor_ttl: "", pelapor_jk: "", pelapor_pekerjaan: "",
+          pelapor_wn: "Indonesia", pelapor_alamat: "", pelapor_telp: "", pelapor_email: "",
+          terlapor_nama: "", terlapor_alamat: "", terlapor_telp: "",
+          peristiwa: "", tempat_kejadian: "", tgl_kejadian: "", tgl_diketahui: "",
+          saksi: [
+            { nama: "", alamat: "", telp: "" },
+            { nama: "", alamat: "", telp: "" },
+            { nama: "", alamat: "", telp: "" }
+          ],
+          bukti: ["", ""],
+          uraian: "",
+          dilaporkan_di: "Kota Pasuruan",
+          hari_tgl_lapor: "",
+          pukul_lapor: "",
+          penerima_nama: "",
+          ttd_pelapor: ""
+        },
+        b3: {
+          nomor: "001/TBPL/Kota-Pasuruan/XI/2026",
+          nama: "", ttl: "", alamat: "", telp: "", hari_tgl: "", waktu: "",
+          rows: [
+            { bentuk: "Formulir Laporan Model B.1", jumlah: "1 rangkap" },
+            { bentuk: "Fotokopi KTP Pelapor", jumlah: "1 lembar" }
+          ],
+          jenis_pemilu: "Pemilu DPR/DPD/DPRD Provinsi/DPRD Kabupaten/Kota atau Pemilu Presiden dan Wakil Presiden",
+          tempat: "Pasuruan", tanggal: "",
+          penerima_nama: "", pelapor_nama: ""
+        },
+        b3_1: {
+          nomor: "001/TBPL-P/Kota-Pasuruan/XI/2026",
+          nama: "", ttl: "", alamat: "", telp: "", hari_tgl: "", waktu: "",
+          rows: [
+            { bentuk: "Perbaikan Formulir Laporan Model B.1", jumlah: "1 rangkap" },
+            { bentuk: "Tambahan Bukti Pendukung", jumlah: "1 berkas" }
+          ],
+          jenis_pemilu: "Pemilu DPR/DPD/DPRD Provinsi/DPRD Kabupaten/Kota atau Pemilu Presiden dan Wakil Presiden",
+          tempat: "Pasuruan", tanggal: "",
+          penerima_nama: "", pelapor_nama: ""
+        },
+        b4: {
+          lembaga: "Bawaslu Kota Pasuruan",
+          di_kota: "Pasuruan",
+          hari: "", tanggal: "", nomor_tbpl: "", alasan: "",
+          tempat: "Pasuruan", tgl_ttd: "", pelapor_nama: ""
+        },
+        pspp1: {
+          nomor: "", lampiran: "1",
+          p1_nama: "", p1_wn: "Indonesia", p1_alamat: "", p1_telp: "", p1_email: "",
+          p2_nama: "", p2_wn: "Indonesia", p2_alamat: "", p2_telp: "", p2_email: "",
+          partai: "", status_peserta: "Peserta Pemilu",
+          skk_nomor: "", skk_tgl: "",
+          kuasa: ["", ""],
+          kuasa_kedudukan: "", kuasa_alamat: "", kuasa_telp: "", kuasa_nomor: "", kuasa_email: "",
+          sk_nomor: "", sk_tahun: "2026", sk_tentang: "", sk_tgl: "",
+          kpu_kedudukan: "Kota Pasuruan", kpu_alamat: "", kpu_telp: "",
+          bagian_ii: "", bagian_iii: "", bagian_iv: "", bagian_v: "", bagian_vi: "", bagian_vii: "", bagian_viii: "",
+          tgl_ttd: "", ttd_pemohon: "", ttd_kuasa: ""
+        },
+        pspp24: {
+          rows: [
+            { tgl: "", nomor_tt: "", pemohon: "", termohon: "", pihak_terkait: "", dokumen: "", ket: "" },
+            { tgl: "", nomor_tt: "", pemohon: "", termohon: "", pihak_terkait: "", dokumen: "", ket: "" }
+          ]
+        },
+        pspp25: {
+          rows: [
+            { no_reg: "", tgl_reg: "", nomor_tt: "", pemohon: "", termohon: "", pihak_terkait: "", ket: "" },
+            { no_reg: "", tgl_reg: "", nomor_tt: "", pemohon: "", termohon: "", pihak_terkait: "", ket: "" }
+          ]
+        },
+        pspp26: {
+          nomor: "", instansi: "Bawaslu Kota Pasuruan", nomor_reg: "",
+          nama_petugas: "", instansi_petugas: "Bawaslu Kota Pasuruan",
+          tgl_ttd: "", pukul: "", yang_menyerahkan: "", yang_menerima: ""
+        },
+        pspp27: {
+          rows: [
+            { no_catat: "", tgl_terima: "", pemohon: "", termohon: "", perihal: "", hasil: "", putusan: "", ket: "" },
+            { no_catat: "", tgl_terima: "", pemohon: "", termohon: "", perihal: "", hasil: "", putusan: "", ket: "" }
+          ]
+        },
         pspp2: {
           nomor: "001/SKK/XI/2026",
           p1_nama: "Ahmad Fauzi",
@@ -1202,6 +2113,11 @@
     }
 
     const FORM_META = {
+      b1: { cat: "pelanggaran", label: "Model B.1 — Formulir Laporan", title: "Formulir Laporan (Model B.1)", pages: 2, landscape: false },
+      b3: { cat: "pelanggaran", label: "Model B.3 — Tanda Bukti Penyampaian Laporan", title: "Tanda Bukti Penyampaian Laporan (Model B.3)", pages: 1, landscape: false },
+      b3_1: { cat: "pelanggaran", label: "Model B.3.1 — Tanda Bukti Perbaikan Laporan", title: "Tanda Bukti Perbaikan Laporan (Model B.3.1)", pages: 1, landscape: false },
+      b4: { cat: "pelanggaran", label: "Model B.4 — Pencabutan Laporan", title: "Pencabutan Laporan (Model B.4)", pages: 1, landscape: false },
+      pspp1: { cat: "sengketa", label: "PSPP 1 — Permohonan Penyelesaian Sengketa Proses Pemilu", title: "Permohonan Penyelesaian Sengketa (PSPP 1)", pages: 2, landscape: false },
       pspp2: { title: "Surat Kuasa Khusus (PSPP 2)", pages: 2 },
       pspp3: { title: "Tanda Terima Dokumen (PSPP 3)", pages: 2 },
       pspp4: { title: "Berita Acara Verifikasi Permohonan (PSPP 4)", pages: 2 },
@@ -1221,11 +2137,66 @@
       pspp20: { title: "Putusan Gugur Penyelesaian Sengketa (PSPP 20)", pages: 3 },
       pspp21: { title: "Putusan Penyelesaian Sengketa (PSPP 21)", pages: 5 },
       pspp22: { title: "Formulir Sengketa Antarpeserta Pemilu (PSPP 22)", pages: 2 },
-      pspp23: { title: "Petikan Putusan (PSPP 23)", pages: 4 }
+      pspp23: { title: "Petikan Putusan (PSPP 23)", pages: 4 },
+      pspp24: { cat: "sengketa", label: "PSPP 24 — Buku Penerimaan Permohonan", title: "Buku Penerimaan Permohonan (PSPP 24)", pages: 1, landscape: true },
+      pspp25: { cat: "sengketa", label: "PSPP 25 — Buku Register Permohonan Sengketa", title: "Buku Register Permohonan Sengketa (PSPP 25)", pages: 1, landscape: true },
+      pspp26: { cat: "sengketa", label: "PSPP 26 — Tanda Terima Salinan Putusan", title: "Tanda Terima Salinan Putusan (PSPP 26)", pages: 1, landscape: false },
+      pspp27: { cat: "sengketa", label: "PSPP 27 — Buku Pencatatan Sengketa Antarpeserta Pemilu", title: "Buku Pencatatan Sengketa Antarpeserta (PSPP 27)", pages: 1, landscape: true }
     };
 
-    const STORAGE_KEY = "bawaslu_pspp_editor_v1";
-    let currentForm = "pspp4";
+    const STORAGE_KEY = "bawaslu_sentra_input_f4_v1";
+    const CATEGORY_FORMS = {
+      pelanggaran: [
+        ["b1", "Model B.1 — Formulir Laporan"],
+        ["b3", "Model B.3 — Tanda Bukti Penyampaian Laporan"],
+        ["b3_1", "Model B.3.1 — Tanda Bukti Perbaikan Laporan"],
+        ["b4", "Model B.4 — Pencabutan Laporan"]
+      ],
+      sengketa: [
+        ["pspp1", "PSPP 1 — Permohonan Penyelesaian Sengketa Proses Pemilu"],
+        ["pspp2", "PSPP 2 — Surat Kuasa Khusus"],
+        ["pspp3", "PSPP 3 — Tanda Terima Dokumen"],
+        ["pspp4", "PSPP 4 — Berita Acara Verifikasi Permohonan"],
+        ["pspp5", "PSPP 5 — Berita Acara Verifikasi Hasil Perbaikan"],
+        ["pspp6", "PSPP 6 — Pemberitahuan Registrasi Permohonan"],
+        ["pspp7", "PSPP 7 — Pemberitahuan Tidak Dapat Diterima"],
+        ["pspp10", "PSPP 10 — Daftar Alat Bukti"],
+        ["pspp11", "PSPP 11 — Putusan Gugur Pihak Terkait"],
+        ["pspp12", "PSPP 12 — Status Permohonan Pihak Terkait"],
+        ["pspp13", "PSPP 13 — Surat Panggilan Mediasi/Adjudikasi"],
+        ["pspp14", "PSPP 14 — Jadwal Pelaksanaan Penyelesaian Sengketa"],
+        ["pspp15", "PSPP 15 — BA Keterangan Ahli di Bawah Sumpah/Janji"],
+        ["pspp16", "PSPP 16 — BA Keterangan Saksi di Bawah Sumpah/Janji"],
+        ["pspp17", "PSPP 17 — Berita Acara Mediasi"],
+        ["pspp18", "PSPP 18 — Berita Acara Adjudikasi"],
+        ["pspp19", "PSPP 19 — Putusan Terjadinya Kesepakatan"],
+        ["pspp20", "PSPP 20 — Putusan Gugur Penyelesaian Sengketa"],
+        ["pspp21", "PSPP 21 — Putusan Penyelesaian Sengketa"],
+        ["pspp22", "PSPP 22 — Formulir Sengketa Antarpeserta Pemilu"],
+        ["pspp23", "PSPP 23 — Petikan Putusan"],
+        ["pspp24", "PSPP 24 — Buku Penerimaan Permohonan"],
+        ["pspp25", "PSPP 25 — Buku Register Permohonan Sengketa"],
+        ["pspp26", "PSPP 26 — Tanda Terima Salinan Putusan"],
+        ["pspp27", "PSPP 27 — Buku Pencatatan Sengketa Antarpeserta Pemilu"]
+      ]
+    };
+    let currentCategory = "pelanggaran";
+    let currentForm = "b1";
+
+    function syncCategoryUI() {
+      const tabP = document.getElementById("tabPelanggaran");
+      const tabS = document.getElementById("tabSengketa");
+      const sel = document.getElementById("formSelector");
+      if (tabP && tabS) {
+        tabP.className = "cat-tab" + (currentCategory === "pelanggaran" ? " active-pelanggaran" : "");
+        tabS.className = "cat-tab" + (currentCategory === "sengketa" ? " active-sengketa" : "");
+      }
+      if (sel) {
+        const list = CATEGORY_FORMS[currentCategory] || [];
+        sel.innerHTML = list.map(([val, lbl]) => `<option value="${val}" ${val === currentForm ? "selected" : ""}>${esc(lbl)}</option>`).join("");
+      }
+    }
+
     let state = getDefaultState();
 
     try {
@@ -1255,6 +2226,15 @@
       `;
     }
 
+    function fieldTextarea(key, label, val, placeholder = "") {
+      return `
+        <div class="field">
+          <label>${esc(label)}</label>
+          <textarea rows="3" data-field="${esc(key)}" placeholder="${esc(placeholder)}">${esc(val)}</textarea>
+        </div>
+      `;
+    }
+
     function fieldSelect(key, label, val, options) {
       const opts = options.map(o => `<option value="${esc(o)}" ${o === val ? "selected" : ""}>${esc(o)}</option>`).join("");
       return `
@@ -1269,11 +2249,318 @@
     function renderEditor() {
       const meta = FORM_META[currentForm];
       document.getElementById("editorTitle").textContent = meta.title;
-      document.getElementById("previewBadge").textContent = `Pratinjau Langsung • A4 (${meta.pages} Halaman)`;
+      const orient = (meta.landscape || currentForm === "pspp22") ? "F4 Mendatar" : "F4";
+      document.getElementById("previewBadge").textContent = `Pratinjau Langsung • ${orient} (${meta.pages} Halaman)`;
       const d = state[currentForm];
       const body = document.getElementById("editorBody");
 
-      if (currentForm === "pspp2") {
+
+      if (currentForm === "b1") {
+        body.innerHTML = `
+          <div class="sec-block">
+            <div class="sec-heading">Identitas Laporan (Model B.1)</div>
+            ${fieldInput("nomor", "Nomor Laporan", d.nomor, "Contoh: 001/LP/PL/Kota-Pasuruan/16.05/XI/2026")}
+          </div>
+          <div class="sec-block">
+            <div class="sec-heading">1. Identitas Pelapor</div>
+            <div class="grid-2">
+              ${fieldInput("pelapor_nama", "a. Nama", d.pelapor_nama, "Nama lengkap pelapor")}
+              ${fieldInput("pelapor_ttl", "b. Tempat/Tgl Lahir", d.pelapor_ttl, "Pasuruan, ...")}
+              ${fieldSelect("pelapor_jk", "c. Jenis Kelamin", d.pelapor_jk, ["", "Laki-laki", "Perempuan"])}
+              ${fieldInput("pelapor_pekerjaan", "d. Pekerjaan", d.pelapor_pekerjaan, "Pekerjaan")}
+              ${fieldInput("pelapor_wn", "e. Kewarganegaraan", d.pelapor_wn, "Indonesia")}
+              ${fieldInput("pelapor_telp", "g. No. Telp/HP", d.pelapor_telp, "08...")}
+            </div>
+            ${fieldTextarea("pelapor_alamat", "f. Alamat", d.pelapor_alamat, "Alamat lengkap pelapor")}
+            ${fieldInput("pelapor_email", "h. E-Mail**", d.pelapor_email, "email@contoh.com")}
+          </div>
+          <div class="sec-block">
+            <div class="sec-heading">2. Identitas Terlapor</div>
+            <div class="grid-2">
+              ${fieldInput("terlapor_nama", "a. Nama Terlapor", d.terlapor_nama, "Nama terlapor")}
+              ${fieldInput("terlapor_telp", "c. No. Telp/HP***", d.terlapor_telp, "Opsional")}
+            </div>
+            ${fieldTextarea("terlapor_alamat", "b. Alamat Terlapor**", d.terlapor_alamat, "Alamat atau dusun/desa/kelurahan")}
+          </div>
+          <div class="sec-block">
+            <div class="sec-heading">3. Peristiwa yang Dilaporkan</div>
+            ${fieldTextarea("peristiwa", "a. Peristiwa", d.peristiwa, "Ringkasan dugaan pelanggaran")}
+            ${fieldInput("tempat_kejadian", "b. Tempat Kejadian", d.tempat_kejadian, "Lokasi kejadian")}
+            <div class="grid-2">
+              ${fieldInput("tgl_kejadian", "c. Hari dan Tanggal Kejadian", d.tgl_kejadian, "Senin, ...")}
+              ${fieldInput("tgl_diketahui", "g. Hari dan Tanggal Diketahui", d.tgl_diketahui, "Selasa, ...")}
+            </div>
+          </div>
+          <div class="sec-block">
+            <div class="sec-heading">4. Saksi-saksi***</div>
+            ${d.saksi.map((s, i) => `
+              <div class="book-card">
+                <div class="book-card-head">
+                  <span>Saksi ${i + 1}</span>
+                  <button type="button" class="btn-del-row" data-del-named="saksi" data-idx="${i}" title="Hapus saksi">${TRASH_SVG}</button>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label>Nama</label><input type="text" data-named-row="saksi" data-idx="${i}" data-field-name="nama" value="${esc(s.nama)}" placeholder="Nama saksi"></div>
+                  <div class="field"><label>No. Telp/HP</label><input type="text" data-named-row="saksi" data-idx="${i}" data-field-name="telp" value="${esc(s.telp)}" placeholder="08..."></div>
+                </div>
+                <div class="field"><label>Alamat</label><input type="text" data-named-row="saksi" data-idx="${i}" data-field-name="alamat" value="${esc(s.alamat)}" placeholder="Alamat saksi"></div>
+              </div>
+            `).join("")}
+            <button type="button" class="btn-add-row" data-add-saksi="1">+ Tambah Saksi</button>
+          </div>
+          <div class="sec-block">
+            <div class="sec-heading">5. Bukti-Bukti</div>
+            ${d.bukti.map((b, i) => `
+              <div class="dyn-row dyn-cols-simple">
+                <div class="dyn-num">${String.fromCharCode(97 + i)}.</div>
+                <input type="text" data-list="bukti" data-idx="${i}" value="${esc(b)}" placeholder="Uraian bukti ${String.fromCharCode(97 + i)}">
+                <button type="button" class="btn-del-row" data-del-list="bukti" data-idx="${i}" title="Hapus">${TRASH_SVG}</button>
+              </div>
+            `).join("")}
+            <button type="button" class="btn-add-row" data-add-list="bukti">+ Tambah Bukti</button>
+          </div>
+          <div class="sec-block">
+            <div class="sec-heading">6. Uraian Singkat Kejadian &amp; Pengesahan (Halaman 2)</div>
+            ${fieldTextarea("uraian", "Uraian kronologis peristiwa", d.uraian, "Diuraikan secara kronologis peristiwa apa yang dianggap sebagai dugaan pelanggaran pemilu, di mana, kapan, dan bagaimana peristiwa tersebut terjadi...")}
+            <div class="grid-3">
+              ${fieldInput("dilaporkan_di", "Dilaporkan di", d.dilaporkan_di, "Kota Pasuruan")}
+              ${fieldInput("hari_tgl_lapor", "Hari dan Tanggal", d.hari_tgl_lapor, "Senin, ...")}
+              ${fieldInput("pukul_lapor", "Pukul", d.pukul_lapor, "10.00 WIB")}
+            </div>
+            <div class="grid-2">
+              ${fieldInput("penerima_nama", "Nama Penerima Laporan", d.penerima_nama, "Petugas penerima")}
+              ${fieldInput("ttd_pelapor", "Nama Pelapor (TTD)", d.ttd_pelapor, "Nama pelapor")}
+            </div>
+          </div>
+        `;
+      } else if (currentForm === "b3" || currentForm === "b3_1") {
+        const isPerbaikan = currentForm === "b3_1";
+        body.innerHTML = `
+          <div class="sec-block">
+            <div class="sec-heading">${isPerbaikan ? "Tanda Bukti Perbaikan Laporan (Model B.3.1)" : "Tanda Bukti Penyampaian Laporan (Model B.3)"}</div>
+            ${fieldInput("nomor", "Nomor", d.nomor, "Nomor penyampaian laporan")}
+            <div class="grid-2">
+              ${fieldInput("nama", "Nama", d.nama, "Nama pelapor")}
+              ${fieldInput("ttl", "Tempat Tanggal Lahir", d.ttl, "Pasuruan, ...")}
+              ${fieldInput("telp", "No. Telp/HP", d.telp, "08...")}
+              ${fieldInput("hari_tgl", "Hari dan Tanggal", d.hari_tgl, "Senin, ...")}
+              ${fieldInput("waktu", "Waktu", d.waktu, "10.00 WIB")}
+            </div>
+            ${fieldTextarea("alamat", "Alamat", d.alamat, "Alamat lengkap")}
+          </div>
+          <div class="sec-block">
+            <div class="sec-heading">Daftar Dokumen</div>
+            ${d.rows.map((r, i) => `
+              <div class="dyn-row dyn-cols-b3">
+                <div class="dyn-num">${i + 1}</div>
+                <input type="text" data-row-field="bentuk" data-idx="${i}" value="${esc(r.bentuk)}" placeholder="Bentuk dokumen">
+                <input type="text" data-row-field="jumlah" data-idx="${i}" value="${esc(r.jumlah)}" placeholder="Jumlah">
+                <button type="button" class="btn-del-row" data-del-row="${i}" title="Hapus baris">${TRASH_SVG}</button>
+              </div>
+            `).join("")}
+            <button type="button" class="btn-add-row" data-add-row="b3">+ Tambah Baris Dokumen</button>
+          </div>
+          <div class="sec-block">
+            <div class="sec-heading">Jenis Pemilu &amp; Pengesahan</div>
+            ${fieldTextarea("jenis_pemilu", "Terkait Laporan Dugaan Pelanggaran Pemilu", d.jenis_pemilu, "Jenis pemilu")}
+            <div class="grid-2">
+              ${fieldInput("tempat", "Tempat", d.tempat, "Pasuruan")}
+              ${fieldInput("tanggal", "Tanggal, Bulan, Tahun", d.tanggal, "29 November 2026")}
+              ${fieldInput("penerima_nama", "Nama Penerima Laporan", d.penerima_nama, "Nama petugas")}
+              ${fieldInput("pelapor_nama", "Nama Pelapor", d.pelapor_nama, "Nama pelapor")}
+            </div>
+          </div>
+        `;
+      } else if (currentForm === "b4") {
+        body.innerHTML = `
+          <div class="sec-block">
+            <div class="sec-heading">Pencabutan Laporan (Model B.4)</div>
+            <div class="grid-2">
+              ${fieldInput("lembaga", "Kepada Yth. Ketua *", d.lembaga, "Bawaslu Kota Pasuruan")}
+              ${fieldInput("di_kota", "di -", d.di_kota, "Pasuruan")}
+              ${fieldInput("hari", "Hari penyampaian laporan", d.hari, "Senin")}
+              ${fieldInput("tanggal", "Tanggal penyampaian laporan", d.tanggal, "29 November 2026")}
+            </div>
+            ${fieldInput("nomor_tbpl", "Nomor Tanda Bukti Penyampaian Laporan **", d.nomor_tbpl, "001/TBPL/...")}
+            ${fieldTextarea("alasan", "Alasan Pencabutan Laporan", d.alasan, "Tuliskan alasan pencabutan laporan...")}
+            <div class="grid-3">
+              ${fieldInput("tempat", "Tempat ***", d.tempat, "Pasuruan")}
+              ${fieldInput("tgl_ttd", "Tanggal, Bulan, Tahun ***", d.tgl_ttd, "29 November 2026")}
+              ${fieldInput("pelapor_nama", "Nama Pelapor", d.pelapor_nama, "Nama terang pelapor")}
+            </div>
+          </div>
+        `;
+      } else if (currentForm === "pspp1") {
+        body.innerHTML = `
+          <div class="sec-block">
+            <div class="sec-heading">Kepala Permohonan (PSPP 1)</div>
+            <div class="grid-2">
+              ${fieldInput("nomor", "Nomor *)", d.nomor, "Nomor surat")}
+              ${fieldInput("lampiran", "Lampiran (dokumen)", d.lampiran, "1")}
+            </div>
+          </div>
+          <div class="sec-block">
+            <div class="sec-heading">I. Identitas Pemohon 1 &amp; 2</div>
+            <div class="grid-2">
+              ${fieldInput("p1_nama", "1a. Nama / Pekerjaan", d.p1_nama, "Nama & pekerjaan")}
+              ${fieldInput("p1_wn", "1b. Kewarganegaraan", d.p1_wn, "Indonesia")}
+              ${fieldInput("p1_telp", "1d. Nomor Telepon/HP", d.p1_telp, "08...")}
+              ${fieldInput("p1_email", "1e. Alamat e-mail", d.p1_email, "email@...")}
+            </div>
+            ${fieldTextarea("p1_alamat", "1c. Alamat Pemohon 1", d.p1_alamat, "Alamat lengkap")}
+            <div class="grid-2">
+              ${fieldInput("p2_nama", "2a. Nama / Pekerjaan", d.p2_nama, "Nama & pekerjaan")}
+              ${fieldInput("p2_wn", "2b. Kewarganegaraan", d.p2_wn, "Indonesia")}
+              ${fieldInput("p2_telp", "2d. Nomor Telepon/HP", d.p2_telp, "08...")}
+              ${fieldInput("p2_email", "2e. Alamat e-mail", d.p2_email, "email@...")}
+            </div>
+            ${fieldTextarea("p2_alamat", "2c. Alamat Pemohon 2", d.p2_alamat, "Alamat lengkap")}
+          </div>
+          <div class="sec-block">
+            <div class="sec-heading">Kuasa Hukum &amp; Objek Sengketa</div>
+            <div class="grid-2">
+              ${fieldInput("partai", "Partai Politik ***)", d.partai, "Nama partai / atas nama sendiri")}
+              ${fieldSelect("status_peserta", "Kedudukan ****)", d.status_peserta, ["Bakal Calon Peserta Pemilu", "Calon Peserta Pemilu", "Peserta Pemilu"])}
+              ${fieldInput("skk_nomor", "Nomor Surat Kuasa Khusus", d.skk_nomor, "Nomor SKK")}
+              ${fieldInput("skk_tgl", "Tanggal SKK", d.skk_tgl, "Tanggal SKK")}
+            </div>
+            <label style="font-size:11.5px;font-weight:700;color:#475569;display:block;margin:6px 0 4px;">Penerima Kuasa (Advokat)</label>
+            ${d.kuasa.map((k, i) => `
+              <div class="dyn-row dyn-cols-simple">
+                <div class="dyn-num">${i + 1}.</div>
+                <input type="text" data-list="kuasa" data-idx="${i}" value="${esc(k)}" placeholder="Nama Advokat ${i + 1}">
+                <button type="button" class="btn-del-row" data-del-list="kuasa" data-idx="${i}" title="Hapus">${TRASH_SVG}</button>
+              </div>
+            `).join("")}
+            <button type="button" class="btn-add-row" data-add-list="kuasa">+ Tambah Penerima Kuasa</button>
+            <div class="grid-2" style="margin-top:8px;">
+              ${fieldInput("kuasa_kedudukan", "Berkedudukan di", d.kuasa_kedudukan, "Kota Pasuruan")}
+              ${fieldInput("kuasa_telp", "No. Telepon/HP Kuasa", d.kuasa_telp, "08...")}
+              ${fieldInput("kuasa_nomor", "Nomor Advokat", d.kuasa_nomor, "Nomor")}
+              ${fieldInput("kuasa_email", "Email Kuasa", d.kuasa_email, "email@...")}
+            </div>
+            ${fieldTextarea("kuasa_alamat", "Alamat Kantor Kuasa", d.kuasa_alamat, "Alamat kantor hukum")}
+            <div class="grid-2">
+              ${fieldInput("sk_nomor", "SK/BA KPU Nomor", d.sk_nomor, "Nomor SK/BA")}
+              ${fieldInput("sk_tahun", "Tahun", d.sk_tahun, "2026")}
+              ${fieldInput("sk_tgl", "Tanggal SK/BA", d.sk_tgl, "Tanggal")}
+            </div>
+            ${fieldTextarea("sk_tentang", "Tentang (Objek Sengketa)", d.sk_tentang, "Perihal keputusan/berita acara KPU")}
+          </div>
+          <div class="sec-block">
+            <div class="sec-heading">Termohon, Pokok Permohonan (II–VIII) &amp; TTD (Halaman 2)</div>
+            <div class="grid-3">
+              ${fieldInput("kpu_kedudukan", "KPU Berkedudukan di", d.kpu_kedudukan, "Kota Pasuruan")}
+              ${fieldInput("kpu_alamat", "Alamat KPU", d.kpu_alamat, "Alamat kantor KPU")}
+              ${fieldInput("kpu_telp", "No. Telp KPU", d.kpu_telp, "Nomor telepon")}
+            </div>
+            ${fieldTextarea("bagian_ii", "II. Kewenangan Bawaslu Kota Pasuruan", d.bagian_ii, "Uraian kewenangan (opsional)")}
+            ${fieldTextarea("bagian_iii", "III. Kedudukan Hukum Pemohon", d.bagian_iii, "Uraian kedudukan hukum Pemohon")}
+            ${fieldTextarea("bagian_iv", "IV. Kedudukan Hukum Termohon", d.bagian_iv, "Uraian kedudukan hukum Termohon")}
+            ${fieldTextarea("bagian_v", "V. Tenggat Waktu Pengajuan Permohonan", d.bagian_v, "Uraian tenggat waktu")}
+            ${fieldTextarea("bagian_vi", "VI. Pokok Permohonan", d.bagian_vi, "Uraian pokok permohonan")}
+            ${fieldTextarea("bagian_vii", "VII. Alasan Permohonan", d.bagian_vii, "Uraian alasan permohonan")}
+            ${fieldTextarea("bagian_viii", "VIII. Petitum (Hal-hal yang Dimohonkan)", d.bagian_viii, "Uraian petitum")}
+            <div class="grid-3">
+              ${fieldInput("tgl_ttd", "Tanggal (Pasuruan, ...)", d.tgl_ttd, "29 November 2026")}
+              ${fieldInput("ttd_pemohon", "Nama Pemohon", d.ttd_pemohon, "Nama terang")}
+              ${fieldInput("ttd_kuasa", "Nama Kuasa Hukum", d.ttd_kuasa, "Nama terang")}
+            </div>
+          </div>
+        `;
+      } else if (currentForm === "pspp24") {
+        body.innerHTML = `
+          <div class="sec-block">
+            <div class="sec-heading">Buku Penerimaan Permohonan (PSPP 24 · F4 Mendatar)</div>
+            ${d.rows.map((r, i) => `
+              <div class="book-card">
+                <div class="book-card-head">
+                  <span>Baris ${i + 1}</span>
+                  <button type="button" class="btn-del-row" data-del-row="${i}" title="Hapus baris">${TRASH_SVG}</button>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label>Hari, Tanggal, Bulan, Tahun</label><input type="text" data-row-field="tgl" data-idx="${i}" value="${esc(r.tgl)}" placeholder="Senin, 29 Nov 2026"></div>
+                  <div class="field"><label>Nomor Tanda Terima Permohonan</label><input type="text" data-row-field="nomor_tt" data-idx="${i}" value="${esc(r.nomor_tt)}" placeholder="Nomor tanda terima"></div>
+                  <div class="field"><label>Pemohon</label><input type="text" data-row-field="pemohon" data-idx="${i}" value="${esc(r.pemohon)}" placeholder="Nama pemohon"></div>
+                  <div class="field"><label>Termohon</label><input type="text" data-row-field="termohon" data-idx="${i}" value="${esc(r.termohon)}" placeholder="KPU Kota Pasuruan"></div>
+                  <div class="field"><label>Pihak Terkait (jika ada)</label><input type="text" data-row-field="pihak_terkait" data-idx="${i}" value="${esc(r.pihak_terkait)}" placeholder="Opsional"></div>
+                  <div class="field"><label>Dokumen yang Disampaikan</label><input type="text" data-row-field="dokumen" data-idx="${i}" value="${esc(r.dokumen)}" placeholder="Daftar dokumen"></div>
+                </div>
+                <div class="field"><label>Keterangan (jika ada proses perbaikan)</label><input type="text" data-row-field="ket" data-idx="${i}" value="${esc(r.ket)}" placeholder="Keterangan"></div>
+              </div>
+            `).join("")}
+            <button type="button" class="btn-add-row" data-add-row="pspp24">+ Tambah Baris Penerimaan</button>
+          </div>
+        `;
+      } else if (currentForm === "pspp25") {
+        body.innerHTML = `
+          <div class="sec-block">
+            <div class="sec-heading">Buku Register Permohonan Penyelesaian Sengketa (PSPP 25 · F4 Mendatar)</div>
+            ${d.rows.map((r, i) => `
+              <div class="book-card">
+                <div class="book-card-head">
+                  <span>Baris ${i + 1}</span>
+                  <button type="button" class="btn-del-row" data-del-row="${i}" title="Hapus baris">${TRASH_SVG}</button>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label>Nomor Register</label><input type="text" data-row-field="no_reg" data-idx="${i}" value="${esc(r.no_reg)}" placeholder="Nomor register"></div>
+                  <div class="field"><label>Tanggal Register</label><input type="text" data-row-field="tgl_reg" data-idx="${i}" value="${esc(r.tgl_reg)}" placeholder="Tanggal register"></div>
+                  <div class="field"><label>Nomor Tanda Terima Permohonan</label><input type="text" data-row-field="nomor_tt" data-idx="${i}" value="${esc(r.nomor_tt)}" placeholder="Nomor tanda terima"></div>
+                  <div class="field"><label>Pemohon</label><input type="text" data-row-field="pemohon" data-idx="${i}" value="${esc(r.pemohon)}" placeholder="Nama pemohon"></div>
+                  <div class="field"><label>Termohon</label><input type="text" data-row-field="termohon" data-idx="${i}" value="${esc(r.termohon)}" placeholder="Nama termohon"></div>
+                  <div class="field"><label>Pihak Terkait (jika ada)</label><input type="text" data-row-field="pihak_terkait" data-idx="${i}" value="${esc(r.pihak_terkait)}" placeholder="Opsional"></div>
+                </div>
+                <div class="field"><label>Keterangan</label><input type="text" data-row-field="ket" data-idx="${i}" value="${esc(r.ket)}" placeholder="Keterangan"></div>
+              </div>
+            `).join("")}
+            <button type="button" class="btn-add-row" data-add-row="pspp25">+ Tambah Baris Register</button>
+          </div>
+        `;
+      } else if (currentForm === "pspp26") {
+        body.innerHTML = `
+          <div class="sec-block">
+            <div class="sec-heading">Tanda Terima Salinan Putusan (PSPP 26)</div>
+            <div class="grid-2">
+              ${fieldInput("nomor", "Nomor *)", d.nomor, "Nomor tanda terima")}
+              ${fieldInput("nomor_reg", "Nomor Register ***)", d.nomor_reg, "Nomor register sengketa")}
+              ${fieldInput("instansi", "Bawaslu Kabupaten/Kota **)", d.instansi, "Bawaslu Kota Pasuruan")}
+              ${fieldInput("nama_petugas", "1. Nama Petugas", d.nama_petugas, "Nama petugas penyerah")}
+              ${fieldInput("instansi_petugas", "2. Instansi", d.instansi_petugas, "Bawaslu Kota Pasuruan")}
+              ${fieldInput("tgl_ttd", "Tanggal (Pasuruan, ...)", d.tgl_ttd, "29 November 2026")}
+              ${fieldInput("pukul", "Pukul *))", d.pukul, "10.00 WIB")}
+            </div>
+            <div class="grid-2">
+              ${fieldInput("yang_menyerahkan", "Nama Yang Menyerahkan", d.yang_menyerahkan, "Nama jelas")}
+              ${fieldInput("yang_menerima", "Nama Yang Menerima", d.yang_menerima, "Nama jelas")}
+            </div>
+          </div>
+        `;
+      } else if (currentForm === "pspp27") {
+        body.innerHTML = `
+          <div class="sec-block">
+            <div class="sec-heading">Buku Pencatatan Sengketa Antarpeserta Pemilu (PSPP 27 · F4 Mendatar)</div>
+            ${d.rows.map((r, i) => `
+              <div class="book-card">
+                <div class="book-card-head">
+                  <span>Baris ${i + 1}</span>
+                  <button type="button" class="btn-del-row" data-del-row="${i}" title="Hapus baris">${TRASH_SVG}</button>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label>Nomor Pencatatan</label><input type="text" data-row-field="no_catat" data-idx="${i}" value="${esc(r.no_catat)}" placeholder="Nomor pencatatan"></div>
+                  <div class="field"><label>Tanggal Penerimaan</label><input type="text" data-row-field="tgl_terima" data-idx="${i}" value="${esc(r.tgl_terima)}" placeholder="Tanggal"></div>
+                  <div class="field"><label>Pemohon</label><input type="text" data-row-field="pemohon" data-idx="${i}" value="${esc(r.pemohon)}" placeholder="Nama pemohon"></div>
+                  <div class="field"><label>Termohon</label><input type="text" data-row-field="termohon" data-idx="${i}" value="${esc(r.termohon)}" placeholder="Nama termohon"></div>
+                  <div class="field"><label>Perihal Sengketa</label><input type="text" data-row-field="perihal" data-idx="${i}" value="${esc(r.perihal)}" placeholder="Perihal sengketa"></div>
+                  <div class="field"><label>Hasil Penyelesaian</label><input type="text" data-row-field="hasil" data-idx="${i}" value="${esc(r.hasil)}" placeholder="Hasil penyelesaian"></div>
+                  <div class="field"><label>Putusan</label><input type="text" data-row-field="putusan" data-idx="${i}" value="${esc(r.putusan)}" placeholder="Ringkasan putusan"></div>
+                  <div class="field"><label>Keterangan</label><input type="text" data-row-field="ket" data-idx="${i}" value="${esc(r.ket)}" placeholder="Keterangan"></div>
+                </div>
+              </div>
+            `).join("")}
+            <button type="button" class="btn-add-row" data-add-row="pspp27">+ Tambah Baris Pencatatan</button>
+          </div>
+        `;
+      } else if (currentForm === "pspp2") {
         body.innerHTML = `
           <div class="sec-block">
             <div class="sec-heading">Informasi Surat Kuasa</div>
@@ -2219,7 +3506,426 @@
       const d = state[currentForm];
       const wrap = document.getElementById("previewPages");
 
-      if (currentForm === "pspp2") {
+
+      if (currentForm === "b1") {
+        wrap.innerHTML = `
+          <div class="a4-page model-b-page"><div class="a4-inner">
+            <div class="b-top-row">
+              <img class="b-kop-img" src="${LOGO_BAWASLU}" alt="Bawaslu Kota Pasuruan">
+              <div class="b-model-box">FORMULIR MODEL B.1</div>
+            </div>
+            <div class="b-title">FORMULIR LAPORAN</div>
+            <div class="b-nomor">Nomor : ${v(d.nomor, "...................................*")}</div>
+
+            <div class="b-sec-row"><div class="b-sec-num">1.</div><div>Identitas Pelapor</div></div>
+            <div class="b-kv-list">
+              <div class="b-kv"><div class="b-kv-sub">a.</div><div class="b-kv-label">Nama</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.pelapor_nama, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">b.</div><div class="b-kv-label">Tempat/Tgl Lahir</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.pelapor_ttl, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">c.</div><div class="b-kv-label">Jenis Kelamin</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.pelapor_jk, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">d.</div><div class="b-kv-label">Pekerjaan</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.pelapor_pekerjaan, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">e.</div><div class="b-kv-label">Kewarganegaraan</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.pelapor_wn, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">f.</div><div class="b-kv-label">Alamat</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.pelapor_alamat, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">g.</div><div class="b-kv-label">No.Telp/HP</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.pelapor_telp, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">h.</div><div class="b-kv-label">E-Mail**</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.pelapor_email, ".............................................")}</div></div>
+            </div>
+
+            <div class="b-sec-row"><div class="b-sec-num">2.</div><div>Identitas Terlapor</div></div>
+            <div class="b-kv-list">
+              <div class="b-kv"><div class="b-kv-sub">a.</div><div class="b-kv-label">Nama</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.terlapor_nama, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">b.</div><div class="b-kv-label">Alamat**</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.terlapor_alamat, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">c.</div><div class="b-kv-label">No. Telp/HP***</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.terlapor_telp, ".............................................")}</div></div>
+            </div>
+
+            <div class="b-sec-row"><div class="b-sec-num">3.</div><div>Peristiwa yang dilaporkan:</div></div>
+            <div class="b-kv-list">
+              <div class="b-kv"><div class="b-kv-sub">a.</div><div class="b-kv-label">Peristiwa</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.peristiwa, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">b.</div><div class="b-kv-label">Tempat Kejadian</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.tempat_kejadian, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">c.</div><div class="b-kv-label">Hari dan Tanggal Kejadian</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.tgl_kejadian, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-sub">g.</div><div class="b-kv-label">Hari dan Tanggal diketahui</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.tgl_diketahui, ".............................................")}</div></div>
+            </div>
+
+            <div class="b-sec-row"><div class="b-sec-num">4.</div><div>Saksi–saksi.***</div></div>
+            <div class="b-kv-list">
+              ${d.saksi.map((s, i) => `
+                <div style="margin-bottom:6px;">
+                  <div class="b-kv"><div class="b-kv-sub">${i + 1}.</div><div class="b-kv-label">Nama</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(s.nama, ".............................................")}</div></div>
+                  <div class="b-kv"><div class="b-kv-sub"></div><div class="b-kv-label">Alamat</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(s.alamat, ".............................................")}</div></div>
+                  <div class="b-kv"><div class="b-kv-sub"></div><div class="b-kv-label">No.Telp/Hp</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(s.telp, ".............................................")}</div></div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="b-sec-row"><div class="b-sec-num">5.</div><div>Bukti-Bukti :</div></div>
+            <div class="b-kv-list">
+              ${d.bukti.map((b, i) => `<div class="b-kv"><div class="b-kv-sub">${String.fromCharCode(97 + i)}.</div><div class="b-kv-val">${v(b, "....................................................................................")}</div></div>`).join("")}
+              <div class="b-kv"><div class="b-kv-sub">${String.fromCharCode(97 + d.bukti.length)}.</div><div>dst</div></div>
+            </div>
+          </div></div>
+
+          <div class="a4-page model-b-page"><div class="a4-inner pad-top-std">
+            <div class="b-sec-row"><div class="b-sec-num">6.</div><div>Uraian singkat kejadian:</div></div>
+            <div style="padding-left:34px;">
+              <div>(diuraikan secara kronologis peristiwa apa yang dianggap sebagai dugaan pelanggaran pemilu, di mana, kapan, dan bagaimana peristiwa tersebut terjadi)</div>
+              <div class="b-uraian-box">${v(d.uraian, "..................................................................................................\n..................................................................................................\n..................................................................................................\n..................................................................................................\n..................................................................................................\n..................................................................................................")}</div>
+            </div>
+
+            <div style="margin-top:16px;margin-bottom:14px;">
+              <div class="b-kv"><div class="b-kv-label" style="width:28%;">Dilaporkan di</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.dilaporkan_di, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-label" style="width:28%;">Hari dan Tanggal</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.hari_tgl_lapor, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-label" style="width:28%;">Pukul</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.pukul_lapor, ".............................................")}</div></div>
+            </div>
+
+            <p class="doc-justify" style="margin-bottom:24px;">Saya menyatakan bahwa isi laporan ini adalah yang sebenar-benarnya dan saya bersedia mempertanggungjawabkannya di hadapan hukum.</p>
+
+            <div class="doc-sig-grid" style="margin-top:24px;">
+              <div class="doc-sig-box">
+                <div>Penerima Laporan</div>
+                <div style="height:64px;"></div>
+                <div style="font-weight:600;">${v(d.penerima_nama, "( .............................. )")}</div>
+              </div>
+              <div class="doc-sig-box">
+                <div>Pelapor</div>
+                <div style="height:64px;"></div>
+                <div style="font-weight:600;">${v(d.ttd_pelapor, "( .............................. )")}</div>
+              </div>
+            </div>
+
+            <div class="b-ket">
+              <div>Keterangan:</div>
+              <div class="b-ket-row"><div class="b-ket-star">*</div><div>diberi nomor penyampaian laporan</div></div>
+              <div class="b-ket-row"><div class="b-ket-star">**</div><div>jika alamat tempat tinggal Terlapor tidak lengkap/tidak diketahui, cukup disebutkan dusun/desa/kelurahan</div></div>
+              <div class="b-ket-row"><div class="b-ket-star">***</div><div>tidak wajib diisi</div></div>
+            </div>
+          </div></div>
+        `;
+      } else if (currentForm === "b3" || currentForm === "b3_1") {
+        const isPerbaikan = currentForm === "b3_1";
+        wrap.innerHTML = `
+          <div class="a4-page model-b-page"><div class="a4-inner">
+            <div class="b-top-row">
+              <img class="b-kop-img" src="${LOGO_BAWASLU}" alt="Bawaslu Kota Pasuruan">
+              <div class="b-model-box">FORMULIR MODEL B.3</div>
+            </div>
+            <div class="b-title">${isPerbaikan ? "TANDA BUKTI PERBAIKAN LAPORAN" : "TANDA BUKTI PENYAMPAIAN LAPORAN"}</div>
+            <div class="b-nomor">NOMOR : ${v(d.nomor, ".....................................*")}</div>
+
+            <div style="margin-bottom:8px;">Telah diterima dari</div>
+            <div style="margin-bottom:18px;">
+              <div class="b-kv"><div class="b-kv-label" style="width:30%;">Nama</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.nama, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-label" style="width:30%;">Tempat Tanggal Lahir</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.ttl, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-label" style="width:30%;">Alamat</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.alamat, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-label" style="width:30%;">No.Telp/HP</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.telp, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-label" style="width:30%;">Hari dan Tanggal</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.hari_tgl, ".............................................")}</div></div>
+              <div class="b-kv"><div class="b-kv-label" style="width:30%;">Waktu</div><div class="b-kv-colon">:</div><div class="b-kv-val">${v(d.waktu, ".............................................")}</div></div>
+            </div>
+
+            <div style="margin-bottom:4px;">Dokumen:</div>
+            <table class="box-table">
+              <thead>
+                <tr>
+                  <th style="width:9%;text-align:center;">No.</th>
+                  <th style="width:65%;text-align:center;">Bentuk Dokumen</th>
+                  <th style="width:26%;text-align:center;">Jumlah</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${d.rows.map((r, i) => `
+                  <tr>
+                    <td style="text-align:center;">${i + 1}</td>
+                    <td>${v(r.bentuk, "")}</td>
+                    <td style="text-align:center;">${v(r.jumlah, "")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+
+            <p class="doc-justify" style="margin:14px 0 18px;">Terkait dengan Laporan dugaan pelanggaran ${v(d.jenis_pemilu, "Pemilu DPR/DPD/DPRD Provinsi/DPRD Kabupaten/Kota atau Pemilu Presiden dan Wakil Presiden")}.**</p>
+
+            <div style="margin-bottom:18px;">${v(d.tempat, ".............")}, ${v(d.tanggal, "..........................")}***</div>
+            <div style="margin-bottom:28px;">Diterima oleh,</div>
+
+            <div class="doc-sig-grid" style="margin-top:24px;">
+              <div class="doc-sig-box">
+                <div>Penerima Laporan</div>
+                <div style="height:60px;"></div>
+                <div style="font-weight:600;">${v(d.penerima_nama, "( Nama )")}</div>
+              </div>
+              <div class="doc-sig-box">
+                <div>Pelapor</div>
+                <div style="height:60px;"></div>
+                <div style="font-weight:600;">${v(d.pelapor_nama, "( Nama )")}</div>
+              </div>
+            </div>
+
+            <div class="b-ket">
+              <div>Keterangan:</div>
+              <div class="b-ket-row"><div class="b-ket-star">*</div><div>diberi nomor penyampaian laporan</div></div>
+              <div class="b-ket-row"><div class="b-ket-star">**</div><div>diisi sesuai dengan jenis pemilunya</div></div>
+              <div class="b-ket-row"><div class="b-ket-star">***</div><div>diisi tempat, tanggal, bulan dan tahun</div></div>
+            </div>
+          </div></div>
+        `;
+      } else if (currentForm === "b4") {
+        wrap.innerHTML = `
+          <div class="a4-page model-b-page"><div class="a4-inner pad-top-std">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:5%;">
+              <div class="b-model-box">FORMULIR MODEL B.4</div>
+            </div>
+            <div style="margin-bottom:18px;">Hal: Pencabutan Laporan</div>
+            <div style="margin-bottom:22px;line-height:1.5;">
+              <div>Kepada Yth.</div>
+              <div>Ketua ${v(d.lembaga, "Bawaslu/Bawaslu Provinsi/Bawaslu Kabupaten/Bawaslu Kabupaten/Kota/Panwaslu Kecamatan/Panwaslu LN*")}</div>
+              <div>di -</div>
+              <div style="margin-top:4px;">${v(d.di_kota, "....................")}</div>
+            </div>
+
+            <p class="doc-justify" style="text-indent:28px;margin-bottom:16px;line-height:1.65;">
+              Sehubungan dengan laporan yang telah saya sampaikan pada hari ${v(d.hari, "...")} tanggal ${v(d.tanggal, "...")} sebagaimana dimaksud Tanda Bukti Penyampaian Laporan Nomor: ${v(d.nomor_tbpl, "...**")} dengan ini saya sebagai Pelapor menyatakan mencabut laporan dimaksud dengan alasan ${v(d.alasan, "...")}.
+            </p>
+            <p class="doc-justify" style="text-indent:28px;margin-bottom:34px;">Demikian pencabutan ini disampaikan.</p>
+
+            <div style="padding-left:52%;margin-bottom:18px;">${v(d.tempat, ".............")}, ${v(d.tgl_ttd, "..........................")}***</div>
+
+            <div style="padding-left:56%;text-align:center;">
+              <div>Pelapor</div>
+              <div class="b-materai-box">Materai<br>10.000</div>
+              <div style="margin-top:10px;">( ${v(d.pelapor_nama, "nama dan tanda tangan")} )</div>
+            </div>
+
+            <div class="b-ket" style="margin-top:40px;">
+              <div>Keterangan:</div>
+              <div class="b-ket-row"><div class="b-ket-star">*</div><div>diisi sesuai dengan nama lembaganya.</div></div>
+              <div class="b-ket-row"><div class="b-ket-star">**</div><div>diisi dengan nomor yang ada pada Tanda Bukti Penyampaian Laporan</div></div>
+              <div class="b-ket-row"><div class="b-ket-star">***</div><div>diisi tempat, tanggal, bulan, dan tahun</div></div>
+            </div>
+          </div></div>
+        `;
+      } else if (currentForm === "pspp1") {
+        wrap.innerHTML = `
+          <div class="a4-page"><div class="a4-inner pad-top-std">
+            <div class="doc-center" style="margin-bottom:4%;">DAFTAR FORMULIR DALAM PENYELESAIAN SENGKETA PROSES PEMILU</div>
+            <div style="margin-bottom:2.5%;">PERMOHONAN PENYELESAIAN SENGKETA PROSES PEMILU</div>
+            <div style="margin-bottom:3%;">
+              <div class="doc-kv-row"><div class="doc-kv-label" style="width:18%;">Nomor</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.nomor, "..... *)")}</div></div>
+              <div class="doc-kv-row"><div class="doc-kv-label" style="width:18%;">Lampiran</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.lampiran, ".....")} dokumen</div></div>
+              <div class="doc-kv-row"><div class="doc-kv-label" style="width:18%;">Perihal</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">Permohonan Penyelesaian Sengketa Proses Pemilu terkait Keputusan KPU Kota Pasuruan</div></div>
+            </div>
+            <div style="margin-bottom:3%;">
+              <div>Kepada</div>
+              <div>Yth. Ketua Bawaslu Kota Pasuruan</div>
+              <div>Di Pasuruan</div>
+            </div>
+
+            <div style="display:flex;gap:14px;margin-bottom:1%;">
+              <div style="width:24px;flex-shrink:0;">I.</div>
+              <div style="flex:1;">
+                <div style="margin-bottom:6px;">IDENTITAS PEMOHON DAN TERMOHON</div>
+                <div class="doc-kv-row"><div class="doc-kv-label" style="width:36%;">1. a. Nama / Pekerjaan</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p1_nama, "")}</div></div>
+                <div class="doc-kv-row"><div class="doc-kv-label" style="width:36%;padding-left:18px;">b. Kewarganegaraan</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p1_wn, "")}</div></div>
+                <div class="doc-kv-row"><div class="doc-kv-label" style="width:36%;padding-left:18px;">c. Alamat</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p1_alamat, "")}</div></div>
+                <div class="doc-kv-row"><div class="doc-kv-label" style="width:36%;padding-left:18px;">d. Nomor Telepon/HP</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p1_telp, "")}</div></div>
+                <div class="doc-kv-row"><div class="doc-kv-label" style="width:36%;padding-left:18px;">e. Alamat <em>e-mail</em></div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p1_email, "")}</div></div>
+                <div class="doc-kv-row" style="margin-top:6px;"><div class="doc-kv-label" style="width:36%;">2. a. Nama / Pekerjaan</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p2_nama, "")}</div></div>
+                <div class="doc-kv-row"><div class="doc-kv-label" style="width:36%;padding-left:18px;">b. Kewarganegaraan</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p2_wn, "")}</div></div>
+                <div class="doc-kv-row"><div class="doc-kv-label" style="width:36%;padding-left:18px;">c. Alamat</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p2_alamat, "")}</div></div>
+                <div class="doc-kv-row"><div class="doc-kv-label" style="width:36%;padding-left:18px;">d. Nomor Telepon/HP</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p2_telp, "")}</div></div>
+                <div class="doc-kv-row"><div class="doc-kv-label" style="width:36%;padding-left:18px;">e. Alamat <em>e-mail</em></div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p2_email, "")}</div></div>
+
+                <p class="doc-justify" style="margin-top:10px;margin-bottom:6px;">
+                  Dalam hal ini bertindak untuk dan atas namanya sendiri/Partai Politik ${v(d.partai, ".....***)")} sebagai ${v(d.status_peserta, "Bakal Calon Peserta Pemilu/ Calon Peserta Pemilu/ Peserta Pemilu****)")} yang dirugikan secara langsung akibat dikeluarkannya Keputusan KPU Kota Pasuruan dalam hal ini berdasarkan Surat Kuasa Khusus Nomor ${v(d.skk_nomor, ".....")} tanggal ${v(d.skk_tgl, ".....*****")} memberikan Kuasa kepada :
+                </p>
+                <div style="margin-bottom:6px;">
+                  ${d.kuasa.map((k, i) => `<div>${i + 1}. ${v(k, "............")}</div>`).join("")}
+                  <div>${d.kuasa.length + 1}. dst</div>
+                </div>
+                <p class="doc-justify" style="margin-bottom:10px;">
+                  Semuanya adalah Advokat sebagai Penerima Kuasa, yang berkedudukan di ${v(d.kuasa_kedudukan, ".....")} dengan alamat ${v(d.kuasa_alamat, ".....")}, nomor telepon/HP ${v(d.kuasa_telp, ".....")}, nomor ${v(d.kuasa_nomor, ".....")}, alamat <em>email</em> ${v(d.kuasa_email, ".....")} baik sendiri-sendiri atau bersama-sama bertindak untuk dan atas nama Pemberi Kuasa selanjutnya disebut PEMOHON.
+                </p>
+                <p class="doc-justify">
+                  Dalam hal ini mengajukan Permohonan penyelesaian Sengketa Proses Pemilu terkait Keputusan KPU Kota Pasuruan berupa Surat Keputusan/Berita Acara Nomor ${v(d.sk_nomor, ".....")} Tahun ${v(d.sk_tahun, ".....")} tentang ${v(d.sk_tentang, ".....")} tanggal ${v(d.sk_tgl, ".....")}.
+                </p>
+              </div>
+            </div>
+          </div></div>
+
+          <div class="a4-page"><div class="a4-inner pad-top-std">
+            <div style="padding-left:38px;margin-bottom:20px;">
+              <div style="margin-bottom:10px;">Terhadap</div>
+              <p class="doc-justify">KPU Kota Pasuruan yang berkedudukan di ${v(d.kpu_kedudukan, ".....")} dengan alamat ${v(d.kpu_alamat, ".....")} nomor telepon ${v(d.kpu_telp, ".....")} selanjutnya disebut TERMOHON.</p>
+            </div>
+
+            <div style="margin-bottom:18px;">
+              <div class="pspp1-roman-row"><div class="pspp1-roman-num">II.</div><div style="flex:1;">KEWENANGAN BAWASLU KOTA PASURUAN${d.bagian_ii ? `<div style="margin:3px 0 6px;text-align:justify;">${v(d.bagian_ii, "")}</div>` : ""}</div></div>
+              <div class="pspp1-roman-row"><div class="pspp1-roman-num">III.</div><div style="flex:1;">KEDUDUKAN HUKUM PEMOHON${d.bagian_iii ? `<div style="margin:3px 0 6px;text-align:justify;">${v(d.bagian_iii, "")}</div>` : ""}</div></div>
+              <div class="pspp1-roman-row"><div class="pspp1-roman-num">IV.</div><div style="flex:1;">KEDUDUKAN HUKUM TERMOHON${d.bagian_iv ? `<div style="margin:3px 0 6px;text-align:justify;">${v(d.bagian_iv, "")}</div>` : ""}</div></div>
+              <div class="pspp1-roman-row"><div class="pspp1-roman-num">V.</div><div style="flex:1;">TENGGAT WAKTU PENGAJUAN PERMOHONAN${d.bagian_v ? `<div style="margin:3px 0 6px;text-align:justify;">${v(d.bagian_v, "")}</div>` : ""}</div></div>
+              <div class="pspp1-roman-row"><div class="pspp1-roman-num">VI.</div><div style="flex:1;">POKOK PERMOHONAN${d.bagian_vi ? `<div style="margin:3px 0 6px;text-align:justify;">${v(d.bagian_vi, "")}</div>` : ""}</div></div>
+              <div class="pspp1-roman-row"><div class="pspp1-roman-num">VII.</div><div style="flex:1;">ALASAN PERMOHONAN${d.bagian_vii ? `<div style="margin:3px 0 6px;text-align:justify;">${v(d.bagian_vii, "")}</div>` : ""}</div></div>
+              <div class="pspp1-roman-row"><div class="pspp1-roman-num">VIII.</div><div style="flex:1;">PETITUM (hal-hal yang dimohonkan Pemohon)${d.bagian_viii ? `<div style="margin:3px 0 6px;text-align:justify;">${v(d.bagian_viii, "")}</div>` : ""}</div></div>
+            </div>
+
+            <p class="doc-justify" style="margin-bottom:24px;">Demikianlah permohonan Pemohon disampaikan, dengan harapan Majelis Adjudikasi dapat segera memeriksa dan memutus permohonan ini dengan seadil-adilnya.</p>
+
+            <div style="text-align:right;margin-bottom:16px;">Pasuruan, ${v(d.tgl_ttd, "............, 20**)")}</div>
+            <div style="margin-bottom:14px;">Hormat kami,<br>PEMOHON / KUASA HUKUM PEMOHON</div>
+            <div class="doc-sig-grid">
+              <div class="doc-sig-box">
+                <div>PEMOHON</div>
+                <div style="margin-top:4px;">${v(d.ttd_pemohon, "Nama")}</div>
+                <div class="b-materai-box">Meterai 10.000</div>
+                <div>( tanda tangan )</div>
+              </div>
+              <div class="doc-sig-box">
+                <div>KUASA HUKUM</div>
+                <div style="margin-top:4px;">${v(d.ttd_kuasa, "Nama")}</div>
+                <div style="height:60px;"></div>
+                <div>( tanda tangan )</div>
+              </div>
+            </div>
+          </div></div>
+        `;
+      } else if (currentForm === "pspp24") {
+        wrap.innerHTML = `
+          <div class="a4-page landscape"><div class="a4-inner">
+            <div style="text-align:right;font-weight:700;margin-bottom:6px;">PSPP 24</div>
+            <div class="doc-center" style="font-weight:700;margin-bottom:16px;">BUKU PENERIMAAN PERMOHONAN</div>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th style="width:5%;">No</th>
+                  <th style="width:13%;">Hari, Tanggal, Bulan, Tahun</th>
+                  <th style="width:14%;">Nomor Tanda Terima Permohonan</th>
+                  <th style="width:13%;">Pemohon</th>
+                  <th style="width:13%;">Termohon</th>
+                  <th style="width:12%;">Pihak Terkait (jika ada)</th>
+                  <th style="width:16%;">Dokumen yang disampaikan</th>
+                  <th style="width:14%;">Keterangan (jika ada proses perbaikan)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${d.rows.map((r, i) => `
+                  <tr>
+                    <td class="c">${i + 1}</td>
+                    <td>${v(r.tgl, "")}</td>
+                    <td>${v(r.nomor_tt, "")}</td>
+                    <td>${v(r.pemohon, "")}</td>
+                    <td>${v(r.termohon, "")}</td>
+                    <td>${v(r.pihak_terkait, "")}</td>
+                    <td>${v(r.dokumen, "")}</td>
+                    <td>${v(r.ket, "")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div></div>
+        `;
+      } else if (currentForm === "pspp25") {
+        wrap.innerHTML = `
+          <div class="a4-page landscape"><div class="a4-inner">
+            <div style="text-align:right;font-weight:700;margin-bottom:6px;">PSPP 25</div>
+            <div class="doc-center" style="font-weight:700;margin-bottom:16px;">BUKU REGISTER PERMOHONAN PENYELESAIAN SENGKETA</div>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th style="width:5%;">No</th>
+                  <th style="width:14%;">Nomor Register</th>
+                  <th style="width:12%;">Tanggal Register</th>
+                  <th style="width:15%;">Nomor Tanda Terima Permohonan</th>
+                  <th style="width:14%;">Pemohon</th>
+                  <th style="width:14%;">Termohon</th>
+                  <th style="width:13%;">Pihak Terkait (Jika ada)</th>
+                  <th style="width:13%;">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${d.rows.map((r, i) => `
+                  <tr>
+                    <td class="c">${i + 1}</td>
+                    <td>${v(r.no_reg, "")}</td>
+                    <td>${v(r.tgl_reg, "")}</td>
+                    <td>${v(r.nomor_tt, "")}</td>
+                    <td>${v(r.pemohon, "")}</td>
+                    <td>${v(r.termohon, "")}</td>
+                    <td>${v(r.pihak_terkait, "")}</td>
+                    <td>${v(r.ket, "")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div></div>
+        `;
+      } else if (currentForm === "pspp26") {
+        wrap.innerHTML = `
+          <div class="a4-page"><div class="a4-inner pad-top-std">
+            <div style="text-align:right;font-weight:700;margin-bottom:12px;">PSPP 26</div>
+            <div class="doc-center" style="font-weight:700;margin-bottom:6px;">TANDA TERIMA SALINAN PUTUSAN<br>PENYELESAIAN SENGKETA PROSES PEMILU</div>
+            <div class="doc-center" style="margin-bottom:24px;">Nomor : ${v(d.nomor, ".....*)")}</div>
+
+            <p class="doc-justify" style="margin-bottom:16px;line-height:1.65;">
+              Telah diterima Salinan Putusan Penyelesaian Sengketa Proses Pemilu ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota.....**)")} dengan Nomor Register ${v(d.nomor_reg, ".....***)")} yang diserahkan oleh:
+            </p>
+            <div style="padding-left:20px;margin-bottom:28px;">
+              <div class="doc-kv-row"><div class="doc-kv-label" style="width:30%;">1. Nama Petugas</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.nama_petugas, "")}</div></div>
+              <div class="doc-kv-row"><div class="doc-kv-label" style="width:30%;">2. Instansi</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.instansi_petugas, "Bawaslu Kota Pasuruan")}</div></div>
+            </div>
+
+            <div style="padding-left:52%;margin-bottom:24px;line-height:1.6;">
+              <div>Pasuruan, ${v(d.tgl_ttd, "......., ..... 20**)")}</div>
+              <div>Pukul ${v(d.pukul, "......*))")}</div>
+            </div>
+
+            <div class="doc-sig-grid">
+              <div class="doc-sig-box">
+                <div>Yang Menyerahkan,</div>
+                <div style="height:64px;"></div>
+                <div>( ${v(d.yang_menyerahkan, "tanda tangan dan nama jelas")} )</div>
+              </div>
+              <div class="doc-sig-box">
+                <div>Yang Menerima,</div>
+                <div style="height:64px;"></div>
+                <div>( ${v(d.yang_menerima, "tanda tangan dan nama jelas")} )</div>
+              </div>
+            </div>
+          </div></div>
+        `;
+      } else if (currentForm === "pspp27") {
+        wrap.innerHTML = `
+          <div class="a4-page landscape"><div class="a4-inner">
+            <div style="text-align:right;font-weight:700;margin-bottom:6px;">PSPP 27</div>
+            <div class="doc-center" style="font-weight:700;margin-bottom:14px;">BUKU PENCATATAN PENYELESAIAN SENGKETA ANTARPESERTA PEMILU</div>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th style="width:4%;">No</th>
+                  <th style="width:12%;">Nomor Pencatatan</th>
+                  <th style="width:11%;">Tanggal Penerimaan</th>
+                  <th style="width:12%;">Pemohon</th>
+                  <th style="width:12%;">Termohon</th>
+                  <th style="width:14%;">Perihal sengketa</th>
+                  <th style="width:12%;">Hasil Penyelesaian</th>
+                  <th style="width:12%;">Putusan</th>
+                  <th style="width:11%;">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${d.rows.map((r, i) => `
+                  <tr>
+                    <td class="c">${i + 1}</td>
+                    <td>${v(r.no_catat, "")}</td>
+                    <td>${v(r.tgl_terima, "")}</td>
+                    <td>${v(r.pemohon, "")}</td>
+                    <td>${v(r.termohon, "")}</td>
+                    <td>${v(r.perihal, "")}</td>
+                    <td>${v(r.hasil, "")}</td>
+                    <td>${v(r.putusan, "")}</td>
+                    <td>${v(r.ket, "")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div></div>
+        `;
+      } else if (currentForm === "pspp2") {
         wrap.innerHTML = `
           <div class="a4-page"><div class="a4-inner pad-top-std">
             <div class="doc-center" style="margin-bottom:3.5%;">
@@ -3067,7 +4773,7 @@
                 </td>
                 <td style="width:50%;">
                   <div>Tanggal : ${v(d.tanggal, ".../..../20..")}</div>
-                  <div>Tempat Kejadian : ${v(d.tempat_kejadian, "")}</div>
+                  <div>Tempat Kejadian : ${v(d.tempat_kejadian, ".............................................")}</div>
                   <div style="margin-top:4px;">Identitas Pemohon :</div>
                   <div>1. Nama : ${v(d.p_nama, "")}</div>
                   <div>2. KTP : ${v(d.p_ktp, "Ada/Tidak ada..)")}</div>
@@ -3202,7 +4908,7 @@
       window.print();
     });
 
-    document.getElementById("btnReset").addEventListener("click", () => {
+    document.getElementById("btnReset")?.addEventListener("click", () => {
       state[currentForm] = getDefaultState()[currentForm];
       saveState();
       renderEditor();
@@ -3290,6 +4996,14 @@
           d.rows.push({ nama: "Alat Bukti Tambahan", ket: "Bukti P-" + (d.rows.length + 1) });
         } else if (type === "jadwal") {
           d.rows.push({ hari_tgl: "", jam: "", pimpinan: "", agenda: "", tempat: "" });
+        } else if (type === "b3") {
+          d.rows.push({ bentuk: "", jumlah: "" });
+        } else if (type === "pspp24") {
+          d.rows.push({ tgl: "", nomor_tt: "", pemohon: "", termohon: "", pihak_terkait: "", dokumen: "", ket: "" });
+        } else if (type === "pspp25") {
+          d.rows.push({ no_reg: "", tgl_reg: "", nomor_tt: "", pemohon: "", termohon: "", pihak_terkait: "", ket: "" });
+        } else if (type === "pspp27") {
+          d.rows.push({ no_catat: "", tgl_terima: "", pemohon: "", termohon: "", perihal: "", hasil: "", putusan: "", ket: "" });
         }
         saveState();
         renderEditor();
@@ -3330,117 +5044,227 @@
       }
     });
 
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      if (btn.dataset.addSaksi) {
+        state[currentForm].saksi.push({ nama: "", alamat: "", telp: "" });
+        saveState();
+        renderEditor();
+        renderPreview();
+        showToast("Saksi baru ditambahkan.");
+      } else if (btn.dataset.cat) {
+        const nextCat = btn.dataset.cat;
+        if (nextCat !== currentCategory) {
+          currentCategory = nextCat;
+          currentForm = CATEGORY_FORMS[currentCategory][0][0];
+          syncCategoryUI();
+          renderEditor();
+          renderPreview();
+        }
+      }
+    });
+
+    
+    function blankFormObj(obj) {
+      if (Array.isArray(obj)) {
+        if (obj.length === 0) return [];
+        const first = obj[0];
+        if (typeof first === "string") return [""];
+        if (first && typeof first === "object") {
+          const emptyRow = {};
+          Object.keys(first).forEach((k) => {
+            emptyRow[k] = k === "status" ? "Lengkap" : "";
+          });
+          return [emptyRow];
+        }
+        return [];
+      }
+      if (obj && typeof obj === "object") {
+        const out = {};
+        Object.keys(obj).forEach((k) => {
+          out[k] = blankFormObj(obj[k]);
+        });
+        return out;
+      }
+      return "";
+    }
+
+    function resetActiveFormBlank(silent) {
+      const defs = getDefaultState();
+      if (defs[currentForm]) {
+        state[currentForm] = blankFormObj(defs[currentForm]);
+        saveState();
+        renderEditor();
+        renderPreview();
+        if (!silent) showToast("Formulir otomatis direset bersih setelah disimpan.");
+      }
+    }
+
+    function getNextFormInCategory(formKey) {
+      const cat = (formKey === "b1" || formKey === "b3" || formKey === "b3_1" || formKey === "b4") ? "pelanggaran" : "sengketa";
+      const list = CATEGORY_FORMS[cat] || [];
+      const idx = list.findIndex((item) => item[0] === formKey);
+      if (idx >= 0 && idx + 1 < list.length) return list[idx + 1];
+      return null;
+    }
+
+    function buildBottomContinueHtml() {
+      const nextItem = getNextFormInCategory(currentForm);
+      const nextBtn = nextItem
+        ? `<button type="button" class="btn-next-seq" data-nav-form="${esc(nextItem[0])}">Lanjut: ${esc(nextItem[1].split("—")[0].trim())} →</button>`
+        : "";
+      const pelOpts = CATEGORY_FORMS.pelanggaran
+        .map(([val, lbl]) => `<option value="${val}" ${val === currentForm ? "disabled" : ""}>${esc(lbl)}</option>`)
+        .join("");
+      const sengOpts = CATEGORY_FORMS.sengketa
+        .map(([val, lbl]) => `<option value="${val}" ${val === currentForm ? "disabled" : ""}>${esc(lbl)}</option>`)
+        .join("");
+
+      return `
+        <div class="next-form-card">
+          <div class="next-form-title">Simpan &amp; Lanjutkan Mengisi Formulir</div>
+          <div class="next-form-desc">Setelah disimpan ke Arsip, isian formulir ini otomatis direset bersih agar siap untuk berkas berikutnya.</div>
+          <div class="next-form-actions">
+            <button type="button" class="btn-save-archive" id="btnBottomSaveArchive">Simpan ke Arsip (Otomatis Reset)</button>
+            ${nextBtn}
+          </div>
+          <div class="next-picker-row">
+            <select id="bottomFormPicker" class="next-picker-select" aria-label="Pilih formulir lanjutan">
+              <option value="">-- Pilih formulir lain untuk dilanjutkan --</option>
+              <optgroup label="1. Penanganan Pelanggaran (Model B.1 – B.4)">${pelOpts}</optgroup>
+              <optgroup label="2. Penyelesaian Sengketa (PSPP 1–7 &amp; 10–27)">${sengOpts}</optgroup>
+            </select>
+            <button type="button" class="btn-open-picked" id="btnOpenPickedForm">Buka Form</button>
+          </div>
+        </div>
+      `;
+    }
+
+    const _origRenderEditor = renderEditor;
+    renderEditor = function () {
+      _origRenderEditor();
+      const body = document.getElementById("editorBody");
+      if (body) {
+        body.insertAdjacentHTML("beforeend", buildBottomContinueHtml());
+      }
+    };
+
+    function navigateToForm(targetKey) {
+      if (!targetKey || !FORM_META[targetKey]) return;
+      const upperCode = targetKey.toUpperCase();
+      const isEmbedded = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+      if (isEmbedded) {
+        try {
+          parent.postMessage({ type: "SENTRA_EDITOR_NAVIGATE", form: upperCode }, "*");
+        } catch (e) {}
+      }
+      currentForm = targetKey;
+      currentCategory = (targetKey === "b1" || targetKey === "b3" || targetKey === "b3_1" || targetKey === "b4") ? "pelanggaran" : "sengketa";
+      syncCategoryUI();
+      renderEditor();
+      renderPreview();
+      const body = document.getElementById("editorBody");
+      if (body) body.scrollTop = 0;
+    }
+
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      if (btn.id === "btnBottomSaveArchive") {
+        const previewEl = document.getElementById("previewPages");
+        const snapHtml = previewEl ? previewEl.innerHTML : "";
+        const payloadData = JSON.parse(JSON.stringify(state[currentForm] || {}));
+        const isEmbedded = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+        if (isEmbedded) {
+          try {
+            parent.postMessage({
+              type: "SENTRA_EDITOR_SAVE",
+              form: currentForm.toUpperCase(),
+              title: (FORM_META[currentForm] && FORM_META[currentForm].title) || currentForm.toUpperCase(),
+              data: payloadData,
+              html: snapHtml
+            }, "*");
+          } catch (err) {}
+        } else {
+          resetActiveFormBlank(false);
+        }
+      } else if (btn.dataset.navForm) {
+        navigateToForm(btn.dataset.navForm);
+      } else if (btn.id === "btnOpenPickedForm") {
+        const picker = document.getElementById("bottomFormPicker");
+        if (picker && picker.value) {
+          navigateToForm(picker.value);
+        } else {
+          showToast("Pilih formulir tujuan terlebih dahulu.");
+        }
+      }
+    });
+
+    // Guard if btnReset was removed
+    (function () {
+      const oldResetHandler = document.getElementById("btnReset");
+      if (!oldResetHandler) {
+        // nothing needed, safe
+      }
+    })();
+
     // Initial render
+    syncCategoryUI();
     renderEditor();
     renderPreview();
   </script>
 
-<script>
-/* ============================================================
-   SENTRA bridge — editor HTML dipakai apa adanya di Input Laporan.
-   - form dipilih otomatis dari query ?form=psppN
-   - semua contoh isi dikosongkan (petugas mengisi sendiri)
-   - pemilih formulir & pratinjau editor disembunyikan (F4 SENTRA utuh)
-   - ketikan diteruskan ke SENTRA supaya pratinjau F4 ikut berubah
-   - menerima perintah hapus setelah dokumen berhasil disimpan
-   ============================================================ */
-(function () {
-  function kosongkan(o) {
-    if (Array.isArray(o)) return o.map(function (x) {
-      if (x && typeof x === 'object') return kosongkan(x);
-      return '';
-    });
-    if (o && typeof o === 'object') {
-      var r = {};
-      Object.keys(o).forEach(function (k) { r[k] = kosongkan(o[k]); });
-      return r;
-    }
-    if (typeof o === 'boolean') return false;
-    return '';
-  }
+  <script>
+    (function () {
+      var isEmbedded = false;
+      try { isEmbedded = window.self !== window.top; } catch (e) { isEmbedded = true; }
+      if (isEmbedded) {
+        document.body.classList.add("embedded-in-sentra");
+      }
 
-  // Kosongkan contoh isi bawaan editor hanya sekali. Setelah itu pakai
-  // isian tersimpan supaya tidak hilang bila iframe dimuat ulang.
-  var FLAG = 'sentra_pspp_editor_blanked_v1';
-  try {
-    if (!localStorage.getItem(FLAG)) {
-      state = kosongkan(getDefaultState());
-      try { saveState(); } catch (e) {}
-      localStorage.setItem(FLAG, '1');
-    } else {
-      var saved = localStorage.getItem('bawaslu_pspp_editor_v1');
-      if (saved) state = Object.assign(getDefaultState(), JSON.parse(saved));
-    }
-  } catch (e) {
-    state = kosongkan(getDefaultState());
-  }
+      function pilihFormDariSentra(rawCode) {
+        if (!rawCode) return;
+        var target = String(rawCode).trim().toLowerCase();
+        if (typeof FORM_META === "undefined" || !FORM_META[target]) return;
+        currentForm = target;
+        currentCategory = (target === "b1" || target === "b3" || target === "b3_1" || target === "b4") ? "pelanggaran" : "sengketa";
+        if (typeof syncCategoryUI === "function") syncCategoryUI();
+        if (typeof renderEditor === "function") renderEditor();
+        if (typeof renderPreview === "function") renderPreview();
+      }
 
-  var params = new URLSearchParams(location.search);
-  var form = (params.get('form') || '').toLowerCase();
-  if (form && typeof FORM_META !== 'undefined' && FORM_META[form]) {
-    currentForm = form;
-    if (typeof renderEditor === 'function') renderEditor();
-    if (typeof renderPreview === 'function') renderPreview();
-  }
 
-  var selector = document.querySelector('.selector-row');
-  if (selector) selector.style.display = 'none';
-  var right = document.querySelector('.right-panel');
-  if (right) right.style.display = 'none';
-  var split = document.querySelector('.split-layout');
-  if (split) split.style.display = 'block';
-  var left = document.querySelector('.left-panel');
-  if (left) { left.style.width = '100%'; left.style.maxWidth = 'none'; left.style.borderRight = 'none'; }
-  var body = document.getElementById('editorBody');
-  if (body) body.style.height = 'auto';
+      var btnTogglePrev = document.getElementById("btnTogglePreview");
+      var splitEl = document.querySelector(".split-layout");
+      if (btnTogglePrev && splitEl) {
+        btnTogglePrev.addEventListener("click", function () {
+          var closed = splitEl.classList.toggle("preview-hidden");
+          btnTogglePrev.textContent = closed ? "Buka Pratinjau" : "Tutup Pratinjau";
+          btnTogglePrev.classList.toggle("is-closed", closed);
+        });
+      }
 
-  function kirimState() {
-    try {
-      parent.postMessage({
-        type: 'SENTRA_PSPP_EDITOR_STATE',
-        form: currentForm,
-        data: JSON.parse(JSON.stringify(state[currentForm] || {}))
-      }, '*');
-    } catch (e) {}
-  }
+      // Cek parameter ?form=... saat pertama kali dimuat
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fParam = params.get("form");
+        if (fParam) pilihFormDariSentra(fParam);
+      } catch (e) {}
 
-  function kirimInput(t) {
-    if (!t || !t.dataset) return;
-    var label = '';
-    var lab = t.parentElement && t.parentElement.querySelector('label');
-    if (lab) label = (lab.innerText || lab.textContent || '').trim();
-    try {
-      parent.postMessage({
-        type: 'SENTRA_PSPP_EDITOR_INPUT',
-        form: currentForm,
-        label: label,
-        value: t.value,
-        placeholder: t.getAttribute('placeholder') || '',
-        field: t.dataset.field || '',
-        rowField: t.dataset.rowField || '',
-        idx: t.dataset.idx || '',
-        list: t.dataset.list || ''
-      }, '*');
-    } catch (e) {}
-  }
-
-  document.addEventListener('input', function (e) { kirimInput(e.target); setTimeout(kirimState, 40); }, true);
-  document.addEventListener('change', function (e) { kirimInput(e.target); setTimeout(kirimState, 40); }, true);
-  document.addEventListener('click', function () { setTimeout(kirimState, 40); }, true);
-
-  window.addEventListener('message', function (e) {
-    var d = e && e.data;
-    if (!d || d.type !== 'SENTRA_PSPP_EDITOR_CLEAR') return;
-    state = kosongkan(getDefaultState());
-    try { saveState(); } catch (err) {}
-    if (typeof renderEditor === 'function') renderEditor();
-    if (typeof renderPreview === 'function') renderPreview();
-    kirimState();
-  });
-
-  kirimState();
-})();
-</script>
-
+      // Dengarkan perintah dari website SENTRA (ganti formulir, reset, cetak PDF F4)
+      window.addEventListener("message", function (ev) {
+        var d = ev && ev.data;
+        if (!d || typeof d !== "object") return;
+        if ((d.type === "SENTRA_EDITOR_SELECT_FORM" || d.type === "SENTRA_PSPP_SELECT_FORM") && d.form) {
+          pilihFormDariSentra(d.form);
+        } else if (d.type === "SENTRA_EDITOR_RESET" || d.type === "SENTRA_PSPP_EDITOR_CLEAR") {
+          resetActiveFormBlank(false);
+        } else if (d.type === "SENTRA_EDITOR_PRINT") {
+          window.print();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

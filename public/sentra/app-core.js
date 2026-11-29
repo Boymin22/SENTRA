@@ -3422,6 +3422,7 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
         }
 
         function resetCurrentSheetToTemplate() {
+            if (typeof window.__sentraResetActiveEditor === 'function') window.__sentraResetActiveEditor();
             // Reset harus benar-benar "langsung dihapus semua": keluar dulu dari
             // autosave lokal, isian panel, foto bukti, editor PSPP, bar wadah dan
             // status kelengkapan, lalu render ulang lembar dari template kosong.
@@ -3743,11 +3744,10 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             const tampilkan = appState.evidenceImages.length > 0;
 
             if (tampilkan) {
-                // Tiap lembar folio memuat 2 foto, disusun ATAS BAWAH (1 kolom).
-                // Setiap foto dibesarkan sekitar separuh tinggi folio (130mm).
+                // Tiap lembar folio memuat 1 foto bukti berukuran separuh folio agar besar/jelas.
                 const chunks = [];
-                for (let i = 0; i < appState.evidenceImages.length; i += 2) {
-                    chunks.push(appState.evidenceImages.slice(i, i + 2));
+                for (let i = 0; i < appState.evidenceImages.length; i += 1) {
+                    chunks.push(appState.evidenceImages.slice(i, i + 1));
                 }
                 photoBox.classList.remove('hidden');
                 photoBox.innerHTML = chunks.map((pasangan, sheetIdx) => `
@@ -3756,11 +3756,11 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
                         <div style="font-weight:bold; font-size:12pt; margin-bottom:12px;">LAMPIRAN DOKUMENTASI GAMBAR BUKTI:</div>
                         <div style="display:grid; grid-template-columns:1fr; gap:8px;">
                             ${pasangan.map((img, i) => {
-                                const nomor = sheetIdx * 2 + i + 1;
+                                const nomor = sheetIdx + i + 1;
                                 return `
-                                <div style="border:1px solid #000; padding:6px; text-align:center; break-inside:avoid;">
-                                    <img src="${img.dataUrl}" style="width:100%; height:130mm; max-height:130mm; object-fit:contain; margin:0 auto;" />
-                                    <div style="font-size:10.5pt; margin-top:4px;">Bukti Gambar ${nomor}: ${img.name}</div>
+                                <div style="border:1px solid #000; padding:8px; text-align:center; break-inside:avoid;">
+                                    <img src="${img.dataUrl}" style="width:100%; height:160mm; max-height:160mm; object-fit:contain; margin:0 auto; display:block;" />
+                                    <div style="font-size:10.5pt; margin-top:8px;">Bukti Gambar ${nomor}: ${img.name}</div>
                                 </div>`;
                             }).join('')}
                         </div>
@@ -3932,6 +3932,12 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
         }
 
         function downloadCurrentWorkspaceSheetAsPDF() {
+            const edFrame = document.getElementById('psppEditorFrame');
+            const wsGrid = document.getElementById('laporanWorkspaceGrid');
+            if (edFrame && wsGrid && wsGrid.classList.contains('pspp-full-mode')) {
+                try { edFrame.contentWindow.postMessage({ type: 'SENTRA_EDITOR_PRINT' }, '*'); } catch (e) {}
+                return;
+            }
             if (!validasiLaporanWajib(null, 'cetak')) return;
             const model = appState.activeFormModel;
             const nomorRaw = (document.getElementById('wadah_nomor')?.value || '').trim();
@@ -4931,9 +4937,12 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
         }
 
         /** Tampilkan panel isian sesuai model yang sedang dibuka. */
+        const SENTRA_UNIFIED_F4_FORMS = ["B1", "B3", "B3_1", "B4", "PSPP1", "PSPP2", "PSPP3", "PSPP4", "PSPP5", "PSPP6", "PSPP7", "PSPP10", "PSPP11", "PSPP12", "PSPP13", "PSPP14", "PSPP15", "PSPP16", "PSPP17", "PSPP18", "PSPP19", "PSPP20", "PSPP21", "PSPP22", "PSPP23", "PSPP24", "PSPP25", "PSPP26", "PSPP27"];
+
         function renderLaporanStructuredForm(modelCode) {
             const host = document.getElementById('laporanStructuredForm');
             if (!host) return;
+            const wsGrid = document.getElementById('laporanWorkspaceGrid');
 
             const badge = document.getElementById('laporanFormModelBadge');
             if (badge) {
@@ -4947,6 +4956,7 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             const kustom = !!appState.replacedForms[modelCode]
                 || appState.customTemplates.some((t) => t.code === modelCode);
             if (kustom) {
+                if (wsGrid) wsGrid.classList.remove('pspp-full-mode');
                 host.innerHTML = `
                     <div class="sentra-form-empty">
                         <i class="fa-solid fa-circle-info"></i>
@@ -4954,6 +4964,47 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
                     </div>`;
                 return;
             }
+
+            const normCode = String(modelCode || '').trim().toUpperCase();
+            if (SENTRA_UNIFIED_F4_FORMS.includes(normCode)) {
+                pasangDengarPsppEditor();
+                if (wsGrid) wsGrid.classList.add('pspp-full-mode');
+                const formKey = normCode.toLowerCase();
+                const src = '/sentra/pspp-editor.html?form=' + encodeURIComponent(formKey);
+                const existing = host.querySelector('iframe#psppEditorFrame');
+                if (window.__SENTRA_PSPP_EDITOR_HTML__) {
+                    if (!existing) {
+                        const fr = document.createElement('iframe');
+                        fr.id = 'psppEditorFrame';
+                        fr.title = 'Editor Input Laporan SENTRA F4';
+                        fr.style.cssText = 'display:block;width:100%;height:82vh;min-height:760px;border:0;background:#fff;';
+                        fr.srcdoc = window.__SENTRA_PSPP_EDITOR_HTML__;
+                        fr.addEventListener('load', function () {
+                            try { fr.contentWindow.postMessage({ type: 'SENTRA_EDITOR_SELECT_FORM', form: formKey }, '*'); } catch (e) {}
+                        });
+                        host.innerHTML = '';
+                        host.appendChild(fr);
+                    } else {
+                        try { existing.contentWindow.postMessage({ type: 'SENTRA_EDITOR_SELECT_FORM', form: formKey }, '*'); } catch (e) {}
+                    }
+                } else if (!existing) {
+                    const fr = document.createElement('iframe');
+                    fr.id = 'psppEditorFrame';
+                    fr.title = 'Editor Input Laporan SENTRA F4';
+                    fr.src = src;
+                    fr.style.cssText = 'display:block;width:100%;height:82vh;min-height:760px;border:0;background:#fff;';
+                    fr.addEventListener('load', function () {
+                        try { fr.contentWindow.postMessage({ type: 'SENTRA_EDITOR_SELECT_FORM', form: formKey }, '*'); } catch (e) {}
+                    });
+                    host.innerHTML = '';
+                    host.appendChild(fr);
+                } else {
+                    try { existing.contentWindow.postMessage({ type: 'SENTRA_EDITOR_SELECT_FORM', form: formKey }, '*'); } catch (e) {}
+                }
+                return;
+            }
+
+            if (wsGrid) wsGrid.classList.remove('pspp-full-mode');
 
             const schema = LAPORAN_FORM_SCHEMAS[modelCode];
             if (!schema) {
@@ -9698,3 +9749,86 @@ PSPP23: [S("Petikan Putusan & Pemohon",[T("pspp23_auto_4","Nomor Register",1),T(
             if (typeof window.renderLoginBackgroundSettings === 'function') window.renderLoginBackgroundSettings();
         };
     
+
+
+        // === REVISI SENTRA: NAVIGASI LANJUTAN & SIMPAN OTOMATIS RESET ===
+        window.__sentraResetActiveEditor = function () {
+            const edFrame = document.getElementById('psppEditorFrame');
+            if (edFrame && edFrame.contentWindow) {
+                try { edFrame.contentWindow.postMessage({ type: 'SENTRA_EDITOR_RESET' }, '*'); } catch (e) {}
+            }
+            ['wadah_nomor', 'wadah_pelapor', 'wadah_tanggal'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+        };
+
+        window.__sentraLastEditorSnapshot = null;
+
+        window.addEventListener('message', function (ev) {
+            const d = ev && ev.data;
+            if (!d || typeof d !== 'object') return;
+
+            if (d.type === 'SENTRA_EDITOR_NAVIGATE' && d.form) {
+                const code = String(d.form).trim().toUpperCase();
+                const isPel = (code === 'B1' || code === 'B3' || code === 'B3_1' || code === 'B4');
+                if (typeof openLaporanCategory === 'function') {
+                    openLaporanCategory(isPel ? 'pelanggaran' : 'sengketa');
+                }
+                if (typeof openSpecificForm === 'function') {
+                    openSpecificForm(code);
+                }
+                const sel = document.getElementById('modelBSelectDropdown');
+                if (sel) sel.value = code;
+                const ws = document.getElementById('laporanWorkspaceGrid');
+                if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (d.type === 'SENTRA_EDITOR_SAVE') {
+                window.__sentraLastEditorSnapshot = d;
+                const dataObj = d.data || {};
+                const nomorEl = document.getElementById('wadah_nomor');
+                const pelaporEl = document.getElementById('wadah_pelapor');
+                const tglEl = document.getElementById('wadah_tanggal');
+                if (nomorEl && !nomorEl.value.trim()) {
+                    nomorEl.value = dataObj.nomor || dataObj.nomor_reg || dataObj.nomor_tbpl || dataObj.nomor_tt || (d.form + '/' + new Date().toISOString().slice(0, 10));
+                }
+                if (pelaporEl && !pelaporEl.value.trim()) {
+                    pelaporEl.value = dataObj.pelapor_nama || dataObj.nama || dataObj.p1_nama || dataObj.yang_menerima || 'Pelapor / Pemohon';
+                }
+                if (tglEl && !tglEl.value.trim()) {
+                    tglEl.value = dataObj.hari_tgl_lapor || dataObj.hari_tgl || dataObj.tanggal || dataObj.tgl_ttd || new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+                }
+
+                // Jika berjalan dengan app-bridge.js (server D1), simpan lewat bridge lalu otomatis reset
+                const bridgeSave = window.saveDirectWorkspaceSheetToArchive;
+                if (typeof bridgeSave === 'function' && bridgeSave !== saveDirectWorkspaceSheetToArchive) {
+                    Promise.resolve(bridgeSave({ stayOnPage: true })).then(function (ok) {
+                        if (ok !== false) {
+                            window.__sentraResetActiveEditor();
+                        }
+                    });
+                } else {
+                    // Mode pratinjau lokal: simpan ke appState.archives lalu otomatis reset
+                    const code = String(d.form || appState.activeFormModel || 'B1').toUpperCase();
+                    const isPel = (code === 'B1' || code === 'B3' || code === 'B3_1' || code === 'B4');
+                    const rec = {
+                        id: 'rec_' + Date.now(),
+                        category: isPel ? 'pelanggaran' : 'sengketa',
+                        model: code,
+                        modelLabel: d.title || code,
+                        nomor: (nomorEl && nomorEl.value.trim()) || code,
+                        pelapor: (pelaporEl && pelaporEl.value.trim()) || 'Pelapor / Pemohon',
+                        tanggal: (tglEl && tglEl.value.trim()) || new Date().toLocaleDateString('id-ID'),
+                        data: Object.assign({}, dataObj, { directSheetHTML: d.html || '' })
+                    };
+                    if (typeof appState !== 'undefined' && Array.isArray(appState.archives)) {
+                        appState.archives.unshift(rec);
+                        if (typeof renderDashboardData === 'function') renderDashboardData();
+                        if (typeof renderArchiveTables === 'function') renderArchiveTables();
+                    }
+                    window.__sentraResetActiveEditor();
+                    if (typeof showToast === 'function') {
+                        showToast('Berkas ' + code + ' tersimpan ke Arsip & formulir otomatis direset bersih!');
+                    }
+                }
+            }
+        });

@@ -30,7 +30,7 @@ import sentraMarkup from "./sentra-markup";
  *
  * Naikkan nilai ini setiap kali app-core.js / app-bridge.js berubah.
  */
-const ASSET_VERSION = "2026-11-29-pspp-map-fix";
+const ASSET_VERSION = "2026-11-29-revisi-zip-foto-bukti";
 
 export default function SentraApp() {
   const containerRef = useRef<HTMLDivElement>(null);
