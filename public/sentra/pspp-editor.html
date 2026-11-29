@@ -1555,6 +1555,201 @@
       text-align: center !important;
       width: 100%;
     }
+  
+    /* === GAYA PROFESIONAL INSTANSI PEMERINTAHAN (BERSIH, TANPA KESAN AI) === */
+    :root {
+      --bg-workspace: #e2e8f0;
+      --highlight: transparent;
+    }
+    .right-panel {
+      background: #e2e8f0 !important;
+      padding: 14px 18px 28px !important;
+    }
+    /* Ganti pill gelap & titik hijau menyala menjadi bilah keterangan dokumen formal */
+    .preview-pill {
+      background: #ffffff !important;
+      color: #334155 !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 4px !important;
+      font-size: 11.5px !important;
+      font-weight: 600 !important;
+      padding: 4px 12px !important;
+      margin-bottom: 12px !important;
+      box-shadow: none !important;
+    }
+    .preview-dot {
+      display: none !important;
+    }
+    /* Teks isian pada pratinjau dokumen tampil tinta hitam bersih tanpa blok highlight biru */
+    .hl {
+      background: transparent !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+    }
+    /* Kertas F4 bersih dengan bayangan tipis formal */
+    .a4-page {
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14) !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    /* Panel isian kiri: flat, rapi, sudut tegas 4-6px */
+    .editor-top {
+      background: #f8fafc !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+    }
+    .sec-block {
+      border-radius: 6px !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: none !important;
+    }
+    .next-form-card {
+      border-radius: 6px !important;
+      border: 1px solid #cbd5e1 !important;
+      background: #f8fafc !important;
+    }
+    .btn, .btn-save-archive, .btn-next-seq, .btn-open-picked, .next-picker-select {
+      border-radius: 5px !important;
+    }
+  
+    .edit-mode-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 5px;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      font-size: 11.5px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .edit-mode-banner.active {
+      display: flex;
+    }
+    .btn-cancel-edit {
+      border: 1px solid #d97706;
+      background: #ffffff;
+      color: #92400e;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  
+    /* === LEMBARAN BARU LAMPIRAN FOTO BUKTI F4 (MAKS 2 FOTO ATAS-BAWAH, SETENGAH HALAMAN) === */
+    .evidence-f4-page .a4-inner {
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      min-height: 100% !important;
+    }
+    .evidence-sheet-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: clamp(9.5px, 1.65cqw, 12.5px);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .evidence-sheet-sub {
+      font-weight: 400;
+      font-size: clamp(8px, 1.3cqw, 10px);
+      text-transform: none;
+      color: #334155;
+    }
+    .evidence-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .evidence-slot {
+      border: 1px solid #1e293b;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .evidence-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .evidence-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .evidence-caption {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(8.5px, 1.45cqw, 11px);
+      font-weight: 600;
+      color: #000000;
+      text-align: center;
+      margin-top: 6px;
+      width: 100%;
+    }
+    @media print {
+      .evidence-f4-page {
+        width: 215mm !important;
+        min-height: 330mm !important;
+        height: 330mm !important;
+        page-break-before: always;
+        break-before: page;
+        page-break-after: always;
+        break-after: page;
+      }
+      .evidence-f4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .evidence-sheet-title {
+        font-size: 11.5pt !important;
+        margin-bottom: 5mm !important;
+      }
+      .evidence-stack {
+        gap: 6mm !important;
+      }
+      .evidence-slot {
+        height: 136mm !important;
+        padding: 3mm !important;
+      }
+      .evidence-img-wrap {
+        aspect-ratio: auto !important;
+        height: 122mm !important;
+      }
+      .evidence-img-wrap img {
+        max-height: 122mm !important;
+        width: 100% !important;
+        object-fit: contain !important;
+      }
+      .evidence-caption {
+        font-size: 10pt !important;
+        margin-top: 2mm !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1580,8 +1775,13 @@
           <div id="editorTitle" class="editor-title">Berita Acara Verifikasi Permohonan</div>
           <div class="editor-actions">
             <button type="button" id="btnTogglePreview" class="btn btn-toggle-preview">Tutup Pratinjau</button>
+            <button type="button" id="btnReset" class="btn btn-outline">Reset</button>
             <button type="button" id="btnPrint" class="btn btn-primary">Cetak PDF</button>
           </div>
+        </div>
+        <div id="editModeBanner" class="edit-mode-banner">
+          <span id="editModeBannerText">Mode Edit Berkas Arsip</span>
+          <button type="button" id="btnCancelEditMode" class="btn-cancel-edit">Batal Edit</button>
         </div>
       </div>
 
@@ -2141,7 +2341,7 @@
       pspp24: { cat: "sengketa", label: "PSPP 24 — Buku Penerimaan Permohonan", title: "Buku Penerimaan Permohonan (PSPP 24)", pages: 1, landscape: true },
       pspp25: { cat: "sengketa", label: "PSPP 25 — Buku Register Permohonan Sengketa", title: "Buku Register Permohonan Sengketa (PSPP 25)", pages: 1, landscape: true },
       pspp26: { cat: "sengketa", label: "PSPP 26 — Tanda Terima Salinan Putusan", title: "Tanda Terima Salinan Putusan (PSPP 26)", pages: 1, landscape: false },
-      pspp27: { cat: "sengketa", label: "PSPP 27 — Buku Pencatatan Sengketa Antarpeserta Pemilu", title: "Buku Pencatatan Sengketa Antarpeserta (PSPP 27)", pages: 1, landscape: true }
+      pspp27: { cat: "sengketa", label: "PSPP 27 — Buku Pencatatan Sengketa Antarpeserta Pemilu", title: "Buku Pencatatan Sengketa Antarpeserta (PSPP 27)", pages: 1, landscape: false }
     };
 
     const STORAGE_KEY = "bawaslu_sentra_input_f4_v1";
@@ -2538,7 +2738,7 @@
       } else if (currentForm === "pspp27") {
         body.innerHTML = `
           <div class="sec-block">
-            <div class="sec-heading">Buku Pencatatan Sengketa Antarpeserta Pemilu (PSPP 27 · F4 Mendatar)</div>
+            <div class="sec-heading">Buku Pencatatan Sengketa Antarpeserta Pemilu (PSPP 27 · F4)</div>
             ${d.rows.map((r, i) => `
               <div class="book-card">
                 <div class="book-card-head">
@@ -3771,15 +3971,15 @@
             <div class="doc-sig-grid">
               <div class="doc-sig-box">
                 <div>PEMOHON</div>
-                <div style="margin-top:4px;">${v(d.ttd_pemohon, "Nama Lengkap")}</div>
+                <div style="margin-top:4px;">${v(d.ttd_pemohon, "Nama")}</div>
                 <div class="b-materai-box">Meterai 10.000</div>
-                <div>( Tanda Tangan )</div>
+                <div>( tanda tangan )</div>
               </div>
               <div class="doc-sig-box">
                 <div>KUASA HUKUM</div>
-                <div style="margin-top:4px;">${v(d.ttd_kuasa, "Nama Lengkap")}</div>
+                <div style="margin-top:4px;">${v(d.ttd_kuasa, "Nama")}</div>
                 <div style="height:60px;"></div>
-                <div>( Tanda Tangan )</div>
+                <div>( tanda tangan )</div>
               </div>
             </div>
           </div></div>
@@ -3878,19 +4078,19 @@
               <div class="doc-sig-box">
                 <div>Yang Menyerahkan,</div>
                 <div style="height:64px;"></div>
-                <div>( ${v(d.yang_menyerahkan, "Nama Jelas dan Tanda Tangan")} )</div>
+                <div>( ${v(d.yang_menyerahkan, "tanda tangan dan nama jelas")} )</div>
               </div>
               <div class="doc-sig-box">
                 <div>Yang Menerima,</div>
                 <div style="height:64px;"></div>
-                <div>( ${v(d.yang_menerima, "Nama Jelas dan Tanda Tangan")} )</div>
+                <div>( ${v(d.yang_menerima, "tanda tangan dan nama jelas")} )</div>
               </div>
             </div>
           </div></div>
         `;
       } else if (currentForm === "pspp27") {
         wrap.innerHTML = `
-          <div class="a4-page landscape"><div class="a4-inner">
+          <div class="a4-page"><div class="a4-inner">
             <div style="text-align:right;font-weight:700;margin-bottom:6px;">PSPP 27</div>
             <div class="doc-center" style="font-weight:700;margin-bottom:14px;">BUKU PENCATATAN PENYELESAIAN SENGKETA ANTARPESERTA PEMILU</div>
             <table class="doc-table">
@@ -3969,12 +4169,12 @@
               <div class="doc-sig-box">
                 <div>Pemberi Kuasa</div>
                 <div class="doc-meterai"></div>
-                <div>( ${v(d.ttd_pemberi, "Nama dan Tanda Tangan")} )</div>
+                <div>( ${v(d.ttd_pemberi, "Tanda Tangan")} )</div>
               </div>
               <div class="doc-sig-box">
                 <div>Penerima Kuasa</div>
                 <div class="doc-meterai" style="border-color:transparent;"></div>
-                <div>( ${v(d.ttd_penerima, "Nama dan Tanda Tangan")} )</div>
+                <div>( ${v(d.ttd_penerima, "Tanda Tangan")} )</div>
               </div>
             </div>
           </div></div>
@@ -4025,12 +4225,12 @@
               <div class="doc-sig-box" style="text-align:center;">
                 <div>Yang Menyerahkan</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.menyerahkan_nama, "Nama dan Tanda Tangan")} )</div>
+                <div>( ${v(d.menyerahkan_nama, "Tanda Tangan dan nama")} )</div>
               </div>
               <div class="doc-sig-box" style="text-align:center;">
                 <div>Petugas Penerima</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.petugas_nama, "Nama dan Tanda Tangan")} )</div>
+                <div>( ${v(d.petugas_nama, "tanda tangan dan nama")} )</div>
               </div>
             </div>
           </div></div>
@@ -4087,9 +4287,9 @@
               <p class="doc-justify" style="color:#64748b;margin-bottom:5%;">Karena Permohonan telah memenuhi syarat formal dan materiel maka dapat diterima oleh ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota.....***)")}</p>
             `}
             <div style="padding-left:46%;">
-              <div>( ${v(d.jabatan_ttd, "Ketua/Anggota")} )</div>
+              <div>( ${v(d.jabatan_ttd, "Ketua/anggota")} )</div>
               <div class="doc-sig-space"></div>
-              <div>( ${v(d.nama_ttd, "Nama dan Tanda Tangan")} )</div>
+              <div>( ${v(d.nama_ttd, "Nama dan tanda tangan")} )</div>
             </div>
           </div></div>
         `;
@@ -4129,11 +4329,11 @@
               </tbody>
             </table>
             <p class="doc-justify" style="margin-bottom:4%;">Berdasarkan hasil verifikasi dokumen permohonan, permohonan Pemohon <i>dinyatakan ${v(d.memenuhi, "tidak/telah*)")} memenuhi syarat formal dan materil Permohonan Penyelesaian Sengketa Proses Pemilu sehingga Permohonan dinyatakan ${v(d.register, "tidak dapat diregister/dapat diregister*)")} dengan catatan ${v(d.catatan, ".....")} (diisi oleh Petugas Penerima Permohonan sesuai dengan catatan pleno)</i></p>
-            <div style="padding-left:55%;">( ${v(d.jabatan_ttd, "Ketua/Anggota (a.n. Ketua)")} )</div>
+            <div style="padding-left:55%;">(${v(d.jabatan_ttd, "Ketua/Anggota (a.n. Ketua)")})</div>
           </div></div>
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div style="padding-left:55%;">( ${v(d.nama_ttd, "Nama Jelas dan Tanda Tangan")} )</div>
+            <div style="padding-left:55%;">( ${v(d.nama_ttd, "Tanda Tangan dan Nama Jelas")} )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp6") {
@@ -4165,9 +4365,9 @@
           <div class="a4-page"><div class="a4-inner pad-top-std">
             <div style="padding-left:52%;">
               <div>Pasuruan, ${v(d.tanggal_ttd, "...................,20**)")}</div>
-              <div>( ${v(d.jabatan_ttd || "Ketua/Anggota (a.n. Ketua)", "Ketua/Anggota (a.n. Ketua)")} )</div>
+              <div>(Ketua/Anggota (a.n. Ketua))</div>
               <div class="doc-sig-space"></div>
-              <div>( ${v(d.nama_ttd, "Nama Jelas dan Tanda Tangan")} )</div>
+              <div>( ${v(d.nama_ttd, "Tanda tangan nama jelas")} )</div>
             </div>
           </div></div>
         `;
@@ -4207,12 +4407,12 @@
             </div>
             <div style="padding-left:52%;">
               <div style="margin-bottom:3%;">Pasuruan, ${v(d.tanggal_ttd, ".................,20**)")}</div>
-              <div>( ${v(d.jabatan_ttd || "Ketua/Anggota (a.n. Ketua)", "Ketua/Anggota (a.n. Ketua)")} )</div>
+              <div>(Ketua/Anggota (a.n. Ketua) ),</div>
             </div>
           </div></div>
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div style="padding-left:52%;">( ${v(d.nama_ttd, "Nama Jelas dan Tanda Tangan")} )</div>
+            <div style="padding-left:52%;">( ${v(d.nama_ttd, "tanda tangan dan nama jelas")} )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp10") {
@@ -4253,7 +4453,7 @@
               <div style="padding-left:14%;margin-bottom:2%;">Pasuruan, ${v(d.tanggal_ttd, "............,20**)")}</div>
               <div>Hormat Kami,</div>
               <div class="doc-sig-space"></div>
-              <div style="margin-left:-10%;">( ${v(d.nama_ttd, "Nama Jelas dan Tanda Tangan")} )</div>
+              <div style="margin-left:-10%;">( ${v(d.nama_ttd, "Nama jelas dan tanda tangan")} )</div>
             </div>
           </div></div>
         `;
@@ -4308,17 +4508,17 @@
               <div>
                 <div>Anggota Majelis</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.anggota_1, "Nama dan Tanda Tangan")} )</div>
+                <div>( ${v(d.anggota_1, "Nama dan TTD")} )</div>
               </div>
               <div>
                 <div>Ketua Majelis</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.anggota_2, "Nama dan Tanda Tangan")} )</div>
+                <div>( ${v(d.anggota_2, "Nama dan TTD")} )</div>
               </div>
               <div>
-                <div>Anggota Majelis***)</div>
+                <div>Anggota Mejelis***)</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.anggota_3, "Nama dan Tanda Tangan")} )</div>
+                <div>( ${v(d.anggota_3, "Nama dan TTD")} )</div>
               </div>
             </div>
           </div></div>
@@ -4326,7 +4526,7 @@
           <div class="a4-page"><div class="a4-inner pad-top-std">
             <div>Sekretaris</div>
             <div class="doc-sig-space"></div>
-            <div>( ${v(d.sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            <div>( ${v(d.sekretaris, "nama jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp12") {
@@ -4358,12 +4558,12 @@
             </div>
             <div style="padding-left:52%;">
               <div style="padding-left:10%;margin-bottom:1.5%;">Pasuruan, ${v(d.tanggal_ttd, "............,20**)")}</div>
-              <div>( ${v(d.jabatan_ttd || "Ketua/Anggota (a.n. Ketua)", "Ketua/Anggota (a.n. Ketua)")} )</div>
+              <div>( Ketua/Anggota (a.n. Ketua) ),</div>
             </div>
           </div></div>
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div style="padding-left:52%;">( ${v(d.nama_ttd, "Nama dan Tanda Tangan")} )</div>
+            <div style="padding-left:52%;">( ${v(d.nama_ttd, "nama dan tanda tangan")} )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp13") {
@@ -4393,10 +4593,10 @@
               ` : ""}
               <p style="margin-bottom:6%;">Demikian panggilan ini disampaikan.</p>
               <div style="padding-left:48%;">
-                <div style="margin-bottom:6%;">${v(d.jabatan_ttd, "Sekjen/Deputi/Kepala Biro/Kepala Sekretariat/Kepala Bagian/Kepala Subbagian*******)")},</div>
-                <div style="margin-bottom:10%;">Tanda Tangan</div>
+                <div style="margin-bottom:6%;">${v(d.jabatan_ttd, "Sekjen/Deputi/Kepala Biro/Kepala Sekretariat/ Kepala Bagian/ Kepala Subbagian*******)")},</div>
+                <div style="margin-bottom:10%;">Ttd</div>
                 <div><span class="doc-underline">(${v(d.nama_ttd, "Nama Lengkap")})</span></div>
-                <div>NIP. ${v(d.nip_ttd, "........................")}</div>
+                <div>NIP. ${v(d.nip_ttd, "")}</div>
               </div>
             </div>
           </div></div>
@@ -4436,10 +4636,10 @@
             </table>
             <div style="padding-left:52%;margin-top:6%;line-height:1.5;">
               <div style="margin-bottom:4%;">Pasuruan, ${v(d.tanggal_ttd, "..............,20**)")}</div>
-              <div style="margin-bottom:8%;">${v(d.jabatan_ttd, "Sekjen/Deputi/Kepala Biro/Kepala Sekretariat/Kepala Bagian/Kepala Subbagian ***)")},</div>
-              <div style="margin-bottom:10%;">Tanda Tangan</div>
-              <div><span class="doc-underline">(${v(d.nama_ttd, "Nama Lengkap")})</span></div>
-              <div>NIP. ${v(d.nip_ttd, "........................")}</div>
+              <div style="margin-bottom:8%;">(${v(d.jabatan_ttd, "Sekjen/Deputi/Kepala Biro/Kepala Sekretariat/ Kepala Bagian/ Kepala Subbagian ***)")}),</div>
+              <div style="margin-bottom:10%;">ttd</div>
+              <div><span class="doc-underline">(${v(d.nama_ttd, "nama lengkap")})</span></div>
+              <div>NIP. ${v(d.nip_ttd, "")}</div>
             </div>
           </div></div>
         `;
@@ -4462,7 +4662,7 @@
             <div style="padding-left:54%;">
               <div>Saya yang ${v(d.jenis_sumpah, "bersumpah/berjanji***)")},</div>
               <div class="doc-sig-space"></div>
-              <div>( ${v(nama, "Nama Jelas dan Tanda Tangan")} )</div>
+              <div>(${v(nama, "Nama jelas dan tanda tangan")})</div>
             </div>
           </div></div>
         `;
@@ -4505,23 +4705,23 @@
               <div>Mengetahui,</div>
               <div>Pimpinan Mediasi</div>
               <div class="doc-sig-space"></div>
-              <div>( ${v(d.ttd_pimpinan, "Nama dan Tanda Tangan")} )</div>
+              <div>(${v(d.ttd_pimpinan, "nama dan tanda tangan")})</div>
             </div>
             <div style="margin-bottom:6%;">
               <div>Sekretaris,</div>
               <div class="doc-sig-space"></div>
-              <div>( ${v(d.ttd_sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+              <div>(${v(d.ttd_sekretaris, "nama")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan)</div>
             </div>
             <div class="doc-sig-grid" style="padding:0 8%;">
               <div class="doc-sig-box" style="text-align:center;">
                 <div>Pemohon</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.ttd_pemohon, "Nama dan Tanda Tangan")} )</div>
+                <div>(${v(d.ttd_pemohon, "nama dan ttd")})</div>
               </div>
               <div class="doc-sig-box" style="text-align:center;">
                 <div>Termohon</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.ttd_termohon, "Nama dan Tanda Tangan")} )</div>
+                <div>(${v(d.ttd_termohon, "Nama dan ttd")})</div>
               </div>
             </div>
           </div></div>
@@ -4559,7 +4759,7 @@
             <p class="doc-justify" style="margin-bottom:8%;line-height:1.6;">Demikian berita acara adjudikasi ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
             <div>Sekretaris,</div>
             <div class="doc-sig-space"></div>
-            <div>( ${v(d.ttd_sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            <div>(${v(d.ttd_sekretaris, "Nama")} NIP. ${v(d.nip_sekretaris, "12222222")})</div>
           </div></div>
         `;
       } else if (currentForm === "pspp19") {
@@ -4612,13 +4812,13 @@
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
             <div class="doc-majelis-grid" style="margin-bottom:8%;">
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
-              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota1, "nama jelas")})</div></div>
+              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>(${v(d.ketua, "nama jelas")})</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota2, "nama jelas")})</div></div>
             </div>
             <div>Sekretaris</div>
             <div class="doc-sig-space"></div>
-            <div>( ${v(d.sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            <div>(${v(d.sekretaris, "nama jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan)</div>
           </div></div>
         `;
       } else if (currentForm === "pspp20") {
@@ -4661,13 +4861,13 @@
               <div>Bawaslu Kota Pasuruan</div>
             </div>
             <div class="doc-majelis-grid" style="margin-bottom:8%;">
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
-              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota1, "Nama")})</div></div>
+              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>(${v(d.ketua, "Nama")})</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota2, "Nama")})</div></div>
             </div>
             <div>Sekretaris</div>
             <div class="doc-sig-space"></div>
-            <div>( ${v(d.sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            <div>(${v(d.sekretaris, "nama jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan)</div>
           </div></div>
         `;
       } else if (currentForm === "pspp21") {
@@ -4749,13 +4949,13 @@
               <div>${v(d.instansi, "Bawaslu Kota Pasuruan")},</div>
             </div>
             <div class="doc-majelis-grid" style="margin-bottom:8%;">
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
-              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota1, "nama dan ttd")})</div></div>
+              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>(${v(d.ketua, "Nama dan ttd")})</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota2, "nama dan ttd")})</div></div>
             </div>
             <div>Sekretaris</div>
             <div class="doc-sig-space"></div>
-            <div>( ${v(d.sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            <div>(${v(d.sekretaris, "nama jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan)</div>
           </div></div>
         `;
       } else if (currentForm === "pspp22") {
@@ -4882,16 +5082,16 @@
               <div>Bawaslu Kota Pasuruan,</div>
             </div>
             <div class="doc-majelis-grid">
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
-              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Ttd</div><div class="doc-sig-space"></div><div>(${v(d.anggota1, "nama")})</div></div>
+              <div><div>ttd</div><div class="doc-sig-space"></div><div>(${v(d.ketua, "nama")})</div></div>
+              <div><div>ttd</div><div class="doc-sig-space"></div><div>(${v(d.anggota2, "nama")})</div></div>
             </div>
           </div></div>
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
             <div>Sekretaris</div>
             <div class="doc-sig-space"></div>
-            <div>( ${v(d.sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            <div>(${v(d.sekretaris, "nama jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan)</div>
           </div></div>
         `;
       }
@@ -5091,6 +5291,10 @@
     }
 
     function resetActiveFormBlank(silent) {
+      window.__sentraEditingRecordId = null;
+      window.__sentraEvidenceImages = [];
+      var eb = document.getElementById("editModeBanner");
+      if (eb) eb.classList.remove("active");
       const defs = getDefaultState();
       if (defs[currentForm]) {
         state[currentForm] = blankFormObj(defs[currentForm]);
@@ -5123,10 +5327,10 @@
 
       return `
         <div class="next-form-card">
-          <div class="next-form-title">Simpan &amp; Lanjutkan Mengisi Formulir</div>
-          <div class="next-form-desc">Setelah disimpan ke Arsip, isian formulir ini otomatis direset bersih agar siap untuk berkas berikutnya.</div>
+          <div class="next-form-title">Simpan &amp; Lanjutkan</div>
+          <div class="next-form-desc">Simpan berkas ke Arsip lalu lanjut ke halaman Cetak Laporan, atau buka formulir lainnya.</div>
           <div class="next-form-actions">
-            <button type="button" class="btn-save-archive" id="btnBottomSaveArchive">Simpan ke Arsip (Otomatis Reset)</button>
+            <button type="button" class="btn-save-archive" id="btnBottomSaveArchive">Simpan ke Arsip &amp; Buka Cetak</button>
             ${nextBtn}
           </div>
           <div class="next-picker-row">
@@ -5182,6 +5386,7 @@
               type: "SENTRA_EDITOR_SAVE",
               form: currentForm.toUpperCase(),
               title: (FORM_META[currentForm] && FORM_META[currentForm].title) || currentForm.toUpperCase(),
+              recordId: window.__sentraEditingRecordId || null,
               data: payloadData,
               html: snapHtml
             }, "*");
@@ -5208,6 +5413,62 @@
         // nothing needed, safe
       }
     })();
+
+
+    window.__sentraEvidenceImages = [];
+
+    function buildEvidencePagesHtml() {
+      const imgs = Array.isArray(window.__sentraEvidenceImages) ? window.__sentraEvidenceImages : [];
+      if (imgs.length === 0) return "";
+      const chunks = [];
+      for (let i = 0; i < imgs.length; i += 2) {
+        chunks.push(imgs.slice(i, i + 2));
+      }
+      return chunks.map((pair, pageIdx) => `
+        <div class="a4-page evidence-f4-page">
+          <div class="a4-inner">
+            <div class="evidence-sheet-title">
+              <span>Lampiran Dokumentasi Bukti</span>
+              <span class="evidence-sheet-sub">Lembar Lampiran ${pageIdx + 1} dari ${chunks.length}</span>
+            </div>
+            <div class="evidence-stack">
+              ${pair.map((img, i) => {
+                const num = pageIdx * 2 + i + 1;
+                const safeName = esc(img.name || ("Foto " + num));
+                return `
+                  <div class="evidence-slot">
+                    <div class="evidence-img-wrap">
+                      <img src="${img.dataUrl}" alt="Bukti Foto ${num}">
+                    </div>
+                    <div class="evidence-caption">Bukti Foto ${num}: ${safeName}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    const _origRenderPreviewForEvidence = renderPreview;
+    renderPreview = function () {
+      _origRenderPreviewForEvidence();
+      const extra = buildEvidencePagesHtml();
+      const wrap = document.getElementById("previewPages");
+      if (wrap && extra) {
+        wrap.insertAdjacentHTML("beforeend", extra);
+      }
+      const badge = document.getElementById("previewBadge");
+      const meta = FORM_META[currentForm];
+      if (badge && meta) {
+        const orient = (meta.landscape || currentForm === "pspp22") ? "F4 Mendatar" : "F4";
+        const imgs = Array.isArray(window.__sentraEvidenceImages) ? window.__sentraEvidenceImages : [];
+        const extraPages = Math.ceil(imgs.length / 2);
+        badge.textContent = extraPages > 0
+          ? `Pratinjau Langsung • ${orient} (${meta.pages} Halaman + ${extraPages} Lembar Bukti)`
+          : `Pratinjau Langsung • ${orient} (${meta.pages} Halaman)`;
+      }
+    };
 
     // Initial render
     syncCategoryUI();
@@ -5245,6 +5506,21 @@
         });
       }
 
+
+      document.getElementById("btnCancelEditMode")?.addEventListener("click", function () {
+        window.__sentraEditingRecordId = null;
+        var banner = document.getElementById("editModeBanner");
+        if (banner) banner.classList.remove("active");
+        resetActiveFormBlank(true);
+        try { parent.postMessage({ type: "SENTRA_EDITOR_CANCEL_EDIT" }, "*"); } catch (e) {}
+      });
+
+
+      document.getElementById("btnReset")?.addEventListener("click", function () {
+        resetActiveFormBlank(false);
+        try { parent.postMessage({ type: "SENTRA_EDITOR_MANUAL_RESET" }, "*"); } catch (e) {}
+      });
+
       // Cek parameter ?form=... saat pertama kali dimuat
       try {
         var params = new URLSearchParams(window.location.search);
@@ -5259,7 +5535,34 @@
         if ((d.type === "SENTRA_EDITOR_SELECT_FORM" || d.type === "SENTRA_PSPP_SELECT_FORM") && d.form) {
           pilihFormDariSentra(d.form);
         } else if (d.type === "SENTRA_EDITOR_RESET" || d.type === "SENTRA_PSPP_EDITOR_CLEAR") {
-          resetActiveFormBlank(false);
+          resetActiveFormBlank(true);
+
+        } else if (d.type === "SENTRA_EDITOR_LOAD_RECORD" && d.form) {
+          var target = String(d.form).trim().toLowerCase();
+          if (typeof FORM_META !== "undefined" && FORM_META[target]) {
+            currentForm = target;
+            currentCategory = (target === "b1" || target === "b3" || target === "b3_1" || target === "b4") ? "pelanggaran" : "sengketa";
+            var defs = getDefaultState();
+            var merged = Object.assign({}, defs[target] || {}, d.data || {});
+            delete merged.directSheetHTML;
+            state[target] = merged;
+            window.__sentraEditingRecordId = d.recordId || null;
+            var banner = document.getElementById("editModeBanner");
+            var bText = document.getElementById("editModeBannerText");
+            if (banner) banner.classList.add("active");
+            if (bText) bText.textContent = "Mode Edit Arsip: " + (d.label || target.toUpperCase());
+            if (typeof syncCategoryUI === "function") syncCategoryUI();
+            if (typeof renderEditor === "function") renderEditor();
+            if (typeof renderPreview === "function") renderPreview();
+            var eb = document.getElementById("editorBody");
+            if (eb) eb.scrollTop = 0;
+          }
+        } else if (d.type === "SENTRA_EDITOR_SET_EVIDENCE") {
+          window.__sentraEvidenceImages = Array.isArray(d.images) ? d.images : [];
+          if (typeof renderPreview === "function") renderPreview();
+        } else if (d.type === "SENTRA_EDITOR_TRIGGER_SAVE") {
+          var saveBtn = document.getElementById("btnBottomSaveArchive");
+          if (saveBtn) saveBtn.click();
         } else if (d.type === "SENTRA_EDITOR_PRINT") {
           window.print();
         }

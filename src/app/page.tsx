@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import SentraApp from "@/components/SentraApp";
 
 export default function Home() {
-  redirect("/sentra-full.html");
+  return <SentraApp />;
 }

@@ -1580,9 +1580,7 @@ body.theme-dark .bg-white header.bg-slate-800 {
    oleh Tailwind.
    --------------------------------------------------------------------- */
 .sentra-form-body {
-  background:
-    radial-gradient(circle at top right, rgba(220, 38, 38, 0.04), transparent 42%),
-    #f8fafc;
+  background: #f8fafc;
 }
 
 .sentra-form-section {
@@ -2091,3 +2089,229 @@ select.sentra-form-input {
 #view-laporan button[onclick*="resetCurrentSheetToTemplate"] {
   display: none !important;
 }
+
+
+/* === REVISI SENTRA: TATAAN SIMPEL, BERSIH & PROFESIONAL DI SELURUH HALAMAN === */
+#mainAppLayout main {
+  background: #f1f5f9;
+}
+
+#mainAppLayout header {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* Sederhanakan Cetak Laporan: tampilkan 1 panel kontrol bersih (#cetakTwoStepCard) + pratinjau F4 langsung */
+#view-cetak > .no-print:not(#cetakTwoStepCard) {
+  display: none !important;
+}
+
+/* Tataan kartu & tabel lebih lega dan tidak sesak */
+#view-dashboard > div,
+#view-arsip > div,
+#view-pengaturan > div,
+#view-cetak > div {
+  border-radius: 6px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+#view-arsip table th,
+#view-arsip table td,
+#view-dashboard table th,
+#view-dashboard table td {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+/* Ruang cetak bersih untuk pratinjau Cetak Laporan */
+#view-cetak #a4DocumentCanvas {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+
+/* === UPGRADE VISUAL MENYELURUH SENTRA (PROFESIONAL, BERSIH, INSTANSIONAL) === */
+#mainAppLayout aside {
+  background: #0f172a !important;
+  border-right: 1px solid #1e293b !important;
+}
+
+#mainAppLayout aside .nav-item {
+  border-radius: 6px !important;
+  padding-top: 9px !important;
+  padding-bottom: 9px !important;
+  font-size: 12.5px !important;
+  letter-spacing: 0.01em;
+}
+
+#mainAppLayout aside .nav-item.bg-sentra-red {
+  background: #9c1c22 !important;
+  box-shadow: inset 3px 0 0 #fbbf24;
+}
+
+#mainAppLayout header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+
+#mainAppLayout header #pageTitle {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.01em;
+}
+
+/* Kartu & tombol lebih tajam, konsisten, nyaman dipakai seharian */
+#view-dashboard > div,
+#view-laporan > div,
+#view-cetak > div,
+#view-arsip > div,
+#view-pengaturan > div {
+  border-color: #cbd5e1 !important;
+  border-radius: 8px !important;
+}
+
+#view-dashboard .grid > div {
+  border-radius: 8px !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#view-dashboard .grid > div:hover {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+#view-laporan input,
+#view-laporan select,
+#view-cetak select,
+#view-arsip input,
+#view-arsip select,
+#view-pengaturan input,
+#view-pengaturan textarea {
+  border-radius: 6px !important;
+}
+
+#view-laporan button,
+#view-cetak button,
+#view-arsip button,
+#view-pengaturan button,
+#view-dashboard button {
+  border-radius: 6px !important;
+}
+
+/* Modal logout & file picker lebih rapi */
+#logoutModal > div,
+#filePickerModal > div,
+#archivePreviewModal > div {
+  border-radius: 8px !important;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28) !important;
+}
+
+
+/* === GAYA DOKUMEN F4 TERPADU (CETAK LAPORAN, ARSIP LIHAT, & UNDUH MASSAL) === */
+#a4DocumentCanvas .a4-page,
+#archivePreviewSheet .a4-page,
+.bulk-doc-block .a4-page {
+  width: 215mm !important;
+  max-width: 100% !important;
+  min-height: 330mm !important;
+  height: auto !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+  margin: 0 auto 18px !important;
+  position: relative;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  font-family: "Bookman Old Style", "URW Bookman", Georgia, "Times New Roman", serif;
+  page-break-after: always;
+  break-after: page;
+}
+#a4DocumentCanvas .a4-page.model-b-page,
+#archivePreviewSheet .a4-page.model-b-page,
+.bulk-doc-block .a4-page.model-b-page {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+#a4DocumentCanvas .a4-page.landscape,
+#archivePreviewSheet .a4-page.landscape,
+.bulk-doc-block .a4-page.landscape {
+  width: 330mm !important;
+  max-width: 100% !important;
+  min-height: 215mm !important;
+}
+#a4DocumentCanvas .a4-inner,
+#archivePreviewSheet .a4-inner,
+.bulk-doc-block .a4-inner {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100% !important;
+  padding: 15mm 18mm 15mm 20mm !important;
+  font-size: 11.5pt !important;
+  line-height: 1.38 !important;
+  color: #000000 !important;
+  box-sizing: border-box !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+#a4DocumentCanvas .a4-page.landscape .a4-inner,
+#archivePreviewSheet .a4-page.landscape .a4-inner,
+.bulk-doc-block .a4-page.landscape .a4-inner {
+  padding: 12mm 14mm 12mm 14mm !important;
+  font-size: 10pt !important;
+}
+
+/* Kop & judul Model B dan PSPP */
+.b-top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.b-kop-img, .doc-kop img { width: 58mm !important; max-width: 210px !important; min-width: 130px !important; height: auto !important; object-fit: contain !important; display: block !important; }
+.doc-kop { margin-bottom: 10px; }
+.b-model-box { border: 2px solid #000000; padding: 4px 14px; font-weight: 700; font-size: 11pt; white-space: nowrap; flex-shrink: 0; }
+.b-title { text-align: center; font-weight: 700; text-decoration: underline; margin-bottom: 3px; font-size: 12pt; }
+.b-nomor { text-align: center; margin-bottom: 14px; }
+.b-sec-row { display: flex; gap: 10px; margin-top: 8px; margin-bottom: 3px; }
+.b-sec-num { width: 24px; flex-shrink: 0; }
+.b-kv-list { padding-left: 26px; margin-bottom: 5px; }
+.b-kv { display: flex; align-items: flex-start; margin-bottom: 2px; line-height: 1.35; }
+.b-kv-sub { width: 20px; flex-shrink: 0; }
+.b-kv-label { width: 32%; flex-shrink: 0; }
+.b-kv-colon { width: 12px; flex-shrink: 0; }
+.b-kv-val { flex: 1; min-width: 0; word-break: break-word; overflow-wrap: anywhere; }
+.b-uraian-box { min-height: 110px; padding: 4px 0; text-align: justify; line-height: 1.55; white-space: pre-line; word-break: break-word; overflow-wrap: anywhere; }
+.b-materai-box { width: 78px; height: 40px; border: 1.2px solid #000; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 9.5pt; margin: 10px auto; line-height: 1.15; }
+.b-ket { margin-top: 14px; font-size: 10.5pt; line-height: 1.35; }
+.b-ket-row { display: flex; gap: 10px; }
+.b-ket-star { width: 24px; flex-shrink: 0; }
+
+/* Komponen PSPP */
+.doc-center { text-align: center; }
+.doc-justify { text-align: justify; }
+.doc-underline { text-decoration: underline; }
+.doc-kv-row { display: flex; align-items: flex-start; margin-bottom: 2px; line-height: 1.35; }
+.doc-kv-label { width: 32%; flex-shrink: 0; }
+.doc-kv-colon { width: 12px; flex-shrink: 0; }
+.doc-kv-val { flex: 1; min-width: 0; word-break: break-word; overflow-wrap: anywhere; }
+.doc-table, .box-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 8px 0 10px; font-size: 10pt; line-height: 1.28; }
+.doc-table th, .doc-table td, .box-table th, .box-table td { border: 0.85px solid #000000; padding: 4px 6px; vertical-align: top; word-break: break-word; overflow-wrap: anywhere; }
+.doc-table thead th { background-color: #b6dde8; text-align: center; font-weight: 700; }
+.doc-table td.c { text-align: center; }
+.doc-table td.l { text-align: left; }
+.doc-sig-grid { display: flex !important; justify-content: space-around !important; align-items: flex-start !important; gap: 24px; width: 100%; margin-top: 20px; }
+.doc-sig-box { flex: 1; max-width: 46%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.doc-sig-box > div { text-align: center; width: 100%; }
+.doc-meterai { width: 72px; height: 42px; border: 1px solid #000; margin: 10px auto; }
+.pspp1-roman-row { display: flex; gap: 12px; margin-bottom: 2px; line-height: 1.4; }
+.pspp1-roman-num { width: 34px; flex-shrink: 0; }
+.hl { background: transparent !important; color: #000000 !important; padding: 0 !important; margin: 0 !important; white-space: pre-line; }
+
+/* Lembaran Lampiran Foto Bukti F4 (maks 2 foto atas-bawah, judul rata tengah) */
+.evidence-f4-page .a4-inner { display: flex !important; flex-direction: column !important; }
+.evidence-sheet-title { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 11.5pt; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1.5px solid #000; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.evidence-sheet-sub { font-weight: 400; font-size: 9.5pt; text-transform: none; color: #334155; }
+.evidence-stack { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.evidence-slot { border: 1px solid #1e293b; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #fff; break-inside: avoid; }
+.evidence-img-wrap { width: 100%; height: 122mm; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.evidence-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.evidence-caption { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-weight: 600; color: #000; text-align: center; margin-top: 6px; }
