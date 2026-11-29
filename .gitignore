@@ -1,0 +1,49 @@
+﻿# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Build output
+.next/
+.open-next/
+out/
+dist/
+build/
+
+# Cloudflare lokal
+.wrangler/
+.dev.vars
+
+# Log
+*.log
+npm-debug.log*
+
+# Folder sementara uji ekspor PDF (dibuat & dihapus sendiri oleh test-pspp.mjs)
+tmp-pdf/
+
+# Env
+.env
+.env*.local
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+cloudflare-env.d.ts
+
+# Arsip versi lama (tidak dipakai runtime)
+arsip/
+
+# Dokumentasi & aset desain (screenshot, wireframe, alat debug)
+docs/
+
+# Jaga root tetap bersih: gambar/screenshot tidak boleh menumpuk di sini.
+# Aset yang benar-benar dipakai runtime taruh di public/.
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif

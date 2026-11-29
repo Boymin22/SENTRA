@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir PSPP 2 - Surat Kuasa Khusus</title>
+  <style>
+    @page {
+      size: 210mm 297mm;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e5e5e5;
+      font-family: "Bookman Old Style", "URW Bookman", "TeX Gyre Bonum", Georgia, "Times New Roman", serif;
+      color: #000000;
+      padding: 16px 8px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 794px;
+      aspect-ratio: 1241 / 1737;
+      container-type: inline-size;
+      background-color: #ffffff;
+      margin: 0 auto 24px auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      position: relative;
+      page-break-after: always;
+    }
+
+    .page:last-child {
+      margin-bottom: 0;
+      page-break-after: auto;
+    }
+
+    .page-inner {
+      width: 100%;
+      height: 100%;
+      padding: 12.4% 12.86% 6% 13.27%;
+      font-size: clamp(8.2px, 1.88cqw, 14.9px);
+      line-height: 1.38;
+    }
+
+    .page-2 .page-inner {
+      padding-top: 12.3%;
+    }
+
+    /* Judul SURAT KUASA KHUSUS */
+    .title-block {
+      text-align: center;
+      margin-bottom: 3.8%;
+      line-height: 1.35;
+    }
+
+    .title-underline {
+      display: inline-block;
+      border-bottom: 1.2px solid #000000;
+      padding-bottom: 0.5px;
+    }
+
+    /* Pembuka & Daftar Pemberi Kuasa */
+    .intro-line {
+      margin-bottom: 0.2%;
+    }
+
+    .pemberi-list {
+      padding-left: 2.6%;
+      margin-bottom: 3.6%;
+    }
+
+    .pemberi-group {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .pemberi-num {
+      width: 3.6%;
+      flex-shrink: 0;
+      line-height: 1.38;
+    }
+
+    .pemberi-fields {
+      flex: 1;
+    }
+
+    .pemberi-row {
+      display: flex;
+      align-items: baseline;
+      line-height: 1.38;
+    }
+
+    .pemberi-label {
+      width: 26.2%;
+      flex-shrink: 0;
+    }
+
+    .pemberi-colon {
+      width: 1.6%;
+      flex-shrink: 0;
+    }
+
+    .pemberi-val {
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    /* Paragraf & Teks Rata Kiri-Kanan */
+    .line-justify {
+      text-align: justify;
+      text-align-last: justify;
+    }
+
+    .line-left {
+      text-align: left;
+    }
+
+    .selanjutnya-block {
+      margin-bottom: 0.4%;
+      line-height: 1.38;
+    }
+
+    /* Daftar 1, 2, 3 Penerima Kuasa Tengah */
+    .penerima-numbered {
+      padding-left: 38.8%;
+      margin-bottom: 3.6%;
+      line-height: 1.38;
+    }
+
+    .penerima-num-row {
+      display: flex;
+      align-items: baseline;
+    }
+
+    .penerima-n {
+      width: 6.5%;
+      flex-shrink: 0;
+    }
+
+    /* Advokat/Konsultan Hukum */
+    .advokat-block {
+      padding-left: 20.0%;
+      margin-bottom: 3.6%;
+      line-height: 1.55;
+    }
+
+    .advokat-dots {
+      padding-left: 20.6%;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .untuk-block {
+      margin-bottom: 3.6%;
+      line-height: 1.38;
+    }
+
+    .beri-hak-intro {
+      margin-bottom: 0.3%;
+      line-height: 1.38;
+    }
+
+    /* Daftar Butir (-) */
+    .bullet-row {
+      display: flex;
+      align-items: flex-start;
+      line-height: 1.38;
+    }
+
+    .bullet-dash {
+      width: 4.1%;
+      flex-shrink: 0;
+    }
+
+    .bullet-content {
+      flex: 1;
+    }
+
+    /* Halaman 2 */
+    .substitusi-block {
+      padding-left: 4.1%;
+      margin-bottom: 5.5%;
+      line-height: 1.38;
+    }
+
+    .tanggal-kanan {
+      padding-left: 63.9%;
+      margin-bottom: 8.6%;
+      white-space: nowrap;
+    }
+
+    .sig-columns {
+      display: flex;
+      padding-left: 14.8%;
+      line-height: 1.38;
+    }
+
+    .sig-col-left {
+      width: 57.6%;
+      flex-shrink: 0;
+    }
+
+    .sig-col-right {
+      flex: 1;
+    }
+
+    .meterai-wrapper {
+      height: clamp(44px, 9.8cqw, 78px);
+      display: flex;
+      align-items: center;
+      margin-top: 4.2%;
+      margin-bottom: 4.8%;
+    }
+
+    .meterai-box-empty {
+      margin-left: -1.2%;
+      width: 44.5%;
+      height: 100%;
+      border: 1px solid #000000;
+    }
+
+    .meterai-spacer {
+      height: clamp(44px, 9.8cqw, 78px);
+      margin-top: 4.2%;
+      margin-bottom: 4.8%;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      .page {
+        width: 210mm;
+        max-width: 210mm;
+        height: 297mm;
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HALAMAN 1 -->
+  <div class="page">
+    <div class="page-inner">
+      <div class="title-block">
+        <div><span class="title-underline">SURAT KUASA KHUSUS</span></div>
+        <div>Nomor...*)</div>
+      </div>
+
+      <div class="intro-line">Yang bertandatangan di bawah ini, kami:</div>
+
+      <div class="pemberi-list">
+        <!-- 1. -->
+        <div class="pemberi-group">
+          <div class="pemberi-num">1.</div>
+          <div class="pemberi-fields">
+            <div class="pemberi-row">
+              <div class="pemberi-label">Nama</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val"></div>
+            </div>
+            <div class="pemberi-row">
+              <div class="pemberi-label">Jabatan</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val">Ketua Umum/Ketua Partai Politik....**)</div>
+            </div>
+            <div class="pemberi-row">
+              <div class="pemberi-label">Tempat/Tgl Lahir</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val"></div>
+            </div>
+            <div class="pemberi-row">
+              <div class="pemberi-label">Warga Negara</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val"></div>
+            </div>
+            <div class="pemberi-row">
+              <div class="pemberi-label">Pekerjaan</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val"></div>
+            </div>
+            <div class="pemberi-row">
+              <div class="pemberi-label">Alamat</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. -->
+        <div class="pemberi-group">
+          <div class="pemberi-num">2.</div>
+          <div class="pemberi-fields">
+            <div class="pemberi-row">
+              <div class="pemberi-label">Nama</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val"></div>
+            </div>
+            <div class="pemberi-row">
+              <div class="pemberi-label">Jabatan</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val">Ketua Umum/Ketua Partai Politik....**)</div>
+            </div>
+            <div class="pemberi-row">
+              <div class="pemberi-label">Tempat/Tgl Lahir</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val"></div>
+            </div>
+            <div class="pemberi-row">
+              <div class="pemberi-label">Warga Negara</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val"></div>
+            </div>
+            <div class="pemberi-row">
+              <div class="pemberi-label">Pekerjaan</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val"></div>
+            </div>
+            <div class="pemberi-row">
+              <div class="pemberi-label">Alamat</div>
+              <div class="pemberi-colon">:</div>
+              <div class="pemberi-val"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="selanjutnya-block">
+        <div class="line-justify">Selanjutnya disebut sebagai Pemberi Kuasa. Dalam hal ini Pemberi Kuasa</div>
+        <div class="line-justify">memberi Kuasa dalam proses penyelesaian Sengketa Proses Pemilu di</div>
+        <div class="line-left">Bawaslu Kota Pasuruan kepada :</div>
+      </div>
+
+      <div class="penerima-numbered">
+        <div class="penerima-num-row"><span class="penerima-n">1.</span><span>....................</span></div>
+        <div class="penerima-num-row"><span class="penerima-n">2.</span><span>....................</span></div>
+        <div class="penerima-num-row"><span class="penerima-n">3.</span><span>....................</span></div>
+      </div>
+
+      <div class="advokat-block">
+        <div>Advokat/Konsultan Hukum beralamat kantor di</div>
+        <div class="advokat-dots">......................................</div>
+      </div>
+
+      <div class="untuk-block">
+        <div class="line-justify">Untuk dan atas nama Pemberi Kuasa, mewakili dan/atau mendampingi</div>
+        <div class="line-justify">Pemberi Kuasa dalam proses penyelesaian Sengketa Proses Pemilu pada</div>
+        <div class="line-justify">proses pengajuan Permohonan dan Adjudikasi serta mendampingi dalam</div>
+        <div class="line-left">proses Mediasi di Bawaslu Kota Pasuruan</div>
+      </div>
+
+      <div class="beri-hak-intro">
+        <div class="line-justify">Untuk itu kepada Penerima Kuasa, baik sendiri dan bersama-sama kami</div>
+        <div class="line-left">beri hak:</div>
+      </div>
+
+      <!-- Butir 1 -->
+      <div class="bullet-row">
+        <div class="bullet-dash">-</div>
+        <div class="bullet-content">
+          <div class="line-justify">Untuk &nbsp;dan &nbsp;atas &nbsp;nama &nbsp;Pemberi &nbsp;Kuasa &nbsp;mewakili, &nbsp;menghadap,</div>
+          <div class="line-justify">menemui dan berbicara serta mendampingi dalam proses pengajuan</div>
+          <div class="line-left">Permohonan dan adjudikasi &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;penyelesaian &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sengketa &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Proses</div>
+          <div class="line-left">Pemilu &nbsp;&nbsp;di &nbsp;&nbsp;Bawaslu Kota Pasuruan</div>
+        </div>
+      </div>
+
+      <!-- Butir 2 -->
+      <div class="bullet-row">
+        <div class="bullet-dash">-</div>
+        <div class="bullet-content">
+          <div class="line-left">Untuk &nbsp;&nbsp;mendampingi &nbsp;&nbsp;&nbsp;Pemberi &nbsp;&nbsp;&nbsp;Kuasa &nbsp;&nbsp;&nbsp;dalam &nbsp;&nbsp;&nbsp;proses &nbsp;&nbsp;&nbsp;Mediasi</div>
+          <div class="line-justify">penyelesaian Sengketa &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Proses &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pemilu &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;di &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Bawaslu Kota</div>
+          <div class="line-left">Pasuruan</div>
+        </div>
+      </div>
+
+      <!-- Butir 3 -->
+      <div class="bullet-row">
+        <div class="bullet-dash">-</div>
+        <div class="bullet-content">
+          <div class="line-left">Untuk &nbsp;&nbsp;&nbsp;mengajukan, &nbsp;&nbsp;&nbsp;&nbsp;membuat &nbsp;&nbsp;&nbsp;&nbsp;dan &nbsp;&nbsp;&nbsp;&nbsp;menandatangani &nbsp;&nbsp;&nbsp;&nbsp;segala</div>
+          <div class="line-justify">surat-surat, &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;memberi &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dan &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;meminta &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;keterangan-keterangan,</div>
+          <div class="line-justify">mengajukan saksi/ahli, dan mengajukan bukti-bukti surat yang pada</div>
+          <div class="line-justify">pokoknya mengerjakan segala sesuatu yang dipandang baik dan perlu</div>
+          <div class="line-left">dalam urusan tersebut, guna kepentingan &nbsp;Pemberi &nbsp;&nbsp;&nbsp;Kuasa &nbsp;&nbsp;&nbsp;dan</div>
+          <div class="line-left">tidak &nbsp;bertentangan &nbsp;dengan &nbsp;peraturan perundang-undangan ;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 2 -->
+  <div class="page page-2">
+    <div class="page-inner">
+      <div class="substitusi-block">
+        <div class="line-justify">Surat &nbsp;Kuasa &nbsp;ini &nbsp;diberikan &nbsp;dengan &nbsp;Hak &nbsp;Substitusi &nbsp;baik &nbsp;sebagian</div>
+        <div class="line-left">maupun seluruhnya kepada orang lain apabila sedang berhalangan.</div>
+      </div>
+
+      <div class="tanggal-kanan">Pasuruan, ...............,20**)</div>
+
+      <div class="sig-columns">
+        <div class="sig-col-left">
+          <div>Pemberi Kuasa</div>
+          <div class="meterai-wrapper">
+            <div class="meterai-box-empty"></div>
+          </div>
+          <div>( Tanda Tangan )</div>
+        </div>
+        <div class="sig-col-right">
+          <div>Penerima Kuasa</div>
+          <div class="meterai-spacer"></div>
+          <div>( Tanda Tangan )</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

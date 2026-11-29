@@ -1,0 +1,42 @@
+{
+  "name": "sentra-bawaslu-pasuruan",
+  "private": true,
+  "version": "2.0.0",
+  "description": "SENTRA — Sistem Elektronik Pelayanan Pelanggaran dan Penyelesaian Sengketa | Bawaslu Kota Pasuruan",
+  "scripts": {
+    "predev": "node scripts/build-assets.mjs && node scripts/build-pspp.mjs",
+    "dev": "next dev -p 3000",
+    "prebuild": "node scripts/build-assets.mjs && node scripts/build-pspp.mjs",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "assets": "node scripts/build-assets.mjs",
+    "pspp": "node scripts/build-pspp.mjs && node scripts/check-pspp.mjs",
+    "test:pspp": "node scripts/test-pspp.mjs",
+    "test:dst": "node scripts/test-dst.mjs",
+    "lint": "next lint",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "db:migrate:local": "wrangler d1 execute sentra-db --local --file=./db/schema.sql",
+    "db:seed:local": "wrangler d1 execute sentra-db --local --file=./db/seed.sql",
+    "db:migrate:remote": "wrangler d1 execute sentra-db --remote --file=./db/schema.sql",
+    "db:seed:remote": "wrangler d1 execute sentra-db --remote --file=./db/seed.sql",
+    "db:setup:local": "npm run db:migrate:local && npm run db:seed:local",
+    "db:setup:remote": "npm run db:migrate:remote && npm run db:seed:remote"
+  },
+  "dependencies": {
+    "next": "^16.4.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.16",
+    "@tailwindcss/postcss": "^4.1.14",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.1.14",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.157.0"
+  }
+}

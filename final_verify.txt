@@ -1,0 +1,77 @@
+
+> sentra-bawaslu-pasuruan@2.0.0 prebuild
+> node scripts/build-assets.mjs && node scripts/build-pspp.mjs
+
+
+  public\sentra\app-bridge.js  19.7kb
+
+⚡ Done in 27ms
+  PSPP1  30 field ditandai (10 area kosong), CSS 4575 byte
+  PSPP2  18 field ditandai (10 area kosong), CSS 3974 byte
+  PSPP3  40 field ditandai (32 area kosong), CSS 4247 byte
+  PSPP4  32 field ditandai (20 area kosong), CSS 4325 byte
+  PSPP5  29 field ditandai (20 area kosong), CSS 3635 byte
+  PSPP6  12 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP7   5 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP10 20 field ditandai (15 area kosong), CSS 2123 byte
+  PSPP11 58 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP12  9 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP13 11 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP14 17 field ditandai (15 area kosong), CSS 2123 byte
+  PSPP15  8 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP16  8 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP17 17 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP18 11 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP19 83 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP20 19 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP21 147 field ditandai (3 area kosong), CSS 2123 byte
+  PSPP22  7 field ditandai (3 area kosong), CSS 2119 byte
+  PSPP23 59 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP24 45 field ditandai (45 area kosong), CSS 2123 byte
+  PSPP25 35 field ditandai (35 area kosong), CSS 2123 byte
+  PSPP26  7 field ditandai (0 area kosong), CSS 2123 byte
+  PSPP27 24 field ditandai (24 area kosong), CSS 2123 byte
+
+  -> D:\TUGAS KULIAH\SEMESTER 7\PKL\Project\src\lib\pspp\pspp-templates.ts (1714807 byte)
+
+> sentra-bawaslu-pasuruan@2.0.0 build
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 195ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 9.0s
+  Running TypeScript ...
+  Finished TypeScript in 3.5s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/16) ...
+  Generating static pages using 7 workers (4/16) 
+  Generating static pages using 7 workers (8/16) 
+  Generating static pages using 7 workers (12/16) 
+✓ Generating static pages using 7 workers (16/16) in 1423ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/auth/credentials
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/session
+├ ƒ /api/documents
+├ ƒ /api/documents/[id]
+├ ƒ /api/documents/files
+├ ƒ /api/files/[id]
+├ ƒ /api/login-appearance
+├ ƒ /api/pspp
+├ ƒ /api/settings
+├ ƒ /api/staff-signers
+├ ƒ /api/stamp
+├ ƒ /api/upload
+└ ○ /icon.png
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

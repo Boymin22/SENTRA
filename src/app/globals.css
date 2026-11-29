@@ -1,0 +1,2001 @@
+/* =====================================================================
+   SENTRA — Gaya global
+
+   Tailwind dipasang LOKAL (bukan CDN) supaya aplikasi tidak bergantung
+   pada ketersediaan jaringan ke cdn.tailwindcss.com. Ini sekaligus
+   mempercepat pemuatan karena CSS sudah ikut di bundle.
+   ===================================================================== */
+
+@import "tailwindcss";
+
+/* Pindai seluruh markup & komponen agar kelas yang dipakai ikut dibangun.
+   sentra-markup.ts berisi markup asli aplikasi (login, sidebar, lembar F4). */
+@source "../src/components/sentra-markup.ts";
+@source "../src/components/SentraApp.tsx";
+@source "../src/components/tailwind-safelist.html";
+@source "../src/app";
+
+/* ---------------------------------------------------------------------
+   Tema SENTRA
+   Setara dengan `tailwind.config` pada versi CDN sebelumnya.
+   --------------------------------------------------------------------- */
+@theme {
+  /* Huruf antarmuka memakai font bawaan sistem (Segoe UI di Windows).
+     Terasa seperti aplikasi kantor yang benar-benar dipakai, bukan
+     templat desain. Inter tetap disiapkan sebagai cadangan. */
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-serif-doc: Arial, Helvetica, sans-serif;
+
+  /* Merah Bawaslu dibuat lebih pekat & institusional.
+     #b91c1c adalah merah bawaan Tailwind yang terlalu "generik". */
+  --color-sentra-red: #9c1c22;
+  --color-sentra-redDark: #7c151a;
+  --color-sentra-redLight: #fbf3f3;
+  --color-sentra-gold: #8a6516;
+  --color-sentra-goldLight: #fbf8ef;
+  --color-sentra-goldDark: #5f4710;
+  --color-sentra-charcoal: #1b1f27;
+  --color-sentra-slate: #3c434f;
+}
+
+/* ---------------------------------------------------------------------
+   CSS asli SENTRA (dipertahankan apa adanya)
+   --------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* STANDAR KERTAS F4 / FOLIO (215mm x 330mm) */
+@page {
+  size: 215mm 330mm;
+  margin: 0;
+}
+
+.f4-pages-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: center;
+  width: 100%;
+}
+
+.f4-sheet {
+  background: #ffffff !important;
+  color: #000000 !important;
+  width: 215mm;
+  min-height: 330mm;
+  height: auto;
+  padding-top: var(--tpl-margin-top, 18mm);
+  padding-right: var(--tpl-margin-right, 20mm);
+  padding-bottom: var(--tpl-margin-bottom, 18mm);
+  padding-left: var(--tpl-margin-left, 22mm);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  border: 1px solid #cbd5e1;
+  font-family: "Arial", Helvetica, sans-serif !important;
+  font-size: 12pt !important;
+  line-height: 1.45;
+  position: relative;
+  box-sizing: border-box;
+  page-break-after: always;
+  break-after: page;
+}
+
+.f4-sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.f4-sheet-badge {
+  position: absolute;
+  top: 4mm;
+  right: 8mm;
+  font-family: "Inter", sans-serif !important;
+  font-size: 8pt !important;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.f4-sheet table,
+.f4-sheet td,
+.f4-sheet th,
+.f4-sheet p,
+.f4-sheet div,
+.f4-sheet span {
+  font-family: "Arial", Helvetica, sans-serif;
+  font-size: 12pt;
+  color: #000000;
+}
+
+/* Ruang isian bersih tanpa awalan titik-titik */
+.doc-clean-field {
+  display: inline-block;
+  min-width: 180px;
+  min-height: 19px;
+  padding: 0 4px;
+  outline: none;
+  cursor: text;
+  vertical-align: bottom;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.doc-clean-field:focus {
+  background-color: #fef9c3;
+}
+
+/* ---------------------------------------------------------------------
+   PRATINJAU DOKUMEN ARSIP (modal "Lihat")
+
+   Lembar F4 diperkecil lewat `zoom` agar muat di modal, tetapi isi dan
+   proporsinya tetap sama seperti hasil cetak. Saat dicetak, zoom
+   dikembalikan ke ukuran asli supaya tidak ada perbedaan hasil.
+   --------------------------------------------------------------------- */
+.archive-preview-sheet {
+  gap: 16px;
+}
+
+.archive-preview-sheet .f4-sheet {
+  zoom: 0.62;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.archive-preview-sheet .f4-sheet-badge {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------
+   PENYELESAIAN SENGKETA (PSPP) — isian inline seperti penanganan
+   pelanggaran, agar teks tidak "turun" (kebawah) saat diketik.
+   --------------------------------------------------------------------- */
+.pspp-doc .pspp-field,
+.pspp-doc .pspp-blank {
+  vertical-align: top !important;
+  max-width: 100% !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+}
+.pspp-doc .pspp-blank {
+  display: inline-block !important;
+}
+
+/* Pencetakan resmi tetap lewat menu Cetak/Unduh PDF; modal pratinjau
+   disembunyikan agar Ctrl+P tidak ikut mencetak lapisan overlay. */
+@media print {
+  #archivePreviewModal {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   TABEL PSPP — rapikan kolom, garis, dan sel isian.
+   --------------------------------------------------------------------- */
+.pspp-doc table.tabel {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.pspp-doc table.tabel th,
+.pspp-doc table.tabel td {
+  box-sizing: border-box;
+  vertical-align: top;
+  padding: 0.14em 0.32em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.pspp-doc table.tabel td.pspp-blank {
+  display: table-cell;
+  width: auto;
+  min-width: 0;
+  text-align: left;
+  vertical-align: top;
+}
+.pspp-doc table.tabel tr > * {
+  break-inside: avoid;
+}
+
+.doc-clean-row-field {
+  display: block;
+  width: 100%;
+  min-height: 20px;
+  padding: 0 2px;
+  outline: none;
+  cursor: text;
+}
+
+/* ---------------------------------------------------------------------
+   Formulir Model B.1 — layout mengikuti blangko resmi
+   (kop, titik-titik pengisi, kolom tanda tangan CAP bulat).
+   Titik-titik bersifat placeholder: hilang saat diisi / diketik,
+   dan muncul kembali bila isian dikosongkan.
+   --------------------------------------------------------------------- */
+.b1-sheet {
+  font-family: "Arial", Helvetica, sans-serif;
+}
+
+/* Kop surat: logo di kiri, kotak model di kanan.
+   Jarak bawah 9 mm dipakai supaya kop punya ruang napas terhadap judul —
+   sama seperti kop surat pada umumnya dan kop blangko PSPP (± 9-10 mm).
+   Sebelumnya hanya 16 px (± 4 mm) sehingga judul terlihat menempel kop. */
+.b1-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 9mm;
+}
+
+.b1-logo {
+  flex: 0 1 46%;
+  min-width: 0;
+}
+
+.b1-model-box {
+  flex-shrink: 0;
+  border: 1.6px solid #000;
+  padding: 3px 10px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  white-space: nowrap;
+}
+
+.b1-title {
+  text-align: center;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.3;
+  margin-bottom: 22px;
+}
+
+.b1-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 2px;
+}
+
+.b1-num {
+  width: 26px;
+  flex-shrink: 0;
+}
+
+.b1-section {
+  margin-bottom: 10px;
+}
+
+.b1-sub {
+  display: flex;
+  align-items: baseline;
+  margin-left: 26px;
+  margin-bottom: 2px;
+}
+
+.b1-letter {
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.b1-label {
+  width: 205px;
+  flex-shrink: 0;
+}
+
+.b1-colon {
+  width: 10px;
+  flex-shrink: 0;
+}
+
+/* Isian bertitik: titik tampil selama isian masih kosong — termasuk saat
+   kursor sudah masuk (penanda kursor berupa zero-width space). Titik hilang
+   begitu ada teks asli, lalu muncul lagi bila teksnya dihapus semua. */
+.b1-dot-field {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  cursor: text;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.b1-dot-field:empty::before,
+.b1-dot-field[data-kosong]::before {
+  content: "................................................................................";
+  letter-spacing: 1px;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.b1-dot-field:focus {
+  background-color: #fef9c3;
+}
+
+/* Tombol hapus baris pada tabel isian formulir. Hanya alat bantu saat
+   mengisi — disembunyikan saat cetak dan dibuang sebelum arsip disimpan. */
+.hapus-baris-tabel {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  z-index: 20;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid #dc2626;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 15px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.hapus-baris-tabel::before {
+  content: "×";
+}
+
+tr:hover > td > .hapus-baris-tabel,
+tr:focus-within > td > .hapus-baris-tabel,
+.hapus-baris-tabel:focus {
+  opacity: 1;
+}
+
+.hapus-baris-tabel:hover {
+  background: #991b1b;
+  color: #ffffff;
+}
+
+@media print {
+  .hapus-baris-tabel {
+    display: none !important;
+  }
+}
+
+/* Bukti-bukti memakai titik lebih panjang */
+.b1-bukti-dots:empty::before {
+  content: "..................................................................................................................................................";
+}
+
+.b1-saksi-group {
+  margin-left: 26px;
+  margin-bottom: 6px;
+}
+
+.b1-saksi-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 1px;
+}
+
+.b1-saksi-num {
+  width: 16px;
+  flex-shrink: 0;
+}
+
+.b1-saksi-label {
+  width: 78px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.b1-saksi-dots {
+  flex: 1;
+  min-width: 0;
+}
+
+.b1-saksi-dots:empty::before {
+  content: "....................................................................";
+}
+
+.b1-uraian {
+  margin-left: 26px;
+  line-height: 1.7;
+}
+
+.b1-dots-block {
+  margin-left: 26px;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.b1-dilaporkan {
+  margin-top: 16px;
+  margin-bottom: 14px;
+}
+
+.b1-pernyataan {
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.b1-signature {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 28px;
+  padding-left: 12%;
+  padding-right: 6%;
+}
+
+.b1-sig-left {
+  position: relative;
+  width: 42%;
+  text-align: center;
+}
+
+.b1-sig-right {
+  width: 38%;
+  text-align: center;
+}
+
+.b1-sig-title-left,
+.b1-sig-title-right {
+  margin-bottom: 52px;
+  text-align: center;
+}
+
+.b1-cap-circle {
+  position: absolute;
+  top: 44%;
+  left: 0;
+  width: 62px;
+  height: 56px;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Times New Roman", Times, serif;
+  font-weight: bold;
+  font-size: 10pt;
+}
+
+/* Lingkaran panduan "CAP" di blok tanda tangan B.1 tidak ditampilkan lagi.
+   Slot tetap dikenali agar stempel digital pada berkas lama tetap tampil. */
+.b1-cap-circle:not(.stamp-terisi) {
+  display: none;
+}
+
+/* Tempat stempel: lingkaran kosong sebagai panduan menempel stempel.
+   Tulisan "CAP" sengaja tidak ada lagi — lembar dicetak bersih lalu
+   distempel manual. Bila petugas memilih stempel digital, gambarnya
+   menggantikan lingkaran ini (garis lingkarannya disembunyikan).
+
+   Slot diperbesar 84×84 px dan digeser setengah selisihnya supaya titik
+   pusatnya tetap di tempat semula. Cara ini dipakai — bukan
+   `position:absolute` bersarang — karena html2canvas (mesin di balik
+   unduhan PDF) tidak menghitung margin negatif pada elemen absolut. */
+.b1-cap-circle.stamp-terisi {
+  width: 84px;
+  height: 84px;
+  left: -11px;
+  top: calc(44% - 14px);
+  border-color: transparent;
+  background: transparent;
+}
+
+.b1-cap-circle.stamp-disembunyikan {
+  display: none;
+}
+
+/* Slot stempel pada lembar B.3/B.3.1: kotak kosong sebagai panduan.
+   Saat stempel digital dipasang, kotak/garisnya hilang agar tidak
+   terlihat seperti dua bingkai. */
+.stamp-slot:not(.b1-cap-circle) {
+  position: relative;
+}
+
+.stamp-slot.stamp-terisi:not(.b1-cap-circle) {
+  border-color: transparent !important;
+  height: auto !important;
+}
+
+.stamp-slot.stamp-disembunyikan {
+  display: none;
+}
+
+/* Gambar stempel berukuran tetap supaya teksnya tetap terbaca. Tanpa
+   `flex: none` SVG menyusut mengikuti tinggi slot. */
+.b1-cap-circle.stamp-terisi > svg,
+.b1-cap-circle.stamp-terisi > img,
+.stamp-slot.stamp-terisi > svg,
+.stamp-slot.stamp-terisi > img {
+  display: block;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  pointer-events: none;
+  flex: none;
+}
+
+.stamp-slot.stamp-terisi > svg,
+.stamp-slot.stamp-terisi > img {
+  margin: 0 auto;
+}
+
+.b1-keterangan {
+  margin-top: 8px;
+  line-height: 1.3;
+}
+
+.b1-ket-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.b1-ket-star {
+  width: 26px;
+  flex-shrink: 0;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter",
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------------
+   PENYEMPURNAAN TEMA TERANG
+
+   Tujuan: tampilan terasa seperti aplikasi kantor yang benar-benar
+   dipakai sehari-hari, bukan templat komponen bawaan.
+
+   Yang dirapikan:
+   - Latar aplikasi dibuat lebih dalam supaya kartu putih terbaca
+     sebagai "permukaan", bukan menyatu dengan latar.
+   - Garis tepi dilembutkan; tidak semua kotak perlu garis tegas.
+   - Bayangan tipis dua lapis menggantikan kesan datar.
+   - Warna aksen diredam agar tidak saling berebut perhatian.
+   - Angka/nomor dokumen memakai huruf monospace seperti dokumen resmi.
+
+   Semua aturan di bawah hanya berlaku pada tema terang
+   (body:not(.theme-dark)), jadi tema gelap tidak terpengaruh.
+   --------------------------------------------------------------------- */
+body:not(.theme-dark) {
+  --lt-bg: #eef0f4;
+  --lt-surface: #ffffff;
+  --lt-surface-alt: #f5f7fa;
+  --lt-line: #dde2e9;
+  --lt-line-strong: #c9d0da;
+  --lt-ink: #171b22;
+  --lt-ink-2: #49525f;
+  --lt-ink-3: #6f7887;
+
+  background-color: var(--lt-bg);
+  color: #21262e;
+}
+
+/* --- Latar & permukaan ------------------------------------------------ */
+
+body:not(.theme-dark) header {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(140%) blur(6px);
+  border-bottom-color: var(--lt-line) !important;
+  box-shadow: 0 1px 0 rgba(23, 27, 34, 0.03);
+}
+
+body:not(.theme-dark) .bg-white {
+  border-top-color: var(--lt-line) !important;
+  border-right-color: var(--lt-line) !important;
+  border-bottom-color: var(--lt-line) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 44, 0.04),
+    0 2px 8px -4px rgba(20, 28, 44, 0.08);
+}
+
+/* Area kerja di sekitar kertas: abu netral, bukan abu kebiruan menyala */
+body:not(.theme-dark) .bg-slate-300\/90 {
+  background-color: #e4e7ec !important;
+  border-color: #d3d8e0 !important;
+}
+
+/* Panel abu di dalam kartu tetap terbaca sebagai lapisan kedua */
+body:not(.theme-dark) .bg-slate-50 {
+  background-color: var(--lt-surface-alt) !important;
+}
+
+body:not(.theme-dark) .bg-slate-100 {
+  background-color: #eff2f6 !important;
+}
+
+/* --- Garis ------------------------------------------------------------- */
+
+body:not(.theme-dark) .border-slate-200,
+body:not(.theme-dark) .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e6e9ee !important;
+}
+
+body:not(.theme-dark) .border-slate-300,
+body:not(.theme-dark) .divide-slate-300 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--lt-line) !important;
+}
+
+/* Kembalikan garis aksen kiri pada kartu statistik. Aturan border di atas
+   menimpa semua sisi, termasuk sisi kiri yang seharusnya berwarna. */
+body:not(.theme-dark) .border-l-sentra-red {
+  border-left-color: var(--color-sentra-red) !important;
+}
+body:not(.theme-dark) .border-l-sentra-gold {
+  border-left-color: var(--color-sentra-gold) !important;
+}
+body:not(.theme-dark) .border-l-slate-700 {
+  border-left-color: #4a5361 !important;
+}
+body:not(.theme-dark) .border-l-slate-400 {
+  border-left-color: #a2abb8 !important;
+}
+
+/* --- Tipografi --------------------------------------------------------- */
+
+body:not(.theme-dark) .text-slate-900,
+body:not(.theme-dark) .text-sentra-charcoal {
+  color: var(--lt-ink) !important;
+}
+
+body:not(.theme-dark) .text-slate-800,
+body:not(.theme-dark) .text-slate-700 {
+  color: #2c333d !important;
+}
+
+body:not(.theme-dark) .text-slate-600 {
+  color: var(--lt-ink-2) !important;
+}
+
+body:not(.theme-dark) .text-slate-500 {
+  color: var(--lt-ink-3) !important;
+}
+
+/* Judul halaman sedikit lebih rapat, seperti kop aplikasi dinas */
+body:not(.theme-dark) #pageTitle {
+  letter-spacing: -0.011em;
+}
+
+/* Nomor dokumen: monospace supaya kolom nomor rata & mudah dibandingkan */
+body:not(.theme-dark) .font-mono {
+  font-family: "Consolas", "SFMono-Regular", "Menlo", monospace !important;
+  letter-spacing: -0.01em;
+}
+
+/* --- Tabel ------------------------------------------------------------- */
+/* Dibatasi pada tabel antarmuka di dalam kartu. Tabel pada lembar F4
+   TIDAK boleh tersentuh — hasil cetak harus tetap hitam-putih murni. */
+
+body:not(.theme-dark) .bg-white thead tr {
+  background-color: #f2f4f8 !important;
+  border-bottom-color: var(--lt-line) !important;
+}
+
+body:not(.theme-dark) .bg-white thead th {
+  color: #5a6472 !important;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+}
+
+body:not(.theme-dark) .bg-white tbody tr {
+  transition: background-color 0.14s ease;
+}
+
+body:not(.theme-dark) .bg-white tbody tr:hover {
+  background-color: #f6f8fb !important;
+}
+
+/* --- Kontrol isian ----------------------------------------------------- */
+
+body:not(.theme-dark) :where(input:not([type="checkbox"]):not([type="file"]):not([type="radio"])),
+body:not(.theme-dark) :where(textarea),
+body:not(.theme-dark) :where(select) {
+  background-color: #fff;
+  box-shadow: inset 0 1px 1px rgba(20, 28, 44, 0.03);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body:not(.theme-dark) :where(input:not([type="checkbox"]):not([type="file"]):not([type="radio"])):focus,
+body:not(.theme-dark) :where(textarea):focus,
+body:not(.theme-dark) :where(select):focus {
+  border-color: var(--color-sentra-red) !important;
+  outline: none;
+  box-shadow: inset 0 1px 1px rgba(20, 28, 44, 0.03),
+    0 0 0 3px rgba(156, 28, 34, 0.1);
+}
+
+/* Bidang wajib (amber) diredam agar tidak menyala di antara bidang lain,
+   dan tetap lebih tegas daripada bidang biasa */
+body:not(.theme-dark) .border-amber-400 {
+  border-color: #cfa14a !important;
+}
+
+/* --- Tombol ------------------------------------------------------------ */
+
+body:not(.theme-dark) button,
+body:not(.theme-dark) label[class*="cursor-pointer"] {
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+/* Tombol utama diberi bayangan sangat tipis supaya terlihat "ditekan" */
+body:not(.theme-dark) .bg-sentra-red {
+  box-shadow: 0 1px 2px rgba(124, 21, 26, 0.24);
+}
+
+body:not(.theme-dark) .bg-slate-800 {
+  box-shadow: 0 1px 2px rgba(23, 27, 34, 0.16);
+}
+
+/* --- Badge & penanda --------------------------------------------------- */
+
+body:not(.theme-dark) .bg-red-50\/40 {
+  background-color: #fdf5f5 !important;
+}
+
+body:not(.theme-dark) .bg-emerald-50 {
+  background-color: #f1faf6 !important;
+  border-color: #cdeadd !important;
+}
+
+body:not(.theme-dark) .text-emerald-700 {
+  color: #12715a !important;
+}
+
+body:not(.theme-dark) .bg-amber-50 {
+  background-color: #fdfaf2 !important;
+  border-color: #e8d8a8 !important;
+}
+
+/* --- Sidebar ----------------------------------------------------------- */
+
+/* Netral pekat, bukan biru-gelap, supaya terasa institusional */
+body:not(.theme-dark) aside.bg-slate-900 {
+  background-color: #1f232b !important;
+  border-right-color: #2f343d !important;
+}
+
+body:not(.theme-dark) aside .border-slate-800 {
+  border-color: #2f343d !important;
+}
+
+body:not(.theme-dark) aside .bg-slate-800 {
+  background-color: #2a2f38 !important;
+  box-shadow: none;
+}
+
+body:not(.theme-dark) aside .bg-slate-950\/40 {
+  background-color: rgba(12, 14, 18, 0.35) !important;
+}
+
+/* --- Kertas F4 --------------------------------------------------------- */
+
+/* Bayangan kertas dibuat seperti tumpukan kertas di meja, bukan melayang */
+body:not(.theme-dark) .f4-sheet {
+  box-shadow: 0 1px 2px rgba(23, 27, 34, 0.1),
+    0 8px 20px -8px rgba(23, 27, 34, 0.22);
+  border-color: #d5d9e0;
+}
+
+/* Pagar pengaman: isi lembar F4 selalu hitam di atas putih, apa pun
+   aturan tema terang di atas. Ini menjaga hasil cetak tetap benar. */
+body:not(.theme-dark) .f4-sheet,
+body:not(.theme-dark) .f4-sheet *,
+body:not(.theme-dark) .f4-sheet thead th,
+body:not(.theme-dark) .f4-sheet tbody td,
+body:not(.theme-dark) .f4-sheet thead tr,
+body:not(.theme-dark) .f4-sheet tbody tr {
+  color: #000000 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  letter-spacing: normal !important;
+  font-weight: inherit;
+}
+
+body:not(.theme-dark) .f4-sheet {
+  background-color: #ffffff !important;
+}
+
+body:not(.theme-dark) .f4-sheet-badge {
+  background: #f4f6f8 !important;
+  color: #737d8c !important;
+  border-color: #e4e7ec !important;
+}
+
+/* --- Scrollbar & seleksi ----------------------------------------------- */
+
+body:not(.theme-dark) ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body:not(.theme-dark) ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body:not(.theme-dark) ::-webkit-scrollbar-thumb {
+  background: #c4cbd6;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+body:not(.theme-dark) ::-webkit-scrollbar-thumb:hover {
+  background: #a7b0be;
+  background-clip: content-box;
+}
+
+body:not(.theme-dark) ::selection {
+  background: rgba(156, 28, 34, 0.16);
+  color: #171b22;
+}
+
+/* ---------------------------------------------------------------------
+   TEMA GELAP
+   Dipicu oleh setColorTheme('dark') di app-core.js yang menambahkan
+   kelas `theme-dark` pada <body>.
+
+   Palet (nyaman untuk mata, berbasis slate):
+     #0b1220  latar paling belakang (area kerja kertas)
+     #0f172a  latar body
+     #1e293b  permukaan panel / kartu
+     #263449  permukaan naik (hover)
+     #334155  garis pemisah
+     #e2e8f0  teks utama
+     #94a3b8  teks sekunder
+   --------------------------------------------------------------------- */
+body.theme-dark {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  /* Biarkan kontrol bawaan browser (scrollbar, dropdown) ikut gelap */
+  color-scheme: dark;
+}
+
+/* Transisi halus saat berganti tema agar tidak "kaget" */
+body,
+body.theme-dark .bg-white,
+body.theme-dark header,
+body.theme-dark input,
+body.theme-dark textarea,
+body.theme-dark select,
+body.theme-dark button,
+body.theme-dark .bg-slate-50,
+body.theme-dark .bg-slate-100 {
+  transition: background-color 0.22s ease, color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+/* Permukaan: kartu & panel */
+body.theme-dark .bg-white {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Header & area abu terang */
+body.theme-dark header,
+body.theme-dark .bg-slate-50,
+body.theme-dark .bg-slate-100 {
+  background-color: #172033 !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Area pembungkus lembar F4: paling gelap supaya kertas putih "menonjol" */
+body.theme-dark .bg-slate-300\/90 {
+  background-color: #0b1220 !important;
+}
+
+/* Tombol netral berlatar abu terang (modal Tutup / Batal) */
+body.theme-dark .bg-slate-200 {
+  background-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+body.theme-dark .bg-slate-200:hover {
+  background-color: #475569 !important;
+}
+body.theme-dark .hover\:bg-slate-300:hover {
+  background-color: #475569 !important;
+}
+
+/* Hover baris tabel: naik sedikit, JANGAN jadi putih */
+body.theme-dark .hover\:bg-slate-50:hover,
+body.theme-dark .hover\:bg-slate-100:hover {
+  background-color: #263449 !important;
+}
+
+/* Teks utama jadi terang */
+body.theme-dark .text-sentra-charcoal,
+body.theme-dark .text-slate-800,
+body.theme-dark .text-slate-700,
+body.theme-dark .text-slate-900 {
+  color: #f1f5f9 !important;
+}
+
+/* Teks sekunder tetap terbaca, tidak menyilaukan */
+body.theme-dark .text-slate-600,
+body.theme-dark .text-slate-500 {
+  color: #a8b6c9 !important;
+}
+body.theme-dark .text-slate-400 {
+  color: #8b9bb0 !important;
+}
+
+/* Warna aksen versi terang agar kontras di latar gelap */
+body.theme-dark .text-red-700,
+body.theme-dark .text-red-600 {
+  color: #fca5a5 !important;
+}
+body.theme-dark .text-emerald-700,
+body.theme-dark .text-emerald-600 {
+  color: #6ee7b7 !important;
+}
+body.theme-dark .text-amber-900,
+body.theme-dark .text-amber-400 {
+  color: #fcd34d !important;
+}
+
+/* Kontrol isian */
+body.theme-dark input:not([type="checkbox"]):not([type="file"]):not([type="radio"]),
+body.theme-dark textarea,
+body.theme-dark select {
+  background-color: #0f172a !important;
+  border-color: #475569 !important;
+  color: #f8fafc !important;
+}
+
+body.theme-dark input::placeholder,
+body.theme-dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Fokus isian: cincin merah lembut, bukan kuning menyala */
+body.theme-dark input:focus,
+body.theme-dark textarea:focus,
+body.theme-dark select:focus {
+  border-color: #f87171 !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18);
+}
+
+/* Bidang wajib (border amber) sedikit diredam */
+body.theme-dark .border-amber-400 {
+  border-color: #b45309 !important;
+}
+
+/* Garis pemisah */
+body.theme-dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+body.theme-dark .divide-slate-300 > :not([hidden]) ~ :not([hidden]),
+body.theme-dark .border-slate-200,
+body.theme-dark .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+/* Kembalikan garis aksen kiri kartu statistik yang tertimpa aturan di atas */
+body.theme-dark .border-l-sentra-red {
+  border-left-color: #ef4444 !important;
+}
+body.theme-dark .border-l-sentra-gold {
+  border-left-color: #d4a238 !important;
+}
+body.theme-dark .border-l-slate-700 {
+  border-left-color: #94a3b8 !important;
+}
+body.theme-dark .border-l-slate-400 {
+  border-left-color: #64748b !important;
+}
+
+/* Badge / label berlatar terang agar tetap terbaca */
+body.theme-dark .bg-red-50,
+body.theme-dark .bg-red-50\/40,
+body.theme-dark .bg-red-50\/20,
+body.theme-dark .bg-amber-50,
+body.theme-dark .bg-amber-50\/40,
+body.theme-dark .bg-emerald-50 {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+/* Kartu kategori terpilih: tetap ada rona merah, tapi lembut */
+body.theme-dark .bg-red-50\/40 {
+  background-color: rgba(185, 28, 28, 0.16) !important;
+  border-color: #b91c1c !important;
+}
+
+/* Badge status hijau (Siap Cetak / Masuk ke Bukti) */
+body.theme-dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: #065f46 !important;
+}
+
+/* Jejak langkah alur B.1-B.4: pastikan teks tetap terbaca di latar gelap */
+body.theme-dark #formStepTrail [data-step-code].text-sentra-red {
+  color: #fca5a5 !important;
+  border-color: #ef4444 !important;
+}
+body.theme-dark #formStepTrail [data-step-code].text-emerald-700 {
+  color: #6ee7b7 !important;
+  border-color: #065f46 !important;
+}
+body.theme-dark #formStepTrail [data-step-code].text-slate-400 {
+  color: #8b9bb0 !important;
+  border-color: #334155 !important;
+}
+
+/* Kotak peringatan / galat login */
+body.theme-dark .bg-red-50 {
+  background-color: rgba(185, 28, 28, 0.16) !important;
+  border-color: #7f1d1d !important;
+}
+
+/* Kotak bantuan kuning di atas lembar F4 */
+body.theme-dark .bg-amber-50 {
+  background-color: rgba(180, 83, 9, 0.16) !important;
+  border-color: #92400e !important;
+}
+
+/* Scrollbar versi gelap */
+body.theme-dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+body.theme-dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+body.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Seleksi teks */
+body.theme-dark ::selection {
+  background: rgba(185, 28, 28, 0.45);
+  color: #ffffff;
+}
+
+/* Kertas formulir F4 HARUS tetap putih seperti kertas asli */
+body.theme-dark .f4-sheet {
+  background-color: #ffffff !important;
+  border-color: #94a3b8 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+body.theme-dark .f4-sheet * {
+  background-color: transparent !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+/* Pengecualian: sorotan isian & label kertas tetap berfungsi */
+body.theme-dark .f4-sheet .b1-dot-field:focus,
+body.theme-dark .f4-sheet .doc-clean-field:focus,
+body.theme-dark .f4-sheet .doc-clean-row-field:focus {
+  background-color: #fef9c3 !important;
+}
+
+body.theme-dark .f4-sheet-badge {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Modal: panel tetap permukaan gelap, overlay lebih pekat */
+body.theme-dark .bg-black\/50 {
+  background-color: rgba(2, 6, 23, 0.75) !important;
+}
+
+/* Sidebar: sedikit lebih pekat dari body agar batasnya jelas */
+body.theme-dark aside.bg-slate-900 {
+  background-color: #0b1220 !important;
+  border-color: #1e293b !important;
+}
+
+/* Toast: sasaran langsung by id, jangan kena sidebar yang juga .bg-slate-900 */
+body.theme-dark #toastNotification {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Judul panel di dalam kartu (bg-slate-800) dibuat sedikit lebih terang
+   dari permukaan kartu agar batas bagian tetap terlihat */
+body.theme-dark .bg-white .bg-slate-800,
+body.theme-dark .bg-white header.bg-slate-800 {
+  background-color: #243349 !important;
+  border-color: #334155 !important;
+}
+
+/* Cetak: paksa kembali terang agar hasil PDF/print tidak ikut gelap */
+@media print {
+  body.theme-dark {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  body.theme-dark .f4-sheet,
+  body.theme-dark .f4-sheet * {
+    background-color: transparent !important;
+    color: #000000 !important;
+  }
+  body.theme-dark .f4-sheet {
+    background-color: #ffffff !important;
+  }
+}
+
+/* Sembunyikan elemen bantuan saat mencetak */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Transisi halus antar menu / fitur — DINONAKTIFKAN.
+
+   Sebelumnya setiap kali pindah menu (Dashboard, Laporan, Cetak, Arsip,
+   Pengaturan) dipaksa animasi `sentraFadeIn` yang menggeser konten
+   (`translateY`) dan mengecil/membesar (`scale`) serta memantulkan opacity.
+   Akibatnya tampilan terasa "bergeser" dan "kedip-kedip" (flicker), kurang
+   estetik. Di sini animasi dimatikan supaya perpindahan menu instan, stabil,
+   dan tidak mengganggu tata letak. */
+@keyframes sentraFadeIn {
+  from { opacity: 1; transform: none; }
+  to { opacity: 1; transform: none; }
+}
+.sentra-fade-in {
+  animation: none;
+  will-change: auto;
+}
+#mainAppLayout, #loginScreen {
+  transition: none;
+}
+
+/* ---------------------------------------------------------------------
+   MODE CETAK — HANYA LEMBAR F4 YANG KELUAR
+
+   Tombol "Cetak Printer" memanggil window.print(), yang mencetak SELURUH
+   halaman aplikasi. Akibatnya sidebar, header, panel pilihan, dan bantalan
+   pembungkus ikut tercetak, mendorong lembar F4 ke bawah dan memotongnya.
+
+   Di sini semua yang BUKAN lembar F4 disembunyikan, dan bantalan pembungkus
+   dinolkan agar lembar mulai tepat di pojok kertas.
+
+   PENTING: aturan ini tidak menyentuh .f4-sheet sama sekali — lebar, tinggi,
+   padding, border, dan isinya tetap persis seperti aslinya.
+   --------------------------------------------------------------------- */
+@media print {
+  /* -----------------------------------------------------------------
+     Sembunyikan bagian aplikasi yang BUKAN dokumen.
+     Semua selektor di bawah hanya mengenai wadah/pembungkus —
+     `.f4-sheet` dan seluruh isinya TIDAK disentuh sama sekali.
+     ----------------------------------------------------------------- */
+
+  /* Kerangka aplikasi: sidebar, header, menu lain */
+  aside,
+  #mainAppLayout > aside,
+  main > header,
+  #loginScreen,
+  #toastNotification,
+  #filePickerModal,
+  #view-dashboard,
+  #view-laporan,
+  #view-arsip,
+  #view-pengaturan {
+    display: none !important;
+  }
+
+  /* Di dalam menu Cetak, sisakan hanya pembungkus lembar */
+  #view-cetak > *:not(#printSheetWrap) {
+    display: none !important;
+  }
+
+  /* Di dalam pembungkus, sisakan hanya area lembar */
+  #printSheetWrap > *:not(#printableArea):not(#externalFilePreviewArea) {
+    display: none !important;
+  }
+
+  /* Bila petugas sedang mempratinjau file lokal (PDF/gambar), yang
+     dicetak adalah file itu — bukan lembar formulir. */
+  #printSheetWrap > #externalFilePreviewArea:not(.hidden) ~ #printableArea {
+    display: none !important;
+  }
+
+  #printSheetWrap > #externalFilePreviewArea:not(.hidden) {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  /* -----------------------------------------------------------------
+     Reset bantalan pembungkus supaya lembar mulai di pojok kertas.
+     Hanya margin/padding/border/background yang dinolkan.
+     ----------------------------------------------------------------- */
+  html,
+  body,
+  #sentra-root,
+  #mainAppLayout,
+  main,
+  #view-cetak,
+  #printSheetWrap,
+  #printableArea,
+  #a4DocumentCanvas {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    max-width: none !important;
+    max-height: none !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  /* Lembar berurutan tanpa jarak layar; halaman baru terjadi dengan
+     sendirinya karena tiap lembar setinggi satu halaman penuh. */
+  #a4DocumentCanvas,
+  .f4-pages-wrapper {
+    display: block !important;
+    gap: 0 !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   BLANGKO PSPP — DICETAK DI KERTAS F4
+
+   Blangko PSPP berasal dari dokumen resmi berukuran A4 (210mm x 297mm),
+   tetapi SENTRA mencetak seluruh dokumen di kertas F4 / Folio
+   (215mm x 330mm) — sama seperti Model B. Isi blangko diperbesar seragam
+   oleh renderPsppDocument (lihat --pspp-w / --pspp-h) supaya memenuhi
+   lebar F4 tanpa mengubah susunannya; sisanya menjadi margin putih.
+
+   `@page { size: ... }` di atas bersifat global (F4) dan tidak bisa dibuat
+   bersyarat. Solusinya *named page*: halaman bernama `pspp-f4` dipasang
+   hanya pada lembar PSPP lewat properti `page`. Browser memakai ukuran
+   halaman bernama itu untuk lembar tersebut, dan F4 tetap dipakai lembar
+   lain.
+
+   PEMBESARAN ISI (--pspp-zoom)
+   ----------------------------
+   Isi blangko tetap selebar aslinya (210 mm), lalu diperbesar seragam
+   dengan `zoom` supaya memenuhi lebar F4 (215 mm). Tidak bisa hanya dengan
+   melebarkan halaman: ukuran huruf di CSS blangko memakai
+   `clamp(…, …cqw, …px)` yang berhenti tumbuh setelah lebar tertentu,
+   sehingga halaman yang dilebarkan akan berlubang tanpa teks yang ikut
+   membesar. `zoom` membesarkan tata letak & huruf sekaligus, dan tetap
+   dihitung saat mencetak (berbeda dari `transform` yang hanya menggeser
+   gambar dan tidak memengaruhi pemenggalan halaman).
+
+   Markup & CSS blangko sendiri dipertahankan apa adanya (di-scope ke
+   `.pspp-doc`), lihat src/lib/pspp/pspp-templates.ts.
+   --------------------------------------------------------------------- */
+
+/* Blangko mendatar (PSPP 22, 24, 25) memakai kertas F4 mendatar. */
+@page pspp-f4 {
+  size: 215mm 330mm;
+  margin: 0;
+}
+
+@page pspp-f4-l {
+  size: 330mm 215mm;
+  margin: 0;
+}
+
+@media print {
+  .pspp-doc .page {
+    page: pspp-f4;
+    width: var(--pspp-w, 215mm) !important;
+    max-width: var(--pspp-w, 215mm) !important;
+    height: auto !important;
+    min-height: var(--pspp-h, 330mm) !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .pspp-doc .page-inner {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .pspp-doc.pspp-landscape .page {
+    page: pspp-f4-l;
+  }
+
+  .pspp-doc .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .pspp-doc {
+    width: var(--pspp-w, 215mm) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    zoom: var(--pspp-zoom, 1);
+  }
+}
+
+
+/* Sel isian pada tabel: teks melebar ke samping, tidak turun ke bawah. */
+.pspp-doc table.tabel {
+  table-layout: auto !important;
+}
+.pspp-doc table.tabel td.pspp-blank {
+  display: table-cell !important;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  max-width: none !important;
+}
+.pspp-doc table.tabel td.pspp-blank:focus {
+  outline: 1px solid #eab308;
+}
+
+
+/* Header tabel: huruf sedikit lebih kecil & rata tengah agar kolom sempit
+   tidak bertumpuk, tanpa mengubah struktur blangko. */
+.pspp-doc table.tabel thead th {
+  font-size: 0.9em;
+  line-height: 1.12;
+  padding: 0.1em 0.18em;
+  vertical-align: middle;
+  text-align: center;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+
+/* Semua isian PSPP (termasuk di luar tabel) melebar ke samping saat diketik,
+   sama seperti sel tabel — tidak turun ke bawah. */
+.pspp-doc .pspp-field,
+.pspp-doc .pspp-blank {
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  max-width: none !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   PSPP 1-5: wadah isian tidak boleh memindahkan field ke baris berikutnya.
+   --------------------------------------------------------------------- */
+.pspp-doc .meta-value,
+.pspp-doc .line-justify,
+.pspp-doc .line-left,
+.pspp-doc .line-indent-justify,
+.pspp-doc .title-nomor,
+.pspp-doc .tanggal-kanan,
+.pspp-doc .advokat-dots,
+.pspp-doc .pemberi-val {
+  white-space: nowrap !important;
+}
+
+/* ---------------------------------------------------------------------
+   SEMUA tabel PSPP: .tabel (PSPP10-27) DAN .doc-table (PSPP3/4/5).
+   --------------------------------------------------------------------- */
+.pspp-doc table.tabel,
+.pspp-doc table.doc-table {
+  width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+}
+.pspp-doc table.tabel th,
+.pspp-doc table.tabel td,
+.pspp-doc table.doc-table th,
+.pspp-doc table.doc-table td {
+  box-sizing: border-box;
+  vertical-align: top;
+  padding: 0.14em 0.32em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.pspp-doc table.tabel td.pspp-blank,
+.pspp-doc table.doc-table td.pspp-blank {
+  display: table-cell !important;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  max-width: none !important;
+}
+.pspp-doc table.tabel thead th,
+.pspp-doc table.doc-table thead th {
+  font-size: 0.9em;
+  line-height: 1.12;
+  padding: 0.1em 0.18em;
+  vertical-align: middle;
+  text-align: center;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+
+/* --- Slide foto latar halaman login ----------------------------------- */
+#loginScreen {
+  isolation: isolate;
+}
+
+.login-slide-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(211, 17, 24, 0.55), transparent 46%),
+    radial-gradient(circle at 82% 24%, rgba(181, 124, 41, 0.48), transparent 50%),
+    linear-gradient(120deg, #1e293b, #450a0a, #1e293b);
+}
+
+.login-slide-layer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.1s ease, transform 6s linear;
+  will-change: opacity, transform;
+}
+
+.login-slide-layer img.aktif {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.login-slide-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.88) 0%,
+    rgba(15, 23, 42, 0.7) 42%,
+    rgba(15, 23, 42, 0.4) 100%
+  );
+}
+
+/* Panel teks sambutan diberi latar sendiri supaya tetap terbaca di atas foto. */
+.login-hero-panel {
+  background: rgba(15, 23, 42, 0.72) !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  padding: 22px 24px !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-slide-layer img {
+    transition: none;
+  }
+}
+
+/* --- Latar animasi halaman login (nuansa Bawaslu: merah & emas) -------- */
+
+#loginBgAnimation.login-bg-anim {
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(211, 17, 24, 0.55), transparent 46%),
+    radial-gradient(circle at 82% 24%, rgba(181, 124, 41, 0.48), transparent 50%),
+    radial-gradient(circle at 50% 88%, rgba(211, 17, 24, 0.34), transparent 56%),
+    linear-gradient(120deg, rgba(30, 41, 59, 0.55), rgba(69, 10, 10, 0.45), rgba(30, 41, 59, 0.55));
+  background-size: 200% 200%, 200% 200%, 200% 200%, 320% 320%;
+  background-repeat: no-repeat;
+  animation: sentraLoginBg 24s ease-in-out infinite alternate;
+  will-change: background-position;
+  pointer-events: none;
+}
+
+@keyframes sentraLoginBg {
+  0% {
+    background-position: 0% 0%, 100% 0%, 50% 100%, 0% 50%;
+  }
+  50% {
+    background-position: 60% 40%, 40% 60%, 20% 40%, 60% 40%;
+  }
+  100% {
+    background-position: 100% 100%, 0% 100%, 50% 0%, 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loginBgAnimation.login-bg-anim {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   FORMULIR ISIAN TERSTRUKTUR (menu Input Laporan)
+
+   Panel kiri berisi isian berlabel; panel kanan adalah pratinjau F4 yang
+   baca-saja. Gaya ditulis manual (bukan kelas Tailwind) karena markup
+   panel dibangun oleh public/sentra/app-core.js, yang tidak ikut dipindai
+   oleh Tailwind.
+   --------------------------------------------------------------------- */
+.sentra-form-body {
+  background:
+    radial-gradient(circle at top right, rgba(220, 38, 38, 0.04), transparent 42%),
+    #f8fafc;
+}
+
+.sentra-form-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sentra-form-section-title {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7f1d1d;
+  background: #fef2f2;
+  border-bottom: 1px solid #fee2e2;
+}
+
+.sentra-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+  padding: 10px;
+}
+
+.sentra-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sentra-form-field--full {
+  grid-column: span 2;
+}
+
+.sentra-form-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #475569;
+  line-height: 1.25;
+}
+
+.sentra-form-input {
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 9px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Input laporan: teks selalu di tengah dan punya jarak huruf/kata yang konsisten. */
+#laporanStructuredForm .sentra-form-input {
+  text-align: center;
+  vertical-align: middle;
+  letter-spacing: 0.03em;
+  word-spacing: 0.1em;
+}
+
+#laporanStructuredForm textarea.sentra-form-input {
+  letter-spacing: 0.02em;
+}
+
+#laporanStructuredForm select.sentra-form-input {
+  text-align-last: center;
+}
+
+.sentra-form-input:focus {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+
+.sentra-form-input::placeholder {
+  color: #94a3b8;
+}
+
+textarea.sentra-form-input {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+select.sentra-form-input {
+  cursor: pointer;
+}
+
+.sentra-form-empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #475569;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+}
+
+.sentra-form-empty i {
+  color: #b45309;
+  margin-top: 2px;
+}
+
+.sentra-form-empty p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .sentra-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .sentra-form-field--full {
+    grid-column: span 1;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   PRATINJAU F4/PSPP DIPERKECIL SUPAYA MUAT
+
+   Format & kalimat asli tetap; hanya diperkecil. Bisa digeser ke bawah.
+   Hasil cetak/PDF tidak terpengaruh (jalur cetak wadah lain + @media print).
+   --------------------------------------------------------------------- */
+#laporanPreviewBody {
+  padding: 12px;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 72vh;
+}
+
+/* Panel isian kiri juga dibatasi supaya halaman tidak memanjang. */
+#laporanStructuredForm {
+  max-height: 72vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media screen {
+  #laporanPreviewBody #directDocumentWorkspaceContainer {
+    zoom: 0.6;
+  }
+}
+
+/* Teks kanan-kiri (justify) supaya rapi seperti sebelumnya. */
+#laporanPreviewBody .f4-sheet .b1-uraian,
+#laporanPreviewBody .f4-sheet p,
+#laporanPreviewBody .pspp-doc p {
+  text-align: justify;
+}
+
+/* Nomor urut di sebelah kiri isian PSPP. */
+.sentra-form-field--numbered { position: relative; padding-left: 1.75rem; }
+.sentra-form-field--numbered.sentra-form-field--full { grid-column: span 2; }
+.sentra-form-num { position: absolute; left: 0; top: 0; width: 1.45rem; height: 1.45rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; background: #fee2e2; color: #7f1d1d; font-size: 10px; font-weight: 800; border: 1px solid #fecaca; }
+
+/* ---------------------------------------------------------------------
+   KALIMAT BLANGKO DI PANEL KIRI
+
+   Isian tampil langsung di dalam kalimat yang sama dengan pratinjau,
+   sehingga petugas membaca konteks asli blangko saat mengisi.
+   --------------------------------------------------------------------- */
+.sentra-sentence {
+  font-size: 11.5px;
+  line-height: 1.9;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+.sentra-sentence .sentra-inline-input {
+  display: inline-block;
+  width: 64px;
+  min-width: 48px;
+  max-width: 100%;
+  margin: 0 2px;
+  padding: 3px 6px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.25;
+  color: #0f172a;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: 5px;
+  vertical-align: baseline;
+}
+.sentra-sentence .sentra-inline-input:focus {
+  outline: none;
+  border-color: #b91c1c;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+.sentra-sentence .sentra-inline-input--medium { width: 108px; }
+.sentra-sentence .sentra-inline-input--wide { width: 168px; }
+.sentra-sentence .sentra-sentence-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: #7f1d1d;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 4px;
+}
+
+/* ---------------------------------------------------------------------
+   TABEL ISIAN PANEL KIRI (gaya foto referensi)
+   Header jelas, sel yang diisi ditandai, status Lengkap/Tidak Lengkap,
+   tombol hapus per baris, dan + Tambah Baris.
+   --------------------------------------------------------------------- */
+.sentra-table-section { margin-top: 0; }
+.sentra-table-wrap { margin-top: 8px; }
+.sentra-table-scroll { overflow-x: auto; border-radius: 8px; }
+
+.sentra-table--form {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 11px;
+  background: #fff;
+}
+.sentra-table--form thead th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 800;
+  text-align: left;
+  padding: 7px 8px;
+  border: 1px solid #cbd5e1;
+  border-bottom: 2px solid #94a3b8;
+  white-space: nowrap;
+}
+.sentra-table--form tbody td {
+  border: 1px solid #e2e8f0;
+  padding: 8px 7px;
+  vertical-align: middle;
+  line-height: 1.4;
+  background: #fff;
+}
+.sentra-table--form tbody tr:nth-child(even) td { background: #f8fafc; }
+.sentra-table--form .sentra-td-dokumen {
+  font-weight: 700;
+  color: #0f172a;
+  min-width: 150px;
+}
+.sentra-table--form .sentra-td-nomor {
+  text-align: center;
+  width: 2.5em;
+  font-weight: 800;
+  color: #334155;
+}
+.sentra-table--form .sentra-cell-fill {
+  background: #fffbeb !important;
+  border: 1px dashed #f59e0b !important;
+  padding: 5px !important;
+}
+.sentra-table--form .sentra-cell-fill .sentra-form-input {
+  width: 100%;
+  min-width: 56px;
+  box-sizing: border-box;
+  border: 1px solid #f59e0b;
+  background: #fff;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 11px;
+  color: #0f172a;
+}
+.sentra-table--form .sentra-cell-fill .sentra-form-input--wide { min-width: 120px; }
+.sentra-table--form .sentra-cell-static {
+  font-size: 9px;
+  line-height: 1.35;
+  color: #64748b;
+  font-style: italic;
+  min-width: 90px;
+}
+.sentra-table--form .sentra-cell-fill::after {
+  content: "isi";
+  display: block;
+  font-size: 8px;
+  font-weight: 800;
+  color: #b45309;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-top: 2px;
+  text-align: center;
+}
+.sentra-table--form .sentra-cell-status { min-width: 112px; vertical-align: middle; }
+
+/* Dua pilihan status: tidak ada yang terpilih otomatis. */
+.sentra-status-pilih {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sentra-status-btn {
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 4px 6px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.2;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sentra-status-btn.is-lengkap { border-color: #86efac; color: #166534; }
+.sentra-status-btn.is-lengkap.aktif {
+  background: #dcfce7;
+  border-color: #22c55e;
+  box-shadow: inset 0 0 0 1px #22c55e;
+}
+.sentra-status-btn.is-tidak { border-color: #fca5a5; color: #991b1b; }
+.sentra-status-btn.is-tidak.aktif {
+  background: #fee2e2;
+  border-color: #ef4444;
+  box-shadow: inset 0 0 0 1px #ef4444;
+}
+.sentra-status-btn:hover { filter: brightness(0.97); }
+
+.sentra-col-aksi { width: 38px; text-align: center; }
+.sentra-row-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid #fecaca;
+  background: #ef4444;
+  color: #fff;
+  cursor: pointer;
+  font-size: 11px;
+}
+.sentra-row-delete:hover { background: #dc2626; }
+
+.sentra-add-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border: 2px dashed #94a3b8;
+  border-radius: 8px;
+  background: #fff;
+  color: #475569;
+  font-weight: 800;
+  font-size: 11px;
+  cursor: pointer;
+}
+.sentra-add-row:hover { border-color: #ef4444; color: #b91c1c; background: #fef2f2; }
+
+.sentra-table-note {
+  margin: 6px 0 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #64748b;
+  font-style: italic;
+}
+
+/* Status "Tidak Lengkap" di pratinjau kanan ikut ditandai. */
+.sentra-ket-tidak-lengkap {
+  background: #fecdd3 !important;
+  color: #9f1239;
+  font-weight: 800;
+}
+
+/* Pilihan status di pratinjau: yang tidak dipilih dicoret. */
+.sentra-status-opsi { font-weight: 800; }
+.sentra-status-opsi.dicoret {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 0.55;
+  font-weight: 700;
+}
+.sentra-status-lengkap:not(.dicoret) { color: #166534; }
+.sentra-status-tidak:not(.dicoret) { color: #b91c1c; }
+.sentra-status-pemisah { color: #64748b; font-weight: 700; }
+
+
+/* PSPP PANEL KANAN — tampil langsung (perbaikan) */
+#directDocumentWorkspaceContainer .pspp-doc {
+  display: block !important;
+  min-height: 100vh !important;
+}
+#directDocumentWorkspaceContainer .pspp-doc .page {
+  min-height: 833.50pt !important;
+  height: auto !important;
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* PRATINJAU — teks panjang otomatis pindah ke baris bawah (tidak terpotong). Berlaku untuk SEMUA formulir (penanganan pelanggaran & penyelesaian sengketa), tanpa menghapus apa pun. Tidak merusak layout PSPP .pspp-doc. */
+#directDocumentWorkspaceContainer .f4-sheet:not(.pspp-doc),
+#directDocumentWorkspaceContainer .f4-sheet:not(.pspp-doc) * {
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+}
+#directDocumentWorkspaceContainer .f4-sheet:not(.pspp-doc) span,
+#directDocumentWorkspaceContainer .f4-sheet:not(.pspp-doc) p,
+#directDocumentWorkspaceContainer .f4-sheet:not(.pspp-doc) div,
+#directDocumentWorkspaceContainer .f4-sheet:not(.pspp-doc) td,
+#directDocumentWorkspaceContainer .f4-sheet:not(.pspp-doc) th,
+#directDocumentWorkspaceContainer .f4-sheet:not(.pspp-doc) [contenteditable],
+#directDocumentWorkspaceContainer .f4-sheet:not(.pspp-doc) .doc-clean-field {
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  max-width: 100% !important;
+}
+
+
+/* PSPP PANEL KANAN — tampil langsung (perbaikan) */
+#directDocumentWorkspaceContainer.pspp-active,
+#directDocumentWorkspaceContainer.pspp-active .pspp-doc {
+  display: block !important;
+  min-height: 100vh !important;
+}
+#directDocumentWorkspaceContainer.pspp-active .pspp-doc .page {
+  min-height: 833.50pt !important;
+  height: auto !important;
+  display: block !important;
+  visibility: visible !important;
+}
+/* Fallback global untuk .pspp-doc yang tidak mendapat class pspp-active */
+#directDocumentWorkspaceContainer .pspp-doc {
+  display: block !important;
+  min-height: 100vh !important;
+}
+#directDocumentWorkspaceContainer .pspp-doc .page {
+  min-height: 833.50pt !important;
+  height: auto !important;
+  display: block !important;
+  visibility: visible !important;
+}

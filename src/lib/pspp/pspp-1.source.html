@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir PSPP 1 - Permohonan Penyelesaian Sengketa Proses Pemilu</title>
+  <style>
+    @page {
+      size: 210mm 297mm;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e5e5e5;
+      font-family: "Bookman Old Style", "URW Bookman", "TeX Gyre Bonum", Georgia, "Times New Roman", serif;
+      color: #000000;
+      padding: 16px 8px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 794px;
+      aspect-ratio: 1241 / 1737;
+      container-type: inline-size;
+      background-color: #ffffff;
+      margin: 0 auto 24px auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      position: relative;
+      page-break-after: always;
+    }
+
+    .page:last-child {
+      margin-bottom: 0;
+      page-break-after: auto;
+    }
+
+    .page-inner {
+      width: 100%;
+      height: 100%;
+      padding: 12.1% 12.97% 6% 13.30%;
+      font-size: clamp(8.2px, 1.88cqw, 14.9px);
+      line-height: 1.38;
+    }
+
+    .page-2 .page-inner {
+      padding-top: 14.6%;
+    }
+
+    /* Judul Utama Halaman 1 */
+    .main-heading {
+      text-align: center;
+      white-space: nowrap;
+      margin-bottom: 12.2%;
+      letter-spacing: -0.05px;
+    }
+
+    /* Blok Permohonan, Nomor, Lampiran, Perihal, Kepada (X = 17.81% -> +4.51% dari 13.30%) */
+    .header-block {
+      padding-left: 6.12%;
+      margin-bottom: 5.5%;
+    }
+
+    .sub-heading {
+      margin-bottom: 6.1%;
+      white-space: nowrap;
+    }
+
+    .meta-table {
+      margin-bottom: 5.8%;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: baseline;
+      line-height: 1.38;
+    }
+
+    .meta-label {
+      width: 17.7%;
+      flex-shrink: 0;
+    }
+
+    .meta-colon {
+      width: 1.9%;
+      flex-shrink: 0;
+    }
+
+    .meta-value {
+      flex: 1;
+    }
+
+    .kepada-block {
+      line-height: 1.38;
+    }
+
+    /* Bagian Nomor Romawi (X = 15.05% -> +1.75% dari 13.30%) */
+    .roman-section {
+      padding-left: 2.38%;
+    }
+
+    .roman-row {
+      display: flex;
+      align-items: baseline;
+      line-height: 1.38;
+    }
+
+    .roman-num {
+      width: 8.55%;
+      flex-shrink: 0;
+    }
+
+    .roman-title {
+      flex: 1;
+    }
+
+    /* Konten di bawah I. (X = 21.45% -> +8.15% dari 13.30% = +8.55% dari roman-section) */
+    .identitas-content {
+      padding-left: 8.55%;
+    }
+
+    .id-group {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .id-num {
+      width: 4.5%;
+      flex-shrink: 0;
+      line-height: 1.38;
+    }
+
+    .id-fields {
+      flex: 1;
+    }
+
+    .id-row {
+      display: flex;
+      align-items: baseline;
+      line-height: 1.38;
+    }
+
+    .id-letter {
+      width: 3.4%;
+      flex-shrink: 0;
+    }
+
+    .id-label {
+      width: 34.8%;
+      flex-shrink: 0;
+    }
+
+    .id-colon {
+      width: 2.0%;
+      flex-shrink: 0;
+    }
+
+    /* Paragraf Kuasa & Permohonan di bawah 2.e */
+    .para-block {
+      margin-top: 0.3%;
+      line-height: 1.38;
+    }
+
+    .line-justify {
+      text-align: justify;
+      text-align-last: justify;
+    }
+
+    .line-left {
+      text-align: left;
+    }
+
+    .kuasa-list {
+      margin-top: 0.2%;
+      margin-bottom: 0.2%;
+      line-height: 1.38;
+    }
+
+    .para-gap {
+      margin-top: 3.8%;
+      line-height: 1.38;
+    }
+
+    /* Halaman 2 */
+    .terhadap-block {
+      padding-left: 10.93%;
+      margin-bottom: 8.8%;
+      line-height: 1.38;
+    }
+
+    .terhadap-title {
+      margin-bottom: 4.8%;
+    }
+
+    .roman-list-p2 {
+      padding-left: 2.38%;
+      margin-bottom: 4.8%;
+      line-height: 1.38;
+    }
+
+    .kewenangan-gap {
+      display: inline-block;
+      width: 6.2%;
+    }
+
+    /* Paragraf Demikianlah (X = 14.50% -> +1.20% dari 13.30%) */
+    .demikian-block {
+      padding-left: 1.63%;
+      margin-bottom: 8.2%;
+      line-height: 1.38;
+    }
+
+    /* Tanggal & Tanda Tangan Halaman 2 */
+    .tanggal-kanan {
+      padding-left: 63.9%;
+      margin-bottom: 5.2%;
+      white-space: nowrap;
+    }
+
+    .hormat-kami-block {
+      padding-left: 9.72%;
+      margin-bottom: 4.9%;
+      line-height: 1.38;
+    }
+
+    .sig-columns {
+      display: flex;
+      padding-left: 22.95%;
+      line-height: 1.38;
+    }
+
+    .sig-col-pemohon {
+      width: 53.3%;
+      flex-shrink: 0;
+    }
+
+    .sig-col-kuasa {
+      flex: 1;
+    }
+
+    .meterai-wrapper {
+      height: clamp(44px, 9.8cqw, 78px);
+      display: flex;
+      align-items: center;
+      margin-top: 1.8%;
+      margin-bottom: 1.8%;
+    }
+
+    .meterai-box {
+      margin-left: -4.2%;
+      width: 51.5%;
+      height: 100%;
+      border: 0.8px solid #000000;
+      display: flex;
+      align-items: center;
+      padding-left: 5.5%;
+      padding-top: 8%;
+      font-size: clamp(6.5px, 1.38cqw, 11px);
+    }
+
+    .meterai-spacer {
+      height: clamp(44px, 9.8cqw, 78px);
+      margin-top: 1.8%;
+      margin-bottom: 1.8%;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      .page {
+        width: 210mm;
+        max-width: 210mm;
+        height: 297mm;
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HALAMAN 1 -->
+  <div class="page">
+    <div class="page-inner">
+      <div class="main-heading">DAFTAR FORMULIR DALAM PENYELESAIAN SENGKETA PROSE PEMILU</div>
+
+      <div class="header-block">
+        <div class="sub-heading">PERMOHONAN PENYELESAIAN SENGKETA PROSES PEMILU</div>
+
+        <div class="meta-table">
+          <div class="meta-row">
+            <div class="meta-label">Nomor</div>
+            <div class="meta-colon">:</div>
+            <div class="meta-value">..... *)</div>
+          </div>
+          <div class="meta-row">
+            <div class="meta-label">Lampiran</div>
+            <div class="meta-colon">:</div>
+            <div class="meta-value">..... dokumen</div>
+          </div>
+          <div class="meta-row">
+            <div class="meta-label">Perihal</div>
+            <div class="meta-colon">:</div>
+            <div class="meta-value">
+              <div>Permohonan Penyelesaian Sengketa Proses Pemilu</div>
+              <div>terkait Keputusan KPU Kota Pasuruan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kepada-block">
+          <div>Kepada</div>
+          <div>Yth. Ketua Bawaslu Kota Pasuruan</div>
+          <div>Di Pasuruan</div>
+        </div>
+      </div>
+
+      <div class="roman-section">
+        <div class="roman-row">
+          <div class="roman-num">I.</div>
+          <div class="roman-title">IDENTITAS PEMOHON DAN TERMOHON</div>
+        </div>
+
+        <div class="identitas-content">
+          <!-- 1. -->
+          <div class="id-group">
+            <div class="id-num">1.</div>
+            <div class="id-fields">
+              <div class="id-row">
+                <div class="id-letter">a.</div>
+                <div class="id-label">Nama Pekerjaan</div>
+                <div class="id-colon">:</div>
+              </div>
+              <div class="id-row">
+                <div class="id-letter">b.</div>
+                <div class="id-label">Kewarganegaraan</div>
+                <div class="id-colon">:</div>
+              </div>
+              <div class="id-row">
+                <div class="id-letter">c.</div>
+                <div class="id-label">Alamat</div>
+                <div class="id-colon">:</div>
+              </div>
+              <div class="id-row">
+                <div class="id-letter">d.</div>
+                <div class="id-label">Nomor Telepen/HP</div>
+                <div class="id-colon">:</div>
+              </div>
+              <div class="id-row">
+                <div class="id-letter">e.</div>
+                <div class="id-label">Alamat <i>e-mail</i></div>
+                <div class="id-colon">:</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. -->
+          <div class="id-group">
+            <div class="id-num">2.</div>
+            <div class="id-fields">
+              <div class="id-row">
+                <div class="id-letter">a.</div>
+                <div class="id-label">Nama Pekerjaan</div>
+                <div class="id-colon">:</div>
+              </div>
+              <div class="id-row">
+                <div class="id-letter">b.</div>
+                <div class="id-label">Kewarganegaraan</div>
+                <div class="id-colon">:</div>
+              </div>
+              <div class="id-row">
+                <div class="id-letter">c.</div>
+                <div class="id-label">Alamat</div>
+                <div class="id-colon">:</div>
+              </div>
+              <div class="id-row">
+                <div class="id-letter">d.</div>
+                <div class="id-label">Nomor Telepon/HP</div>
+                <div class="id-colon">:</div>
+              </div>
+              <div class="id-row">
+                <div class="id-letter">e.</div>
+                <div class="id-label">Alamat <i>e-mail</i></div>
+                <div class="id-colon">:</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paragraf Bertindak -->
+          <div class="para-block">
+            <div class="line-justify">Dalam hal ini bertindak untuk dan atas namanya sendiri/Partai</div>
+            <div class="line-justify">Politik.....***) sebagai Bakal Calon Peserta Pemilu/ Calon Peserta</div>
+            <div class="line-justify">Pemilu/ Peserta Pemilu****) yang dirugikan secara langsung</div>
+            <div class="line-justify">akibat dikeluarkannya Keputusan KPU Kota Pasuruan dalam hal</div>
+            <div class="line-justify">ini berdasarkan Surat Kuasa Khusus Nomor.....tanggal.....*****)</div>
+            <div class="line-left">memberikan Kuasa kepada :</div>
+          </div>
+
+          <div class="kuasa-list">
+            <div>1. &nbsp;...........</div>
+            <div>2. &nbsp;...........</div>
+            <div>3. &nbsp;dst</div>
+          </div>
+
+          <!-- Paragraf Advokat -->
+          <div class="para-block">
+            <div class="line-justify">Semuanya adalah Advokat sebagai Penerima Kuasa, yang</div>
+            <div class="line-left">berkedudukan di &nbsp;..... &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dengan &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alamat &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;....., &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nomor</div>
+            <div class="line-left">telepon/HP....., &nbsp;&nbsp;nomor....., &nbsp;&nbsp;alamat</div>
+            <div class="line-justify"><i>email</i>.....baik sendiri-sendiri atau bersama-sama bertindak untuk</div>
+            <div class="line-left">dan atas nama Pemberi Kuasa selanjutnya disebut &nbsp;PEMOHON.</div>
+          </div>
+
+          <!-- Paragraf Mengajukan -->
+          <div class="para-gap">
+            <div class="line-justify">Dalam hal ini mengajukan Permohonan penyelesaian Sengketa</div>
+            <div class="line-justify">Proses Pemilu terkait Keputusan KPU Kota Pasuruan berupa</div>
+            <div class="line-justify">Surat Keputusan/Berita Acara Nomor.....Tahun.....tentang.....</div>
+            <div class="line-left">tanggal.....</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 2 -->
+  <div class="page page-2">
+    <div class="page-inner">
+      <div class="terhadap-block">
+        <div class="terhadap-title">Terhadap</div>
+        <div class="line-justify">KPU Kota Pasuruan yang berkedudukan di ..... dengan</div>
+        <div class="line-left">alamat.....nomor telepon.....selanjutnya disebut &nbsp;TERMOHON.</div>
+      </div>
+
+      <div class="roman-list-p2">
+        <div class="roman-row">
+          <div class="roman-num">II.</div>
+          <div class="roman-title">KEWENANGAN<span class="kewenangan-gap"></span>BAWASLU KOTA PASURUAN</div>
+        </div>
+        <div class="roman-row">
+          <div class="roman-num">III.</div>
+          <div class="roman-title">KEDUDUKAN HUKUM PEMOHON</div>
+        </div>
+        <div class="roman-row">
+          <div class="roman-num">IV.</div>
+          <div class="roman-title">KEDUDUKAN HUKUM TERMOHON</div>
+        </div>
+        <div class="roman-row">
+          <div class="roman-num">V.</div>
+          <div class="roman-title">TENGGAT WAKTU PENGAJUAN PERMOHONAN</div>
+        </div>
+        <div class="roman-row">
+          <div class="roman-num">VI.</div>
+          <div class="roman-title">POKOK PERMOHONAN</div>
+        </div>
+        <div class="roman-row">
+          <div class="roman-num">VII.</div>
+          <div class="roman-title">ALASAN PERMOHONAN</div>
+        </div>
+        <div class="roman-row">
+          <div class="roman-num">VIII.</div>
+          <div class="roman-title">PETITUM (hal-hal yang dimohonkan Pemohon)</div>
+        </div>
+      </div>
+
+      <div class="demikian-block">
+        <div class="line-justify">Demikianlah permohonan Pemohon disampaikan, dengan harapan</div>
+        <div class="line-justify">Majelis Adjudikasi &nbsp;&nbsp;dapat &nbsp;&nbsp;segera &nbsp;&nbsp;memeriksa &nbsp;&nbsp;dan &nbsp;&nbsp;memutus</div>
+        <div class="line-left">permohonan &nbsp;ini &nbsp;dengan seadil-adilnya.</div>
+      </div>
+
+      <div class="tanggal-kanan">Pasuruan ,............, 20** )</div>
+
+      <div class="hormat-kami-block">
+        <div>Hormat kami,</div>
+        <div>PEMOHON /KUASA HUKUM PEMOHON</div>
+      </div>
+
+      <div class="sig-columns">
+        <div class="sig-col-pemohon">
+          <div>PEMOHON</div>
+          <div>Nama</div>
+          <div class="meterai-wrapper">
+            <div class="meterai-box">Meterai 10.000</div>
+          </div>
+          <div>( tanda tangan )</div>
+        </div>
+        <div class="sig-col-kuasa">
+          <div>KUASA HUKUM</div>
+          <div>Nama</div>
+          <div class="meterai-spacer"></div>
+          <div>( tanda tangan )</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
