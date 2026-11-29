@@ -3771,15 +3771,15 @@
             <div class="doc-sig-grid">
               <div class="doc-sig-box">
                 <div>PEMOHON</div>
-                <div style="margin-top:4px;">${v(d.ttd_pemohon, "Nama")}</div>
+                <div style="margin-top:4px;">${v(d.ttd_pemohon, "Nama Lengkap")}</div>
                 <div class="b-materai-box">Meterai 10.000</div>
-                <div>( tanda tangan )</div>
+                <div>( Tanda Tangan )</div>
               </div>
               <div class="doc-sig-box">
                 <div>KUASA HUKUM</div>
-                <div style="margin-top:4px;">${v(d.ttd_kuasa, "Nama")}</div>
+                <div style="margin-top:4px;">${v(d.ttd_kuasa, "Nama Lengkap")}</div>
                 <div style="height:60px;"></div>
-                <div>( tanda tangan )</div>
+                <div>( Tanda Tangan )</div>
               </div>
             </div>
           </div></div>
@@ -3878,12 +3878,12 @@
               <div class="doc-sig-box">
                 <div>Yang Menyerahkan,</div>
                 <div style="height:64px;"></div>
-                <div>( ${v(d.yang_menyerahkan, "tanda tangan dan nama jelas")} )</div>
+                <div>( ${v(d.yang_menyerahkan, "Nama Jelas dan Tanda Tangan")} )</div>
               </div>
               <div class="doc-sig-box">
                 <div>Yang Menerima,</div>
                 <div style="height:64px;"></div>
-                <div>( ${v(d.yang_menerima, "tanda tangan dan nama jelas")} )</div>
+                <div>( ${v(d.yang_menerima, "Nama Jelas dan Tanda Tangan")} )</div>
               </div>
             </div>
           </div></div>
@@ -3969,12 +3969,12 @@
               <div class="doc-sig-box">
                 <div>Pemberi Kuasa</div>
                 <div class="doc-meterai"></div>
-                <div>( ${v(d.ttd_pemberi, "Tanda Tangan")} )</div>
+                <div>( ${v(d.ttd_pemberi, "Nama dan Tanda Tangan")} )</div>
               </div>
               <div class="doc-sig-box">
                 <div>Penerima Kuasa</div>
                 <div class="doc-meterai" style="border-color:transparent;"></div>
-                <div>( ${v(d.ttd_penerima, "Tanda Tangan")} )</div>
+                <div>( ${v(d.ttd_penerima, "Nama dan Tanda Tangan")} )</div>
               </div>
             </div>
           </div></div>
@@ -4025,12 +4025,12 @@
               <div class="doc-sig-box" style="text-align:center;">
                 <div>Yang Menyerahkan</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.menyerahkan_nama, "Tanda Tangan dan nama")} )</div>
+                <div>( ${v(d.menyerahkan_nama, "Nama dan Tanda Tangan")} )</div>
               </div>
               <div class="doc-sig-box" style="text-align:center;">
                 <div>Petugas Penerima</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.petugas_nama, "tanda tangan dan nama")} )</div>
+                <div>( ${v(d.petugas_nama, "Nama dan Tanda Tangan")} )</div>
               </div>
             </div>
           </div></div>
@@ -4087,9 +4087,9 @@
               <p class="doc-justify" style="color:#64748b;margin-bottom:5%;">Karena Permohonan telah memenuhi syarat formal dan materiel maka dapat diterima oleh ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota.....***)")}</p>
             `}
             <div style="padding-left:46%;">
-              <div>( ${v(d.jabatan_ttd, "Ketua/anggota")} )</div>
+              <div>( ${v(d.jabatan_ttd, "Ketua/Anggota")} )</div>
               <div class="doc-sig-space"></div>
-              <div>( ${v(d.nama_ttd, "Nama dan tanda tangan")} )</div>
+              <div>( ${v(d.nama_ttd, "Nama dan Tanda Tangan")} )</div>
             </div>
           </div></div>
         `;
@@ -4129,11 +4129,11 @@
               </tbody>
             </table>
             <p class="doc-justify" style="margin-bottom:4%;">Berdasarkan hasil verifikasi dokumen permohonan, permohonan Pemohon <i>dinyatakan ${v(d.memenuhi, "tidak/telah*)")} memenuhi syarat formal dan materil Permohonan Penyelesaian Sengketa Proses Pemilu sehingga Permohonan dinyatakan ${v(d.register, "tidak dapat diregister/dapat diregister*)")} dengan catatan ${v(d.catatan, ".....")} (diisi oleh Petugas Penerima Permohonan sesuai dengan catatan pleno)</i></p>
-            <div style="padding-left:55%;">(${v(d.jabatan_ttd, "Ketua/Anggota (a.n. Ketua)")})</div>
+            <div style="padding-left:55%;">( ${v(d.jabatan_ttd, "Ketua/Anggota (a.n. Ketua)")} )</div>
           </div></div>
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div style="padding-left:55%;">( ${v(d.nama_ttd, "Tanda Tangan dan Nama Jelas")} )</div>
+            <div style="padding-left:55%;">( ${v(d.nama_ttd, "Nama Jelas dan Tanda Tangan")} )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp6") {
@@ -4165,9 +4165,9 @@
           <div class="a4-page"><div class="a4-inner pad-top-std">
             <div style="padding-left:52%;">
               <div>Pasuruan, ${v(d.tanggal_ttd, "...................,20**)")}</div>
-              <div>(Ketua/Anggota (a.n. Ketua))</div>
+              <div>( ${v(d.jabatan_ttd || "Ketua/Anggota (a.n. Ketua)", "Ketua/Anggota (a.n. Ketua)")} )</div>
               <div class="doc-sig-space"></div>
-              <div>( ${v(d.nama_ttd, "Tanda tangan nama jelas")} )</div>
+              <div>( ${v(d.nama_ttd, "Nama Jelas dan Tanda Tangan")} )</div>
             </div>
           </div></div>
         `;
@@ -4207,12 +4207,12 @@
             </div>
             <div style="padding-left:52%;">
               <div style="margin-bottom:3%;">Pasuruan, ${v(d.tanggal_ttd, ".................,20**)")}</div>
-              <div>(Ketua/Anggota (a.n. Ketua) ),</div>
+              <div>( ${v(d.jabatan_ttd || "Ketua/Anggota (a.n. Ketua)", "Ketua/Anggota (a.n. Ketua)")} )</div>
             </div>
           </div></div>
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div style="padding-left:52%;">( ${v(d.nama_ttd, "tanda tangan dan nama jelas")} )</div>
+            <div style="padding-left:52%;">( ${v(d.nama_ttd, "Nama Jelas dan Tanda Tangan")} )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp10") {
@@ -4253,7 +4253,7 @@
               <div style="padding-left:14%;margin-bottom:2%;">Pasuruan, ${v(d.tanggal_ttd, "............,20**)")}</div>
               <div>Hormat Kami,</div>
               <div class="doc-sig-space"></div>
-              <div style="margin-left:-10%;">( ${v(d.nama_ttd, "Nama jelas dan tanda tangan")} )</div>
+              <div style="margin-left:-10%;">( ${v(d.nama_ttd, "Nama Jelas dan Tanda Tangan")} )</div>
             </div>
           </div></div>
         `;
@@ -4308,17 +4308,17 @@
               <div>
                 <div>Anggota Majelis</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.anggota_1, "Nama dan TTD")} )</div>
+                <div>( ${v(d.anggota_1, "Nama dan Tanda Tangan")} )</div>
               </div>
               <div>
                 <div>Ketua Majelis</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.anggota_2, "Nama dan TTD")} )</div>
+                <div>( ${v(d.anggota_2, "Nama dan Tanda Tangan")} )</div>
               </div>
               <div>
-                <div>Anggota Mejelis***)</div>
+                <div>Anggota Majelis***)</div>
                 <div class="doc-sig-space"></div>
-                <div>( ${v(d.anggota_3, "Nama dan TTD")} )</div>
+                <div>( ${v(d.anggota_3, "Nama dan Tanda Tangan")} )</div>
               </div>
             </div>
           </div></div>
@@ -4326,7 +4326,7 @@
           <div class="a4-page"><div class="a4-inner pad-top-std">
             <div>Sekretaris</div>
             <div class="doc-sig-space"></div>
-            <div>( ${v(d.sekretaris, "nama jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan )</div>
+            <div>( ${v(d.sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp12") {
@@ -4358,12 +4358,12 @@
             </div>
             <div style="padding-left:52%;">
               <div style="padding-left:10%;margin-bottom:1.5%;">Pasuruan, ${v(d.tanggal_ttd, "............,20**)")}</div>
-              <div>( Ketua/Anggota (a.n. Ketua) ),</div>
+              <div>( ${v(d.jabatan_ttd || "Ketua/Anggota (a.n. Ketua)", "Ketua/Anggota (a.n. Ketua)")} )</div>
             </div>
           </div></div>
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div style="padding-left:52%;">( ${v(d.nama_ttd, "nama dan tanda tangan")} )</div>
+            <div style="padding-left:52%;">( ${v(d.nama_ttd, "Nama dan Tanda Tangan")} )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp13") {
@@ -4393,10 +4393,10 @@
               ` : ""}
               <p style="margin-bottom:6%;">Demikian panggilan ini disampaikan.</p>
               <div style="padding-left:48%;">
-                <div style="margin-bottom:6%;">${v(d.jabatan_ttd, "Sekjen/Deputi/Kepala Biro/Kepala Sekretariat/ Kepala Bagian/ Kepala Subbagian*******)")},</div>
-                <div style="margin-bottom:10%;">Ttd</div>
+                <div style="margin-bottom:6%;">${v(d.jabatan_ttd, "Sekjen/Deputi/Kepala Biro/Kepala Sekretariat/Kepala Bagian/Kepala Subbagian*******)")},</div>
+                <div style="margin-bottom:10%;">Tanda Tangan</div>
                 <div><span class="doc-underline">(${v(d.nama_ttd, "Nama Lengkap")})</span></div>
-                <div>NIP. ${v(d.nip_ttd, "")}</div>
+                <div>NIP. ${v(d.nip_ttd, "........................")}</div>
               </div>
             </div>
           </div></div>
@@ -4436,10 +4436,10 @@
             </table>
             <div style="padding-left:52%;margin-top:6%;line-height:1.5;">
               <div style="margin-bottom:4%;">Pasuruan, ${v(d.tanggal_ttd, "..............,20**)")}</div>
-              <div style="margin-bottom:8%;">(${v(d.jabatan_ttd, "Sekjen/Deputi/Kepala Biro/Kepala Sekretariat/ Kepala Bagian/ Kepala Subbagian ***)")}),</div>
-              <div style="margin-bottom:10%;">ttd</div>
-              <div><span class="doc-underline">(${v(d.nama_ttd, "nama lengkap")})</span></div>
-              <div>NIP. ${v(d.nip_ttd, "")}</div>
+              <div style="margin-bottom:8%;">${v(d.jabatan_ttd, "Sekjen/Deputi/Kepala Biro/Kepala Sekretariat/Kepala Bagian/Kepala Subbagian ***)")},</div>
+              <div style="margin-bottom:10%;">Tanda Tangan</div>
+              <div><span class="doc-underline">(${v(d.nama_ttd, "Nama Lengkap")})</span></div>
+              <div>NIP. ${v(d.nip_ttd, "........................")}</div>
             </div>
           </div></div>
         `;
@@ -4462,7 +4462,7 @@
             <div style="padding-left:54%;">
               <div>Saya yang ${v(d.jenis_sumpah, "bersumpah/berjanji***)")},</div>
               <div class="doc-sig-space"></div>
-              <div>(${v(nama, "Nama jelas dan tanda tangan")})</div>
+              <div>( ${v(nama, "Nama Jelas dan Tanda Tangan")} )</div>
             </div>
           </div></div>
         `;
@@ -4505,23 +4505,23 @@
               <div>Mengetahui,</div>
               <div>Pimpinan Mediasi</div>
               <div class="doc-sig-space"></div>
-              <div>(${v(d.ttd_pimpinan, "nama dan tanda tangan")})</div>
+              <div>( ${v(d.ttd_pimpinan, "Nama dan Tanda Tangan")} )</div>
             </div>
             <div style="margin-bottom:6%;">
               <div>Sekretaris,</div>
               <div class="doc-sig-space"></div>
-              <div>(${v(d.ttd_sekretaris, "nama")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan)</div>
+              <div>( ${v(d.ttd_sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
             </div>
             <div class="doc-sig-grid" style="padding:0 8%;">
               <div class="doc-sig-box" style="text-align:center;">
                 <div>Pemohon</div>
                 <div class="doc-sig-space"></div>
-                <div>(${v(d.ttd_pemohon, "nama dan ttd")})</div>
+                <div>( ${v(d.ttd_pemohon, "Nama dan Tanda Tangan")} )</div>
               </div>
               <div class="doc-sig-box" style="text-align:center;">
                 <div>Termohon</div>
                 <div class="doc-sig-space"></div>
-                <div>(${v(d.ttd_termohon, "Nama dan ttd")})</div>
+                <div>( ${v(d.ttd_termohon, "Nama dan Tanda Tangan")} )</div>
               </div>
             </div>
           </div></div>
@@ -4559,7 +4559,7 @@
             <p class="doc-justify" style="margin-bottom:8%;line-height:1.6;">Demikian berita acara adjudikasi ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
             <div>Sekretaris,</div>
             <div class="doc-sig-space"></div>
-            <div>(${v(d.ttd_sekretaris, "Nama")} NIP. ${v(d.nip_sekretaris, "12222222")})</div>
+            <div>( ${v(d.ttd_sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp19") {
@@ -4612,13 +4612,13 @@
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
             <div class="doc-majelis-grid" style="margin-bottom:8%;">
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota1, "nama jelas")})</div></div>
-              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>(${v(d.ketua, "nama jelas")})</div></div>
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota2, "nama jelas")})</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
             </div>
             <div>Sekretaris</div>
             <div class="doc-sig-space"></div>
-            <div>(${v(d.sekretaris, "nama jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan)</div>
+            <div>( ${v(d.sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp20") {
@@ -4661,13 +4661,13 @@
               <div>Bawaslu Kota Pasuruan</div>
             </div>
             <div class="doc-majelis-grid" style="margin-bottom:8%;">
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota1, "Nama")})</div></div>
-              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>(${v(d.ketua, "Nama")})</div></div>
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota2, "Nama")})</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
             </div>
             <div>Sekretaris</div>
             <div class="doc-sig-space"></div>
-            <div>(${v(d.sekretaris, "nama jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan)</div>
+            <div>( ${v(d.sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp21") {
@@ -4749,13 +4749,13 @@
               <div>${v(d.instansi, "Bawaslu Kota Pasuruan")},</div>
             </div>
             <div class="doc-majelis-grid" style="margin-bottom:8%;">
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota1, "nama dan ttd")})</div></div>
-              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>(${v(d.ketua, "Nama dan ttd")})</div></div>
-              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>(${v(d.anggota2, "nama dan ttd")})</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
             </div>
             <div>Sekretaris</div>
             <div class="doc-sig-space"></div>
-            <div>(${v(d.sekretaris, "nama jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan)</div>
+            <div>( ${v(d.sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp22") {
@@ -4882,16 +4882,16 @@
               <div>Bawaslu Kota Pasuruan,</div>
             </div>
             <div class="doc-majelis-grid">
-              <div><div>Ttd</div><div class="doc-sig-space"></div><div>(${v(d.anggota1, "nama")})</div></div>
-              <div><div>ttd</div><div class="doc-sig-space"></div><div>(${v(d.ketua, "nama")})</div></div>
-              <div><div>ttd</div><div class="doc-sig-space"></div><div>(${v(d.anggota2, "nama")})</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
             </div>
           </div></div>
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
             <div>Sekretaris</div>
             <div class="doc-sig-space"></div>
-            <div>(${v(d.sekretaris, "nama jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan tanda tangan)</div>
+            <div>( ${v(d.sekretaris, "Nama Jelas")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
           </div></div>
         `;
       }
