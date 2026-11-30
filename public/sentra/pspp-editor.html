@@ -2331,13 +2331,13 @@
       pspp14: { title: "Jadwal Pelaksanaan Sengketa (PSPP 14)", pages: 1 },
       pspp15: { title: "BA Keterangan Ahli di Bawah Sumpah/Janji (PSPP 15)", pages: 1 },
       pspp16: { title: "BA Keterangan Saksi di Bawah Sumpah/Janji (PSPP 16)", pages: 1 },
-      pspp17: { title: "Berita Acara Mediasi (PSPP 17)", pages: 2 },
-      pspp18: { title: "Berita Acara Adjudikasi (PSPP 18)", pages: 2 },
-      pspp19: { title: "Putusan Terjadinya Kesepakatan (PSPP 19)", pages: 4 },
-      pspp20: { title: "Putusan Gugur Penyelesaian Sengketa (PSPP 20)", pages: 3 },
-      pspp21: { title: "Putusan Penyelesaian Sengketa (PSPP 21)", pages: 5 },
+      pspp17: { title: "Berita Acara Mediasi (PSPP 17)", pages: 1 },
+      pspp18: { title: "Berita Acara Adjudikasi (PSPP 18)", pages: 1 },
+      pspp19: { title: "Putusan Terjadinya Kesepakatan (PSPP 19)", pages: 3 },
+      pspp20: { title: "Putusan Gugur Penyelesaian Sengketa (PSPP 20)", pages: 2 },
+      pspp21: { title: "Putusan Penyelesaian Sengketa (PSPP 21)", pages: 4 },
       pspp22: { title: "Formulir Sengketa Antarpeserta Pemilu (PSPP 22)", pages: 2 },
-      pspp23: { title: "Petikan Putusan (PSPP 23)", pages: 4 },
+      pspp23: { title: "Petikan Putusan (PSPP 23)", pages: 3 },
       pspp24: { cat: "sengketa", label: "PSPP 24 — Buku Penerimaan Permohonan", title: "Buku Penerimaan Permohonan (PSPP 24)", pages: 1, landscape: true },
       pspp25: { cat: "sengketa", label: "PSPP 25 — Buku Register Permohonan Sengketa", title: "Buku Register Permohonan Sengketa (PSPP 25)", pages: 1, landscape: true },
       pspp26: { cat: "sengketa", label: "PSPP 26 — Tanda Terima Salinan Putusan", title: "Tanda Terima Salinan Putusan (PSPP 26)", pages: 1, landscape: false },
@@ -4442,14 +4442,14 @@
         wrap.innerHTML = `
           <div class="a4-page"><div class="a4-inner">
             <div class="doc-garuda"><img src="${LOGO_GARUDA}" alt="Garuda Pancasila"></div>
-            <div class="doc-center" style="margin-bottom:4.5%;line-height:1.55;">
-              <div style="margin-bottom:2%;">BADAN PENGAWAS PEMILIHAN UMUM KOTA PASURUAN</div>
+            <div class="doc-center" style="margin-bottom:3%;line-height:1.5;">
+              <div style="margin-bottom:1.5%;">BADAN PENGAWAS PEMILIHAN UMUM KOTA PASURUAN</div>
               <div>PUTUSAN GUGUR PERMOHONAN PIHAK TERKAIT DALAM</div>
-              <div style="margin-bottom:2%;">PENYELESAIAN SENGKETA PROSES PEMILU Nomor Register: ${v(d.nomor_reg, ".....**)")}</div>
+              <div style="margin-bottom:1.5%;">PENYELESAIAN SENGKETA PROSES PEMILU Nomor Register: ${v(d.nomor_reg, ".....**)")}</div>
               <div>DEMI KEADILAN BERDASARKAN KETUHANAN YANG MAHA ESA</div>
             </div>
-            <p class="doc-justify" style="margin-bottom:3%;line-height:1.55;">Bawaslu Kota Pasuruan memeriksa dan memutus permohonan sebagai Pihak Terkait dalam penyelesaian Sengketa Proses Pemilu pada Permohonan Penyelesaian Sengketa Proses Pemilu dengan Nomor Register ${v(d.nomor_reg, ".....**)")} menjatuhkan putusan sebagai berikut :</p>
-            <p class="doc-justify" style="margin-bottom:3%;line-height:1.55;">Menimbang bahwa Bawaslu Kota Pasuruan telah menerima permohonan Pihak Terkait pada Permohonan Penyelesaian Sengketa Proses Pemilu dengan Nomor Register ${v(d.nomor_reg, ".....**)")} dari</p>
+            <p class="doc-justify" style="margin-bottom:2%;line-height:1.5;">Bawaslu Kota Pasuruan memeriksa dan memutus permohonan sebagai Pihak Terkait dalam penyelesaian Sengketa Proses Pemilu pada Permohonan Penyelesaian Sengketa Proses Pemilu dengan Nomor Register ${v(d.nomor_reg, ".....**)")} menjatuhkan putusan sebagai berikut :</p>
+            <p class="doc-justify" style="margin-bottom:2%;line-height:1.5;">Menimbang bahwa Bawaslu Kota Pasuruan telah menerima permohonan Pihak Terkait pada Permohonan Penyelesaian Sengketa Proses Pemilu dengan Nomor Register ${v(d.nomor_reg, ".....**)")} dari</p>
             <div style="padding-left:3%;">
               <div class="doc-kv-row"><div class="doc-kv-label">1. a. Nama Pekerjaan</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p1_nama, "")}</div></div>
               <div class="doc-kv-row"><div class="doc-kv-label" style="padding-left:3.5%;">b. Kewarganegaraan</div><div class="doc-kv-colon">:</div><div class="doc-kv-val">${v(d.p1_wn, "")}</div></div>
@@ -4465,27 +4465,27 @@
           </div></div>
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
-            <p class="doc-justify" style="margin-bottom:3.5%;line-height:1.55;">dengan permohonan sebagai Pihak Terkait tanggal ${v(d.tgl_permohonan_pt, ".....***)")}, memberikan kuasa kepada ${v(d.kuasa_kepada, ".....****)")} dan dicatat sebagai bagian dari penyelesaian Sengketa Proses Pemilu atas Permohonan Penyelesaian Sengketa Proses Pemilu dengan Nomor Register ${v(d.nomor_reg, ".....**)")}</p>
-            <p class="doc-justify" style="margin-bottom:3.5%;line-height:1.55;">Menimbang bahwa majelis adjudikasi telah memanggil pihak terkait atau kuasa hukumnya secara patut dua kali secara berturut-turut sesuai dengan Surat Panggilan Nomor ${v(d.no_panggilan, ".....")} Tanggal ${v(d.tgl_panggilan, ".....")} dan tanda terima surat nomor ${v(d.no_tt_surat, ".....")} tanggal ${v(d.tgl_tt_surat, ".....")}, namun Pihak Terkait atau kuasa hukumnya tidak hadir dalam proses adjudikasi.</p>
-            <p class="doc-justify" style="margin-bottom:3.5%;line-height:1.55;">Menimbang bahwa berdasarkan ketentuan Pasal ${v(d.pasal, "...")} Peraturan Badan Pengawas Pemilihan Umum Nomor ${v(d.perbawaslu_no, "...")} Tahun ${v(d.perbawaslu_tahun, "...")} tentang Tata Cara Penyelesaian Sengketa Proses Pemilu, permohonan sebagai Pihak Terkait dinyatakan gugur karena pihak terkait atau kuasa hukumnya tidak hadir 2 (dua) kali secara berturut-turut setelah dipanggil secara patut dalam adjudikasi permohonan penyelesaian Sengketa Proses Pemilu.</p>
-            <p class="doc-justify" style="margin-bottom:2%;line-height:1.55;">Bahwa Kota Pasuruan terhadap permohonan Pihak Terkait pada Permohonan Penyelesaian Sengketa Proses Pemilu dengan Nomor Register ${v(d.nomor_reg, ".....**)")}, mengambil kesimpulan sebagai berikut :</p>
-            <div style="padding-left:4%;margin-bottom:3.5%;">
-              ${d.kesimpulan.map((k, i) => `<div style="margin-bottom:0.8%;">${i + 1}. ${v(k, ".........")}</div>`).join("")}
+            <p class="doc-justify" style="margin-bottom:2%;line-height:1.5;">dengan permohonan sebagai Pihak Terkait tanggal ${v(d.tgl_permohonan_pt, ".....***)")}, memberikan kuasa kepada ${v(d.kuasa_kepada, ".....****)")} dan dicatat sebagai bagian dari penyelesaian Sengketa Proses Pemilu atas Permohonan Penyelesaian Sengketa Proses Pemilu dengan Nomor Register ${v(d.nomor_reg, ".....**)")}</p>
+            <p class="doc-justify" style="margin-bottom:2%;line-height:1.5;">Menimbang bahwa majelis adjudikasi telah memanggil pihak terkait atau kuasa hukumnya secara patut dua kali secara berturut-turut sesuai dengan Surat Panggilan Nomor ${v(d.no_panggilan, ".....")} Tanggal ${v(d.tgl_panggilan, ".....")} dan tanda terima surat nomor ${v(d.no_tt_surat, ".....")} tanggal ${v(d.tgl_tt_surat, ".....")}, namun Pihak Terkait atau kuasa hukumnya tidak hadir dalam proses adjudikasi.</p>
+            <p class="doc-justify" style="margin-bottom:2%;line-height:1.5;">Menimbang bahwa berdasarkan ketentuan Pasal ${v(d.pasal, "...")} Peraturan Badan Pengawas Pemilihan Umum Nomor ${v(d.perbawaslu_no, "...")} Tahun ${v(d.perbawaslu_tahun, "...")} tentang Tata Cara Penyelesaian Sengketa Proses Pemilu, permohonan sebagai Pihak Terkait dinyatakan gugur karena pihak terkait atau kuasa hukumnya tidak hadir 2 (dua) kali secara berturut-turut setelah dipanggil secara patut dalam adjudikasi permohonan penyelesaian Sengketa Proses Pemilu.</p>
+            <p class="doc-justify" style="margin-bottom:1.5%;line-height:1.5;">Bahwa Kota Pasuruan terhadap permohonan Pihak Terkait pada Permohonan Penyelesaian Sengketa Proses Pemilu dengan Nomor Register ${v(d.nomor_reg, ".....**)")}, mengambil kesimpulan sebagai berikut :</p>
+            <div style="padding-left:4%;margin-bottom:2%;">
+              ${d.kesimpulan.map((k, i) => `<div style="margin-bottom:0.5%;">${i + 1}. ${v(k, ".........")}</div>`).join("")}
             </div>
-            <p class="doc-justify" style="margin-bottom:4%;line-height:1.55;">Mengingat Undang-Undang Nomor 7 Tahun 2017 tentang Pemilihan Umum <i>juncto</i> Peraturan Bawaslu Nomor ${v(d.perbawaslu_no, "...")} Tahun ${v(d.perbawaslu_tahun, "...")} tentang Tata Cara Penyelesaian Sengketa Proses Pemilu.</p>
-            <div class="doc-center" style="line-height:1.8;">
+            <p class="doc-justify" style="margin-bottom:2.5%;line-height:1.5;">Mengingat Undang-Undang Nomor 7 Tahun 2017 tentang Pemilihan Umum <i>juncto</i> Peraturan Bawaslu Nomor ${v(d.perbawaslu_no, "...")} Tahun ${v(d.perbawaslu_tahun, "...")} tentang Tata Cara Penyelesaian Sengketa Proses Pemilu.</p>
+            <div class="doc-center" style="line-height:1.6;">
               <div>Memutuskan:</div>
               <div>Permohonan Pihak Terkait Gugur</div>
             </div>
           </div></div>
 
           <div class="a4-page"><div class="a4-inner pad-top-std">
-            <p class="doc-justify" style="margin-bottom:4%;line-height:1.55;">Demikian diputuskan di dalam rapat pleno ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota.....*)")} pada hari ${v(d.hari_pleno, ".....")} tanggal ${v(d.tgl_pleno, ".....")} bulan ${v(d.bln_pleno, "....")} tahun ${v(d.thn_pleno, ".....*****")} yang dihadiri oleh 1) ${v(d.anggota_1, ".....")}, 2) ${v(d.anggota_2, ".....")}, 3) ${v(d.anggota_3, ".....******)")} masing-masing sebagai Anggota ${v(d.instansi, "Bawaslu Kota Pasuruan")} dan dibacakan di hadapan para pihak serta terbuka untuk umum pada hari ${v(d.hari_baca, ".....")} tanggal ${v(d.tgl_baca, ".....")} bulan ${v(d.bln_baca, ".....")} tahun ${v(d.thn_baca, ".....*******)")} oleh 1) ${v(d.anggota_1, ".....")}, 2) ${v(d.anggota_2, ".....")}, 3) ${v(d.anggota_3, ".....********)")} masing-masing sebagai majelis adjudikasi ${v(d.instansi, "Bawaslu Kota Pasuruan")} ${d.pakai_pengganti ? `dan ${v(d.majelis_pengganti, ".....")} sebagai majelis pengganti serta` : "dan"} dibantu oleh ${v(d.sekretaris, ".....")} sebagai sekretaris.</p>
-            <div class="doc-center" style="margin-top:8%;line-height:1.8;">
+            <p class="doc-justify" style="margin-bottom:3%;line-height:1.5;">Demikian diputuskan di dalam rapat pleno ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota.....*)")} pada hari ${v(d.hari_pleno, ".....")} tanggal ${v(d.tgl_pleno, ".....")} bulan ${v(d.bln_pleno, "....")} tahun ${v(d.thn_pleno, ".....*****")} yang dihadiri oleh 1) ${v(d.anggota_1, ".....")}, 2) ${v(d.anggota_2, ".....")}, 3) ${v(d.anggota_3, ".....******)")} masing-masing sebagai Anggota ${v(d.instansi, "Bawaslu Kota Pasuruan")} dan dibacakan di hadapan para pihak serta terbuka untuk umum pada hari ${v(d.hari_baca, ".....")} tanggal ${v(d.tgl_baca, ".....")} bulan ${v(d.bln_baca, ".....")} tahun ${v(d.thn_baca, ".....*******)")} oleh 1) ${v(d.anggota_1, ".....")}, 2) ${v(d.anggota_2, ".....")}, 3) ${v(d.anggota_3, ".....********)")} masing-masing sebagai majelis adjudikasi ${v(d.instansi, "Bawaslu Kota Pasuruan")} ${d.pakai_pengganti ? `dan ${v(d.majelis_pengganti, ".....")} sebagai majelis pengganti serta` : "dan"} dibantu oleh ${v(d.sekretaris, ".....")} sebagai sekretaris.</p>
+            <div class="doc-center" style="margin-top:4%;margin-bottom:2%;line-height:1.6;">
               <div>Majelis Adjudikasi</div>
               <div>Bawaslu Kota Pasuruan</div>
             </div>
-            <div class="doc-majelis-grid" style="margin-bottom:4%;">
+            <div class="doc-majelis-grid" style="margin-bottom:3%;">
               <div>
                 <div>Anggota Majelis</div>
                 <div class="doc-sig-space"></div>
@@ -4677,15 +4677,14 @@
             `}
           </div></div>
 
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <p class="doc-justify" style="margin-bottom:6%;line-height:1.6;">masing-masing pihak menerangkan dan menyatakan menyutujui seluruh hasil kesepakatan tersebut. Demikian berita acara ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
-            <div class="doc-center" style="margin-bottom:5%;">
+            <p class="doc-justify" style="margin-bottom:4%;line-height:1.6;">masing-masing pihak menerangkan dan menyatakan menyutujui seluruh hasil kesepakatan tersebut. Demikian berita acara ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
+            <div class="doc-center" style="margin-bottom:3%;">
               <div>Mengetahui,</div>
               <div>Pimpinan Mediasi</div>
               <div class="doc-sig-space"></div>
               <div>( ${v(d.ttd_pimpinan, "Nama dan Tanda Tangan")} )</div>
             </div>
-            <div style="margin-bottom:6%;">
+            <div style="margin-bottom:4%;">
               <div>Sekretaris,</div>
               <div class="doc-sig-space"></div>
               <div>( ${v(d.ttd_sekretaris, "Nama Lengkap")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
@@ -4731,10 +4730,8 @@
               <div>3. saksi/ahli yang diajukan oleh Pihak Terkait yaitu,</div>
               <div style="padding-left:4%;">${d.saksi_pt.map((x, i) => `<div>${String.fromCharCode(97 + i)}. ${v(x, "........")}</div>`).join("")}</div>
             </div>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <p class="doc-justify" style="margin-bottom:8%;line-height:1.6;">Demikian berita acara adjudikasi ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
+            </div>
+            <p class="doc-justify" style="margin:3% 0 4%;line-height:1.6;">Demikian berita acara adjudikasi ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
             <div>Sekretaris,</div>
             <div class="doc-sig-space"></div>
             <div>( ${v(d.ttd_sekretaris, "Nama Lengkap")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
@@ -4782,14 +4779,11 @@
               <div>2. Memerintahkan kepada ${v(d.kpu_nama, "KPU Kota Pasuruan")} untuk melaksanakan Putusan ini paling lama 3 (tiga) hari kerja terhitung sejak Putusan ini dibacakan.</div>
             </div>
             <p class="doc-justify" style="margin-bottom:6%;line-height:1.55;">Demikian diputuskan di dalam rapat pleno Bawaslu Kota Pasuruan pada hari ${v(d.hari_pleno, ".....")} tanggal ${v(d.tgl_pleno, ".....")} bulan ${v(d.bln_pleno, "....")} tahun ${v(d.thn_pleno, ".....****")} yang dihadiri oleh 1) ${v(d.anggota1, ".....")}, 2) ${v(d.ketua, ".....")}, 3) ${v(d.anggota2, ".....*****")} masing-masing sebagai Anggota Bawaslu Kota Pasuruan dan dibacakan di hadapan para pihak serta terbuka untuk umum pada hari ${v(d.hari_baca, ".....")} tanggal ${v(d.tgl_baca, ".....")} bulan ${v(d.bln_baca, ".....")} tahun ${v(d.thn_baca, ".....******)")} oleh 1) ${v(d.anggota1, ".....")}, 2) ${v(d.ketua, ".....")}, 3) ${v(d.anggota2, ".....*******)")} masing-masing sebagai majelis adjudikasi Bawaslu Kota Pasuruan dan dibantu oleh ${v(d.sekretaris, ".....")} sebagai sekretaris.</p>
-            <div class="doc-center" style="line-height:1.8;">
+            <div class="doc-center" style="line-height:1.6;margin-bottom:2%;">
               <div>Majelis Adjudikasi</div>
               <div>Bawaslu Kota Pasuruan,</div>
             </div>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div class="doc-majelis-grid" style="margin-bottom:8%;">
+            <div class="doc-majelis-grid" style="margin-bottom:4%;">
               <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
               <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
               <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
@@ -4826,19 +4820,16 @@
             <p class="doc-justify" style="margin-bottom:2%;">Bahwa ${v(d.instansi, "Bawaslu Kota Pasuruan")} dalam penyelesaian Sengketa Proses Pemilu mengambil kesimpulan sebagai berikut :</p>
             <div style="margin-bottom:3.5%;">${d.kesimpulan.map((x, i) => `<div>${i + 1}. ${v(x, "....................")}</div>`).join("")}</div>
             <p class="doc-justify" style="margin-bottom:4%;">Mengingat Undang-Undang Nomor 7 Tahun 2017 tentang Pemilihan Umum <i>juncto</i> Peraturan Bawaslu Nomor 9 Tahun 2022 tentang Tata Cara Penyelesaian Sengketa Proses Pemilu.</p>
-            <div class="doc-center" style="margin-bottom:5%;line-height:1.8;">
+            <div class="doc-center" style="margin-bottom:3%;line-height:1.6;">
               <div>Memutuskan:</div>
               <div>Permohonan Pemohon Gugur</div>
             </div>
-            <p class="doc-justify">Demikian diputuskan di dalam rapat pleno ${v(d.instansi, "Bawaslu Kota Pasuruan")} pada hari ${v(d.hari_pleno, "...")} tanggal ${v(d.tgl_pleno, "...")} bulan ${v(d.bln_pleno, "...")} tahun ${v(d.thn_pleno, "...")} yang dihadiri oleh 1) ${v(d.anggota1, "...")}, 2) ${v(d.ketua, "...")}, 3) ${v(d.anggota2, "...")} masing-masing sebagai Anggota Bawaslu Kota Pasuruan dan dibacakan di hadapan para pihak serta terbuka untuk umum.</p>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div class="doc-center" style="margin-bottom:4%;line-height:1.8;">
+            <p class="doc-justify" style="margin-bottom:3%;">Demikian diputuskan di dalam rapat pleno ${v(d.instansi, "Bawaslu Kota Pasuruan")} pada hari ${v(d.hari_pleno, "...")} tanggal ${v(d.tgl_pleno, "...")} bulan ${v(d.bln_pleno, "...")} tahun ${v(d.thn_pleno, "...")} yang dihadiri oleh 1) ${v(d.anggota1, "...")}, 2) ${v(d.ketua, "...")}, 3) ${v(d.anggota2, "...")} masing-masing sebagai Anggota Bawaslu Kota Pasuruan dan dibacakan di hadapan para pihak serta terbuka untuk umum.</p>
+            <div class="doc-center" style="margin-bottom:2%;line-height:1.6;">
               <div>Majelis Adjudikasi</div>
               <div>Bawaslu Kota Pasuruan</div>
             </div>
-            <div class="doc-majelis-grid" style="margin-bottom:8%;">
+            <div class="doc-majelis-grid" style="margin-bottom:4%;">
               <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
               <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
               <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
@@ -4918,22 +4909,21 @@
             <p class="doc-justify" style="margin-bottom:3%;">Mengingat, Undang-Undang Nomor 7 Tahun 2017 tentang Pemilihan Umum <i>juncto</i> Peraturan Bawaslu Nomor ${v(d.perbawaslu_no, ".....")} Tahun ${v(d.perbawaslu_tahun, ".....")} tentang Tata Cara Penyelesaian Sengketa Proses Pemilu;</p>
             <div class="doc-center" style="margin-bottom:3%;">MEMUTUSKAN</div>
             <div style="margin-bottom:5%;line-height:1.55;">${amarHtml}</div>
-            <p class="doc-justify">Demikian diputuskan di dalam rapat pleno ${v(d.instansi, "Bawaslu Kota Pasuruan")} pada hari ${v(d.hari_pleno, "...")} tanggal ${v(d.tgl_pleno, "...")} bulan ${v(d.bln_pleno, "...")} tahun ${v(d.thn_pleno, "...")} yang dihadiri oleh 1) ${v(d.anggota1, "...")}, 2) ${v(d.ketua, "...")}, 3) ${v(d.anggota2, "...")} dan dibacakan terbuka untuk umum pada hari ${v(d.hari_baca, "...")} tanggal ${v(d.tgl_baca, "...")} bulan ${v(d.bln_baca, "...")} tahun ${v(d.thn_baca, "...")} dibantu oleh ${v(d.sekretaris, "...")} sebagai sekretaris.</p>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div class="doc-center" style="margin-bottom:4%;line-height:1.8;">
+            <p class="doc-justify" style="margin-bottom:3%;">Demikian diputuskan di dalam rapat pleno ${v(d.instansi, "Bawaslu Kota Pasuruan")} pada hari ${v(d.hari_pleno, "...")} tanggal ${v(d.tgl_pleno, "...")} bulan ${v(d.bln_pleno, "...")} tahun ${v(d.thn_pleno, "...")} yang dihadiri oleh 1) ${v(d.anggota1, "...")}, 2) ${v(d.ketua, "...")}, 3) ${v(d.anggota2, "...")} dan dibacakan terbuka untuk umum pada hari ${v(d.hari_baca, "...")} tanggal ${v(d.tgl_baca, "...")} bulan ${v(d.bln_baca, "...")} tahun ${v(d.thn_baca, "...")} dibantu oleh ${v(d.sekretaris, "...")} sebagai sekretaris.</p>
+            <div class="doc-center" style="margin-bottom:2%;line-height:1.6;">
               <div>Majelis Adjudikasi</div>
               <div>${v(d.instansi, "Bawaslu Kota Pasuruan")},</div>
             </div>
-            <div class="doc-majelis-grid" style="margin-bottom:8%;">
+            <div class="doc-majelis-grid" style="margin-bottom:3%;">
               <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
               <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
               <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
             </div>
-            <div>Sekretaris</div>
-            <div class="doc-sig-space"></div>
-            <div>( ${v(d.sekretaris, "Nama Lengkap")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            <div>
+              <div>Sekretaris</div>
+              <div class="doc-sig-space"></div>
+              <div>( ${v(d.sekretaris, "Nama Lengkap")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            </div>
           </div></div>
         `;
       } else if (currentForm === "pspp22") {
@@ -5062,14 +5052,16 @@
             <div class="doc-majelis-grid">
               <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
               <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
+            <div class="doc-majelis-grid" style="margin-bottom:4%;">
+              <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota1, "Nama dan Tanda Tangan")} )</div></div>
+              <div><div>Ketua Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.ketua, "Nama dan Tanda Tangan")} )</div></div>
               <div><div>Anggota Majelis</div><div class="doc-sig-space"></div><div>( ${v(d.anggota2, "Nama dan Tanda Tangan")} )</div></div>
             </div>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div>Sekretaris</div>
-            <div class="doc-sig-space"></div>
-            <div>( ${v(d.sekretaris, "Nama Lengkap")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            <div>
+              <div>Sekretaris</div>
+              <div class="doc-sig-space"></div>
+              <div>( ${v(d.sekretaris, "Nama Lengkap")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            </div>
           </div></div>
         `;
       }
