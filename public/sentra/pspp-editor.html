@@ -2323,10 +2323,10 @@
       pspp4: { title: "Berita Acara Verifikasi Permohonan (PSPP 4)", pages: 1 },
       pspp5: { title: "Berita Acara Verifikasi Hasil Perbaikan (PSPP 5)", pages: 1 },
       pspp6: { title: "Pemberitahuan Registrasi Permohonan (PSPP 6)", pages: 1 },
-      pspp7: { title: "Pemberitahuan Tidak Dapat Diterima (PSPP 7)", pages: 2 },
+      pspp7: { title: "Pemberitahuan Tidak Dapat Diterima (PSPP 7)", pages: 1 },
       pspp10: { title: "Daftar Alat Bukti (PSPP 10)", pages: 1 },
-      pspp11: { title: "Putusan Gugur Pihak Terkait (PSPP 11)", pages: 4 },
-      pspp12: { title: "Status Permohonan Pihak Terkait (PSPP 12)", pages: 2 },
+      pspp11: { title: "Putusan Gugur Pihak Terkait (PSPP 11)", pages: 3 },
+      pspp12: { title: "Status Permohonan Pihak Terkait (PSPP 12)", pages: 1 },
       pspp13: { title: "Surat Panggilan Mediasi/Adjudikasi (PSPP 13)", pages: 1 },
       pspp14: { title: "Jadwal Pelaksanaan Sengketa (PSPP 14)", pages: 1 },
       pspp15: { title: "BA Keterangan Ahli di Bawah Sumpah/Janji (PSPP 15)", pages: 1 },
@@ -4391,11 +4391,9 @@
             <div style="padding-left:52%;">
               <div style="margin-bottom:3%;">Pasuruan, ${v(d.tanggal_ttd, ".................,20**)")}</div>
               <div>(Ketua/Anggota (a.n. Ketua) ),</div>
+              <div class="doc-sig-space"></div>
+              <div>( ${v(d.nama_ttd, "Nama dan Tanda Tangan")} )</div>
             </div>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div style="padding-left:52%;">( ${v(d.nama_ttd, "Nama dan Tanda Tangan")} )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp10") {
@@ -4487,7 +4485,7 @@
               <div>Majelis Adjudikasi</div>
               <div>Bawaslu Kota Pasuruan</div>
             </div>
-            <div class="doc-majelis-grid">
+            <div class="doc-majelis-grid" style="margin-bottom:4%;">
               <div>
                 <div>Anggota Majelis</div>
                 <div class="doc-sig-space"></div>
@@ -4504,12 +4502,11 @@
                 <div>( ${v(d.anggota_3, "Nama dan Tanda Tangan")} )</div>
               </div>
             </div>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div>Sekretaris</div>
-            <div class="doc-sig-space"></div>
-            <div>( ${v(d.sekretaris, "Nama Lengkap")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            <div>
+              <div>Sekretaris</div>
+              <div class="doc-sig-space"></div>
+              <div>( ${v(d.sekretaris, "Nama Lengkap")}, NIP. ${v(d.nip_sekretaris, "NIP")} dan Tanda Tangan )</div>
+            </div>
           </div></div>
         `;
       } else if (currentForm === "pspp12") {
@@ -4542,11 +4539,9 @@
             <div style="padding-left:52%;">
               <div style="padding-left:10%;margin-bottom:1.5%;">Pasuruan, ${v(d.tanggal_ttd, "............,20**)")}</div>
               <div>( Ketua/Anggota (a.n. Ketua) ),</div>
+              <div class="doc-sig-space"></div>
+              <div>( ${v(d.nama_ttd, "Nama dan Tanda Tangan")} )</div>
             </div>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div style="padding-left:52%;">( ${v(d.nama_ttd, "Nama dan Tanda Tangan")} )</div>
           </div></div>
         `;
       } else if (currentForm === "pspp13") {
