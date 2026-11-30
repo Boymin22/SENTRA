@@ -1340,6 +1340,27 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
                 pspp2_alamat_kantor: data.alamat_kantor || '',
                 pspp2_kota_tanggal: data.kota_tanggal || tanggal,
 
+                // ---- PSPP 17: Berita Acara Mediasi ----
+                pspp17_auto_1: data.nomor_reg || data.nomor_pspp17 || nomor,
+                pspp17_kolom_1: data.nomor_reg || data.nomor_pspp17 || nomor,
+                pspp17_auto_2: data.hari || '',
+                pspp17_auto_3: data.tanggal || data.tanggal_angka || '',
+                pspp17_auto_4: data.bulan || '',
+                pspp17_auto_5: data.tahun || '',
+                pspp17_kolom_2: data.pimpinan1 || '',
+                pspp17_kolom_3: data.pimpinan2 || '',
+                pspp17_kolom_4: data.pimpinan3 || '',
+                pemohon_mediasi_a: (data.pemohon_hadir&&data.pemohon_hadir[0]) || pemohon || '',
+                pemohon_mediasi_b: (data.pemohon_hadir&&data.pemohon_hadir[1]) || '',
+                pspp17_auto_6: (data.pemohon_hadir&&data.pemohon_hadir.slice(2).filter(Boolean).join('; ')) || '',
+                termohon_mediasi_a: (data.termohon_hadir&&data.termohon_hadir[0]) || termohon || '',
+                termohon_mediasi_b: (data.termohon_hadir&&data.termohon_hadir[1]) || '',
+                pspp17_auto_7: (data.termohon_hadir&&data.termohon_hadir.slice(2).filter(Boolean).join('; ')) || '',
+                catatan_proses_mediasi: Array.isArray(data.catatan_tidak) ? data.catatan_tidak.filter(Boolean).join('; ') : (data.catatan_tidak || ''),
+                pspp17_auto_8: '',
+                hasil_kesepakatan: Array.isArray(data.hasil_sepakat) ? data.hasil_sepakat.filter(Boolean).join('; ') : (data.hasil_sepakat || ''),
+                pspp17_auto_9: '',
+
                 // ---- PSPP 3: Tanda Terima Dokumen ----
                 pspp3_nomor: data.nomor_pspp3 || nomor,
                 pspp3_hari: data.hari || '',
