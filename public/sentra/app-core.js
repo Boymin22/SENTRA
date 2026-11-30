@@ -80,8 +80,8 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             replacedForms: {},
             customTemplates: [],
             credentials: {
-                username: 'admin_sentra',
-                password: 'bawaslu2026'
+                username: 'bawaslukotapasuruan@gmail.com',
+                password: 'peci_ppps@2026'
             },
             loginContent: {
                 heading: 'Pelayanan Administrasi Penanganan Pelanggaran dan Penyelesaian Sengketa Pemilu',
@@ -10446,20 +10446,39 @@ PSPP23: [S("Petikan Putusan & Pemohon",[T("pspp23_auto_4","Nomor Register",1),T(
                     editState.img = null;
                 });
 
-                document.getElementById('btnLoginBgApplyAdd').addEventListener('click', function () {
+                document.getElementById('btnLoginBgApplyAdd').addEventListener('click', async function () {
                     const canvas = document.getElementById('loginBgEditCanvas');
                     if (!canvas || !editState.img) return;
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
-                    const id = 'bg_' + Date.now();
-                    window.__sentraLoginBgPhotos.unshift({ id: id, name: editState.name, url: dataUrl });
-                    window.__sentraActiveLoginBgId = id;
-                    window.applyStaticLoginBackground(dataUrl);
-                    window.renderStaticLoginBgList();
-                    editorBox.classList.add('hidden');
-                    fileInput.value = '';
-                    editState.img = null;
-                    if (typeof showToast === 'function') {
-                        showToast('Foto latar hasil edit berhasil ditambahkan & diterapkan ke halaman login.');
+                    const btn = this;
+                    btn.disabled = true;
+                    btn.textContent = 'Menyimpan...';
+                    try {
+                        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.88));
+                        const fname = (editState.name || 'foto-latar.jpg').replace(/.[^.]+$/, '') + '.jpg';
+                        const file = new File([blob], fname, { type: 'image/jpeg' });
+                        const api = window.sentraApi;
+                        if (api && typeof api.uploadLoginBackgrounds === 'function') {
+                            await api.uploadLoginBackgrounds([file]);
+                        } else {
+                            // fallback lokal
+                            const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+                            const id = 'bg_' + Date.now();
+                            window.__sentraLoginBgPhotos.unshift({ id: id, name: editState.name, url: dataUrl });
+                            window.__sentraActiveLoginBgId = id;
+                            window.applyStaticLoginBackground(dataUrl);
+                        }
+                        editorBox.classList.add('hidden');
+                        fileInput.value = '';
+                        editState.img = null;
+                        if (typeof window.renderLoginBackgroundSettings === 'function') await window.renderLoginBackgroundSettings();
+                        if (typeof window.initLoginBackgroundSlideshow === 'function') await window.initLoginBackgroundSlideshow();
+                        if (typeof window.renderStaticLoginBgList === 'function') window.renderStaticLoginBgList();
+                        if (typeof showToast === 'function') showToast('Foto latar berhasil ditambahkan ke halaman login.');
+                    } catch (err) {
+                        if (typeof showToast === 'function') showToast('Gagal menambah foto: ' + (err && err.message ? err.message : err));
+                    } finally {
+                        btn.disabled = false;
+                        btn.textContent = 'Terapkan & Tambahkan Foto';
                     }
                 });
 
@@ -10496,10 +10515,18 @@ PSPP23: [S("Petikan Putusan & Pemohon",[T("pspp23_auto_4","Nomor Register",1),T(
             window.renderStaticLoginBgList();
         };
 
-        window.renderStaticLoginBgList = function () {
+        window.renderStaticLoginBgList = async function () {
             const listEl = document.getElementById('loginBgSettingsList');
             const countEl = document.getElementById('loginBgCount');
-            const photos = window.__sentraLoginBgPhotos || [];
+            let photos = window.__sentraLoginBgPhotos || [];
+            // If bridge has real photos loaded, prefer them
+            const api = window.sentraApi;
+            if (api && typeof api.listLoginBackgrounds === 'function') {
+                try {
+                    const remote = await api.listLoginBackgrounds();
+                    if (Array.isArray(remote) && remote.length > 0) { photos = remote; window.__sentraLoginBgPhotos = remote; }
+                } catch {}
+            }
             if (countEl) countEl.textContent = photos.length + ' foto tersimpan';
             if (!listEl) return;
 
@@ -10529,23 +10556,31 @@ PSPP23: [S("Petikan Putusan & Pemohon",[T("pspp23_auto_4","Nomor Register",1),T(
             }).join('');
         };
 
-        window.selectStaticLoginBg = function (id) {
+        window.selectStaticLoginBg = async function (id) {
             const found = (window.__sentraLoginBgPhotos || []).find(p => p.id === id);
             if (!found) return;
             window.__sentraActiveLoginBgId = found.id;
             window.applyStaticLoginBackground(found.url);
-            window.renderStaticLoginBgList();
+            // Reorder on server: simplest - just apply visually; server slideshow uses stored order. Keep active by re-upload not needed.
+            try { localStorage.setItem('sentra_active_login_bg', id); } catch {}
+            if (typeof window.renderStaticLoginBgList === 'function') await window.renderStaticLoginBgList();
             if (typeof showToast === 'function') showToast('Foto latar halaman login diperbarui.');
         };
 
-        window.deleteStaticLoginBg = function (id) {
+        window.deleteStaticLoginBg = async function (id) {
+            if (!confirm('Hapus foto latar ini?')) return;
+            const api = window.sentraApi;
+            try {
+                if (api && typeof api.deleteLoginBackground === 'function') await api.deleteLoginBackground(id);
+            } catch (err) { console.warn(err); }
             window.__sentraLoginBgPhotos = (window.__sentraLoginBgPhotos || []).filter(p => p.id !== id);
             if (window.__sentraActiveLoginBgId === id) {
                 const first = window.__sentraLoginBgPhotos[0];
                 window.__sentraActiveLoginBgId = first ? first.id : null;
-                if (first) window.applyStaticLoginBackground(first.url);
             }
-            window.renderStaticLoginBgList();
+            if (typeof window.renderLoginBackgroundSettings === 'function') await window.renderLoginBackgroundSettings();
+            if (typeof window.initLoginBackgroundSlideshow === 'function') await window.initLoginBackgroundSlideshow();
+            if (typeof window.renderStaticLoginBgList === 'function') await window.renderStaticLoginBgList();
             if (typeof showToast === 'function') showToast('Foto latar dihapus.');
         };
 
