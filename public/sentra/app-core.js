@@ -9815,16 +9815,15 @@ PSPP23: [S("Petikan Putusan & Pemohon",[T("pspp23_auto_4","Nomor Register",1),T(
                 const nomorEl = document.getElementById('wadah_nomor');
                 const pelaporEl = document.getElementById('wadah_pelapor');
                 const tglEl = document.getElementById('wadah_tanggal');
-                if (!isAuto) {
-                    if (nomorEl && !nomorEl.value.trim()) {
-                        nomorEl.value = dataObj.nomor || dataObj.nomor_reg || dataObj.nomor_tbpl || dataObj.nomor_tt || (d.form + '/' + new Date().toISOString().slice(0, 10));
-                    }
-                    if (pelaporEl && !pelaporEl.value.trim()) {
-                        pelaporEl.value = dataObj.pelapor_nama || dataObj.nama || dataObj.p1_nama || dataObj.yang_menerima || 'Pelapor / Pemohon';
-                    }
-                    if (tglEl && !tglEl.value.trim()) {
-                        tglEl.value = dataObj.hari_tgl_lapor || dataObj.hari_tgl || dataObj.tanggal || dataObj.tgl_ttd || new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-                    }
+                // Isi field wajib jika kosong (termasuk auto-save) agar bisa tersimpan ke D1.
+                if (nomorEl && !nomorEl.value.trim()) {
+                    nomorEl.value = dataObj.nomor || dataObj.nomor_reg || dataObj.nomor_tbpl || dataObj.nomor_tt || dataObj.reg_1 || dataObj.no_registrasi || (d.form + '/' + new Date().toISOString().slice(0, 10));
+                }
+                if (pelaporEl && !pelaporEl.value.trim()) {
+                    pelaporEl.value = dataObj.pelapor_nama || dataObj.nama || dataObj.p1_nama || dataObj.yang_menerima || dataObj.nama_pemohon || dataObj.nama_pelapor || 'Pelapor / Pemohon';
+                }
+                if (tglEl && !tglEl.value.trim()) {
+                    tglEl.value = dataObj.hari_tgl_lapor || dataObj.hari_tgl || dataObj.tanggal || dataObj.tgl_ttd || new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
                 }
 
                 const bridgeSave = window.saveDirectWorkspaceSheetToArchive;
