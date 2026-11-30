@@ -424,7 +424,10 @@
     const pelapor = nilai("wadah_pelapor") || "-";
     const tanggal = nilai("wadah_tanggal") || "-";
     const penerima = nilai("wadah_penerima") || "-";
-    const snapshotHTML = typeof window.getCurrentDirectWorkspaceSnapshotHTML === "function" ? window.getCurrentDirectWorkspaceSnapshotHTML() : null;
+    const editorSnapshot = window.__sentraLastEditorSnapshot;
+    const editorSnapshotCocok = editorSnapshot && String(editorSnapshot.form || "").toUpperCase() === String(modelCode ?? "").toUpperCase() && typeof editorSnapshot.html === "string" && editorSnapshot.html.trim() !== "";
+    const snapshotHTML = editorSnapshotCocok ? editorSnapshot.html : typeof window.getCurrentDirectWorkspaceSnapshotHTML === "function" ? window.getCurrentDirectWorkspaceSnapshotHTML() : null;
+    const dataEditor = editorSnapshotCocok && editorSnapshot.data && typeof editorSnapshot.data === "object" ? editorSnapshot.data : {};
     const category = typeof window.getCategoryForModel === "function" ? window.getCategoryForModel(modelCode ?? "") : "pelanggaran";
     const payload = {
       category,
@@ -436,6 +439,7 @@
       penerima,
       status: "DRAF",
       data: {
+        ...dataEditor,
         nomor,
         nomor_tbpl: nomor,
         pelapor_nama: pelapor,
