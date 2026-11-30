@@ -120,6 +120,13 @@
       snapshotHtml: doc.snapshotHtml ?? null
     };
   }
+  function setSentraAutosaveStatus(text, color = "#94a3b8") {
+    const el = document.getElementById("sentraAutosaveStatus");
+    if (el) {
+      el.textContent = text;
+      el.style.color = color;
+    }
+  }
   async function refreshArchivesFromD1() {
     try {
       const { documents } = await api.listDocuments();
@@ -480,6 +487,7 @@
       }
       const diperbarui = !!targetUpdate?.id;
       if (auto) {
+        setSentraAutosaveStatus(`Tersimpan otomatis ke Arsip ${(/* @__PURE__ */ new Date()).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}`, "#16a34a");
         if (typeof window.renderFormStepFlow === "function") window.renderFormStepFlow();
         return saved;
       }
@@ -497,6 +505,7 @@
       return saved;
     } catch (error) {
       console.error("[sentra] simpan ke D1 gagal:", error);
+      if (auto) setSentraAutosaveStatus("Gagal simpan otomatis ke Arsip", "#dc2626");
       if (!auto && !silent && typeof window.showToast === "function") {
         window.showToast(`Gagal menyimpan: ${error.message}`);
       }
@@ -530,7 +539,11 @@
       __sentraAutoSaveTimer = null;
       const nomor = document.getElementById("wadah_nomor")?.value?.trim() || "";
       const pelapor = document.getElementById("wadah_pelapor")?.value?.trim() || "";
-      if (!nomor || nomor === "-" || !pelapor || pelapor === "-") return;
+      if (!nomor || nomor === "-" || !pelapor || pelapor === "-") {
+        setSentraAutosaveStatus("Isi Nomor & Nama Pelapor untuk simpan otomatis", "#f59e0b");
+        return;
+      }
+      setSentraAutosaveStatus("Menyimpan otomatis ke Arsip...", "#64748b");
       void window.saveDirectWorkspaceSheetToArchive?.({ silent: true, auto: true });
     }, 2500);
   };
