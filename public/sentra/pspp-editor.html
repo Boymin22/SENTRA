@@ -2337,7 +2337,7 @@
       pspp20: { title: "Putusan Gugur Penyelesaian Sengketa (PSPP 20)", pages: 2 },
       pspp21: { title: "Putusan Penyelesaian Sengketa (PSPP 21)", pages: 4 },
       pspp22: { title: "Formulir Sengketa Antarpeserta Pemilu (PSPP 22)", pages: 2 },
-      pspp23: { title: "Petikan Putusan (PSPP 23)", pages: 3 },
+      pspp23: { title: "Petikan Putusan (PSPP 23)", pages: 4 },
       pspp24: { cat: "sengketa", label: "PSPP 24 — Buku Penerimaan Permohonan", title: "Buku Penerimaan Permohonan (PSPP 24)", pages: 1, landscape: true },
       pspp25: { cat: "sengketa", label: "PSPP 25 — Buku Register Permohonan Sengketa", title: "Buku Register Permohonan Sengketa (PSPP 25)", pages: 1, landscape: true },
       pspp26: { cat: "sengketa", label: "PSPP 26 — Tanda Terima Salinan Putusan", title: "Tanda Terima Salinan Putusan (PSPP 26)", pages: 1, landscape: false },
@@ -4479,8 +4479,8 @@
             </div>
           </div></div>
 
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <p class="doc-justify" style="margin-bottom:3%;line-height:1.5;">Demikian diputuskan di dalam rapat pleno ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota.....*)")} pada hari ${v(d.hari_pleno, ".....")} tanggal ${v(d.tgl_pleno, ".....")} bulan ${v(d.bln_pleno, "....")} tahun ${v(d.thn_pleno, ".....*****")} yang dihadiri oleh 1) ${v(d.anggota_1, ".....")}, 2) ${v(d.anggota_2, ".....")}, 3) ${v(d.anggota_3, ".....******)")} masing-masing sebagai Anggota ${v(d.instansi, "Bawaslu Kota Pasuruan")} dan dibacakan di hadapan para pihak serta terbuka untuk umum pada hari ${v(d.hari_baca, ".....")} tanggal ${v(d.tgl_baca, ".....")} bulan ${v(d.bln_baca, ".....")} tahun ${v(d.thn_baca, ".....*******)")} oleh 1) ${v(d.anggota_1, ".....")}, 2) ${v(d.anggota_2, ".....")}, 3) ${v(d.anggota_3, ".....********)")} masing-masing sebagai majelis adjudikasi ${v(d.instansi, "Bawaslu Kota Pasuruan")} ${d.pakai_pengganti ? `dan ${v(d.majelis_pengganti, ".....")} sebagai majelis pengganti serta` : "dan"} dibantu oleh ${v(d.sekretaris, ".....")} sebagai sekretaris.</p>
+          <div class="a4-page"><div class="a4-inner" style="padding-top:8%;">
+            <p class="doc-justify" style="margin-bottom:2.5%;line-height:1.45;">Demikian diputuskan di dalam rapat pleno ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota.....*)")} pada hari ${v(d.hari_pleno, ".....")} tanggal ${v(d.tgl_pleno, ".....")} bulan ${v(d.bln_pleno, "....")} tahun ${v(d.thn_pleno, ".....*****")} yang dihadiri oleh 1) ${v(d.anggota_1, ".....")}, 2) ${v(d.anggota_2, ".....")}, 3) ${v(d.anggota_3, ".....******)")} masing-masing sebagai Anggota ${v(d.instansi, "Bawaslu Kota Pasuruan")} dan dibacakan di hadapan para pihak serta terbuka untuk umum pada hari ${v(d.hari_baca, ".....")} tanggal ${v(d.tgl_baca, ".....")} bulan ${v(d.bln_baca, ".....")} tahun ${v(d.thn_baca, ".....*******)")} oleh 1) ${v(d.anggota_1, ".....")}, 2) ${v(d.anggota_2, ".....")}, 3) ${v(d.anggota_3, ".....********)")} masing-masing sebagai majelis adjudikasi ${v(d.instansi, "Bawaslu Kota Pasuruan")} ${d.pakai_pengganti ? `dan ${v(d.majelis_pengganti, ".....")} sebagai majelis pengganti serta` : "dan"} dibantu oleh ${v(d.sekretaris, ".....")} sebagai sekretaris.</p>
             <div class="doc-center" style="margin-top:4%;margin-bottom:2%;line-height:1.6;">
               <div>Majelis Adjudikasi</div>
               <div>Bawaslu Kota Pasuruan</div>
@@ -4881,7 +4881,7 @@
             <p class="doc-justify">Bahwa permohonan diajukan pada tanggal ${v(d.tgl_pengajuan, ".....")} dan dicatat dalam Buku Register pada tanggal ${v(d.tgl_register, ".....")} dengan Nomor Register ${v(d.nomor_reg, ".....**)")}.</p>
           </div></div>
 
-          <div class="a4-page"><div class="a4-inner pad-top-std">
+          <div class="a4-page"><div class="a4-inner" style="padding-top:8%;">
             <div class="doc-center" style="margin-bottom:3%;">TENTANG DUDUK SENGKETA</div>
             <div style="margin-bottom:2%;"><b>A. POKOK PERMOHONAN PEMOHON</b><p class="doc-justify">${v(d.pokok_pemohon, "...")}</p></div>
             <div style="margin-bottom:2%;"><b>B. JAWABAN TERMOHON</b><p class="doc-justify">${v(d.jawaban_termohon, "...")}</p></div>
@@ -4893,7 +4893,7 @@
             ${renderDocTable(d.bukti_t, "T")}
           </div></div>
 
-          <div class="a4-page"><div class="a4-inner pad-top-std">
+          <div class="a4-page"><div class="a4-inner" style="padding-top:8%;">
             <div>3. Bukti Surat Pihak Terkait:</div>
             ${renderDocTable(d.bukti_pt, "PT")}
             <div style="margin-top:3%;"><b>E. KESIMPULAN PEMOHON, TERMOHON DAN PIHAK TERKAIT</b></div>
@@ -4904,7 +4904,7 @@
             <p class="doc-justify">Majelis Adjudikasi telah melaksanakan Mediasi selama ${v(d.lama_mediasi, ".....")} hari yakni pada Tanggal ${v(d.tgl_mediasi, ".....")} yang menghasilkan ketidaksepakatan mediasi sehingga dilanjutkan dengan Adjudikasi. ${v(d.pendapat_majelis, "...")}</p>
           </div></div>
 
-          <div class="a4-page"><div class="a4-inner pad-top-std">
+          <div class="a4-page"><div class="a4-inner" style="padding-top:8%;">
             <div style="margin-bottom:2%;"><b>H. KESIMPULAN</b></div>
             <p class="doc-justify" style="margin-bottom:3%;">Mengingat, Undang-Undang Nomor 7 Tahun 2017 tentang Pemilihan Umum <i>juncto</i> Peraturan Bawaslu Nomor ${v(d.perbawaslu_no, ".....")} Tahun ${v(d.perbawaslu_tahun, ".....")} tentang Tata Cara Penyelesaian Sengketa Proses Pemilu;</p>
             <div class="doc-center" style="margin-bottom:3%;">MEMUTUSKAN</div>
@@ -5035,7 +5035,7 @@
             <p class="doc-justify">dalam hal ini mengajukan permohonan Penyelesaian Sengketa Proses Pemilu atas keputusan ${v(d.kpu_nama, "KPU Kota Pasuruan")} berupa Berita Acara atau Surat Keputusan Nomor ${v(d.sk_kpu_no, ".....")} tentang ${v(d.sk_kpu_tentang, ".....")} Tanggal ${v(d.sk_kpu_tgl, ".....")}</p>
           </div></div>
 
-          <div class="a4-page"><div class="a4-inner pad-top-std">
+          <div class="a4-page"><div class="a4-inner" style="padding-top:8%;">
             <div class="doc-center" style="margin-bottom:2.5%;">Terhadap</div>
             <p class="doc-justify" style="margin-bottom:5%;">${v(d.kpu_nama, "KPU Kota Pasuruan")} yang berkedudukan di ${v(d.kpu_kedudukan, ".....")}, sebagai Termohon</p>
             <div class="doc-center" style="margin-bottom:3%;">MEMUTUSKAN</div>
@@ -5043,7 +5043,7 @@
             <p class="doc-justify">Demikian diputuskan di dalam rapat pleno ${v(d.instansi, "Bawaslu Kota Pasuruan")} pada hari ${v(d.hari_pleno, "...")} tanggal ${v(d.tgl_pleno, "...")} bulan ${v(d.bln_pleno, "...")} tahun ${v(d.thn_pleno, "...")} yang dihadiri oleh 1) ${v(d.anggota1, "...")}, 2) ${v(d.ketua, "...")}, 3) ${v(d.anggota2, "...")}.</p>
           </div></div>
 
-          <div class="a4-page"><div class="a4-inner pad-top-std">
+          <div class="a4-page"><div class="a4-inner" style="padding-top:8%;">
             <p class="doc-justify" style="margin-bottom:6%;">masing-masing sebagai Anggota Bawaslu Kota Pasuruan dan dibacakan di hadapan para pihak serta terbuka untuk umum pada hari ${v(d.hari_baca, "...")} tanggal ${v(d.tgl_baca, "...")} bulan ${v(d.bln_baca, "...")} tahun ${v(d.thn_baca, "...")} oleh 1) ${v(d.anggota1, "...")}, 2) ${v(d.ketua, "...")}, 3) ${v(d.anggota2, "...")} masing-masing sebagai majelis adjudikasi Bawaslu Kota Pasuruan dan dibantu oleh ${v(d.sekretaris, "...")} sebagai sekretaris.</p>
             <div class="doc-center" style="margin-bottom:4%;line-height:1.8;">
               <div>Majelis Adjudikasi</div>
