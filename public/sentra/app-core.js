@@ -3631,6 +3631,9 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             if (typeof window.autoSaveForm === 'function' && appState.activeFormModel) {
                 window.autoSaveForm(appState.activeFormModel);
             }
+            if (typeof window.scheduleSentraArchiveAutosave === 'function') {
+                window.scheduleSentraArchiveAutosave();
+            }
         }
 
         /**
@@ -9805,32 +9808,33 @@ PSPP23: [S("Petikan Putusan & Pemohon",[T("pspp23_auto_4","Nomor Register",1),T(
                 if (sel) sel.value = code;
                 const ws = document.getElementById('laporanWorkspaceGrid');
                 if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else if (d.type === 'SENTRA_EDITOR_SAVE') {
+            } else if (d.type === 'SENTRA_EDITOR_SAVE' || d.type === 'SENTRA_EDITOR_AUTOSAVE') {
+                const isAuto = d.type === 'SENTRA_EDITOR_AUTOSAVE';
                 window.__sentraLastEditorSnapshot = d;
                 const dataObj = d.data || {};
                 const nomorEl = document.getElementById('wadah_nomor');
                 const pelaporEl = document.getElementById('wadah_pelapor');
                 const tglEl = document.getElementById('wadah_tanggal');
-                if (nomorEl && !nomorEl.value.trim()) {
-                    nomorEl.value = dataObj.nomor || dataObj.nomor_reg || dataObj.nomor_tbpl || dataObj.nomor_tt || (d.form + '/' + new Date().toISOString().slice(0, 10));
-                }
-                if (pelaporEl && !pelaporEl.value.trim()) {
-                    pelaporEl.value = dataObj.pelapor_nama || dataObj.nama || dataObj.p1_nama || dataObj.yang_menerima || 'Pelapor / Pemohon';
-                }
-                if (tglEl && !tglEl.value.trim()) {
-                    tglEl.value = dataObj.hari_tgl_lapor || dataObj.hari_tgl || dataObj.tanggal || dataObj.tgl_ttd || new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+                if (!isAuto) {
+                    if (nomorEl && !nomorEl.value.trim()) {
+                        nomorEl.value = dataObj.nomor || dataObj.nomor_reg || dataObj.nomor_tbpl || dataObj.nomor_tt || (d.form + '/' + new Date().toISOString().slice(0, 10));
+                    }
+                    if (pelaporEl && !pelaporEl.value.trim()) {
+                        pelaporEl.value = dataObj.pelapor_nama || dataObj.nama || dataObj.p1_nama || dataObj.yang_menerima || 'Pelapor / Pemohon';
+                    }
+                    if (tglEl && !tglEl.value.trim()) {
+                        tglEl.value = dataObj.hari_tgl_lapor || dataObj.hari_tgl || dataObj.tanggal || dataObj.tgl_ttd || new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+                    }
                 }
 
-                // Jika berjalan dengan app-bridge.js (server D1), simpan lewat bridge lalu otomatis reset
                 const bridgeSave = window.saveDirectWorkspaceSheetToArchive;
                 if (typeof bridgeSave === 'function' && bridgeSave !== saveDirectWorkspaceSheetToArchive) {
-                    Promise.resolve(bridgeSave({ stayOnPage: false })).then(function (ok) {
-                        if (ok !== false) {
+                    Promise.resolve(bridgeSave({ silent: isAuto, auto: isAuto })).then(function (ok) {
+                        if (!isAuto && ok !== false) {
                             window.__sentraResetActiveEditor();
                         }
                     });
-                } else {
-                    // Mode pratinjau lokal: simpan ke appState.archives lalu otomatis reset
+                } else if (!isAuto) {
                     const code = String(d.form || appState.activeFormModel || 'B1').toUpperCase();
                     const isPel = (code === 'B1' || code === 'B3' || code === 'B3_1' || code === 'B4');
                     const rec = {
@@ -9849,17 +9853,13 @@ PSPP23: [S("Petikan Putusan & Pemohon",[T("pspp23_auto_4","Nomor Register",1),T(
                         if (typeof renderArchiveTables === 'function') renderArchiveTables();
                     }
                     window.__sentraResetActiveEditor();
-                    if (typeof switchMenu === 'function') {
-                        switchMenu('cetak');
-                    }
+                    if (typeof switchMenu === 'function') switchMenu('cetak');
                     setTimeout(function () {
                         if (typeof window.initCetakTwoStepSelector === 'function') {
                             window.initCetakTwoStepSelector(rec.pelapor, rec.id);
                         }
                     }, 60);
-                    if (typeof showToast === 'function') {
-                        showToast('Berkas tersimpan ke Arsip dan siap dicetak.');
-                    }
+                    if (typeof showToast === 'function') showToast('Berkas tersimpan ke Arsip dan siap dicetak.');
                 }
             }
         });

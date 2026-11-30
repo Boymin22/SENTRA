@@ -2419,10 +2419,34 @@
       }
     } catch (e) {}
 
+    let __psppArchiveSaveTimer = null;
+    function schedulePsppArchiveAutosave() {
+      const isEmbedded = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+      if (!isEmbedded) return;
+      if (__psppArchiveSaveTimer) clearTimeout(__psppArchiveSaveTimer);
+      __psppArchiveSaveTimer = setTimeout(function () {
+        __psppArchiveSaveTimer = null;
+        try {
+          const previewEl = document.getElementById("previewPages");
+          const snapHtml = previewEl ? previewEl.innerHTML : "";
+          const payloadData = JSON.parse(JSON.stringify(state[currentForm] || {}));
+          parent.postMessage({
+            type: "SENTRA_EDITOR_AUTOSAVE",
+            form: currentForm.toUpperCase(),
+            title: (FORM_META[currentForm] && FORM_META[currentForm].title) || currentForm.toUpperCase(),
+            recordId: window.__sentraEditingRecordId || null,
+            data: payloadData,
+            html: snapHtml
+          }, "*");
+        } catch (e) {}
+      }, 2500);
+    }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
+      schedulePsppArchiveAutosave();
     }
 
     const TRASH_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;

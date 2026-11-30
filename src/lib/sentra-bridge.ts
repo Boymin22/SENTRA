@@ -644,19 +644,19 @@ window.confirmLogout = async function confirmLogout() {
    4. SIMPAN LEMBAR KERJA KE D1
    ===================================================================== */
 
-window.saveDirectWorkspaceSheetToArchive = async function saveDirectWorkspaceSheetToArchive(
-  options?: { silent?: boolean },
-) {
+let __sentraAutoSaveTimer: any = null;
+let __sentraAutoSaveInFlight = false;
+let __sentraAutoSavePending = false;
+
+async function __jalankanSimpanArsipInternal(options?: { silent?: boolean; auto?: boolean }) {
   const silent = options?.silent === true;
+  const auto = options?.auto === true;
   const modelCode = getAppState().activeFormModel;
   const nilai = (id: string) =>
     (document.getElementById(id) as HTMLInputElement | null)?.value.trim() || "";
 
   /* -------------------------------------------------------------------
-     FIELD WAJIB — Nama & Nomor tidak boleh kosong.
-     Dua kolom bertanda "*" pada bar indeks arsip (Nomor Formulir/Surat
-     dan Nama Pelapor/Pemohon) harus terisi sebelum dokumen disimpan.
-     Menolak lebih awal mencegah berkas tanpa identitas masuk ke D1.
+     FIELD WAJIB - Nama & Nomor tidak boleh kosong.
      ------------------------------------------------------------------- */
   const fieldWajib: Array<[string, string]> = [
     ["Nomor Formulir / Surat", nilai("wadah_nomor")],
@@ -666,15 +666,13 @@ window.saveDirectWorkspaceSheetToArchive = async function saveDirectWorkspaceShe
     .filter(([, value]) => !value || value === "-")
     .map(([label]) => label);
   if (fieldKosong.length > 0) {
-    if (typeof window.showToast === "function") {
-      window.showToast(
-        `${fieldKosong.join(" dan ")} wajib diisi sebelum dokumen disimpan.`,
-      );
+    if (!auto && !silent && typeof window.showToast === "function") {
+      window.showToast(`${fieldKosong.join(" dan ")} wajib diisi sebelum dokumen disimpan.`);
     }
     return undefined;
   }
 
-  const nomor = nilai("wadah_nomor") || "-";
+const nomor = nilai("wadah_nomor") || "-";
   const pelapor = nilai("wadah_pelapor") || "-";
   const tanggal = nilai("wadah_tanggal") || "-";
   const penerima = nilai("wadah_penerima") || "-";
@@ -786,43 +784,64 @@ window.saveDirectWorkspaceSheetToArchive = async function saveDirectWorkspaceShe
       state.activePrintModel = modelCode;
     }
 
+    const diperbarui = !!targetUpdate?.id;
+
+    // Auto-save: simpan senyap ke D1 tanpa reset form/pindah menu.
+    if (auto) {
+      if (typeof window.renderFormStepFlow === "function") window.renderFormStepFlow();
+      return saved;
+    }
+
     // Sudah tersimpan: kosongkan formulir untuk pemohon berikutnya.
-    // Snapshot yang tersimpan di arsip TIDAK diubah.
     bersihkanFormulirSetelahSimpan(modelCode ?? "");
 
-    const diperbarui = !!targetUpdate?.id;
-    if (typeof window.showToast === "function") {
+    if (!silent && typeof window.showToast === "function") {
       const label = payload.modelLabel;
-      const pesanSimpan = `Formulir "${label}" ${diperbarui ? "diperbarui" : "tersimpan"}. Formulir dikosongkan untuk pemohon berikutnya.`;
-      window.showToast(pesanSimpan);
+      window.showToast(`Formulir "${label}" ${diperbarui ? "diperbarui" : "tersimpan"}. Formulir dikosongkan untuk pemohon berikutnya.`);
     }
-    // Mode senyap (alur berurutan B.1-B.4): tetap di formulir, jangan
-    // berpindah ke menu cetak, supaya petugas bisa lanjut mengisi.
     if (!silent) {
       if (typeof window.switchMenu === "function") window.switchMenu("cetak");
-      if (typeof window.openPrintCategory === "function") {
-        window.openPrintCategory(category);
-      }
-      if (typeof window.setPrintModelTab === "function") {
-        window.setPrintModelTab(modelCode ?? "");
-      }
+      if (typeof window.openPrintCategory === "function") window.openPrintCategory(category);
+      if (typeof window.setPrintModelTab === "function") window.setPrintModelTab(modelCode ?? "");
     }
-
-    // Segarkan panel "Lanjutkan Pengisian" agar tanda ✓ langsung muncul.
-    if (typeof window.renderFormStepFlow === "function") {
-      window.renderFormStepFlow();
-    }
-
-    // Kembalikan record yang tersimpan agar pemanggil bisa langsung memakainya
-    // (mis. membuka pratinjau atau menyusun alur formulir berurutan).
+    if (typeof window.renderFormStepFlow === "function") window.renderFormStepFlow();
     return saved;
   } catch (error) {
     console.error("[sentra] simpan ke D1 gagal:", error);
-    if (typeof window.showToast === "function") {
+    if (!auto && !silent && typeof window.showToast === "function") {
       window.showToast(`Gagal menyimpan: ${(error as Error).message}`);
     }
     return undefined;
   }
+}
+
+window.saveDirectWorkspaceSheetToArchive = async function saveDirectWorkspaceSheetToArchive(
+  options?: { silent?: boolean; auto?: boolean },
+) {
+  const auto = options?.auto === true;
+  if (auto) {
+    if (__sentraAutoSaveInFlight) { __sentraAutoSavePending = true; return undefined; }
+    __sentraAutoSaveInFlight = true;
+    try {
+      const res = await __jalankanSimpanArsipInternal({ silent: true, auto: true });
+      return res;
+    } finally {
+      __sentraAutoSaveInFlight = false;
+      if (__sentraAutoSavePending) { __sentraAutoSavePending = false; void window.saveDirectWorkspaceSheetToArchive?.({ silent: true, auto: true }); }
+    }
+  }
+  return __jalankanSimpanArsipInternal({ silent: options?.silent === true, auto: false });
+};
+
+window.scheduleSentraArchiveAutosave = function scheduleSentraArchiveAutosave() {
+  if (__sentraAutoSaveTimer) clearTimeout(__sentraAutoSaveTimer);
+  __sentraAutoSaveTimer = setTimeout(() => {
+    __sentraAutoSaveTimer = null;
+    const nomor = (document.getElementById('wadah_nomor') as HTMLInputElement | null)?.value?.trim() || '';
+    const pelapor = (document.getElementById('wadah_pelapor') as HTMLInputElement | null)?.value?.trim() || '';
+    if (!nomor || nomor === '-' || !pelapor || pelapor === '-') return;
+    void window.saveDirectWorkspaceSheetToArchive?.({ silent: true, auto: true });
+  }, 2500);
 };
 
 /* =====================================================================

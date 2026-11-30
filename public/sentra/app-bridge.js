@@ -403,8 +403,12 @@
     }
     tampilkanLogin();
   };
-  window.saveDirectWorkspaceSheetToArchive = async function saveDirectWorkspaceSheetToArchive(options) {
+  var __sentraAutoSaveTimer = null;
+  var __sentraAutoSaveInFlight = false;
+  var __sentraAutoSavePending = false;
+  async function __jalankanSimpanArsipInternal(options) {
     const silent = options?.silent === true;
+    const auto = options?.auto === true;
     const modelCode = getAppState().activeFormModel;
     const nilai = (id) => document.getElementById(id)?.value.trim() || "";
     const fieldWajib = [
@@ -413,10 +417,8 @@
     ];
     const fieldKosong = fieldWajib.filter(([, value]) => !value || value === "-").map(([label]) => label);
     if (fieldKosong.length > 0) {
-      if (typeof window.showToast === "function") {
-        window.showToast(
-          `${fieldKosong.join(" dan ")} wajib diisi sebelum dokumen disimpan.`
-        );
+      if (!auto && !silent && typeof window.showToast === "function") {
+        window.showToast(`${fieldKosong.join(" dan ")} wajib diisi sebelum dokumen disimpan.`);
       }
       return void 0;
     }
@@ -476,33 +478,61 @@
         state.activePrintCategory = category;
         state.activePrintModel = modelCode;
       }
-      bersihkanFormulirSetelahSimpan(modelCode ?? "");
       const diperbarui = !!targetUpdate?.id;
-      if (typeof window.showToast === "function") {
+      if (auto) {
+        if (typeof window.renderFormStepFlow === "function") window.renderFormStepFlow();
+        return saved;
+      }
+      bersihkanFormulirSetelahSimpan(modelCode ?? "");
+      if (!silent && typeof window.showToast === "function") {
         const label = payload.modelLabel;
-        const pesanSimpan = `Formulir "${label}" ${diperbarui ? "diperbarui" : "tersimpan"}. Formulir dikosongkan untuk pemohon berikutnya.`;
-        window.showToast(pesanSimpan);
+        window.showToast(`Formulir "${label}" ${diperbarui ? "diperbarui" : "tersimpan"}. Formulir dikosongkan untuk pemohon berikutnya.`);
       }
       if (!silent) {
         if (typeof window.switchMenu === "function") window.switchMenu("cetak");
-        if (typeof window.openPrintCategory === "function") {
-          window.openPrintCategory(category);
-        }
-        if (typeof window.setPrintModelTab === "function") {
-          window.setPrintModelTab(modelCode ?? "");
-        }
+        if (typeof window.openPrintCategory === "function") window.openPrintCategory(category);
+        if (typeof window.setPrintModelTab === "function") window.setPrintModelTab(modelCode ?? "");
       }
-      if (typeof window.renderFormStepFlow === "function") {
-        window.renderFormStepFlow();
-      }
+      if (typeof window.renderFormStepFlow === "function") window.renderFormStepFlow();
       return saved;
     } catch (error) {
       console.error("[sentra] simpan ke D1 gagal:", error);
-      if (typeof window.showToast === "function") {
+      if (!auto && !silent && typeof window.showToast === "function") {
         window.showToast(`Gagal menyimpan: ${error.message}`);
       }
       return void 0;
     }
+  }
+  window.saveDirectWorkspaceSheetToArchive = async function saveDirectWorkspaceSheetToArchive(options) {
+    const auto = options?.auto === true;
+    if (auto) {
+      if (__sentraAutoSaveInFlight) {
+        __sentraAutoSavePending = true;
+        return void 0;
+      }
+      __sentraAutoSaveInFlight = true;
+      try {
+        const res = await __jalankanSimpanArsipInternal({ silent: true, auto: true });
+        return res;
+      } finally {
+        __sentraAutoSaveInFlight = false;
+        if (__sentraAutoSavePending) {
+          __sentraAutoSavePending = false;
+          void window.saveDirectWorkspaceSheetToArchive?.({ silent: true, auto: true });
+        }
+      }
+    }
+    return __jalankanSimpanArsipInternal({ silent: options?.silent === true, auto: false });
+  };
+  window.scheduleSentraArchiveAutosave = function scheduleSentraArchiveAutosave() {
+    if (__sentraAutoSaveTimer) clearTimeout(__sentraAutoSaveTimer);
+    __sentraAutoSaveTimer = setTimeout(() => {
+      __sentraAutoSaveTimer = null;
+      const nomor = document.getElementById("wadah_nomor")?.value?.trim() || "";
+      const pelapor = document.getElementById("wadah_pelapor")?.value?.trim() || "";
+      if (!nomor || nomor === "-" || !pelapor || pelapor === "-") return;
+      void window.saveDirectWorkspaceSheetToArchive?.({ silent: true, auto: true });
+    }, 2500);
   };
   window.deleteArchiveRecord = async function deleteArchiveRecord(id) {
     try {
