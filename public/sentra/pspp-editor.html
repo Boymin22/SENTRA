@@ -2318,11 +2318,11 @@
       b3_1: { cat: "pelanggaran", label: "Model B.3.1 — Tanda Bukti Perbaikan Laporan", title: "Tanda Bukti Perbaikan Laporan (Model B.3.1)", pages: 1, landscape: false },
       b4: { cat: "pelanggaran", label: "Model B.4 — Pencabutan Laporan", title: "Pencabutan Laporan (Model B.4)", pages: 1, landscape: false },
       pspp1: { cat: "sengketa", label: "PSPP 1 — Permohonan Penyelesaian Sengketa Proses Pemilu", title: "Permohonan Penyelesaian Sengketa (PSPP 1)", pages: 2, landscape: false },
-      pspp2: { title: "Surat Kuasa Khusus (PSPP 2)", pages: 2 },
-      pspp3: { title: "Tanda Terima Dokumen (PSPP 3)", pages: 2 },
-      pspp4: { title: "Berita Acara Verifikasi Permohonan (PSPP 4)", pages: 2 },
-      pspp5: { title: "Berita Acara Verifikasi Hasil Perbaikan (PSPP 5)", pages: 2 },
-      pspp6: { title: "Pemberitahuan Registrasi Permohonan (PSPP 6)", pages: 2 },
+      pspp2: { title: "Surat Kuasa Khusus (PSPP 2)", pages: 1 },
+      pspp3: { title: "Tanda Terima Dokumen (PSPP 3)", pages: 1 },
+      pspp4: { title: "Berita Acara Verifikasi Permohonan (PSPP 4)", pages: 1 },
+      pspp5: { title: "Berita Acara Verifikasi Hasil Perbaikan (PSPP 5)", pages: 1 },
+      pspp6: { title: "Pemberitahuan Registrasi Permohonan (PSPP 6)", pages: 1 },
       pspp7: { title: "Pemberitahuan Tidak Dapat Diterima (PSPP 7)", pages: 2 },
       pspp10: { title: "Daftar Alat Bukti (PSPP 10)", pages: 1 },
       pspp11: { title: "Putusan Gugur Pihak Terkait (PSPP 11)", pages: 4 },
@@ -4154,13 +4154,10 @@
             <div style="margin-bottom:1%;">Untuk itu kepada Penerima Kuasa, baik sendiri dan bersama-sama kami beri hak:</div>
             <div style="display:flex;gap:2.5%;margin-bottom:1%;"><span style="flex-shrink:0;">-</span><p class="doc-justify">Untuk dan atas nama Pemberi Kuasa mewakili, menghadap, menemui dan berbicara serta mendampingi dalam proses pengajuan Permohonan dan adjudikasi penyelesaian Sengketa Proses Pemilu di Bawaslu Kota Pasuruan</p></div>
             <div style="display:flex;gap:2.5%;margin-bottom:1%;"><span style="flex-shrink:0;">-</span><p class="doc-justify">Untuk mendampingi Pemberi Kuasa dalam proses Mediasi penyelesaian Sengketa Proses Pemilu di Bawaslu Kota Pasuruan</p></div>
-            <div style="display:flex;gap:2.5%;"><span style="flex-shrink:0;">-</span><p class="doc-justify">Untuk mengajukan, membuat dan menandatangani segala surat-surat, memberi dan meminta keterangan-keterangan, mengajukan saksi/ahli, dan mengajukan bukti-bukti surat yang pada pokoknya mengerjakan segala sesuatu yang dipandang baik dan perlu dalam urusan tersebut, guna kepentingan Pemberi Kuasa dan tidak bertentangan dengan peraturan perundang-undangan ;</p></div>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <p class="doc-justify" style="padding-left:4%;margin-bottom:5%;">Surat Kuasa ini diberikan dengan Hak Substitusi baik sebagian maupun seluruhnya kepada orang lain apabila sedang berhalangan.</p>
-            <div style="padding-left:58%;margin-bottom:8%;">Pasuruan, ${v(d.tanggal_ttd, "...............,20**)")}</div>
-            <div class="doc-sig-grid" style="padding-left:10%;">
+            <div style="display:flex;gap:2.5%;margin-bottom:2%;"><span style="flex-shrink:0;">-</span><p class="doc-justify">Untuk mengajukan, membuat dan menandatangani segala surat-surat, memberi dan meminta keterangan-keterangan, mengajukan saksi/ahli, dan mengajukan bukti-bukti surat yang pada pokoknya mengerjakan segala sesuatu yang dipandang baik dan perlu dalam urusan tersebut, guna kepentingan Pemberi Kuasa dan tidak bertentangan dengan peraturan perundang-undangan ;</p></div>
+            <p class="doc-justify" style="padding-left:4%;margin-bottom:3%;">Surat Kuasa ini diberikan dengan Hak Substitusi baik sebagian maupun seluruhnya kepada orang lain apabila sedang berhalangan.</p>
+            <div style="padding-left:58%;margin-bottom:4%;">Pasuruan, ${v(d.tanggal_ttd, "...............,20**)")}</div>
+            <div class="doc-sig-grid" style="padding-left:10%;margin-top:0;">
               <div class="doc-sig-box">
                 <div>Pemberi Kuasa</div>
                 <div class="doc-meterai"></div>
@@ -4212,11 +4209,8 @@
                 `).join("")}
               </tbody>
             </table>
-            <p class="doc-justify">yang diserahkan saat pengajuan permohonan secara ${v(d.cara_serah, "langsung/tidak langsung/perbaikan dokumen")} oleh ${v(d.sebagai, "Pemohon/Termohon/Pihak Terkait***)")}, Petugas Penerima permohonan telah menerima, memeriksa dan mencatat dokumen di atas.</p>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner" style="padding-top:18%;">
-            <div class="doc-sig-grid" style="padding:0 6%;">
+            <p class="doc-justify" style="margin-bottom:3%;">yang diserahkan saat pengajuan permohonan secara ${v(d.cara_serah, "langsung/tidak langsung/perbaikan dokumen")} oleh ${v(d.sebagai, "Pemohon/Termohon/Pihak Terkait***)")}, Petugas Penerima permohonan telah menerima, memeriksa dan mencatat dokumen di atas.</p>
+            <div class="doc-sig-grid" style="padding:0 6%;margin-top:2%;">
               <div class="doc-sig-box" style="text-align:center;">
                 <div>Yang Menyerahkan</div>
                 <div class="doc-sig-space"></div>
@@ -4266,20 +4260,17 @@
             </table>
             <p class="doc-justify doc-indent" style="margin-bottom:2.5%;">Berdasarkan hasil verifikasi formal dan materiel terhadap dokumen permohonan yang diajukan oleh Pemohon, permohonan penyelesaian Sengketa Proses Pemilu dinyatakan ${v(d.status_hasil, "tidak dapat diterima/tidak lengkap/lengkap*)")};</p>
             <p class="doc-justify" style="margin-bottom:2%;">Karena keputusan merupakan objek sengketa yang dikecualikan/permohonan diajukan melawati jangka waktu ...*)</p>
-            <div style="padding-left:4%;">
+            <div style="padding-left:4%;margin-bottom:3%;">
               <div style="display:flex;gap:2%;margin-bottom:0.8%;"><span>1.</span><p class="doc-justify">Pemohon wajib melengkapi dokumen permohonan yang tidak lengkap sebagaimana tabel di atas.</p></div>
               <div style="display:flex;gap:2%;"><span>2.</span><p class="doc-justify">Pemohon wajib memperbaiki dokumen permohonan berupa ${v(d.perbaikan_materiel, "..........(hasil verifikasi materiel)")}</p></div>
             </div>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <p class="doc-justify" style="line-height:1.75;margin-bottom:5%;">Pemohon menyerahkan dokumen permohonan berdasarkan hasil verifikasi formal dan materiel kepada Petugas Penerima Permohonan paling lama 3 (tiga) hari kerja terhitung sejak tanggal penetapan Surat Keputusan/ Berita Acara yaitu pada tanggal ${v(d.tanggal_batas, ".......(diisi petugas penerima)")}.</p>
+            <p class="doc-justify" style="line-height:1.65;margin-bottom:3%;">Pemohon menyerahkan dokumen permohonan berdasarkan hasil verifikasi formal dan materiel kepada Petugas Penerima Permohonan paling lama 3 (tiga) hari kerja terhitung sejak tanggal penetapan Surat Keputusan/ Berita Acara yaitu pada tanggal ${v(d.tanggal_batas, ".......(diisi petugas penerima)")}.</p>
             ${d.tampilkan_lengkap ? `
-              <div style="font-style:italic;margin-bottom:3%;">Jika dinyatakan lengkap, tambahkan kalimat,</div>
-              <p class="doc-justify" style="margin-bottom:5%;">Karena Permohonan telah memenuhi syarat formal dan materiel maka dapat diterima oleh ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota.....***)")}</p>
+              <div style="font-style:italic;margin-bottom:2%;">Jika dinyatakan lengkap, tambahkan kalimat,</div>
+              <p class="doc-justify" style="margin-bottom:3%;">Karena Permohonan telah memenuhi syarat formal dan materiel maka dapat diterima oleh ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota.....***)")}</p>
             ` : `
-              <div style="font-style:italic;color:#64748b;margin-bottom:3%;">Jika dinyatakan lengkap, tambahkan kalimat,</div>
-              <p class="doc-justify" style="color:#64748b;margin-bottom:5%;">Karena Permohonan telah memenuhi syarat formal dan materiel maka dapat diterima oleh ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota.....***)")}</p>
+              <div style="font-style:italic;color:#64748b;margin-bottom:2%;">Jika dinyatakan lengkap, tambahkan kalimat,</div>
+              <p class="doc-justify" style="color:#64748b;margin-bottom:3%;">Karena Permohonan telah memenuhi syarat formal dan materiel maka dapat diterima oleh ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota.....***)")}</p>
             `}
             <div style="padding-left:46%;">
               <div>( ${v(d.jabatan_ttd, "Ketua/Anggota")} )</div>
@@ -4323,12 +4314,12 @@
                 `).join("")}
               </tbody>
             </table>
-            <p class="doc-justify" style="margin-bottom:4%;">Berdasarkan hasil verifikasi dokumen permohonan, permohonan Pemohon <i>dinyatakan ${v(d.memenuhi, "tidak/telah*)")} memenuhi syarat formal dan materil Permohonan Penyelesaian Sengketa Proses Pemilu sehingga Permohonan dinyatakan ${v(d.register, "tidak dapat diregister/dapat diregister*)")} dengan catatan ${v(d.catatan, ".....")} (diisi oleh Petugas Penerima Permohonan sesuai dengan catatan pleno)</i></p>
-            <div style="padding-left:55%;">( ${v(d.jabatan_ttd, "Ketua/Anggota (a.n. Ketua)")} )</div>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
-            <div style="padding-left:55%;">( ${v(d.nama_ttd, "Nama dan Tanda Tangan")} )</div>
+            <p class="doc-justify" style="margin-bottom:3%;">Berdasarkan hasil verifikasi dokumen permohonan, permohonan Pemohon <i>dinyatakan ${v(d.memenuhi, "tidak/telah*)")} memenuhi syarat formal dan materil Permohonan Penyelesaian Sengketa Proses Pemilu sehingga Permohonan dinyatakan ${v(d.register, "tidak dapat diregister/dapat diregister*)")} dengan catatan ${v(d.catatan, ".....")} (diisi oleh Petugas Penerima Permohonan sesuai dengan catatan pleno)</i></p>
+            <div style="padding-left:55%;">
+              <div>( ${v(d.jabatan_ttd, "Ketua/Anggota (a.n. Ketua)")} )</div>
+              <div class="doc-sig-space"></div>
+              <div>( ${v(d.nama_ttd, "Nama dan Tanda Tangan")} )</div>
+            </div>
           </div></div>
         `;
       } else if (currentForm === "pspp6") {
@@ -4354,10 +4345,7 @@
             </div>
             <p class="doc-justify" style="margin-bottom:2.5%;">dinyatakan ${v(d.syarat, "memenuhi/tidak memenuhi****)")} syarat formal dan materiel</p>
             <p class="doc-justify doc-indent" style="margin-bottom:2.5%;">Bahwa permohonan penyelesaian Sengketa Proses Pemilu tersebut dinyatakan ${v(d.status_reg, "dapat diregister/tidak dapat diregister****)")} oleh ${v(d.instansi, "Bawaslu/Bawaslu Provinsi...../Bawaslu Kabupaten/Kota..... *****)")} sesuai dengan ketentuan Pasal ${v(d.pasal, ".....")} Ayat Perbawaslu Nomor ${v(d.perbawaslu_no, ".....")} Tahun ${v(d.perbawaslu_tahun, ".....")} Tentang Tata Cara Penyelesaian sengketa proses pemilu</p>
-            <p class="doc-justify doc-indent">Bahwa petugas penerima permohonan penyelesaian Sengketa Proses Pemilu telah mencatat permohonan Pemohon di dalam Buku Register Penyelesaian Sengketa Proses Pemilu dengan Nomor Register ${v(d.nomor_reg, "......./PS.REG/(Kode-wilayah)/(bulan romawi)/(Tahun) ******)")}.</p>
-          </div></div>
-
-          <div class="a4-page"><div class="a4-inner pad-top-std">
+            <p class="doc-justify doc-indent" style="margin-bottom:4%;">Bahwa petugas penerima permohonan penyelesaian Sengketa Proses Pemilu telah mencatat permohonan Pemohon di dalam Buku Register Penyelesaian Sengketa Proses Pemilu dengan Nomor Register ${v(d.nomor_reg, "......./PS.REG/(Kode-wilayah)/(bulan romawi)/(Tahun) ******)")}.</p>
             <div style="padding-left:52%;">
               <div>Pasuruan, ${v(d.tanggal_ttd, "...................,20**)")}</div>
               <div>(Ketua/Anggota (a.n. Ketua))</div>
