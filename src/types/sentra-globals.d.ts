@@ -68,7 +68,10 @@ interface Window {
 
   /** Autentikasi & penyimpanan (ditimpa sentra-bridge agar memakai D1) */
   handleLogin: (event: Event) => Promise<void>;
-  saveDirectWorkspaceSheetToArchive: () => Promise<void>;
+  saveDirectWorkspaceSheetToArchive: (options?: { silent?: boolean; auto?: boolean; stayOnPage?: boolean }) => Promise<unknown>;
+  scheduleSentraArchiveAutosave?: () => void;
+  __sentraLastEditorSnapshot?: unknown;
+  __sentraResetActiveEditor?: () => void;
 
   /** Navigasi & UI */
   switchMenu?: (menu: string) => void;

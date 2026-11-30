@@ -827,20 +827,20 @@ window.saveDirectWorkspaceSheetToArchive = async function saveDirectWorkspaceShe
       return res;
     } finally {
       __sentraAutoSaveInFlight = false;
-      if (__sentraAutoSavePending) { __sentraAutoSavePending = false; void window.saveDirectWorkspaceSheetToArchive?.({ silent: true, auto: true }); }
+      if (__sentraAutoSavePending) { __sentraAutoSavePending = false; void (window as any).saveDirectWorkspaceSheetToArchive?.({ silent: true, auto: true }); }
     }
   }
   return __jalankanSimpanArsipInternal({ silent: options?.silent === true, auto: false });
 };
 
-window.scheduleSentraArchiveAutosave = function scheduleSentraArchiveAutosave() {
+(window as any).scheduleSentraArchiveAutosave = function scheduleSentraArchiveAutosave() {
   if (__sentraAutoSaveTimer) clearTimeout(__sentraAutoSaveTimer);
   __sentraAutoSaveTimer = setTimeout(() => {
     __sentraAutoSaveTimer = null;
     const nomor = (document.getElementById('wadah_nomor') as HTMLInputElement | null)?.value?.trim() || '';
     const pelapor = (document.getElementById('wadah_pelapor') as HTMLInputElement | null)?.value?.trim() || '';
     if (!nomor || nomor === '-' || !pelapor || pelapor === '-') return;
-    void window.saveDirectWorkspaceSheetToArchive?.({ silent: true, auto: true });
+    void (window as any).saveDirectWorkspaceSheetToArchive?.({ silent: true, auto: true });
   }, 2500);
 };
 
