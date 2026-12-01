@@ -6353,6 +6353,9 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             if (typeof window.autoSaveForm === 'function' && appState.activeFormModel) {
                 window.autoSaveForm(appState.activeFormModel);
             }
+            if (typeof window.scheduleSentraArchiveAutosave === 'function') {
+                window.scheduleSentraArchiveAutosave();
+            }
         }
 
         let psppEditorListenerPasang = false;
