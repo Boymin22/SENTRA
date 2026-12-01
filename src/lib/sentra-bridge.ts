@@ -663,25 +663,33 @@ async function __jalankanSimpanArsipInternal(options?: { silent?: boolean; auto?
   const nilai = (id: string) =>
     (document.getElementById(id) as HTMLInputElement | null)?.value.trim() || "";
 
-  /* -------------------------------------------------------------------
-     FIELD WAJIB - Nama & Nomor tidak boleh kosong.
-     ------------------------------------------------------------------- */
-  const fieldWajib: Array<[string, string]> = [
-    ["Nomor Formulir / Surat", nilai("wadah_nomor")],
-    ["Nama Pelapor / Pemohon", nilai("wadah_pelapor")],
-  ];
-  const fieldKosong = fieldWajib
-    .filter(([, value]) => !value || value === "-")
-    .map(([label]) => label);
-  if (fieldKosong.length > 0) {
-    if (!auto && !silent && typeof window.showToast === "function") {
-      window.showToast(`${fieldKosong.join(" dan ")} wajib diisi sebelum dokumen disimpan.`);
+  /* FIELD WAJIB - auto-save mengisi fallback agar tetap tersimpan ke D1. */
+  let nomorW = nilai("wadah_nomor");
+  let pelaporW = nilai("wadah_pelapor");
+  if (auto) {
+    const snap = (window as any).__sentraLastEditorSnapshot;
+    const d = snap && typeof snap.data === 'object' ? snap.data : {};
+    if (!nomorW || nomorW === '-') {
+      nomorW = String(d.nomor || d.nomor_reg || d.nomor_tbpl || d.nomor_tt || d.reg_1 || d.no_registrasi || ((modelCode||'DOC') + '/AUTO/' + new Date().toISOString().slice(0,10))).trim();
+      const ne = document.getElementById('wadah_nomor') as HTMLInputElement | null;
+      if (ne && !ne.value.trim()) ne.value = nomorW;
     }
+    if (!pelaporW || pelaporW === '-') {
+      pelaporW = String(d.pelapor_nama || d.nama || d.p1_nama || d.nama_pemohon || d.nama_pelapor || d.yang_menerima || 'Belum diisi').trim();
+      const pe = document.getElementById('wadah_pelapor') as HTMLInputElement | null;
+      if (pe && !pe.value.trim()) pe.value = pelaporW;
+    }
+  }
+  const fieldKosong = [["Nomor Formulir / Surat", nomorW],["Nama Pelapor / Pemohon", pelaporW]]
+    .filter(([,v]) => !v || v === '-').map(([k]) => k);
+  if (fieldKosong.length > 0) {
+    if (auto) setSentraAutosaveStatus(`Isi ${fieldKosong.join(" & ")} untuk simpan otomatis`, '#f59e0b');
+    if (!auto && !silent && typeof window.showToast === 'function') window.showToast(`${fieldKosong.join(' dan ')} wajib diisi sebelum dokumen disimpan.`);
     return undefined;
   }
 
-const nomor = nilai("wadah_nomor") || "-";
-  const pelapor = nilai("wadah_pelapor") || "-";
+const nomor = nilai("wadah_nomor") || nomorW || "-";
+  const pelapor = nilai("wadah_pelapor") || pelaporW || "-";
   const tanggal = nilai("wadah_tanggal") || "-";
   const penerima = nilai("wadah_penerima") || "-";
 
