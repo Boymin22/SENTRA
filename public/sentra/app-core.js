@@ -7798,6 +7798,9 @@ PSPP23: [S("Petikan Putusan & Pemohon",[T("pspp23_auto_4","Nomor Register",1),T(
             if (typeof window.autoSaveForm === 'function' && appState.activeFormModel) {
                 window.autoSaveForm(appState.activeFormModel);
             }
+            if (typeof window.scheduleSentraArchiveAutosave === 'function') {
+                window.scheduleSentraArchiveAutosave();
+            }
         }
 
         /** Isi ulang panel terstruktur dari isi lembar pratinjau. */
