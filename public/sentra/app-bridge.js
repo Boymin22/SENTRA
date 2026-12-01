@@ -121,7 +121,18 @@
     };
   }
   function setSentraAutosaveStatus(text, color = "#94a3b8") {
-    const el = document.getElementById("sentraAutosaveStatus");
+    let el = document.getElementById("sentraAutosaveStatus");
+    if (!el) {
+      const btn = document.querySelector('button[onclick*="saveDirectWorkspaceSheetToArchive"]');
+      if (btn && btn.parentElement) {
+        el = document.createElement("span");
+        el.id = "sentraAutosaveStatus";
+        el.className = "text-[10px] font-semibold min-h-[14px]";
+        el.style.display = "block";
+        el.style.marginTop = "2px";
+        btn.parentElement.appendChild(el);
+      }
+    }
     if (el) {
       el.textContent = text;
       el.style.color = color;

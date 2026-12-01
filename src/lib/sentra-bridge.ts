@@ -235,8 +235,19 @@ function toArchiveRecord(doc: ApiDocument): ArchiveRecord {
 
 /** Muat semua arsip dari D1 ke state aplikasi lalu render ulang tabel. */
 function setSentraAutosaveStatus(text: string, color = "#94a3b8") {
-  const el = document.getElementById("sentraAutosaveStatus");
-  if (el) { el.textContent = text; (el as HTMLElement).style.color = color; }
+  let el = document.getElementById("sentraAutosaveStatus") as HTMLElement | null;
+  if (!el) {
+    const btn = document.querySelector('button[onclick*="saveDirectWorkspaceSheetToArchive"]');
+    if (btn && btn.parentElement) {
+      el = document.createElement("span");
+      el.id = "sentraAutosaveStatus";
+      el.className = "text-[10px] font-semibold min-h-[14px]";
+      (el as HTMLElement).style.display = "block";
+      (el as HTMLElement).style.marginTop = "2px";
+      btn.parentElement.appendChild(el);
+    }
+  }
+  if (el) { el.textContent = text; el.style.color = color; }
 }
 
 async function refreshArchivesFromD1() {
