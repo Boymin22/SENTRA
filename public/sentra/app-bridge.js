@@ -559,12 +559,6 @@
     if (__sentraAutoSaveTimer) clearTimeout(__sentraAutoSaveTimer);
     __sentraAutoSaveTimer = setTimeout(() => {
       __sentraAutoSaveTimer = null;
-      const nomor = document.getElementById("wadah_nomor")?.value?.trim() || "";
-      const pelapor = document.getElementById("wadah_pelapor")?.value?.trim() || "";
-      if (!nomor || nomor === "-" || !pelapor || pelapor === "-") {
-        setSentraAutosaveStatus("Isi Nomor & Nama Pelapor untuk simpan otomatis", "#f59e0b");
-        return;
-      }
       setSentraAutosaveStatus("Menyimpan otomatis ke Arsip...", "#64748b");
       void window.saveDirectWorkspaceSheetToArchive?.({ silent: true, auto: true });
     }, 2500);
