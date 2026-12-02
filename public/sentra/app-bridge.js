@@ -136,7 +136,9 @@
     if (el) {
       el.textContent = text;
       el.style.color = color;
+      el.style.fontWeight = "600";
     }
+    if (/Gagal|wajib/i.test(text) && typeof window.showToast === "function") window.showToast(text);
   }
   async function refreshArchivesFromD1() {
     try {
@@ -414,6 +416,13 @@
     tampilkanLogin(pesan);
   };
   window.confirmLogout = async function confirmLogout() {
+    try {
+      if (typeof window.saveDirectWorkspaceSheetToArchive === "function") {
+        await window.saveDirectWorkspaceSheetToArchive({ silent: true, auto: true });
+      }
+    } catch (e) {
+      console.error("[sentra] simpan sebelum logout gagal:", e);
+    }
     try {
       await api.logout();
     } catch (error) {

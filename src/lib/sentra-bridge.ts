@@ -237,17 +237,23 @@ function toArchiveRecord(doc: ApiDocument): ArchiveRecord {
 function setSentraAutosaveStatus(text: string, color = "#94a3b8") {
   let el = document.getElementById("sentraAutosaveStatus") as HTMLElement | null;
   if (!el) {
-    const btn = document.querySelector('button[onclick*="saveDirectWorkspaceSheetToArchive"]');
+    const btn = document.querySelector('button[onclick*="saveDirectWorkspaceSheetToArchive"]') as HTMLElement | null;
     if (btn && btn.parentElement) {
       el = document.createElement("span");
       el.id = "sentraAutosaveStatus";
       el.className = "text-[10px] font-semibold min-h-[14px]";
-      (el as HTMLElement).style.display = "block";
-      (el as HTMLElement).style.marginTop = "2px";
+      el.style.display = "block";
+      el.style.marginTop = "2px";
       btn.parentElement.appendChild(el);
     }
   }
-  if (el) { el.textContent = text; el.style.color = color; }
+  if (el) {
+    el.textContent = text;
+    el.style.color = color;
+    el.style.fontWeight = "600";
+  }
+  // mirror to toast only for errors/success to be visible
+  if (/Gagal|wajib/i.test(text) && typeof window.showToast === 'function') window.showToast(text);
 }
 
 async function refreshArchivesFromD1() {
@@ -639,6 +645,14 @@ function tampilkanLogin(pesan?: string) {
 };
 
 window.confirmLogout = async function confirmLogout() {
+  try {
+    // Pastikan data form terakhir tersimpan ke D1 sebelum sesi ditutup.
+    if (typeof (window as any).saveDirectWorkspaceSheetToArchive === 'function') {
+      await (window as any).saveDirectWorkspaceSheetToArchive({ silent: true, auto: true });
+    }
+  } catch (e) {
+    console.error('[sentra] simpan sebelum logout gagal:', e);
+  }
   try {
     await api.logout();
   } catch (error) {
