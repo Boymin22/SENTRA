@@ -30,7 +30,7 @@ import sentraMarkup from "./sentra-markup";
  *
  * Naikkan nilai ini setiap kali app-core.js / app-bridge.js berubah.
  */
-const ASSET_VERSION = "2026-12-12-core-m2";
+const ASSET_VERSION = "2026-12-13-core-m3a";
 
 export default function SentraApp() {
   const containerRef = useRef<HTMLDivElement>(null);

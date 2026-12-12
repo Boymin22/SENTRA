@@ -19,6 +19,10 @@ import * as domInput from "./dom-input.js";
 import * as dstBehaviors from "./dst-behaviors.js";
 import * as tableBehaviors from "./table-behaviors.js";
 import * as evidenceStamp from "./evidence-stamp.js";
+import * as formsModelB from "./forms-model-b.js";
+import * as formsDocxUpload from "./forms-docx-upload.js";
+import * as psppRender from "./pspp-render.js";
+import * as psppHost from "./pspp-host.js";
 import { esc, v, showToast } from "./utils.js";
 
 // Jangan menimpa properti bawaan window yang sensitif.
@@ -94,6 +98,10 @@ const globals = {
   ...dstBehaviors,
   ...tableBehaviors,
   ...evidenceStamp,
+  ...formsModelB,
+  ...formsDocxUpload,
+  ...psppRender,
+  ...psppHost,
   ...legacy,
   esc,
   v,

@@ -9,9 +9,6 @@
   // src/lib/core/legacy-monolith.js
   var legacy_monolith_exports = {};
   __export(legacy_monolith_exports, {
-    KERTAS_CETAK: () => KERTAS_CETAK,
-    KOP_LOGO_LEBAR: () => KOP_LOGO_LEBAR,
-    KOP_LOGO_SRC: () => KOP_LOGO_SRC,
     LAPORAN_FORM_SCHEMAS: () => LAPORAN_FORM_SCHEMAS,
     PSPP_SHARED_CSS: () => PSPP_SHARED_CSS,
     PSPP_TEMPLATES: () => PSPP_TEMPLATES,
@@ -22,12 +19,8 @@
     applyWadahMetadataToCurrentSheet: () => applyWadahMetadataToCurrentSheet,
     attachNamaTerkonek: () => attachNamaTerkonek,
     barisAdalahDst: () => barisAdalahDst,
-    bersihkanGayaLama: () => bersihkanGayaLama,
-    bersihkanKataSimulasi: () => bersihkanKataSimulasi,
-    buildPsppFieldValues: () => buildPsppFieldValues,
     cariJudulBagianPspp: () => cariJudulBagianPspp,
     cariLabelFieldPspp: () => cariLabelFieldPspp,
-    cariSheetKeyDariLabelEditor: () => cariSheetKeyDariLabelEditor,
     cetakPrinterTerpilih: () => cetakPrinterTerpilih,
     closeArchivePreview: () => closeArchivePreview,
     closeFilePickerModal: () => closeFilePickerModal,
@@ -51,14 +44,10 @@
     downloadSelectedDocumentAsPDF: () => downloadSelectedDocumentAsPDF,
     escapeHtmlText: () => escapeHtmlText,
     escapeJsAttr: () => escapeJsAttr,
-    extractDocxMarginsFromBuffer: () => extractDocxMarginsFromBuffer,
     fieldDalamSel: () => fieldDalamSel,
     filterPersonGroups: () => filterPersonGroups,
     finishFormFlow: () => finishFormFlow,
-    generateOfficialDocumentHTML: () => generateOfficialDocumentHTML,
-    generateOfficialPrintHTML: () => generateOfficialPrintHTML,
     getAllModelsByCategory: () => getAllModelsByCategory,
-    getBawasluHeaderLogoHTML: () => getBawasluHeaderLogoHTML,
     getCategoryForModel: () => getCategoryForModel,
     getCategoryPersonLabel: () => getCategoryPersonLabel,
     getCurrentDirectWorkspaceSnapshotHTML: () => getCurrentDirectWorkspaceSnapshotHTML,
@@ -75,19 +64,15 @@
     getPersonKey: () => getPersonKey,
     getPrintCategoryRecords: () => getPrintCategoryRecords,
     getPrintRecordsSesuaiPencarian: () => getPrintRecordsSesuaiPencarian,
-    getPsppInputOverride: () => getPsppInputOverride,
     getPsppTemplate: () => getPsppTemplate,
-    getTemplateMarginStyle: () => getTemplateMarginStyle,
     goToNextFormStep: () => goToNextFormStep,
     goToPreviousFormStep: () => goToPreviousFormStep,
     groupArchivesByPerson: () => groupArchivesByPerson,
     handleAddStaffSigner: () => handleAddStaffSigner,
-    handleDirectDocxLoadInWorkspace: () => handleDirectDocxLoadInWorkspace,
     handleExternalFilePrint: () => handleExternalFilePrint,
     handleLogin: () => handleLogin,
     handlePelaporInput: () => handlePelaporInput,
     handlePelaporKeydown: () => handlePelaporKeydown,
-    handleReplaceSelectedFormFile: () => handleReplaceSelectedFormFile,
     handleSettingsFormSelectionChange: () => handleSettingsFormSelectionChange,
     hapusBarisTabelKiri: () => hapusBarisTabelKiri,
     hidePelaporSuggestions: () => hidePelaporSuggestions,
@@ -96,8 +81,6 @@
     jadikanNamaBerkasAman: () => jadikanNamaBerkasAman,
     judulTabelFallback: () => judulTabelFallback,
     jumpToFormStep: () => jumpToFormStep,
-    kertasCetakPspp: () => kertasCetakPspp,
-    kunciLebarFieldPspp: () => kunciLebarFieldPspp,
     labelDariKunciFieldPspp: () => labelDariKunciFieldPspp,
     labelKolomTabel: () => labelKolomTabel,
     labelTautan: () => labelTautan,
@@ -116,12 +99,8 @@
     openLogoutModal: () => openLogoutModal,
     openPrintCategory: () => openPrintCategory,
     openPrintForRecord: () => openPrintForRecord,
-    openSelectedFormFromSettings: () => openSelectedFormFromSettings,
     openSpecificForm: () => openSpecificForm,
-    parseUploadedFormFile: () => parseUploadedFormFile,
-    pasangDengarPsppEditor: () => pasangDengarPsppEditor,
     pasangNilaiSelectWadah: () => pasangNilaiSelectWadah,
-    pathEditorDariInput: () => pathEditorDariInput,
     perbaruiPilihanBerkas: () => perbaruiPilihanBerkas,
     pickPelaporSuggestion: () => pickPelaporSuggestion,
     pilihStatusBarisTabelKiri: () => pilihStatusBarisTabelKiri,
@@ -131,10 +110,6 @@
     populateLaporanFormDropdown: () => populateLaporanFormDropdown,
     populateSettingsFormDropdown: () => populateSettingsFormDropdown,
     printFromPreview: () => printFromPreview,
-    psppEditorListenerPasang: () => psppEditorListenerPasang,
-    psppEditorPaths: () => psppEditorPaths,
-    psppEditorState: () => psppEditorState,
-    rapikanKopSnapshot: () => rapikanKopSnapshot,
     refreshPelaporStatus: () => refreshPelaporStatus,
     refreshStructuredFormValues: () => refreshStructuredFormValues,
     removeStaffSigner: () => removeStaffSigner,
@@ -148,17 +123,14 @@
     renderLanjutSimpanPanel: () => renderLanjutSimpanPanel,
     renderLaporanFormField: () => renderLaporanFormField,
     renderLaporanStructuredForm: () => renderLaporanStructuredForm,
-    renderLaporanStructuredFormPspp: () => renderLaporanStructuredFormPspp,
     renderLoginIdentity: () => renderLoginIdentity,
     renderModelChips: () => renderModelChips,
     renderPrintPersonTable: () => renderPrintPersonTable,
-    renderPsppDocument: () => renderPsppDocument,
     renderSelectedPrintDocument: () => renderSelectedPrintDocument,
     renderStaffSignersSettingsList: () => renderStaffSignersSettingsList,
     renderTableKiriHtml: () => renderTableKiriHtml,
     resetCurrentSheetToTemplate: () => resetCurrentSheetToTemplate,
     resetExternalFilePrint: () => resetExternalFilePrint,
-    restoreDefaultFormTemplate: () => restoreDefaultFormTemplate,
     ringkasLabelFieldPspp: () => ringkasLabelFieldPspp,
     ringkasLabelIsian: () => ringkasLabelIsian,
     saveCredentialsSettings: () => saveCredentialsSettings,
@@ -174,25 +146,20 @@
     setPrintModelTab: () => setPrintModelTab,
     setStatusBarisTabelKiri: () => setStatusBarisTabelKiri,
     setTombolUnduhMassalSibuk: () => setTombolUnduhMassalSibuk,
-    sheetKeyUntukPath: () => sheetKeyUntukPath,
     showPelaporSuggestions: () => showPelaporSuggestions,
     simpanHalamanSebagaiPdf: () => simpanHalamanSebagaiPdf,
-    simpanPsppEditorKeLembar: () => simpanPsppEditorKeLembar,
-    submitNewUploadedFormFile: () => submitNewUploadedFormFile,
     susunHalamanPdf: () => susunHalamanPdf,
     susunHalamanPdfF4: () => susunHalamanPdfF4,
     susunHalamanPdfPspp: () => susunHalamanPdfPspp,
     switchArchivePreview: () => switchArchivePreview,
     switchMenu: () => switchMenu,
     switchSettingsFormCategory: () => switchSettingsFormCategory,
-    syncPsppFieldValue: () => syncPsppFieldValue,
     syncStructuredFieldToSheet: () => syncStructuredFieldToSheet,
     syncWadahMetadataToSheet: () => syncWadahMetadataToSheet,
     tabelPratinjauDariTombol: () => tabelPratinjauDariTombol,
     tambahBarisTabelKiri: () => tambahBarisTabelKiri,
     teksRingkasPspp: () => teksRingkasPspp,
     teksSebelumFieldPspp: () => teksSebelumFieldPspp,
-    toggleAddFormBox: () => toggleAddFormBox,
     toggleArchivePerson: () => toggleArchivePerson,
     toggleLaporanPreview: () => toggleLaporanPreview,
     togglePasswordVisibility: () => togglePasswordVisibility,
@@ -1804,6 +1771,909 @@
     return wadah.innerHTML;
   }
 
+  // src/lib/core/forms-model-b.js
+  var forms_model_b_exports = {};
+  __export(forms_model_b_exports, {
+    KOP_LOGO_LEBAR: () => KOP_LOGO_LEBAR,
+    KOP_LOGO_SRC: () => KOP_LOGO_SRC,
+    bersihkanGayaLama: () => bersihkanGayaLama,
+    bersihkanKataSimulasi: () => bersihkanKataSimulasi,
+    generateOfficialDocumentHTML: () => generateOfficialDocumentHTML,
+    generateOfficialPrintHTML: () => generateOfficialPrintHTML,
+    getBawasluHeaderLogoHTML: () => getBawasluHeaderLogoHTML,
+    getTemplateMarginStyle: () => getTemplateMarginStyle,
+    rapikanKopSnapshot: () => rapikanKopSnapshot
+  });
+
+  // src/lib/core/pspp-render.js
+  var pspp_render_exports = {};
+  __export(pspp_render_exports, {
+    KERTAS_CETAK: () => KERTAS_CETAK,
+    buildPsppFieldValues: () => buildPsppFieldValues,
+    kertasCetakPspp: () => kertasCetakPspp,
+    kunciLebarFieldPspp: () => kunciLebarFieldPspp,
+    renderPsppDocument: () => renderPsppDocument,
+    syncPsppFieldValue: () => syncPsppFieldValue
+  });
+  function buildPsppFieldValues(model, d) {
+    const data = d || {};
+    const nomor = document.getElementById("wadah_nomor")?.value || data.nomor || "";
+    const pemohon = document.getElementById("wadah_pelapor")?.value || data.pemohon || data.pelapor_nama || "";
+    const tanggal = document.getElementById("wadah_tanggal")?.value || data.tanggal || "";
+    const penerima = document.getElementById("wadah_penerima")?.value || data.ttd_penerima || "";
+    const termohon = data.termohon || "KPU Kota Pasuruan";
+    const objek = data.objek || "";
+    return {
+      // ---- PSPP 1: Permohonan Penyelesaian Sengketa ----
+      nomor,
+      lampiran: data.lampiran || "",
+      // Identitas pemohon (1.a Nama) diisi dari nama pelapor, sama
+      // seperti kolom tanda tangannya — lihat GRUP_NAMA.
+      pspp1_id_1: pemohon,
+      pspp2_val_1: pemohon,
+      pemohon_mediasi_a: pemohon,
+      pspp19_h1_label0: pemohon,
+      pspp21_h1_label0: pemohon,
+      pspp1_partai: data.partai || "",
+      pspp1_surat_kuasa_nomor: data.surat_kuasa_nomor || "",
+      pspp1_surat_kuasa_tanggal: data.surat_kuasa_tanggal || "",
+      pspp1_kuasa_1: data.kuasa_1 || "",
+      pspp1_kuasa_2: data.kuasa_2 || "",
+      pspp1_advokat_kedudukan: data.advokat_kedudukan || "",
+      pspp1_advokat_alamat: data.advokat_alamat || "",
+      pspp1_advokat_telp: data.advokat_telp || "",
+      pspp1_advokat_nomor: data.advokat_nomor || "",
+      pspp1_advokat_email: data.advokat_email || "",
+      pspp1_objek_nomor: data.objek_nomor || "",
+      pspp1_objek_tahun: data.objek_tahun || "",
+      pspp1_objek_tentang: objek,
+      pspp1_objek_tanggal: data.objek_tanggal || "",
+      pspp1_termohon_kedudukan: data.termohon_kedudukan || "Kota Pasuruan",
+      pspp1_termohon_alamat: data.termohon_alamat || "",
+      pspp1_termohon_telp: data.termohon_telp || "",
+      pspp1_kota_tanggal: data.kota_tanggal || tanggal,
+      // ---- PSPP 2: Surat Kuasa Khusus ----
+      pspp2_nomor: data.nomor_pspp2 || nomor,
+      pspp2_jabatan: data.jabatan || "",
+      pspp2_jabatan_2: data.jabatan_2 || data.jabatan || "",
+      pspp2_penerima_kuasa: data.penerima_kuasa || "",
+      pspp2_penerima_kuasa_2: data.penerima_kuasa_2 || "",
+      pspp2_penerima_kuasa_3: data.penerima_kuasa_3 || "",
+      pspp2_alamat_kantor: data.alamat_kantor || "",
+      pspp2_kota_tanggal: data.kota_tanggal || tanggal,
+      // ---- PSPP 17: Berita Acara Mediasi ----
+      pspp17_auto_1: data.nomor_reg || data.nomor_pspp17 || nomor,
+      pspp17_kolom_1: data.nomor_reg || data.nomor_pspp17 || nomor,
+      pspp17_auto_2: data.hari || "",
+      pspp17_auto_3: data.tanggal || data.tanggal_angka || "",
+      pspp17_auto_4: data.bulan || "",
+      pspp17_auto_5: data.tahun || "",
+      pspp17_kolom_2: data.pimpinan1 || "",
+      pspp17_kolom_3: data.pimpinan2 || "",
+      pspp17_kolom_4: data.pimpinan3 || "",
+      pemohon_mediasi_a: data.pemohon_hadir && data.pemohon_hadir[0] || pemohon || "",
+      pemohon_mediasi_b: data.pemohon_hadir && data.pemohon_hadir[1] || "",
+      pspp17_auto_6: data.pemohon_hadir && data.pemohon_hadir.slice(2).filter(Boolean).join("; ") || "",
+      termohon_mediasi_a: data.termohon_hadir && data.termohon_hadir[0] || termohon || "",
+      termohon_mediasi_b: data.termohon_hadir && data.termohon_hadir[1] || "",
+      pspp17_auto_7: data.termohon_hadir && data.termohon_hadir.slice(2).filter(Boolean).join("; ") || "",
+      catatan_proses_mediasi: Array.isArray(data.catatan_tidak) ? data.catatan_tidak.filter(Boolean).join("; ") : data.catatan_tidak || "",
+      pspp17_auto_8: "",
+      hasil_kesepakatan: Array.isArray(data.hasil_sepakat) ? data.hasil_sepakat.filter(Boolean).join("; ") : data.hasil_sepakat || "",
+      pspp17_auto_9: "",
+      // ---- PSPP 3: Tanda Terima Dokumen ----
+      pspp3_nomor: data.nomor_pspp3 || nomor,
+      pspp3_hari: data.hari || "",
+      pspp3_tanggal: data.tanggal_angka || "",
+      pspp3_bulan: data.bulan || "",
+      pspp3_tahun: data.tahun || "",
+      pspp3_pukul: data.pukul || "",
+      pspp3_identitas: pemohon,
+      pspp3_penyerah: pemohon,
+      // ---- PSPP 4: Berita Acara Verifikasi Permohonan ----
+      pspp4_hari: data.hari || "",
+      pspp4_tanggal: data.tanggal_angka || "",
+      pspp4_bulan: data.bulan || "",
+      pspp4_tahun: data.tahun || "",
+      pspp4_pukul: data.pukul || "",
+      pspp4_provinsi: data.provinsi || "",
+      pspp4_kabupaten: data.kabupaten || "",
+      pspp4_nomor_terima: data.nomor_tanda_terima || data.nomor_pspp3 || nomor,
+      pspp4_perbaikan: data.perbaikan_dokumen || "",
+      pspp4_provinsi_2: data.provinsi || "",
+      pspp4_kabupaten_2: data.kabupaten || "",
+      pspp4_tanggal_penyerahan: data.tanggal_penyerahan || "",
+      // ---- PSPP 5: Berita Acara Verifikasi Hasil Perbaikan ----
+      pspp5_hari: data.hari || "",
+      pspp5_tanggal: data.tanggal_angka || "",
+      pspp5_bulan: data.bulan || "",
+      pspp5_tahun: data.tahun || "",
+      pspp5_pukul: data.pukul || "",
+      pspp5_provinsi: data.provinsi || "",
+      pspp5_kabupaten: data.kabupaten || "",
+      pspp5_nomor_terima: data.nomor_tanda_terima || data.nomor_pspp3 || nomor,
+      pspp5_catatan: data.catatan_verifikasi || ""
+    };
+  }
+  var KERTAS_CETAK = { w: 215, h: 330 };
+  function kertasCetakPspp(orientasi) {
+    return orientasi === "landscape" ? { w: KERTAS_CETAK.h, h: KERTAS_CETAK.w } : { w: KERTAS_CETAK.w, h: KERTAS_CETAK.h };
+  }
+  function renderPsppDocument(model, d) {
+    const tpl = window.getPsppTemplate(model);
+    if (!tpl) return "";
+    const values = buildPsppFieldValues(model, d);
+    let html = tpl.html;
+    html = html.replace(
+      /<span class="pspp-field" data-field="([^"]+)" data-placeholder="([^"]*)" contenteditable="true"><\/span>/g,
+      (_m, field, placeholder) => {
+        const value = window.escapeHtmlText(values[field] || "");
+        return `<span class="pspp-field" data-field="${field}" data-placeholder="${placeholder}" contenteditable="true">${value}</span>`;
+      }
+    );
+    const ukuran = tpl.ukuran || { w: 210, h: 297 };
+    const orientasi = tpl.orientasi === "landscape" ? "landscape" : "portrait";
+    const kelas = orientasi === "landscape" ? " pspp-landscape" : "";
+    const kertas = kertasCetakPspp(orientasi);
+    const skala = Math.min(kertas.w / ukuran.w, kertas.h / ukuran.h);
+    const gaya = `--pspp-w:${ukuran.w}mm;--pspp-h:${ukuran.h}mm;--pspp-zoom:${skala.toFixed(5)};--pspp-kertas-w:${kertas.w}mm;--pspp-kertas-h:${kertas.h}mm;--pspp-lbh:${(ukuran.h / ukuran.w).toFixed(4)};`;
+    return `
+                <style>${tpl.css}${window.PSPP_SHARED_CSS}</style>
+                <div class="pspp-doc${kelas}" data-pspp-model="${model}"
+                     data-orientasi="${orientasi}"
+                     data-lebar-mm="${ukuran.w}" data-tinggi-mm="${ukuran.h}"
+                     data-kertas-lebar-mm="${kertas.w}" data-kertas-tinggi-mm="${kertas.h}"
+                     data-zoom="${skala.toFixed(5)}"
+                     style="${gaya}">
+                    ${html}                </div>
+            `;
+  }
+  function syncPsppFieldValue(field, value) {
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    if (!container) return;
+    container.querySelectorAll(`.pspp-doc [data-field="${field}"]`).forEach((el) => {
+      el.innerHTML = window.escapeHtmlText(value || "");
+    });
+  }
+  function kunciLebarFieldPspp(root) {
+    const scope = root || document;
+    if (!scope.querySelectorAll) return;
+    scope.querySelectorAll(".pspp-doc .pspp-field").forEach((el) => {
+      const placeholder = el.getAttribute("data-placeholder") || "";
+      if (!placeholder) return;
+      const penggaris = document.createElement("span");
+      penggaris.setAttribute("aria-hidden", "true");
+      penggaris.style.cssText = "position:absolute;left:-99999px;top:0;visibility:hidden;white-space:pre;pointer-events:none;";
+      const hitung = window.getComputedStyle ? window.getComputedStyle(el) : null;
+      if (hitung) {
+        penggaris.style.fontFamily = hitung.fontFamily;
+        penggaris.style.fontSize = hitung.fontSize;
+        penggaris.style.fontWeight = hitung.fontWeight;
+        penggaris.style.fontStyle = hitung.fontStyle;
+        penggaris.style.letterSpacing = hitung.letterSpacing;
+        penggaris.style.wordSpacing = hitung.wordSpacing;
+      }
+      penggaris.textContent = placeholder;
+      document.body.appendChild(penggaris);
+      const lebar = penggaris.getBoundingClientRect().width;
+      penggaris.remove();
+      if (lebar > 0) {
+        el.style.minWidth = Math.ceil(lebar) + "px";
+        el.style.verticalAlign = "top";
+        el.dataset.lebarTerkunci = "1";
+      }
+    });
+  }
+
+  // src/lib/core/forms-model-b.js
+  var KOP_LOGO_SRC = "/sentra/logo-bawaslu.png";
+  var KOP_LOGO_LEBAR = "41mm";
+  function getBawasluHeaderLogoHTML() {
+    return `<img src="${KOP_LOGO_SRC}" alt="Bawaslu Kota Pasuruan" style="width:${KOP_LOGO_LEBAR};height:auto;display:block;">`;
+  }
+  function getTemplateMarginStyle(model, d) {
+    if (d && d.margins) {
+      return `--tpl-margin-top:${d.margins.top}; --tpl-margin-right:${d.margins.right}; --tpl-margin-bottom:${d.margins.bottom}; --tpl-margin-left:${d.margins.left};`;
+    }
+    const tplObj = appState.replacedForms[model] || appState.customTemplates.find((t) => t.code === model);
+    if (tplObj && tplObj.margins) {
+      return `--tpl-margin-top:${tplObj.margins.top}; --tpl-margin-right:${tplObj.margins.right}; --tpl-margin-bottom:${tplObj.margins.bottom}; --tpl-margin-left:${tplObj.margins.left};`;
+    }
+    const nativeDocxMargins = {
+      // Margin atas 18 mm untuk semua lembar B: kop tidak lagi
+      // menempel tepi kertas (dulu B.1 hanya 15 mm) sehingga jarak
+      // kop ke tepi atas sama dengan kop surat pada umumnya.
+      B1: "--tpl-margin-top:18mm; --tpl-margin-right:18mm; --tpl-margin-bottom:15mm; --tpl-margin-left:20mm;",
+      B3: "--tpl-margin-top:18mm; --tpl-margin-right:20mm; --tpl-margin-bottom:18mm; --tpl-margin-left:22mm;",
+      B3_1: "--tpl-margin-top:18mm; --tpl-margin-right:20mm; --tpl-margin-bottom:18mm; --tpl-margin-left:22mm;",
+      B4: "--tpl-margin-top:18mm; --tpl-margin-right:22mm; --tpl-margin-bottom:20mm; --tpl-margin-left:25mm;",
+      // Blangko PSPP memakai margin internalnya sendiri (padding .page-inner).
+      PSPP1: "",
+      PSPP2: "",
+      PSPP3: "",
+      PSPP4: "",
+      PSPP5: "",
+      PSPP6: "",
+      PSPP7: "",
+      PSPP10: "",
+      PSPP11: "",
+      PSPP12: "",
+      PSPP13: "",
+      PSPP14: "",
+      PSPP15: "",
+      PSPP16: "",
+      PSPP17: "",
+      PSPP18: "",
+      PSPP19: "",
+      PSPP20: "",
+      PSPP21: "",
+      PSPP22: "",
+      PSPP23: "",
+      PSPP24: "",
+      PSPP25: "",
+      PSPP26: "",
+      PSPP27: ""
+    };
+    return nativeDocxMargins[model] || "--tpl-margin-top:18mm; --tpl-margin-right:20mm; --tpl-margin-bottom:18mm; --tpl-margin-left:22mm;";
+  }
+  function bersihkanKataSimulasi(html) {
+    if (typeof html !== "string" || html.indexOf("SIMULASI") === -1) return html;
+    return html.replace(/<div[^>]*>\s*SIMULASI\s*<\/div>/gi, "").replace(/\s*SIMULASI\s*/g, " ");
+  }
+  function generateOfficialDocumentHTML(model, d) {
+    const marginStyle = getTemplateMarginStyle(model, d);
+    if (d && d.directSheetHTML) {
+      return bersihkanKataSimulasi(d.directSheetHTML);
+    }
+    if (window.isPsppModel(model)) {
+      return renderPsppDocument(model, d);
+    }
+    const uploadedTpl = appState.replacedForms[model] || appState.customTemplates.find((t) => t.code === model);
+    if (uploadedTpl && uploadedTpl.htmlContent) {
+      return `
+                    <div class="f4-sheet" style="${marginStyle}">
+                        <span class="f4-sheet-badge no-print">Kertas F4 \u2014 Sesuai Template File (${uploadedTpl.fileName || model})</span>
+                        <div style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.45; color:#000;">
+                            ${uploadedTpl.htmlContent}
+                        </div>
+                    </div>
+                `;
+    }
+    if (model === "B1") {
+      const dot = (key, extraClass = "", fallback = "") => {
+        const value = d?.[key] ?? fallback;
+        return `<span data-field="${key}" class="b1-dot-field ${extraClass}">${window.escapeHtmlText(value)}</span>`;
+      };
+      const subRow = (letter, label, key) => `
+                    <div class="b1-sub">
+                        <div class="b1-letter">${letter}</div>
+                        <div class="b1-label">${label}</div>
+                        <div class="b1-colon">:</div>
+                        ${dot(key)}
+                    </div>`;
+      const saksiGroup = (num, prefix) => `
+                    <div class="b1-saksi-group">
+                        <div class="b1-saksi-row">
+                            <div class="b1-saksi-num">${num}.</div>
+                            <div class="b1-saksi-label">Nama</div>
+                            <div class="b1-colon">:</div>
+                            ${dot(`${prefix}_nama`, "b1-saksi-dots")}
+                        </div>
+                        <div class="b1-saksi-row">
+                            <div class="b1-saksi-num"></div>
+                            <div class="b1-saksi-label">Alamat</div>
+                            <div class="b1-colon">:</div>
+                            ${dot(`${prefix}_alamat`, "b1-saksi-dots")}
+                        </div>
+                        <div class="b1-saksi-row">
+                            <div class="b1-saksi-num"></div>
+                            <div class="b1-saksi-label">No.Telp/Hp</div>
+                            <div class="b1-colon">:</div>
+                            ${dot(`${prefix}_hp`, "b1-saksi-dots")}
+                        </div>
+                    </div>`;
+      return `
+                    <!-- KERTAS F4 HALAMAN 1 -->
+                    <div class="f4-sheet b1-sheet" style="${marginStyle}">
+                        <span class="f4-sheet-badge no-print">Kertas F4 \u2014 Halaman 1</span>
+
+                        <div class="b1-header">
+                            <div class="b1-logo">${getBawasluHeaderLogoHTML()}</div>
+                            <div class="b1-model-box">FORMULIR MODEL B.1</div>
+                        </div>
+
+                        <div class="b1-title">
+                            <div>FORMULIR LAPORAN</div>
+                            <div style="margin-top:3px;">Nomor :${dot("nomor")}*</div>
+                        </div>
+
+                        <div class="b1-section">
+                            <div class="b1-row">
+                                <div class="b1-num">1.</div>
+                                <div>Identitas Pelapor</div>
+                            </div>
+                            ${subRow("a.", "Nama", "pelapor_nama")}
+                            ${subRow("b.", "Tempat/Tgl Lahir", "pelapor_ttl")}
+                            ${subRow("c.", "Jenis Kelamin", "pelapor_jk")}
+                            ${subRow("d.", "Pekerjaan", "pelapor_pekerjaan")}
+                            ${subRow("e.", "Kewarganegaraan", "pelapor_wni")}
+                            ${subRow("f.", "Alamat", "pelapor_alamat")}
+                            ${subRow("g.", "No.Telp/HP", "pelapor_hp")}
+                            ${subRow("h.", "E-Mail**", "pelapor_email")}
+                        </div>
+
+                        <div class="b1-section">
+                            <div class="b1-row">
+                                <div class="b1-num">2.</div>
+                                <div>Identitas Terlapor</div>
+                            </div>
+                            ${subRow("a.", "Nama", "terlapor_nama")}
+                            ${subRow("b.", "Alamat", "terlapor_alamat")}
+                            ${subRow("c.", "No. Telp/HP***", "terlapor_hp")}
+                        </div>
+
+                        <div class="b1-section">
+                            <div class="b1-row" style="margin-bottom:3px;">
+                                <div class="b1-num">3.</div>
+                                <div>Peristiwa yang dilaporkan:</div>
+                            </div>
+                            ${subRow("a.", "Peristiwa", "peristiwa_nama")}
+                            ${subRow("b.", "Tempat Kejadian", "peristiwa_tempat")}
+                            ${subRow("c.", "Hari dan Tanggal Kejadian", "peristiwa_tgl_kejadian")}
+                            ${subRow("g.", "Hari dan Tanggal diketahui", "peristiwa_tgl_diketahui")}
+                        </div>
+
+                        <div class="b1-section">
+                            <div class="b1-row" style="margin-bottom:5px;">
+                                <div class="b1-num">4.</div>
+                                <div>Saksi-saksi.***</div>
+                            </div>
+                            ${saksiGroup(1, "saksi1")}
+                            ${saksiGroup(2, "saksi2")}
+                            ${saksiGroup(3, "saksi3")}
+                        </div>
+
+                        <div class="b1-section" style="margin-bottom:0;">
+                            <div class="b1-row" style="margin-bottom:4px;">
+                                <div class="b1-num">5.</div>
+                                <div style="width:150px; flex-shrink:0;">Bukti-Bukti</div>
+                                <div>:</div>
+                            </div>
+                            <div class="b1-sub" style="margin-right:0;">
+                                <div class="b1-letter">a.</div>
+                                ${dot("bukti_a", "b1-bukti-dots")}
+                            </div>
+                            <div class="b1-sub" style="margin-right:0;">
+                                <div class="b1-letter">b.</div>
+                                ${dot("bukti_b", "b1-bukti-dots")}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KERTAS F4 HALAMAN 2 -->
+                    <div class="f4-sheet b1-sheet" style="${marginStyle}">
+                        <span class="f4-sheet-badge no-print">Kertas F4 \u2014 Halaman 2</span>
+
+                        <div class="b1-sub" style="margin-left:0; margin-bottom:10px;">
+                            <div class="b1-letter">c.</div>
+                            <div>dst</div>
+                        </div>
+
+                        <div class="b1-section">
+                            <div class="b1-row" style="margin-bottom:3px;">
+                                <div class="b1-num">6.</div>
+                                <div>Uraian singkat kejadian:</div>
+                            </div>
+                            <div class="b1-uraian">
+                                <div>(diuraikan secara kronologis peristiwa apa yang dianggap sebagai dugaan</div>
+                                <div>pelanggaran pemilu, di mana, kapan, dan bagaimana peristiwa tersebut</div>
+                                <div>terjadi)</div>
+                            </div>
+                            <div class="b1-uraian" data-field="uraian" style="min-height:130px; text-align:justify;">${window.escapeHtmlText(d?.uraian || "")}</div>
+                        </div>
+
+                        <div class="b1-dilaporkan">
+                            <div class="b1-row">
+                                <div style="width:170px; flex-shrink:0;">Dilaporkan di</div>
+                                <div class="b1-colon">:</div>
+                                ${dot("dilaporkan_di", "", "Kota Pasuruan")}
+                            </div>
+                            <div class="b1-row">
+                                <div style="width:170px; flex-shrink:0;">Hari dan Tanggal</div>
+                                <div class="b1-colon">:</div>
+                                <span data-field="tanggal" class="b1-dot-field">${window.escapeHtmlText(d?.dilaporkan_tgl || "")}</span>
+                            </div>
+                            <div class="b1-row">
+                                <div style="width:170px; flex-shrink:0;">Pukul</div>
+                                <div class="b1-colon">:</div>
+                                ${dot("dilaporkan_pukul", "", "")}
+                            </div>
+                        </div>
+
+                        <div class="b1-pernyataan">
+                            <div>Saya menyatakan bahwa isi laporan ini adalah yang sebenar-benarnya dan saya bersedia</div>
+                            <div>mempertanggungjawabkannya di hadapan hukum.</div>
+                        </div>
+
+                        <div class="b1-signature">
+                            <div class="b1-sig-left">
+                                <div class="b1-sig-title-left">Penerima Laporan</div>
+                                <div class="b1-dot-field" data-field="penerima" style="margin-left:2px; text-align:center;">${window.escapeHtmlText(d?.ttd_penerima || "")}</div>
+                            </div>
+                            <div class="b1-sig-right">
+                                <div class="b1-sig-title-right">Pelapor</div>
+                                <div class="b1-dot-field" data-field="pelapor_ttd" style="text-align:center;">${window.escapeHtmlText(d?.ttd_pelapor || d?.pelapor_nama || "")}</div>
+                            </div>
+                        </div>
+
+                        <div class="b1-keterangan">
+                            <div>Keterangan:</div>
+                            <div class="b1-ket-row">
+                                <div class="b1-ket-star">*</div>
+                                <div>diberi nomor penyampaian laporan</div>
+                            </div>
+                            <div class="b1-ket-row">
+                                <div class="b1-ket-star">**</div>
+                                <div>
+                                    <div>jika alamat tempat tinggal Terlapor tidak lengkap/tidak diketahui, cukup</div>
+                                    <div>disebutkan dusun/desa/kelurahan</div>
+                                </div>
+                            </div>
+                            <div class="b1-ket-row">
+                                <div class="b1-ket-star">***</div>
+                                <div>tidak wajib diisi</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+    } else if (model === "B3" || model === "B3_1") {
+      const docTitle = model === "B3" ? "TANDA BUKTI PENYAMPAIAN LAPORAN" : "TANDA BUKTI PERBAIKAN LAPORAN";
+      const pemiluText = model === "B3" ? "Terkait dengan Laporan dugaan pelanggaran Pemilu DPR/DPD/DPRD Provinsi/DPRD Kabupaten/Kota atau Pemilu Presiden dan Wakil Presiden.**" : "Terkait dengan Laporan dugaan pelanggaran Pemilu DPR/ DPD/ DPRD Provinsi/ DPRD Kabupaten/ Kota atau Pemilu Presiden dan Wakil Presiden.**";
+      return `
+                    <div class="f4-sheet" style="${marginStyle}">
+                        <span class="f4-sheet-badge no-print">Kertas F4 \u2014 Halaman 1</span>
+                        <div class="b1-header">
+                            <div class="b1-logo">${getBawasluHeaderLogoHTML()}</div>
+                            <div style="font-weight:bold; font-size:10.5pt; border:1px solid #000; padding:2px 10px;">FORMULIR MODEL B.3</div>
+                        </div>
+                        <div style="text-align:center; margin-bottom:14px;">
+                            <div style="font-weight:bold; font-size:12pt;">${docTitle}</div>
+                            <div style="font-weight:bold; font-size:12pt; margin-top:2px;">
+                                NOMOR: <span data-field="nomor" class="doc-clean-field">${d?.nomor || ""}</span>*
+                            </div>
+                        </div>
+                        <table style="width:100%; border:none; margin-bottom:14px; line-height:1.55; font-size:12pt;">
+                            <tr><td colspan="3" style="padding-bottom:2px;">Telah diterima dari</td></tr>
+                            <tr><td style="width:195px;">Nama</td><td style="width:14px; text-align:center;">:</td><td><span data-field="pelapor" class="doc-clean-row-field">${d?.nama || d?.pelapor_nama || ""}</span></td></tr>
+                            <tr><td>Tempat Tanggal Lahir</td><td style="text-align:center;">:</td><td><span data-field="ttl" class="doc-clean-row-field">${d?.ttl || ""}</span></td></tr>
+                            <tr><td>Alamat</td><td style="text-align:center;">:</td><td><span data-field="alamat" class="doc-clean-row-field">${d?.alamat || ""}</span></td></tr>
+                            <tr><td>No.Telp/HP</td><td style="text-align:center;">:</td><td><span data-field="hp" class="doc-clean-row-field">${d?.hp || ""}</span></td></tr>
+                            <tr><td>Hari dan Tanggal</td><td style="text-align:center;">:</td><td><span data-field="tanggal" class="doc-clean-row-field">${d?.haritgl || d?.tanggal || ""}</span></td></tr>
+                            <tr><td>Waktu</td><td style="text-align:center;">:</td><td><span data-field="waktu" class="doc-clean-row-field">${d?.waktu || ""}</span></td></tr>
+                        </table>
+                        <div style="margin-bottom:6px;">Dokumen:</div>
+                        <table class="doc-table" style="margin-bottom:14px; font-size:12pt;">
+                            <thead><tr style="text-align:center; font-weight:normal;"><th style="width:45px;">No.</th><th>Bentuk Dokumen</th><th style="width:140px;">Jumlah</th></tr></thead>
+                            <tbody>
+                                <tr><td style="text-align:center; height:24px;">1.</td><td><span data-field="dok1">${d?.dok1_bentuk || "Formulir Laporan Model B.1"}</span></td><td style="text-align:center;"><span data-field="dok1_jml">${d?.dok1_jml || "1 Rangkap"}</span></td></tr>
+                                <tr><td style="text-align:center; height:24px;">2.</td><td><span data-field="bukti_a">${d?.dok2_bentuk || ""}</span></td><td style="text-align:center;"><span data-field="dok2_jml">${d?.dok2_jml || ""}</span></td></tr>
+                                <tr><td style="text-align:center; height:24px;">3.</td><td><span data-field="bukti_b">${d?.dok3_bentuk || ""}</span></td><td style="text-align:center;"><span data-field="dok3_jml">${d?.dok3_jml || ""}</span></td></tr>
+                            </tbody>
+                        </table>
+                        <p style="margin-bottom:18px; text-align:justify;">${pemiluText}</p>
+                        <div style="text-align:right; margin-bottom:8px;"><span data-field="tempat_tgl_ttd" class="doc-clean-field">${d?.tempat_tgl_ttd || ""}</span>***</div>
+                        <div style="margin-bottom:4px;">Diterima oleh,</div>
+                        <table style="width:100%; border:none; text-align:center; margin-top:4px; font-size:12pt;">
+                            <tr>
+                                <td style="width:50%; vertical-align:bottom;">
+                                    <div class="stamp-slot" data-stamp-slot="penerima" style="height:48px; display:flex; align-items:center; justify-content:center;"></div>
+                                    <div data-field="penerima" style="font-weight:bold;">${window.escapeHtmlText(d?.ttd_penerima || "")}</div>
+                                    <div>Penerima Laporan</div>
+                                </td>
+                                <td style="width:50%; vertical-align:bottom;">
+                                    <div style="height:48px;"></div>
+                                    <div data-field="pelapor_ttd" style="font-weight:bold;">${d?.ttd_pelapor || d?.pelapor_nama || "Nama"}</div>
+                                    <div>Pelapor</div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="margin-top:20px; font-size:11pt; line-height:1.45;">
+                            <div>Keterangan:</div>
+                            <div>* &nbsp;diberi nomor penyampaian laporan</div>
+                            <div>** &nbsp;&nbsp;diisi sesuai dengan jenis pemilunya</div>
+                            <div>** &nbsp;diisi tempat, tanggal, bulan dan tahun</div>
+                        </div>
+                    </div>
+                `;
+    } else if (model === "B4") {
+      return `
+                    <div class="f4-sheet" style="${marginStyle}">
+                        <span class="f4-sheet-badge no-print">Kertas F4 \u2014 Halaman 1</span>
+                        <div class="b1-header">
+                            <div class="b1-logo">${getBawasluHeaderLogoHTML()}</div>
+                            <div class="b1-model-box">FORMULIR MODEL B.4</div>
+                        </div>
+                        <div style="margin-bottom:16px;"><span>Hal: Pencabutan Laporan</span></div>
+                        <div style="margin-bottom:20px; line-height:1.5;">
+                            <div>Kepada Yth.</div>
+                            <div>Ketua Bawaslu/Bawaslu Provinsi/Bawaslu Kabupaten/Bawaslu</div>
+                            <div>Kabupaten/Kota/Panwaslu Kecamatan/Panwaslu LN*</div>
+                            <div>di -</div>
+                            <div style="padding-left:16px;"><span data-field="di_tempat" class="doc-clean-field">${d?.di_tempat || ""}</span></div>
+                        </div>
+                        <p style="text-align:justify; line-height:1.75; margin-bottom:16px;">
+                            Sehubungan dengan laporan yang telah saya sampaikan pada hari <span data-field="hari_lapor" class="doc-clean-field" style="min-width:70px;">${d?.hari_lapor || ""}</span> tanggal <span data-field="tanggal" class="doc-clean-field" style="min-width:120px;">${d?.tgl_lapor || d?.tanggal || ""}</span> sebagaimana dimaksud Tanda Bukti Penyampaian Laporan Nomor: <span data-field="nomor" class="doc-clean-field">${d?.nomor_tbpl || d?.nomor || ""}</span>** dengan ini saya sebagai Pelapor menyatakan mencabut laporan dimaksud dengan alasan <span data-field="alasan" class="doc-clean-field">${d?.alasan || ""}</span>
+                        </p>
+                        <p style="margin-bottom:26px;">Demikian pencabutan ini disampaikan.</p>
+                        <div style="width:280px; margin-left:auto; text-align:center;">
+                            <div style="margin-bottom:8px;"><span data-field="tempat_tgl_ttd" class="doc-clean-field" style="min-width:190px;">${d?.tempat_tgl_ttd || ""}</span>***</div>
+                            <div style="margin-bottom:10px;">Pelapor</div>
+                            <div style="border:1px solid #000; width:105px; height:50px; margin:0 auto 10px auto; display:flex; align-items:center; justify-content:center; font-size:10pt;">Materai 10.000</div>
+                            <div>(<span data-field="pelapor">${d?.ttd_pelapor || d?.pelapor_nama || ""}</span>)</div>
+                        </div>
+                        <div style="margin-top:28px; font-size:11pt; line-height:1.45;">
+                            <div>Keterangan:</div>
+                            <div>* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;diisi sesuai dengan nama lembaganya.</div>
+                            <div>** &nbsp;&nbsp;&nbsp;&nbsp;diisi dengan nomor yang ada pada Tanda Bukti Penyampaian Laporan</div>
+                            <div>*** &nbsp;&nbsp;&nbsp;diisi tempat, tanggal, bulan, dan tahun</div>
+                        </div>
+                    </div>
+                `;
+    }
+    return "";
+  }
+  function bersihkanGayaLama(html) {
+    if (!html || html.indexOf("underline") === -1) return html;
+    return html.replace(/\s*text-decoration\s*:\s*underline\s*;?/gi, "");
+  }
+  function rapikanKopSnapshot(html) {
+    if (!html || html.indexOf("f4-sheet") === -1) return html;
+    let out = html;
+    if (out.indexOf("<svg") !== -1 && out.indexOf("b1-logo") !== -1) {
+      out = out.replace(
+        /<div class="b1-logo">[\s\S]*?(?=<div class="b1-model-box">)/g,
+        `<div class="b1-logo">${getBawasluHeaderLogoHTML()}</div>
+                            `
+      );
+    }
+    out = out.replace(
+      /<div style="display:flex;\s*justify-content:space-between;\s*align-items:flex-start;\s*margin-bottom:8px;">[\s\S]*?(<div style="font-weight:bold;\s*font-size:10\.5pt;\s*border:1px solid #000;\s*padding:2px 10px;">[\s\S]*?<\/div>)\s*<\/div>/g,
+      (_utuh, kotak) => `<div class="b1-header"><div class="b1-logo">${getBawasluHeaderLogoHTML()}</div>${kotak}</div>`
+    );
+    out = out.replace(
+      /--tpl-margin-top:15mm;\s*--tpl-margin-right:18mm;/g,
+      "--tpl-margin-top:18mm; --tpl-margin-right:18mm;"
+    );
+    out = out.replace(
+      /--tpl-margin-top:22mm;\s*--tpl-margin-right:22mm;/g,
+      "--tpl-margin-top:18mm; --tpl-margin-right:22mm;"
+    );
+    return out;
+  }
+  function generateOfficialPrintHTML(model, d) {
+    return terapkanStempelPadaHTML(
+      hapusTombolHapusDariHTML(
+        bersihkanGayaLama(rapikanKopSnapshot(generateOfficialDocumentHTML(model, d)))
+      )
+    );
+  }
+
+  // src/lib/core/pspp-host.js
+  var pspp_host_exports = {};
+  __export(pspp_host_exports, {
+    cariSheetKeyDariLabelEditor: () => cariSheetKeyDariLabelEditor,
+    getPsppInputOverride: () => getPsppInputOverride,
+    pasangDengarPsppEditor: () => pasangDengarPsppEditor,
+    pathEditorDariInput: () => pathEditorDariInput,
+    psppEditorListenerPasang: () => psppEditorListenerPasang,
+    psppEditorPaths: () => psppEditorPaths,
+    psppEditorState: () => psppEditorState,
+    renderLaporanStructuredFormPspp: () => renderLaporanStructuredFormPspp,
+    sheetKeyUntukPath: () => sheetKeyUntukPath,
+    simpanPsppEditorKeLembar: () => simpanPsppEditorKeLembar
+  });
+  var psppEditorState = {};
+  function psppEditorPaths(d) {
+    const out = [];
+    function walk(obj, prefix) {
+      for (const k of Object.keys(obj)) {
+        const v2 = obj[k];
+        if (Array.isArray(v2)) {
+          v2.forEach((item, i) => {
+            if (item && typeof item === "object") walk(item, prefix + k + "[" + i + "].");
+            else out.push({ path: prefix + k + "[" + i + "]", value: item });
+          });
+        } else if (v2 && typeof v2 === "object") {
+          walk(v2, prefix + k + ".");
+        } else {
+          out.push({ path: prefix + k, value: v2 });
+        }
+      }
+    }
+    walk(d || {}, "");
+    return out;
+  }
+  function pathEditorDariInput(input) {
+    if (!input) return "";
+    if (input.dataset.field) return input.dataset.field;
+    if (input.dataset.rowField) return "rows[" + Number(input.dataset.idx) + "]." + input.dataset.rowField;
+    if (input.dataset.list) return input.dataset.list + "[" + Number(input.dataset.idx) + "]";
+    if (input.dataset.namedRow) return input.dataset.namedRow + "[" + Number(input.dataset.idx) + "]." + (input.dataset.fieldName || "");
+    if (input.dataset.check) return input.dataset.check;
+    if (input.dataset.alasan !== void 0) return "alasan[" + Number(input.dataset.alasan) + "]";
+    return "";
+  }
+  function sheetKeyUntukPath(modelCode, path) {
+    const keys = PSPP_SHEET_KEYS[modelCode] || [];
+    if (!path) return "";
+    const petaPasti = typeof PSPP_SHEET_KEY_MAP !== "undefined" && PSPP_SHEET_KEY_MAP[modelCode] || null;
+    if (petaPasti) {
+      if (Object.prototype.hasOwnProperty.call(petaPasti, path)) return petaPasti[path] || "";
+      return "";
+    }
+    const labelMap = PSPP_SHEET_LABELS[modelCode] || {};
+    const short = path.split(/[.\[\]]/).filter(Boolean).pop().toLowerCase();
+    const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const score = (a, b) => {
+      const na = norm(a), nb = norm(b);
+      if (!na || !nb) return 0;
+      if (na === nb) return 100;
+      if (na.includes(nb) || nb.includes(na)) return 80;
+      const ta = new Set(na.split(" ").filter(Boolean));
+      const tb = new Set(nb.split(" ").filter(Boolean));
+      let inter = 0;
+      for (const x of ta) if (tb.has(x)) inter++;
+      return inter * 10 / Math.min(ta.size, tb.size);
+    };
+    let best = "", bestScore = -1;
+    for (const k of keys) {
+      const suffix = k.replace(/^pspp\d+_/, "").replace(/_/g, " ");
+      let sc = Math.max(score(short, suffix), score(short, labelMap[k] || ""));
+      const idxMatch = path.match(/\[(\d+)\]/);
+      if (idxMatch) {
+        const no = Number(idxMatch[1]) + 1;
+        if (("pspp" + path.split(/[.\[\]]/)[0].slice(4) + "_r" + no + "_").length && k.includes("_r" + no + "_")) sc = Math.max(sc, 70);
+        if ((labelMap[k] || "").includes("Baris " + no)) sc = Math.max(sc, score(short, labelMap[k]));
+      }
+      if (sc > bestScore) {
+        bestScore = sc;
+        best = k;
+      }
+    }
+    if (best && bestScore >= 30) return best;
+    const found = keys.find((k) => k.toLowerCase().endsWith("_" + short));
+    if (found) return found;
+    const d = psppEditorState[modelCode] || {};
+    const idx = psppEditorPaths(d).findIndex((p) => p.path === path);
+    return idx >= 0 ? keys[idx] || "" : "";
+  }
+  function simpanPsppEditorKeLembar(modelCode, d, input) {
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    if (!container) return;
+    const keys = PSPP_SHEET_KEYS[modelCode] || [];
+    const paths = psppEditorPaths(d);
+    const hanyaPath = input ? pathEditorDariInput(input) : "";
+    const petaPasti = typeof PSPP_SHEET_KEY_MAP !== "undefined" && PSPP_SHEET_KEY_MAP[modelCode] || null;
+    const tulis = /* @__PURE__ */ new Map();
+    paths.forEach((p, i) => {
+      if (hanyaPath && p.path !== hanyaPath) return;
+      let key = sheetKeyUntukPath(modelCode, p.path);
+      if (!key && !petaPasti) key = keys[i] || "";
+      if (!key) return;
+      const nilai = Array.isArray(p.value) ? p.value.join(", ") : String(p.value == null ? "" : p.value);
+      const prev = tulis.get(key);
+      if (prev === void 0 || prev === "" && nilai !== "") tulis.set(key, nilai);
+    });
+    tulis.forEach((nilai, key) => {
+      container.querySelectorAll('[data-field="' + key + '"]').forEach((el) => window.tulisIsian(el, nilai));
+    });
+    if (typeof window.autoSaveForm === "function" && appState.activeFormModel) {
+      window.autoSaveForm(appState.activeFormModel);
+    }
+    if (typeof window.scheduleSentraArchiveAutosave === "function") {
+      window.scheduleSentraArchiveAutosave();
+    }
+  }
+  var psppEditorListenerPasang = false;
+  function cariSheetKeyDariLabelEditor(code, label) {
+    const peta = PSPP_SHEET_LABELS[code] || {};
+    const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const nl = norm(label);
+    if (!nl) return "";
+    let terbaik = "", skorTerbaik = 0;
+    for (const k of Object.keys(peta)) {
+      const nk = norm(peta[k]);
+      if (!nk) continue;
+      let skor = 0;
+      if (nk === nl) skor = 100;
+      else if (nk.includes(nl) || nl.includes(nk)) skor = 80;
+      else {
+        const a = new Set(nl.split(" ").filter(Boolean));
+        const b = new Set(nk.split(" ").filter(Boolean));
+        let inter = 0;
+        for (const x of a) if (b.has(x)) inter++;
+        skor = inter * 10 / Math.min(a.size, b.size);
+      }
+      if (skor > skorTerbaik) {
+        skorTerbaik = skor;
+        terbaik = k;
+      }
+    }
+    return skorTerbaik >= 40 ? terbaik : "";
+  }
+  function pasangDengarPsppEditor() {
+    if (psppEditorListenerPasang) return;
+    psppEditorListenerPasang = true;
+    window.addEventListener("message", function(e) {
+      const d = e && e.data;
+      if (!d) return;
+      const code = String(d.form || "").toUpperCase();
+      if (!PSPP_EDITOR_FORMS.includes(code)) return;
+      if (d.type === "SENTRA_PSPP_EDITOR_INPUT") {
+        const container = document.getElementById("directDocumentWorkspaceContainer");
+        if (!container) return;
+        let key = "";
+        if (d.rowField && d.idx !== "") {
+          key = sheetKeyUntukPath(code, "rows[" + Number(d.idx) + "]." + d.rowField);
+        } else if (d.list && d.idx !== "") {
+          key = sheetKeyUntukPath(code, d.list + "[" + Number(d.idx) + "]");
+        } else if (d.field) {
+          key = sheetKeyUntukPath(code, d.field);
+        }
+        if (!key && !(typeof PSPP_SHEET_KEY_MAP !== "undefined" && PSPP_SHEET_KEY_MAP[code])) {
+          key = cariSheetKeyDariLabelEditor(code, d.label || d.placeholder);
+        }
+        if (key) {
+          container.querySelectorAll('[data-field="' + key + '"]').forEach((el) => window.tulisIsian(el, String(d.value || "")));
+        }
+        return;
+      }
+      if (d.type === "SENTRA_PSPP_EDITOR_STATE") {
+        psppEditorState[code] = d.data || {};
+        simpanPsppEditorKeLembar(code, psppEditorState[code]);
+      }
+    });
+  }
+  function getPsppInputOverride(modelCode) {
+    const S = (title, fields) => ({ title, fields });
+    const T = (key, label, span, placeholder, rows) => ({ key, label, type: rows ? "textarea" : "text", rows, span: span || 1, placeholder: placeholder || "" });
+    const TA = (key, label, span, rows) => T(key, label, span || 2, "", rows || 3);
+    const schemas = {
+      PSPP2: [S("Informasi Surat Kuasa", [T("pspp2_nomor", "Nomor Surat Kuasa", 1), T("pspp2_val_1", "Tanggal (Pasuruan, ...)", 1)]), S("Pemberi Kuasa", [T("pspp2_jabatan", "Nama", 1), T("pspp2_jabatan_2", "Jabatan", 1), T("pspp2_val_2", "Tempat/Tgl Lahir", 1), T("pspp2_val_3", "Warga Negara", 1), T("pspp2_val_4", "Pekerjaan", 1), T("pspp2_alamat_kantor", "Alamat", 1), T("pspp2_val_5", "Nama", 1), T("pspp2_val_6", "Jabatan", 1), T("pspp2_val_7", "Tempat/Tgl Lahir", 1), T("pspp2_val_8", "Warga Negara", 1), T("pspp2_val_9", "Pekerjaan", 1), T("pspp2_val_10", "Alamat", 1)]), S("Daftar Penerima Kuasa (Advokat / Konsultan Hukum)", [T("pspp2_penerima_kuasa", "Alamat Kantor Advokat/Konsultan Hukum", 2)]), S("Penandatangan (Halaman 2)", [T("pspp2_penerima_kuasa_2", "Nama Pemberi Kuasa", 1), T("pspp2_penerima_kuasa_3", "Nama Penerima Kuasa", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp2_kota_tanggal", "kota tanggal", 1)])],
+      PSPP3: [S("Informasi Tanda Terima", [T("pspp3_nomor", "Nomor Tanda Terima", 1), T("pspp3_hari", "Hari", 1), T("pspp3_tanggal", "Tanggal", 1), T("pspp3_bulan", "Bulan", 1), T("pspp3_tahun", "Tahun", 1), T("pspp3_pukul", "Pukul", 1), T("pspp3_identitas", "Diserahkan Oleh", 1), T("pspp3_penyerah", "Jenis Dokumen Diterima", 1), T("pspp3_sel_1", "Sebagai", 1), T("pspp3_sel_2", "Cara Penyerahan", 1)]), S("Penandatangan (Halaman 2)", [T("pspp3_sel_3", "Yang Menyerahkan", 1), T("pspp3_sel_4", "Petugas Penerima", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp3_sel_5", "sel 5", 1), T("pspp3_sel_6", "sel 6", 1), T("pspp3_sel_7", "sel 7", 1), T("pspp3_sel_8", "sel 8", 1), T("pspp3_sel_9", "sel 9", 1), T("pspp3_sel_10", "sel 10", 1), T("pspp3_sel_11", "sel 11", 1), T("pspp3_sel_12", "sel 12", 1), T("pspp3_sel_13", "sel 13", 1), T("pspp3_sel_14", "sel 14", 1), T("pspp3_sel_15", "sel 15", 1), T("pspp3_sel_16", "sel 16", 1), T("pspp3_sel_17", "sel 17", 1), T("pspp3_sel_18", "sel 18", 1), T("pspp3_sel_19", "sel 19", 1), T("pspp3_sel_20", "sel 20", 1), T("pspp3_sel_21", "sel 21", 1), T("pspp3_sel_22", "sel 22", 1), T("pspp3_sel_23", "sel 23", 1), T("pspp3_sel_24", "sel 24", 1), T("pspp3_sel_25", "sel 25", 1), T("pspp3_sel_26", "sel 26", 1), T("pspp3_sel_27", "sel 27", 1), T("pspp3_sel_28", "sel 28", 1), T("pspp3_sel_29", "sel 29", 1), T("pspp3_sel_30", "sel 30", 1), T("pspp3_sel_31", "sel 31", 1), T("pspp3_sel_32", "sel 32", 1)])],
+      PSPP4: [S("Informasi Verifikasi", [T("pspp4_hari", "Hari", 1), T("pspp4_tanggal", "Tanggal", 1), T("pspp4_bulan", "Bulan", 1), T("pspp4_tahun", "Tahun", 1), T("pspp4_pukul", "Pukul", 1), T("pspp4_provinsi", "Instansi Bawaslu", 1), T("pspp4_kabupaten", "Nomor Tanda Terima", 1)]), S("Hasil Verifikasi & Penandatangan", [T("pspp4_tanggal_penyerahan", "Batas Tanggal Penyerahan", 1), T("pspp4_perbaikan", "Perbaikan Hasil Verifikasi Materiel", 2), T("pspp4_nomor_terima", "Jabatan Penandatangan", 1), T("pspp4_sel_1", "Nama Penandatangan", 1), T("pspp4_sel_2", "Status Permohonan", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp4_sel_3", "sel 3", 1), T("pspp4_sel_4", "sel 4", 1), T("pspp4_sel_5", "sel 5", 1), T("pspp4_sel_6", "sel 6", 1), T("pspp4_sel_7", "sel 7", 1), T("pspp4_sel_8", "sel 8", 1), T("pspp4_sel_9", "sel 9", 1), T("pspp4_sel_10", "sel 10", 1), T("pspp4_sel_11", "sel 11", 1), T("pspp4_sel_12", "sel 12", 1), T("pspp4_sel_13", "sel 13", 1), T("pspp4_sel_14", "sel 14", 1), T("pspp4_sel_15", "sel 15", 1), T("pspp4_sel_16", "sel 16", 1), T("pspp4_sel_17", "sel 17", 1), T("pspp4_sel_18", "sel 18", 1), T("pspp4_sel_19", "sel 19", 1), T("pspp4_sel_20", "sel 20", 1), T("pspp4_provinsi_2", "provinsi 2", 1), T("pspp4_kabupaten_2", "kabupaten 2", 1)])],
+      PSPP5: [S("Informasi Verifikasi Hasil Perbaikan", [T("pspp5_hari", "Hari", 1), T("pspp5_tanggal", "Tanggal", 1), T("pspp5_bulan", "Bulan", 1), T("pspp5_tahun", "Tahun", 1), T("pspp5_pukul", "Pukul", 1), T("pspp5_provinsi", "Instansi Bawaslu", 1), T("pspp5_kabupaten", "Nomor Tanda Terima", 1)]), S("Kesimpulan Pleno & Penandatangan", [T("pspp5_catatan", "Catatan Pleno", 1), T("pspp5_nomor_terima", "Jabatan", 1), T("pspp5_sel_1", "Nama Jelas (Halaman 2)", 1), T("pspp5_sel_2", "Syarat Formal & Materil", 1), T("pspp5_sel_3", "Status Registrasi", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp5_sel_4", "sel 4", 1), T("pspp5_sel_5", "sel 5", 1), T("pspp5_sel_6", "sel 6", 1), T("pspp5_sel_7", "sel 7", 1), T("pspp5_sel_8", "sel 8", 1), T("pspp5_sel_9", "sel 9", 1), T("pspp5_sel_10", "sel 10", 1), T("pspp5_sel_11", "sel 11", 1), T("pspp5_sel_12", "sel 12", 1), T("pspp5_sel_13", "sel 13", 1), T("pspp5_sel_14", "sel 14", 1), T("pspp5_sel_15", "sel 15", 1), T("pspp5_sel_16", "sel 16", 1), T("pspp5_sel_17", "sel 17", 1), T("pspp5_sel_18", "sel 18", 1), T("pspp5_sel_19", "sel 19", 1), T("pspp5_sel_20", "sel 20", 1)])],
+      PSPP6: [S("Dasar Berita Acara & Tanda Terima", [T("pspp6_auto_1", "Berita Acara Verifikasi", 1), T("pspp6_auto_7", "Nomor Tanda Terima", 1), T("pspp6_auto_2", "Tanggal", 1), T("pspp6_auto_3", "Bulan", 1), T("pspp6_auto_4", "Tahun", 1)]), S("Identitas Pemohon", [T("pspp6_kolom_1", "Nama & Pekerjaan", 1), T("pspp6_kolom_2", "Kewarganegaraan", 1), T("pspp6_kolom_4", "Nomor Telepon/HP", 1), T("pspp6_kolom_5", "Alamat Email", 1), T("pspp6_kolom_3", "Alamat", 1), T("pspp6_kolom_6", "Nama & Pekerjaan", 1), T("pspp6_kolom_7", "Kewarganegaraan", 1), T("pspp6_kolom_9", "Nomor Telepon/HP", 1), T("pspp6_kolom_10", "Alamat Email", 1), T("pspp6_kolom_8", "Alamat", 1)]), S("Status Registrasi & Penandatangan", [T("pspp6_auto_5", "Instansi", 1), T("pspp6_auto_8", "Nomor Register", 1), T("pspp6_auto_6", "Pasal Perbawaslu", 1), T("pspp6_auto_9", "Nomor Perbawaslu", 1)])],
+      PSPP7: [S("Informasi Verifikasi", [T("pspp7_auto_1", "Tanggal", 1), T("pspp7_auto_2", "Bulan", 1), T("pspp7_auto_3", "Tahun", 1), T("pspp7_auto_4", "Nomor Tanda Terima Permohonan", 2)]), S("Identitas Pemohon", [T("pspp7_kolom_1", "Nama & Pekerjaan", 1), T("pspp7_kolom_2", "Kewarganegaraan", 1), T("pspp7_kolom_4", "Nomor Telepon/HP", 1), T("pspp7_kolom_5", "Alamat Email", 1), T("pspp7_kolom_3", "Alamat", 1), T("pspp7_kolom_6", "Nama & Pekerjaan", 1), T("pspp7_kolom_7", "Kewarganegaraan", 1), T("pspp7_kolom_9", "Nomor Telepon/HP", 1), T("pspp7_kolom_10", "Alamat Email", 1), T("pspp7_kolom_8", "Alamat", 1)]), S("Penandatangan", [T("pspp7_auto_5", "Tanggal (Pasuruan, ...)", 1)])],
+      PSPP10: [S("Informasi Daftar Alat Bukti", [T("pspp10_auto_1", "Nomor Register", 1), T("pspp10_auto_2", "Kota Tujuan (di...)", 1), T("pspp10_auto_3", "Tanggal (Pasuruan, ...)", 1), T("pspp10_r1_no", "Pihak Pengaju", 1)]), S("Penandatangan", [T("pspp10_r1_nama_bukti", "Nama Jelas", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp10_r1_keterangan", "Baris 1 \u2014 Keterangan", 1), T("pspp10_r2_no", "Baris 2 \u2014 No", 1), T("pspp10_r2_nama_bukti", "Baris 2 \u2014 Nama Alat Bukti", 1), T("pspp10_r2_keterangan", "Baris 2 \u2014 Keterangan", 1), T("pspp10_r3_no", "Baris 3 \u2014 No", 1), T("pspp10_r3_nama_bukti", "Baris 3 \u2014 Nama Alat Bukti", 1), T("pspp10_r3_keterangan", "Baris 3 \u2014 Keterangan", 1), T("pspp10_r4_no", "Baris 4 \u2014 No", 1), T("pspp10_r4_nama_bukti", "Baris 4 \u2014 Nama Alat Bukti", 1), T("pspp10_r4_keterangan", "Baris 4 \u2014 Keterangan", 1), T("pspp10_r5_no", "Baris 5 \u2014 No", 1), T("pspp10_r5_nama_bukti", "Baris 5 \u2014 Nama Alat Bukti", 1), T("pspp10_r5_keterangan", "Baris 5 \u2014 Keterangan", 1)])],
+      PSPP11: [S("Nomor Register & Pihak Terkait", [T("pspp11_auto_1", "Nomor Register", 1), T("pspp11_kolom_1", "Nama & Pekerjaan", 1), T("pspp11_kolom_2", "Kewarganegaraan", 1), T("pspp11_kolom_4", "Nomor Telepon/HP", 1), T("pspp11_kolom_5", "Alamat e-mail", 1), T("pspp11_kolom_3", "Alamat", 1), T("pspp11_auto_2", "Tgl Permohonan Pihak Terkait", 1), T("pspp11_auto_5", "Memberikan Kuasa Kepada", 1)]), S("Pemanggilan & Dasar Hukum (Halaman 2)", [T("pspp11_auto_7", "Nomor Surat Panggilan", 1), T("pspp11_auto_4", "Tanggal Surat Panggilan", 1), T("pspp11_auto_9", "Nomor Tanda Terima Surat", 1), T("pspp11_auto_8", "Tanggal Tanda Terima Surat", 1), T("pspp11_auto_3", "Pasal", 1), T("pspp11_kolom_6", "Perbawaslu No", 1), T("pspp11_auto_18", "Tahun", 1)]), S("Rapat Pleno, Majelis & Sekretaris (Hal. 3\u20134)", [T("pspp11_kolom_7", "Instansi Bawaslu", 1), T("pspp11_auto_15", "Hari Pleno", 1), T("pspp11_auto_16", "Tanggal Pleno", 1), T("pspp11_auto_17", "Bulan Pleno", 1), T("pspp11_auto_25", "Tahun Pleno", 1), T("pspp11_auto_22", "Hari Pembacaan", 1), T("pspp11_auto_23", "Tanggal Pembacaan", 1), T("pspp11_auto_36", "Bulan Pembacaan", 1), T("pspp11_auto_37", "Tahun Pembacaan", 1), T("pspp11_kolom_8", "Anggota Majelis 1", 1), T("pspp11_kolom_9", "Ketua Majelis", 1), T("pspp11_auto_20", "Anggota Majelis 2", 1), T("pspp11_auto_6", "Nama Majelis Pengganti", 1), T("pspp11_auto_10", "Nama Sekretaris", 1), T("pspp11_auto_11", "NIP Sekretaris", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp11_auto_12", "Register", 1), T("pspp11_auto_13", "Provinsi", 1), T("pspp11_auto_14", "Kabupaten/Kota", 1), T("pspp11_auto_19", "Tahun *****) yang Dihadiri oleh 1", 2), T("pspp11_auto_21", "3", 1), T("pspp11_auto_24", "Tanggal", 1), T("pspp11_auto_26", "Tanggal Bulan Tahun *******) oleh 1", 2), T("pspp11_auto_27", "2", 1), T("pspp11_auto_28", "3", 1), T("pspp11_auto_29", "Provinsi", 1), T("pspp11_auto_30", "Kabupaten/Kota", 1), T("pspp11_auto_31", "/Bawaslu Kabupaten/Kota *) dan Dibantu oleh", 2), T("pspp11_auto_32", "Provinsi", 1), T("pspp11_auto_33", "Kabupaten/Kota", 1), T("pspp11_auto_34", "Hari", 1), T("pspp11_auto_35", "Tanggal", 1), T("pspp11_auto_38", "Tahun *****) yang Dihadiri oleh 1", 2), T("pspp11_auto_39", "2", 1), T("pspp11_auto_40", "3", 1), T("pspp11_auto_41", "Hari", 1), T("pspp11_auto_42", "Tanggal", 1), T("pspp11_auto_43", "Tanggal", 1), T("pspp11_auto_44", "Tahun", 1), T("pspp11_auto_45", "Tanggal Bulan Tahun *******) oleh 1", 2), T("pspp11_auto_46", "2", 1), T("pspp11_auto_47", "3", 1), T("pspp11_auto_48", "Provinsi", 1), T("pspp11_auto_49", "Kabupaten", 1), T("pspp11_auto_50", "Kabupaten", 1), T("pspp11_auto_51", "/ Bawaslu Kabupaten /Kota *) dan", 2), T("pspp11_auto_52", "Sebagai Majelis Pengganti serta Dibantu oleh", 2)])],
+      PSPP12: [S("Informasi Pemeriksaan Pihak Terkait", [T("pspp12_auto_1", "Instansi Bawaslu", 1), T("pspp12_auto_6", "Nomor Register", 1), T("pspp12_auto_3", "Tanggal", 1), T("pspp12_auto_4", "Bulan", 1), T("pspp12_auto_5", "Tahun", 1)]), S("Identitas Pihak Terkait", [T("pspp12_kolom_1", "Nama & Pekerjaan", 1), T("pspp12_kolom_2", "Kewarganegaraan", 1), T("pspp12_kolom_4", "Nomor Telepon/HP", 1), T("pspp12_kolom_5", "Alamat e-mail", 1), T("pspp12_kolom_3", "Alamat", 1), T("pspp12_kolom_6", "Nama & Pekerjaan", 1), T("pspp12_kolom_7", "Kewarganegaraan", 1), T("pspp12_kolom_9", "Nomor Telepon/HP", 1), T("pspp12_kolom_10", "Alamat e-mail", 1), T("pspp12_kolom_8", "Alamat", 1)]), S("Status & Penandatangan", [T("pspp12_auto_7", "Tanggal (Pasuruan, ...)", 1), T("pspp12_auto_2", "Perbawaslu Nomor", 1)])],
+      PSPP13: [S("Kepala Surat Panggilan", [T("pspp13_kolom_1", "Nomor Surat", 1), T("pspp13_kolom_2", "Lampiran", 1), T("pspp13_auto_1", "Perihal", 1), T("pspp13_auto_2", "Kepada Yth.", 1), T("pspp13_auto_3", "Di", 1)]), S("Isi Panggilan & Jadwal", [T("pspp13_auto_4", "Instansi Pemanggil", 1), T("pspp13_auto_5", "Memanggil", 1), T("pspp13_auto_6", "Nomor Register", 1)])],
+      PSPP14: [S("Informasi Jadwal", [T("pspp14_auto_1", "Nomor Register", 1), T("pspp14_r1_hari_tanggal", "Tanggal (Pasuruan, ...)", 1)]), S("Penandatangan", [T("pspp14_r1_jam", "Jabatan", 1), T("pspp14_r1_pimpinan", "Nama Lengkap", 1), T("pspp14_r1_agenda", "NIP", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp14_r1_tempat", "Baris 1 \u2014 Tempat", 1), T("pspp14_r2_hari_tanggal", "Baris 2 \u2014 Hari/Tanggal", 1), T("pspp14_r2_jam", "Baris 2 \u2014 Jam", 1), T("pspp14_r2_pimpinan", "Baris 2 \u2014 Pimpinan Mediasi/Majelis Adjudikasi", 2), T("pspp14_r2_agenda", "Baris 2 \u2014 Agenda", 1), T("pspp14_r2_tempat", "Baris 2 \u2014 Tempat", 1), T("pspp14_r3_hari_tanggal", "Baris 3 \u2014 Hari/Tanggal", 1), T("pspp14_r3_jam", "Baris 3 \u2014 Jam", 1), T("pspp14_r3_pimpinan", "Baris 3 \u2014 Pimpinan Mediasi/Majelis Adjudikasi", 2), T("pspp14_r3_agenda", "Baris 3 \u2014 Agenda", 1), T("pspp14_r3_tempat", "Baris 3 \u2014 Tempat", 1)])],
+      PSPP15: [S("Waktu Pelaksanaan Sumpah/Janji", [T("pspp15_auto_1", "Hari", 1), T("pspp15_auto_3", "Tanggal", 1), T("pspp15_auto_4", "Bulan", 1), T("pspp15_auto_2", "Tahun", 1), T("pspp15_auto_5", "Sekitar Pukul", 1)]), S("Identitas  & Sumpah", [T("pspp15_auto_7", "Agama", 1), T("pspp15_auto_8", "Nomor Register Permohonan", 1), T("pspp15_auto_6", "Sumpah / Janji", 1)])],
+      PSPP16: [S("Waktu Pelaksanaan Sumpah/Janji", [T("pspp16_auto_1", "Hari", 1), T("pspp16_auto_3", "Tanggal", 1), T("pspp16_auto_4", "Bulan", 1), T("pspp16_auto_2", "Tahun", 1), T("pspp16_auto_5", "Sekitar Pukul", 1)]), S("Identitas  & Sumpah", [T("pspp16_auto_7", "Agama", 1), T("pspp16_auto_8", "Nomor Register Permohonan", 1), T("pspp16_auto_6", "Sumpah / Janji", 1)])],
+      PSPP17: [S("Informasi Mediasi", [T("pspp17_kolom_1", "Nomor Register", 1), T("pspp17_auto_1", "Hari", 1), T("pspp17_auto_4", "Tanggal", 1), T("pspp17_auto_5", "Bulan", 1), T("pspp17_auto_2", "Tahun", 1), T("pspp17_kolom_2", "Pimpinan Mediasi 1", 1), T("pspp17_kolom_3", "Pimpinan Mediasi 2", 1), T("pspp17_kolom_4", "Pimpinan Mediasi 3", 1)]), S("Hasil Mediasi", [T("pspp17_auto_3", "Status Kesepakatan", 1)]), S("Penandatangan (Halaman 2)", [T("pspp17_auto_6", "Pimpinan Mediasi", 1), T("pspp17_auto_7", "Sekretaris", 1), T("pspp17_auto_8", "NIP Sekretaris", 1), T("pspp17_auto_9", "Pemohon", 1)])],
+      PSPP18: [S("Informasi Adjudikasi", [T("pspp18_kolom_1", "Nomor Register", 1), T("pspp18_auto_1", "Hari", 1), T("pspp18_auto_2", "Tanggal", 1), T("pspp18_kolom_2", "Bulan", 1), T("pspp18_kolom_3", "Tahun", 1), T("pspp18_kolom_4", "Ketua Majelis", 1)])],
+      PSPP19: [S("Putusan Kesepakatan & Pemohon", [T("pspp19_auto_1", "Nomor Register", 1), T("pspp19_auto_2", "Nama Pemohon 1", 1), T("pspp19_auto_3", "Pekerjaan", 1), T("pspp19_auto_4", "Kewarganegaraan", 1), T("pspp19_auto_14", "Alamat", 1), T("pspp19_auto_5", "Nomor SK/BA KPU", 1), T("pspp19_auto_8", "Tentang", 1), T("pspp19_auto_28", "Tanggal SK/BA", 1), T("pspp19_auto_35", "Tanggal BA Mediasi", 1)]), S("Rapat Pleno & Majelis Adjudikasi", [T("pspp19_auto_27", "Hari Pleno", 1), T("pspp19_auto_36", "Tanggal Pleno", 1), T("pspp19_auto_29", "Bulan Pleno", 1), T("pspp19_auto_22", "Tahun Pleno", 1), T("pspp19_auto_6", "Anggota Majelis 1", 1), T("pspp19_auto_7", "Ketua Majelis", 1), T("pspp19_auto_32", "Anggota Majelis 2", 1), T("pspp19_auto_9", "Sekretaris", 1), T("pspp19_auto_10", "NIP Sekretaris", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp19_auto_11", "Kabupaten/Kota", 1), T("pspp19_auto_12", "Berkedudukan di", 1), T("pspp19_auto_13", "Hukum", 1), T("pspp19_auto_15", "Nomor", 1), T("pspp19_auto_16", "Nomor", 1), T("pspp19_auto_17", "Provinsi", 1), T("pspp19_auto_18", "Kabupaten/Kota", 1), T("pspp19_auto_19", "Register", 1), T("pspp19_auto_20", "Register", 1), T("pspp19_auto_21", "Nomor", 1), T("pspp19_auto_23", "Provinsi", 1), T("pspp19_auto_24", "Kabupaten/Kota", 1), T("pspp19_auto_25", "Provinsi", 1), T("pspp19_auto_26", "Kabupaten/Kota", 1), T("pspp19_auto_30", "Tahun", 1), T("pspp19_auto_31", "Tahun ****) yang Dihadiri oleh 1", 2), T("pspp19_auto_33", "3", 1), T("pspp19_auto_34", "Hari", 1), T("pspp19_auto_37", "Tahun", 1), T("pspp19_auto_38", "Tanggal Bulan Tahun ******) oleh 1", 2), T("pspp19_auto_39", "2", 1), T("pspp19_auto_40", "3", 1), T("pspp19_auto_41", "Provinsi", 1), T("pspp19_auto_42", "Kabupaten/Kota", 1), T("pspp19_auto_43", "/Bawaslu Kabupaten/Kota *) dan Dibantu oleh", 2), T("pspp19_auto_44", "Provinsi", 1), T("pspp19_auto_45", "Kabupaten/Kota", 1), T("pspp19_auto_46", "Hari", 1), T("pspp19_auto_47", "Tanggal", 1), T("pspp19_auto_48", "Bulan", 1), T("pspp19_auto_49", "Tahun", 1), T("pspp19_auto_50", "Tahun *****) yang Dihadiri oleh 1", 2), T("pspp19_auto_51", "2", 1), T("pspp19_auto_52", "3", 1), T("pspp19_auto_53", "Hari", 1), T("pspp19_auto_54", "Tanggal", 1), T("pspp19_auto_55", "Tanggal", 1), T("pspp19_auto_56", "Tahun", 1), T("pspp19_auto_57", "Tanggal Bulan Tahun *******) oleh 1", 2), T("pspp19_auto_58", "2", 1), T("pspp19_auto_59", "3", 1), T("pspp19_auto_60", "Provinsi", 1), T("pspp19_auto_61", "Kabupaten", 1), T("pspp19_auto_62", "Kabupaten", 1), T("pspp19_auto_63", "/ Bawaslu Kabupaten /Kota *) dan", 2), T("pspp19_auto_64", "Sebagai Majelis Pengganti serta Dibantu oleh", 2), T("pspp19_auto_65", "Provinsi", 1), T("pspp19_auto_66", "Kab\u2026./Kota", 1)])],
+      PSPP20: [S("Putusan Gugur & Pemohon", [T("pspp20_kolom_1", "Nomor Register", 1), T("pspp20_kolom_2", "Instansi Bawaslu", 1), T("pspp20_kolom_5", "Nama Pemohon", 1), T("pspp20_kolom_6", "Pekerjaan", 1), T("pspp20_kolom_3", "Kewarganegaraan", 1), T("pspp20_kolom_4", "Alamat", 1), T("pspp20_kolom_7", "Nomor Surat Panggilan", 1), T("pspp20_kolom_8", "Nomor Tanda Terima Surat", 1)]), S("Majelis Adjudikasi & Sekretaris", [T("pspp20_auto_1", "Anggota Majelis 1", 1)])],
+      PSPP21: [S("Informasi Putusan & Pihak", [T("pspp21_auto_4", "Nomor Register", 1), T("pspp21_auto_1", "Instansi Bawaslu", 1), T("pspp21_auto_2", "Nama Pemohon", 1), T("pspp21_auto_5", "Partai Politik", 1), T("pspp21_auto_10", "Nomor SK/BA KPU", 1), T("pspp21_auto_18", "Tentang", 1), TA("pspp21_auto_3", "Pokok Permohonan Pemohon", 2, 3), TA("pspp21_auto_6", "Jawaban Termohon", 2, 3)]), S("Pendapat Hukum & Amar Putusan", [T("pspp21_auto_7", "Isi Perintah Penerbitan Keputusan", 2), T("pspp21_auto_8", "Anggota Majelis 1", 1), T("pspp21_auto_9", "Ketua Majelis", 1), T("pspp21_auto_58", "Anggota Majelis 2", 1), T("pspp21_auto_11", "Sekretaris", 1), T("pspp21_auto_12", "NIP Sekretaris", 1), T("pspp21_auto_13", "Pilihan Amar Putusan", 1), TA("pspp21_auto_14", "Pendapat Hukum Majelis", 2, 3)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp21_auto_15", "Kabupaten/Kota", 1), T("pspp21_auto_16", "Kabupaten/Kota", 1), T("pspp21_auto_17", "Nomor", 1), T("pspp21_auto_19", "Provinsi", 1), T("pspp21_auto_20", "Kabupaten/Kota", 1), T("pspp21_auto_21", "Berkedudukan Jika Menggunakan di", 2), T("pspp21_auto_22", "Berkedudukan di", 1), T("pspp21_auto_23", "Alamat", 1), T("pspp21_auto_24", "Tanggal", 1), T("pspp21_auto_25", "Provinsi", 1), T("pspp21_auto_26", "Kabupaten/Kota", 1), T("pspp21_auto_27", "Tanggal", 1), T("pspp21_auto_28", "Register", 1), T("pspp21_auto_29", "Provinsi", 1), T("pspp21_auto_30", "Kabupaten/Kota", 1), T("pspp21_auto_31", "Register", 1), T("pspp21_auto_32", "Register", 1), T("pspp21_auto_33", "Tanggal", 1), T("pspp21_auto_34", "Tahun", 1), T("pspp21_auto_35", "Telah Dileges dan Diberi Tanda P", 2), T("pspp21_auto_36", "Dst", 1), T("pspp21_auto_37", "Telah Dileges serta Diberi Tanda T", 2), T("pspp21_auto_38", "Telah Dileges serta Diberi Tanda T", 2), T("pspp21_auto_39", "Dst", 1), T("pspp21_auto_40", "Telah Dileges dan Diberi Tanda PT", 2), T("pspp21_auto_41", "Telah Dileges dan Diberi Tanda PT", 2), T("pspp21_auto_42", "Dst", 1), T("pspp21_auto_43", "Kab/Kota", 1), T("pspp21_auto_44", "Tanggal", 1), T("pspp21_auto_45", "KEWENANGAN BAWASLU/BAWASLU PROVINSI", 2), T("pspp21_auto_46", "KEWENANGAN BAWASLU/BAWASLU PROVINSI /BAWASLU KABUPATEN/KOTA", 2), T("pspp21_auto_47", "Tanggal", 1), T("pspp21_auto_48", "Nomor", 1), T("pspp21_auto_49", "Nomor", 1), T("pspp21_auto_50", "Kab/Kota", 1), T("pspp21_auto_51", "Memuat", 1), T("pspp21_auto_52", "auto 52", 1), T("pspp21_auto_53", "Provinsi", 1), T("pspp21_auto_54", "Kabupaten\u2026./Kota", 1), T("pspp21_auto_55", "Tanggal\u2026.bulan", 1), T("pspp21_auto_56", "Tahun", 1), T("pspp21_auto_57", "Tahun *******) yang Dihadiri oleh 1", 2), T("pspp21_auto_59", "3", 1), T("pspp21_auto_60", "Tanggal\u2026.bulan", 1), T("pspp21_auto_61", "Tahun", 1), T("pspp21_auto_62", "Hari\u2026 Tanggal\u2026.bulan Tahun *********) oleh 1", 2), T("pspp21_auto_63", "2", 1), T("pspp21_auto_64", "3", 1), T("pspp21_auto_65", "Provinsi", 1), T("pspp21_auto_66", "Kabupaten", 1), T("pspp21_auto_67", "Kabupaten", 1), T("pspp21_auto_68", "Provinsi", 1), T("pspp21_auto_69", "Kabupaten\u2026./Kota", 1), T("pspp21_auto_70", "Tanggal\u2026.bulan", 1), T("pspp21_auto_71", "Tahun", 1), T("pspp21_auto_72", "Tahun *******) yang Dihadiri oleh 1", 2), T("pspp21_auto_73", "2", 1), T("pspp21_auto_74", "3", 1), T("pspp21_auto_75", "Tanggal\u2026.bulan", 1), T("pspp21_auto_76", "Tahun", 1), T("pspp21_auto_77", "Hari\u2026 Tanggal\u2026.bulan Tahun *********) oleh 1", 2), T("pspp21_auto_78", "2", 1), T("pspp21_auto_79", "3", 1), T("pspp21_auto_80", "Provinsi", 1), T("pspp21_auto_81", "Kabupaten", 1), T("pspp21_auto_82", "Kabupaten", 1), T("pspp21_auto_83", "/ Bawaslu Kabupaten /Kota *) dan", 2), T("pspp21_auto_84", "Provinsi", 1), T("pspp21_auto_85", "Kab\u2026./Kota", 1)])],
+      PSPP22: [S("Data Sengketa Antarpeserta", [T("pspp22_tanggal", "Tanggal (dd/mm/yyyy)", 1), T("pspp22_kolom_1", "Tempat Kejadian", 1), T("pspp22_kolom_2", "Nama", 1), T("pspp22_kolom_3", "Nama", 1), T("pspp22_ktp_pemohon", "KTP", 1), T("pspp22_surat_kuasa_pemohon", "Surat Kuasa", 1), T("pspp22_ktp_termohon", "KTP", 1), T("pspp22_surat_kuasa_termohon", "Surat Kuasa", 1)]), S("Hasil Penyelesaian Sengketa (Halaman 2)", [T("pspp22_hasil", "Hasil Mediasi", 1)]), S("Penandatangan", [T("pspp22_permasalahan_1", "Pemohon", 1), T("pspp22_tanggapan_1", "Termohon", 1), T("pspp22_permasalahan_2", "Ketua/Anggota", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp22_permasalahan_3", "Permasalahan 3", 1), T("pspp22_permasalahan_4", "Permasalahan 4", 1), T("pspp22_permasalahan_5", "Permasalahan 5", 1), T("pspp22_tanggapan_2", "Tanggapan Termohon 2", 1), T("pspp22_tanggapan_3", "Tanggapan Termohon 3", 1), T("pspp22_tanggapan_4", "Tanggapan Termohon 4", 1), T("pspp22_tanggapan_5", "Tanggapan Termohon 5", 1), T("pspp22_bukti_1", "Bukti 1", 1), T("pspp22_bukti_2", "Bukti 2", 1), T("pspp22_bukti_3", "Bukti 3", 1), T("pspp22_bukti_4", "Bukti 4", 1), T("pspp22_bukti_5", "Bukti 5", 1), T("pspp22_putusan_pengawas", "Putusan Pengawas Pemilu", 1), T("pspp22_putusan_1", "Putusan Pengawas Pemilu 1", 1), T("pspp22_disepakati_1", "Hal yang Disepakati 1", 1), T("pspp22_putusan_2", "Putusan Pengawas Pemilu 2", 1), T("pspp22_disepakati_2", "Hal yang Disepakati 2", 1), T("pspp22_putusan_3", "Putusan Pengawas Pemilu 3", 1), T("pspp22_disepakati_3", "Hal yang Disepakati 3", 1), T("pspp22_putusan_4", "Putusan Pengawas Pemilu 4", 1), T("pspp22_disepakati_4", "Hal yang Disepakati 4", 1), T("pspp22_putusan_5", "Putusan Pengawas Pemilu 5", 1), T("pspp22_disepakati_5", "Hal yang Disepakati 5", 1), T("pspp22_auto_1", "(", 1), T("pspp22_auto_2", "( ) (", 1)])],
+      PSPP23: [S("Petikan Putusan & Pemohon", [T("pspp23_auto_4", "Nomor Register", 1), T("pspp23_auto_1", "Instansi Bawaslu", 1), T("pspp23_auto_2", "Nama Pemohon", 1), T("pspp23_auto_3", "Pekerjaan", 1), T("pspp23_auto_5", "Kewarganegaraan", 1), T("pspp23_auto_6", "Alamat", 1), T("pspp23_auto_7", "Termohon (KPU)", 1), T("pspp23_auto_8", "Nomor SK/BA", 1), T("pspp23_auto_9", "Tentang", 1), T("pspp23_auto_10", "Tanggal SK/BA", 1)]), S("Amar Petikan Putusan", [T("pspp23_auto_11", "Isi Perintah (Jika Dikabulkan)", 2), T("pspp23_auto_12", "Pilihan Amar", 1)]), S("Rapat Pleno & Majelis Adjudikasi", [T("pspp23_auto_13", "Hari Pleno", 1), T("pspp23_auto_14", "Tanggal Pleno", 1), T("pspp23_auto_15", "Bulan Pleno", 1), T("pspp23_auto_18", "Tahun Pleno", 1), T("pspp23_auto_16", "Anggota Majelis 1", 1), T("pspp23_auto_17", "Ketua Majelis", 1), T("pspp23_auto_20", "Anggota Majelis 2", 1), T("pspp23_auto_19", "Sekretaris", 1), T("pspp23_auto_21", "NIP Sekretaris", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp23_auto_22", "Tanggal\u2026.bulan", 1), T("pspp23_auto_23", "Tahun", 1), T("pspp23_auto_24", "Hari\u2026 Tanggal\u2026.bulan Tahun ******) oleh 1", 2), T("pspp23_auto_25", "2", 1), T("pspp23_auto_26", "3", 1), T("pspp23_auto_27", "Provinsi", 1), T("pspp23_auto_28", "Kabupaten", 1), T("pspp23_auto_29", "Kabupaten", 1), T("pspp23_auto_30", "Provinsi", 1), T("pspp23_auto_31", "Kabupaten\u2026./Kota", 1), T("pspp23_auto_32", "Tanggal\u2026.bulan", 1), T("pspp23_auto_33", "Tahun", 1), T("pspp23_auto_34", "Tahun ****) yang Dihadiri oleh 1", 2), T("pspp23_auto_35", "2", 1), T("pspp23_auto_36", "3", 1), T("pspp23_auto_37", "Tanggal\u2026.bulan", 1), T("pspp23_auto_38", "Tahun", 1), T("pspp23_auto_39", "Hari\u2026 Tanggal\u2026.bulan Tahun ******) oleh 1", 2), T("pspp23_auto_40", "2", 1), T("pspp23_auto_41", "3", 1), T("pspp23_auto_42", "Provinsi", 1), T("pspp23_auto_43", "Kabupaten", 1), T("pspp23_auto_44", "Kabupaten", 1), T("pspp23_auto_45", "/ Bawaslu Kabupaten /Kota *) dan", 2)])]
+    };
+    return schemas[modelCode] || null;
+  }
+  function renderLaporanStructuredFormPspp(host, modelCode) {
+    modelCode = String(modelCode || "").trim().toUpperCase();
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    if (!container) {
+      host.innerHTML = "";
+      return;
+    }
+    if (PSPP_EDITOR_FORMS.includes(modelCode)) {
+      pasangDengarPsppEditor();
+      const form = String(modelCode).toLowerCase();
+      const src = "/sentra/pspp-editor.html?form=" + encodeURIComponent(form);
+      const existing = host.querySelector("iframe#psppEditorFrame");
+      if (!existing || existing.getAttribute("src") !== src) {
+        host.innerHTML = '<iframe id="psppEditorFrame" title="Editor PSPP" src="' + src + '" style="display:block;width:100%;min-height:1100px;border:0;background:#fff;"></iframe>';
+      }
+      return;
+    }
+    const override = getPsppInputOverride(modelCode);
+    if (override) {
+      host.innerHTML = override.map((section) => `<section class="sentra-form-section">
+                        <h4 class="sentra-form-section-title">${window.escapeHtmlText(section.title)}</h4>
+                        <div class="sentra-form-grid">
+                            ${section.fields.map(window.renderLaporanFormField).join("")}
+                        </div>
+                    </section>`).join("");
+      host.querySelectorAll("[data-form-field]").forEach((input) => {
+        const key = input.getAttribute("data-form-field");
+        input.value = window.ambilNilaiFieldLembar(key);
+      });
+      return;
+    }
+    const orderMap = /* @__PURE__ */ new Map();
+    let order = 0;
+    container.querySelectorAll("*").forEach((el) => orderMap.set(el, order++));
+    const tableFields = /* @__PURE__ */ new Set();
+    const tableSections = [];
+    container.querySelectorAll("table").forEach((t) => {
+      if (!t.querySelector("[data-field]")) return;
+      const html = window.renderTableKiriHtml(t);
+      if (!html) return;
+      t.querySelectorAll("[data-field]").forEach((el) => {
+        const k = el.getAttribute("data-field");
+        if (k) tableFields.add(k);
+      });
+      tableSections.push({
+        jenis: "tabel",
+        order: orderMap.get(t) ?? 0,
+        title: window.cariJudulBagianPspp(t) || window.judulTabelFallback(t),
+        html
+      });
+    });
+    const sudah = /* @__PURE__ */ new Set();
+    const fieldSections = [];
+    container.querySelectorAll("[data-field]").forEach((el) => {
+      const key = el.getAttribute("data-field");
+      if (!key || sudah.has(key) || tableFields.has(key)) return;
+      sudah.add(key);
+      const label = window.cariLabelFieldPspp(el) || window.labelDariKunciFieldPspp(key) || key;
+      const ph = el.getAttribute("data-placeholder") || "";
+      const multiline = el.getAttribute("data-input") === "textarea";
+      fieldSections.push({
+        jenis: "field",
+        order: orderMap.get(el) ?? 0,
+        title: window.cariJudulBagianPspp(el) || "Isian Blangko",
+        fields: [{
+          key,
+          label,
+          type: multiline ? "textarea" : "text",
+          rows: multiline ? 3 : void 0,
+          span: multiline || label.length > 28 ? 2 : 1,
+          placeholder: ph && !/^[.\s…]+$/.test(ph) ? ph : ""
+        }]
+      });
+    });
+    const semua = [...fieldSections, ...tableSections].sort((a, b) => a.order - b.order);
+    const bagian = [];
+    semua.forEach((item) => {
+      const prev = bagian[bagian.length - 1];
+      if (item.jenis === "field" && prev && prev.jenis === "field" && prev.title === item.title) {
+        prev.fields.push(...item.fields);
+      } else {
+        bagian.push(item);
+      }
+    });
+    if (!bagian.length) {
+      host.innerHTML = `
+                    <div class="sentra-form-empty">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <p>Blangko ini tidak memiliki isian yang bisa dipetakan. Silakan isi langsung pada pratinjau.</p>
+                    </div>`;
+      return;
+    }
+    host.innerHTML = bagian.map((item) => {
+      if (item.jenis === "field") {
+        return `<section class="sentra-form-section">
+                        <h4 class="sentra-form-section-title">${window.escapeHtmlText(item.title)}</h4>
+                        <div class="sentra-form-grid">
+                            ${item.fields.map(window.renderLaporanFormField).join("")}
+                        </div>
+                    </section>`;
+      }
+      return `<section class="sentra-form-section sentra-table-section">
+                    <h4 class="sentra-form-section-title">${window.escapeHtmlText(item.title)}</h4>
+                    ${item.html}
+                </section>`;
+    }).join("");
+    host.querySelectorAll("[data-form-field]").forEach((input) => {
+      const key = input.getAttribute("data-form-field");
+      input.value = window.ambilNilaiFieldLembar(key);
+    });
+  }
+
   // src/lib/core/legacy-monolith.js
   var __PSPP__ = window.__SENTRA_PSPP__ || { PSPP_TEMPLATES: [], PSPP_SHARED_CSS: "" };
   var PSPP_TEMPLATES = __PSPP__.PSPP_TEMPLATES;
@@ -1823,11 +2693,6 @@
     if (clockEl) clockEl.innerText = timeStr;
   }
   setInterval(updateLiveClock, 1e3);
-  var KOP_LOGO_SRC = "/sentra/logo-bawaslu.png";
-  var KOP_LOGO_LEBAR = "41mm";
-  function getBawasluHeaderLogoHTML() {
-    return `<img src="${KOP_LOGO_SRC}" alt="Bawaslu Kota Pasuruan" style="width:${KOP_LOGO_LEBAR};height:auto;display:block;">`;
-  }
   function escapeHtmlText(value) {
     return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
@@ -1915,183 +2780,6 @@
       statusText.innerText = "Format Resmi Template Bawaslu Kota Pasuruan (F4 - Margin Otomatis Sesuai Template)";
       btnRestore.classList.add("hidden");
     }
-  }
-  async function extractDocxMarginsFromBuffer(arrayBuffer) {
-    const defaultMargins = { top: "18mm", right: "20mm", bottom: "18mm", left: "22mm" };
-    if (typeof JSZip === "undefined") return defaultMargins;
-    try {
-      const zip = await JSZip.loadAsync(arrayBuffer);
-      const docXmlFile = zip.file("word/document.xml");
-      if (!docXmlFile) return defaultMargins;
-      const xmlText = await docXmlFile.async("string");
-      const pgMarMatch = xmlText.match(/<w:pgMar[^>]*>/i);
-      if (!pgMarMatch) return defaultMargins;
-      const tag = pgMarMatch[0];
-      const twipsToMm = (twips) => {
-        const val = parseInt(twips, 10);
-        if (isNaN(val) || val <= 0) return null;
-        return (val * 25.4 / 1440).toFixed(1) + "mm";
-      };
-      const topMatch = tag.match(/w:top="(\d+)"/i);
-      const rightMatch = tag.match(/w:right="(\d+)"/i);
-      const bottomMatch = tag.match(/w:bottom="(\d+)"/i);
-      const leftMatch = tag.match(/w:left="(\d+)"/i);
-      return {
-        top: topMatch && twipsToMm(topMatch[1]) || defaultMargins.top,
-        right: rightMatch && twipsToMm(rightMatch[1]) || defaultMargins.right,
-        bottom: bottomMatch && twipsToMm(bottomMatch[1]) || defaultMargins.bottom,
-        left: leftMatch && twipsToMm(leftMatch[1]) || defaultMargins.left
-      };
-    } catch (e) {
-      return defaultMargins;
-    }
-  }
-  async function parseUploadedFormFile(file, callback) {
-    const ext = file.name.split(".").pop().toLowerCase();
-    if (ext === "docx") {
-      const reader = new FileReader();
-      reader.onload = async function(e) {
-        const arrayBuffer = e.target.result;
-        const extractedMargins = await extractDocxMarginsFromBuffer(arrayBuffer);
-        if (typeof docx !== "undefined" && docx.renderAsync) {
-          const tempContainer = document.createElement("div");
-          try {
-            await docx.renderAsync(arrayBuffer, tempContainer, null, {
-              className: "docx",
-              inWrapper: false,
-              ignoreWidth: false,
-              ignoreHeight: false,
-              ignoreFonts: false,
-              breakPages: true,
-              useBase64URL: true
-            });
-            callback(tempContainer.innerHTML, extractedMargins, true);
-            return;
-          } catch (err) {
-            console.warn("Fallback ke mammoth:", err);
-          }
-        }
-        if (typeof mammoth !== "undefined") {
-          mammoth.convertToHtml({ arrayBuffer }).then(function(result) {
-            callback(result.value || `<p>${file.name}</p>`, extractedMargins, false);
-          }).catch(function() {
-            callback(`<p><strong>${file.name}</strong></p>`, extractedMargins, false);
-          });
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    } else {
-      const defaultMargins = { top: "18mm", right: "20mm", bottom: "18mm", left: "22mm" };
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        callback(`<div style="white-space:pre-wrap;">${e.target.result}</div>`, defaultMargins, false);
-      };
-      reader.readAsText(file);
-    }
-  }
-  function handleReplaceSelectedFormFile(event) {
-    const file = event.target.files[0];
-    const selectedCode = document.getElementById("settingsFormSelectDropdown")?.value;
-    if (!file || !selectedCode) return;
-    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
-      if (selectedCode.startsWith("UPLOAD_")) {
-        const custom = appState.customTemplates.find((t) => t.code === selectedCode);
-        if (custom) {
-          custom.fileName = file.name;
-          custom.htmlContent = extractedHtml;
-          custom.margins = extractedMargins;
-          custom.isExactDocx = isExactDocx;
-        }
-      } else {
-        appState.replacedForms[selectedCode] = {
-          fileName: file.name,
-          htmlContent: extractedHtml,
-          margins: extractedMargins,
-          isExactDocx
-        };
-      }
-      event.target.value = "";
-      populateSettingsFormDropdown();
-      populateDashboardQuickSelects();
-      if (appState.activeFormModel === selectedCode) {
-        loadSheetIntoDirectWorkspace(selectedCode);
-      }
-      showToast(`File "${file.name}" berhasil dipasang 100% sesuai template asli!`);
-    });
-  }
-  function handleDirectDocxLoadInWorkspace(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const currentModel = appState.activeFormModel;
-    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
-      appState.replacedForms[currentModel] = {
-        fileName: file.name,
-        htmlContent: extractedHtml,
-        margins: extractedMargins,
-        isExactDocx
-      };
-      event.target.value = "";
-      loadSheetIntoDirectWorkspace(currentModel);
-      populateSettingsFormDropdown();
-      showToast(`File "${file.name}" dimuat langsung ke wadah F4 (100% sesuai file asli)!`);
-    });
-  }
-  function restoreDefaultFormTemplate() {
-    const selectedCode = document.getElementById("settingsFormSelectDropdown")?.value;
-    if (!selectedCode) return;
-    delete appState.replacedForms[selectedCode];
-    populateSettingsFormDropdown();
-    if (appState.activeFormModel === selectedCode) {
-      loadSheetIntoDirectWorkspace(selectedCode);
-    }
-    showToast("Formulir dikembalikan ke format bawaan Bawaslu.");
-  }
-  function toggleAddFormBox() {
-    const box = document.getElementById("addFormInlineBox");
-    if (box) box.classList.toggle("hidden");
-  }
-  function submitNewUploadedFormFile() {
-    const nameInput = document.getElementById("newUploadedFormName");
-    const fileInput = document.getElementById("newUploadedFormFile");
-    if (!nameInput || !fileInput) return;
-    const label = nameInput.value.trim();
-    const file = fileInput.files[0];
-    if (!label || !file) {
-      showToast("Masukkan nama formulir dan pilih file terlebih dahulu.");
-      return;
-    }
-    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
-      const newCode = "UPLOAD_" + Date.now();
-      appState.customTemplates.push({
-        code: newCode,
-        category: appState.settingsActiveCategory,
-        label,
-        fileName: file.name,
-        htmlContent: extractedHtml,
-        margins: extractedMargins,
-        isExactDocx
-      });
-      nameInput.value = "";
-      fileInput.value = "";
-      {
-        const kotakTambah = document.getElementById("addFormInlineBox");
-        if (kotakTambah) kotakTambah.classList.add("hidden");
-      }
-      populateSettingsFormDropdown();
-      {
-        const selBaru = document.getElementById("settingsFormSelectDropdown");
-        if (selBaru) selBaru.value = newCode;
-      }
-      handleSettingsFormSelectionChange();
-      populateDashboardQuickSelects();
-      showToast(`Formulir baru "${label}" berhasil ditambahkan ke wadah!`);
-    });
-  }
-  function openSelectedFormFromSettings() {
-    const code = document.getElementById("settingsFormSelectDropdown")?.value;
-    if (!code) return;
-    openLaporanCategory(appState.settingsActiveCategory);
-    openSpecificForm(code);
   }
   function populateAllStaffSignerDropdowns() {
     const dropdowns = document.querySelectorAll(".signer-dropdown");
@@ -2246,220 +2934,6 @@
       console.warn("[SENTRA] daftar pegawai tidak terbaca:", err);
     }
   }
-  function getTemplateMarginStyle(model, d) {
-    if (d && d.margins) {
-      return `--tpl-margin-top:${d.margins.top}; --tpl-margin-right:${d.margins.right}; --tpl-margin-bottom:${d.margins.bottom}; --tpl-margin-left:${d.margins.left};`;
-    }
-    const tplObj = appState.replacedForms[model] || appState.customTemplates.find((t) => t.code === model);
-    if (tplObj && tplObj.margins) {
-      return `--tpl-margin-top:${tplObj.margins.top}; --tpl-margin-right:${tplObj.margins.right}; --tpl-margin-bottom:${tplObj.margins.bottom}; --tpl-margin-left:${tplObj.margins.left};`;
-    }
-    const nativeDocxMargins = {
-      // Margin atas 18 mm untuk semua lembar B: kop tidak lagi
-      // menempel tepi kertas (dulu B.1 hanya 15 mm) sehingga jarak
-      // kop ke tepi atas sama dengan kop surat pada umumnya.
-      B1: "--tpl-margin-top:18mm; --tpl-margin-right:18mm; --tpl-margin-bottom:15mm; --tpl-margin-left:20mm;",
-      B3: "--tpl-margin-top:18mm; --tpl-margin-right:20mm; --tpl-margin-bottom:18mm; --tpl-margin-left:22mm;",
-      B3_1: "--tpl-margin-top:18mm; --tpl-margin-right:20mm; --tpl-margin-bottom:18mm; --tpl-margin-left:22mm;",
-      B4: "--tpl-margin-top:18mm; --tpl-margin-right:22mm; --tpl-margin-bottom:20mm; --tpl-margin-left:25mm;",
-      // Blangko PSPP memakai margin internalnya sendiri (padding .page-inner).
-      PSPP1: "",
-      PSPP2: "",
-      PSPP3: "",
-      PSPP4: "",
-      PSPP5: "",
-      PSPP6: "",
-      PSPP7: "",
-      PSPP10: "",
-      PSPP11: "",
-      PSPP12: "",
-      PSPP13: "",
-      PSPP14: "",
-      PSPP15: "",
-      PSPP16: "",
-      PSPP17: "",
-      PSPP18: "",
-      PSPP19: "",
-      PSPP20: "",
-      PSPP21: "",
-      PSPP22: "",
-      PSPP23: "",
-      PSPP24: "",
-      PSPP25: "",
-      PSPP26: "",
-      PSPP27: ""
-    };
-    return nativeDocxMargins[model] || "--tpl-margin-top:18mm; --tpl-margin-right:20mm; --tpl-margin-bottom:18mm; --tpl-margin-left:22mm;";
-  }
-  function buildPsppFieldValues(model, d) {
-    const data = d || {};
-    const nomor = document.getElementById("wadah_nomor")?.value || data.nomor || "";
-    const pemohon = document.getElementById("wadah_pelapor")?.value || data.pemohon || data.pelapor_nama || "";
-    const tanggal = document.getElementById("wadah_tanggal")?.value || data.tanggal || "";
-    const penerima = document.getElementById("wadah_penerima")?.value || data.ttd_penerima || "";
-    const termohon = data.termohon || "KPU Kota Pasuruan";
-    const objek = data.objek || "";
-    return {
-      // ---- PSPP 1: Permohonan Penyelesaian Sengketa ----
-      nomor,
-      lampiran: data.lampiran || "",
-      // Identitas pemohon (1.a Nama) diisi dari nama pelapor, sama
-      // seperti kolom tanda tangannya — lihat GRUP_NAMA.
-      pspp1_id_1: pemohon,
-      pspp2_val_1: pemohon,
-      pemohon_mediasi_a: pemohon,
-      pspp19_h1_label0: pemohon,
-      pspp21_h1_label0: pemohon,
-      pspp1_partai: data.partai || "",
-      pspp1_surat_kuasa_nomor: data.surat_kuasa_nomor || "",
-      pspp1_surat_kuasa_tanggal: data.surat_kuasa_tanggal || "",
-      pspp1_kuasa_1: data.kuasa_1 || "",
-      pspp1_kuasa_2: data.kuasa_2 || "",
-      pspp1_advokat_kedudukan: data.advokat_kedudukan || "",
-      pspp1_advokat_alamat: data.advokat_alamat || "",
-      pspp1_advokat_telp: data.advokat_telp || "",
-      pspp1_advokat_nomor: data.advokat_nomor || "",
-      pspp1_advokat_email: data.advokat_email || "",
-      pspp1_objek_nomor: data.objek_nomor || "",
-      pspp1_objek_tahun: data.objek_tahun || "",
-      pspp1_objek_tentang: objek,
-      pspp1_objek_tanggal: data.objek_tanggal || "",
-      pspp1_termohon_kedudukan: data.termohon_kedudukan || "Kota Pasuruan",
-      pspp1_termohon_alamat: data.termohon_alamat || "",
-      pspp1_termohon_telp: data.termohon_telp || "",
-      pspp1_kota_tanggal: data.kota_tanggal || tanggal,
-      // ---- PSPP 2: Surat Kuasa Khusus ----
-      pspp2_nomor: data.nomor_pspp2 || nomor,
-      pspp2_jabatan: data.jabatan || "",
-      pspp2_jabatan_2: data.jabatan_2 || data.jabatan || "",
-      pspp2_penerima_kuasa: data.penerima_kuasa || "",
-      pspp2_penerima_kuasa_2: data.penerima_kuasa_2 || "",
-      pspp2_penerima_kuasa_3: data.penerima_kuasa_3 || "",
-      pspp2_alamat_kantor: data.alamat_kantor || "",
-      pspp2_kota_tanggal: data.kota_tanggal || tanggal,
-      // ---- PSPP 17: Berita Acara Mediasi ----
-      pspp17_auto_1: data.nomor_reg || data.nomor_pspp17 || nomor,
-      pspp17_kolom_1: data.nomor_reg || data.nomor_pspp17 || nomor,
-      pspp17_auto_2: data.hari || "",
-      pspp17_auto_3: data.tanggal || data.tanggal_angka || "",
-      pspp17_auto_4: data.bulan || "",
-      pspp17_auto_5: data.tahun || "",
-      pspp17_kolom_2: data.pimpinan1 || "",
-      pspp17_kolom_3: data.pimpinan2 || "",
-      pspp17_kolom_4: data.pimpinan3 || "",
-      pemohon_mediasi_a: data.pemohon_hadir && data.pemohon_hadir[0] || pemohon || "",
-      pemohon_mediasi_b: data.pemohon_hadir && data.pemohon_hadir[1] || "",
-      pspp17_auto_6: data.pemohon_hadir && data.pemohon_hadir.slice(2).filter(Boolean).join("; ") || "",
-      termohon_mediasi_a: data.termohon_hadir && data.termohon_hadir[0] || termohon || "",
-      termohon_mediasi_b: data.termohon_hadir && data.termohon_hadir[1] || "",
-      pspp17_auto_7: data.termohon_hadir && data.termohon_hadir.slice(2).filter(Boolean).join("; ") || "",
-      catatan_proses_mediasi: Array.isArray(data.catatan_tidak) ? data.catatan_tidak.filter(Boolean).join("; ") : data.catatan_tidak || "",
-      pspp17_auto_8: "",
-      hasil_kesepakatan: Array.isArray(data.hasil_sepakat) ? data.hasil_sepakat.filter(Boolean).join("; ") : data.hasil_sepakat || "",
-      pspp17_auto_9: "",
-      // ---- PSPP 3: Tanda Terima Dokumen ----
-      pspp3_nomor: data.nomor_pspp3 || nomor,
-      pspp3_hari: data.hari || "",
-      pspp3_tanggal: data.tanggal_angka || "",
-      pspp3_bulan: data.bulan || "",
-      pspp3_tahun: data.tahun || "",
-      pspp3_pukul: data.pukul || "",
-      pspp3_identitas: pemohon,
-      pspp3_penyerah: pemohon,
-      // ---- PSPP 4: Berita Acara Verifikasi Permohonan ----
-      pspp4_hari: data.hari || "",
-      pspp4_tanggal: data.tanggal_angka || "",
-      pspp4_bulan: data.bulan || "",
-      pspp4_tahun: data.tahun || "",
-      pspp4_pukul: data.pukul || "",
-      pspp4_provinsi: data.provinsi || "",
-      pspp4_kabupaten: data.kabupaten || "",
-      pspp4_nomor_terima: data.nomor_tanda_terima || data.nomor_pspp3 || nomor,
-      pspp4_perbaikan: data.perbaikan_dokumen || "",
-      pspp4_provinsi_2: data.provinsi || "",
-      pspp4_kabupaten_2: data.kabupaten || "",
-      pspp4_tanggal_penyerahan: data.tanggal_penyerahan || "",
-      // ---- PSPP 5: Berita Acara Verifikasi Hasil Perbaikan ----
-      pspp5_hari: data.hari || "",
-      pspp5_tanggal: data.tanggal_angka || "",
-      pspp5_bulan: data.bulan || "",
-      pspp5_tahun: data.tahun || "",
-      pspp5_pukul: data.pukul || "",
-      pspp5_provinsi: data.provinsi || "",
-      pspp5_kabupaten: data.kabupaten || "",
-      pspp5_nomor_terima: data.nomor_tanda_terima || data.nomor_pspp3 || nomor,
-      pspp5_catatan: data.catatan_verifikasi || ""
-    };
-  }
-  var KERTAS_CETAK = { w: 215, h: 330 };
-  function kertasCetakPspp(orientasi) {
-    return orientasi === "landscape" ? { w: KERTAS_CETAK.h, h: KERTAS_CETAK.w } : { w: KERTAS_CETAK.w, h: KERTAS_CETAK.h };
-  }
-  function renderPsppDocument(model, d) {
-    const tpl = getPsppTemplate(model);
-    if (!tpl) return "";
-    const values = buildPsppFieldValues(model, d);
-    let html = tpl.html;
-    html = html.replace(
-      /<span class="pspp-field" data-field="([^"]+)" data-placeholder="([^"]*)" contenteditable="true"><\/span>/g,
-      (_m, field, placeholder) => {
-        const value = escapeHtmlText(values[field] || "");
-        return `<span class="pspp-field" data-field="${field}" data-placeholder="${placeholder}" contenteditable="true">${value}</span>`;
-      }
-    );
-    const ukuran = tpl.ukuran || { w: 210, h: 297 };
-    const orientasi = tpl.orientasi === "landscape" ? "landscape" : "portrait";
-    const kelas = orientasi === "landscape" ? " pspp-landscape" : "";
-    const kertas = kertasCetakPspp(orientasi);
-    const skala = Math.min(kertas.w / ukuran.w, kertas.h / ukuran.h);
-    const gaya = `--pspp-w:${ukuran.w}mm;--pspp-h:${ukuran.h}mm;--pspp-zoom:${skala.toFixed(5)};--pspp-kertas-w:${kertas.w}mm;--pspp-kertas-h:${kertas.h}mm;--pspp-lbh:${(ukuran.h / ukuran.w).toFixed(4)};`;
-    return `
-                <style>${tpl.css}${PSPP_SHARED_CSS}</style>
-                <div class="pspp-doc${kelas}" data-pspp-model="${model}"
-                     data-orientasi="${orientasi}"
-                     data-lebar-mm="${ukuran.w}" data-tinggi-mm="${ukuran.h}"
-                     data-kertas-lebar-mm="${kertas.w}" data-kertas-tinggi-mm="${kertas.h}"
-                     data-zoom="${skala.toFixed(5)}"
-                     style="${gaya}">
-                    ${html}                </div>
-            `;
-  }
-  function syncPsppFieldValue(field, value) {
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    if (!container) return;
-    container.querySelectorAll(`.pspp-doc [data-field="${field}"]`).forEach((el) => {
-      el.innerHTML = escapeHtmlText(value || "");
-    });
-  }
-  function kunciLebarFieldPspp(root) {
-    const scope = root || document;
-    if (!scope.querySelectorAll) return;
-    scope.querySelectorAll(".pspp-doc .pspp-field").forEach((el) => {
-      const placeholder = el.getAttribute("data-placeholder") || "";
-      if (!placeholder) return;
-      const penggaris = document.createElement("span");
-      penggaris.setAttribute("aria-hidden", "true");
-      penggaris.style.cssText = "position:absolute;left:-99999px;top:0;visibility:hidden;white-space:pre;pointer-events:none;";
-      const hitung = window.getComputedStyle ? window.getComputedStyle(el) : null;
-      if (hitung) {
-        penggaris.style.fontFamily = hitung.fontFamily;
-        penggaris.style.fontSize = hitung.fontSize;
-        penggaris.style.fontWeight = hitung.fontWeight;
-        penggaris.style.fontStyle = hitung.fontStyle;
-        penggaris.style.letterSpacing = hitung.letterSpacing;
-        penggaris.style.wordSpacing = hitung.wordSpacing;
-      }
-      penggaris.textContent = placeholder;
-      document.body.appendChild(penggaris);
-      const lebar = penggaris.getBoundingClientRect().width;
-      penggaris.remove();
-      if (lebar > 0) {
-        el.style.minWidth = Math.ceil(lebar) + "px";
-        el.style.verticalAlign = "top";
-        el.dataset.lebarTerkunci = "1";
-      }
-    });
-  }
   if (!window.__hapusBarisPrintBound) {
     window.__hapusBarisPrintBound = true;
     window.addEventListener("beforeprint", function() {
@@ -2476,347 +2950,6 @@
         }
       });
     });
-  }
-  function bersihkanKataSimulasi(html) {
-    if (typeof html !== "string" || html.indexOf("SIMULASI") === -1) return html;
-    return html.replace(/<div[^>]*>\s*SIMULASI\s*<\/div>/gi, "").replace(/\s*SIMULASI\s*/g, " ");
-  }
-  function generateOfficialDocumentHTML(model, d) {
-    const marginStyle = getTemplateMarginStyle(model, d);
-    if (d && d.directSheetHTML) {
-      return bersihkanKataSimulasi(d.directSheetHTML);
-    }
-    if (isPsppModel(model)) {
-      return renderPsppDocument(model, d);
-    }
-    const uploadedTpl = appState.replacedForms[model] || appState.customTemplates.find((t) => t.code === model);
-    if (uploadedTpl && uploadedTpl.htmlContent) {
-      return `
-                    <div class="f4-sheet" style="${marginStyle}">
-                        <span class="f4-sheet-badge no-print">Kertas F4 \u2014 Sesuai Template File (${uploadedTpl.fileName || model})</span>
-                        <div style="font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.45; color:#000;">
-                            ${uploadedTpl.htmlContent}
-                        </div>
-                    </div>
-                `;
-    }
-    if (model === "B1") {
-      const dot = (key, extraClass = "", fallback = "") => {
-        const value = d?.[key] ?? fallback;
-        return `<span data-field="${key}" class="b1-dot-field ${extraClass}">${escapeHtmlText(value)}</span>`;
-      };
-      const subRow = (letter, label, key) => `
-                    <div class="b1-sub">
-                        <div class="b1-letter">${letter}</div>
-                        <div class="b1-label">${label}</div>
-                        <div class="b1-colon">:</div>
-                        ${dot(key)}
-                    </div>`;
-      const saksiGroup = (num, prefix) => `
-                    <div class="b1-saksi-group">
-                        <div class="b1-saksi-row">
-                            <div class="b1-saksi-num">${num}.</div>
-                            <div class="b1-saksi-label">Nama</div>
-                            <div class="b1-colon">:</div>
-                            ${dot(`${prefix}_nama`, "b1-saksi-dots")}
-                        </div>
-                        <div class="b1-saksi-row">
-                            <div class="b1-saksi-num"></div>
-                            <div class="b1-saksi-label">Alamat</div>
-                            <div class="b1-colon">:</div>
-                            ${dot(`${prefix}_alamat`, "b1-saksi-dots")}
-                        </div>
-                        <div class="b1-saksi-row">
-                            <div class="b1-saksi-num"></div>
-                            <div class="b1-saksi-label">No.Telp/Hp</div>
-                            <div class="b1-colon">:</div>
-                            ${dot(`${prefix}_hp`, "b1-saksi-dots")}
-                        </div>
-                    </div>`;
-      return `
-                    <!-- KERTAS F4 HALAMAN 1 -->
-                    <div class="f4-sheet b1-sheet" style="${marginStyle}">
-                        <span class="f4-sheet-badge no-print">Kertas F4 \u2014 Halaman 1</span>
-
-                        <div class="b1-header">
-                            <div class="b1-logo">${getBawasluHeaderLogoHTML()}</div>
-                            <div class="b1-model-box">FORMULIR MODEL B.1</div>
-                        </div>
-
-                        <div class="b1-title">
-                            <div>FORMULIR LAPORAN</div>
-                            <div style="margin-top:3px;">Nomor :${dot("nomor")}*</div>
-                        </div>
-
-                        <div class="b1-section">
-                            <div class="b1-row">
-                                <div class="b1-num">1.</div>
-                                <div>Identitas Pelapor</div>
-                            </div>
-                            ${subRow("a.", "Nama", "pelapor_nama")}
-                            ${subRow("b.", "Tempat/Tgl Lahir", "pelapor_ttl")}
-                            ${subRow("c.", "Jenis Kelamin", "pelapor_jk")}
-                            ${subRow("d.", "Pekerjaan", "pelapor_pekerjaan")}
-                            ${subRow("e.", "Kewarganegaraan", "pelapor_wni")}
-                            ${subRow("f.", "Alamat", "pelapor_alamat")}
-                            ${subRow("g.", "No.Telp/HP", "pelapor_hp")}
-                            ${subRow("h.", "E-Mail**", "pelapor_email")}
-                        </div>
-
-                        <div class="b1-section">
-                            <div class="b1-row">
-                                <div class="b1-num">2.</div>
-                                <div>Identitas Terlapor</div>
-                            </div>
-                            ${subRow("a.", "Nama", "terlapor_nama")}
-                            ${subRow("b.", "Alamat", "terlapor_alamat")}
-                            ${subRow("c.", "No. Telp/HP***", "terlapor_hp")}
-                        </div>
-
-                        <div class="b1-section">
-                            <div class="b1-row" style="margin-bottom:3px;">
-                                <div class="b1-num">3.</div>
-                                <div>Peristiwa yang dilaporkan:</div>
-                            </div>
-                            ${subRow("a.", "Peristiwa", "peristiwa_nama")}
-                            ${subRow("b.", "Tempat Kejadian", "peristiwa_tempat")}
-                            ${subRow("c.", "Hari dan Tanggal Kejadian", "peristiwa_tgl_kejadian")}
-                            ${subRow("g.", "Hari dan Tanggal diketahui", "peristiwa_tgl_diketahui")}
-                        </div>
-
-                        <div class="b1-section">
-                            <div class="b1-row" style="margin-bottom:5px;">
-                                <div class="b1-num">4.</div>
-                                <div>Saksi-saksi.***</div>
-                            </div>
-                            ${saksiGroup(1, "saksi1")}
-                            ${saksiGroup(2, "saksi2")}
-                            ${saksiGroup(3, "saksi3")}
-                        </div>
-
-                        <div class="b1-section" style="margin-bottom:0;">
-                            <div class="b1-row" style="margin-bottom:4px;">
-                                <div class="b1-num">5.</div>
-                                <div style="width:150px; flex-shrink:0;">Bukti-Bukti</div>
-                                <div>:</div>
-                            </div>
-                            <div class="b1-sub" style="margin-right:0;">
-                                <div class="b1-letter">a.</div>
-                                ${dot("bukti_a", "b1-bukti-dots")}
-                            </div>
-                            <div class="b1-sub" style="margin-right:0;">
-                                <div class="b1-letter">b.</div>
-                                ${dot("bukti_b", "b1-bukti-dots")}
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- KERTAS F4 HALAMAN 2 -->
-                    <div class="f4-sheet b1-sheet" style="${marginStyle}">
-                        <span class="f4-sheet-badge no-print">Kertas F4 \u2014 Halaman 2</span>
-
-                        <div class="b1-sub" style="margin-left:0; margin-bottom:10px;">
-                            <div class="b1-letter">c.</div>
-                            <div>dst</div>
-                        </div>
-
-                        <div class="b1-section">
-                            <div class="b1-row" style="margin-bottom:3px;">
-                                <div class="b1-num">6.</div>
-                                <div>Uraian singkat kejadian:</div>
-                            </div>
-                            <div class="b1-uraian">
-                                <div>(diuraikan secara kronologis peristiwa apa yang dianggap sebagai dugaan</div>
-                                <div>pelanggaran pemilu, di mana, kapan, dan bagaimana peristiwa tersebut</div>
-                                <div>terjadi)</div>
-                            </div>
-                            <div class="b1-uraian" data-field="uraian" style="min-height:130px; text-align:justify;">${escapeHtmlText(d?.uraian || "")}</div>
-                        </div>
-
-                        <div class="b1-dilaporkan">
-                            <div class="b1-row">
-                                <div style="width:170px; flex-shrink:0;">Dilaporkan di</div>
-                                <div class="b1-colon">:</div>
-                                ${dot("dilaporkan_di", "", "Kota Pasuruan")}
-                            </div>
-                            <div class="b1-row">
-                                <div style="width:170px; flex-shrink:0;">Hari dan Tanggal</div>
-                                <div class="b1-colon">:</div>
-                                <span data-field="tanggal" class="b1-dot-field">${escapeHtmlText(d?.dilaporkan_tgl || "")}</span>
-                            </div>
-                            <div class="b1-row">
-                                <div style="width:170px; flex-shrink:0;">Pukul</div>
-                                <div class="b1-colon">:</div>
-                                ${dot("dilaporkan_pukul", "", "")}
-                            </div>
-                        </div>
-
-                        <div class="b1-pernyataan">
-                            <div>Saya menyatakan bahwa isi laporan ini adalah yang sebenar-benarnya dan saya bersedia</div>
-                            <div>mempertanggungjawabkannya di hadapan hukum.</div>
-                        </div>
-
-                        <div class="b1-signature">
-                            <div class="b1-sig-left">
-                                <div class="b1-sig-title-left">Penerima Laporan</div>
-                                <div class="b1-dot-field" data-field="penerima" style="margin-left:2px; text-align:center;">${escapeHtmlText(d?.ttd_penerima || "")}</div>
-                            </div>
-                            <div class="b1-sig-right">
-                                <div class="b1-sig-title-right">Pelapor</div>
-                                <div class="b1-dot-field" data-field="pelapor_ttd" style="text-align:center;">${escapeHtmlText(d?.ttd_pelapor || d?.pelapor_nama || "")}</div>
-                            </div>
-                        </div>
-
-                        <div class="b1-keterangan">
-                            <div>Keterangan:</div>
-                            <div class="b1-ket-row">
-                                <div class="b1-ket-star">*</div>
-                                <div>diberi nomor penyampaian laporan</div>
-                            </div>
-                            <div class="b1-ket-row">
-                                <div class="b1-ket-star">**</div>
-                                <div>
-                                    <div>jika alamat tempat tinggal Terlapor tidak lengkap/tidak diketahui, cukup</div>
-                                    <div>disebutkan dusun/desa/kelurahan</div>
-                                </div>
-                            </div>
-                            <div class="b1-ket-row">
-                                <div class="b1-ket-star">***</div>
-                                <div>tidak wajib diisi</div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-    } else if (model === "B3" || model === "B3_1") {
-      const docTitle = model === "B3" ? "TANDA BUKTI PENYAMPAIAN LAPORAN" : "TANDA BUKTI PERBAIKAN LAPORAN";
-      const pemiluText = model === "B3" ? "Terkait dengan Laporan dugaan pelanggaran Pemilu DPR/DPD/DPRD Provinsi/DPRD Kabupaten/Kota atau Pemilu Presiden dan Wakil Presiden.**" : "Terkait dengan Laporan dugaan pelanggaran Pemilu DPR/ DPD/ DPRD Provinsi/ DPRD Kabupaten/ Kota atau Pemilu Presiden dan Wakil Presiden.**";
-      return `
-                    <div class="f4-sheet" style="${marginStyle}">
-                        <span class="f4-sheet-badge no-print">Kertas F4 \u2014 Halaman 1</span>
-                        <div class="b1-header">
-                            <div class="b1-logo">${getBawasluHeaderLogoHTML()}</div>
-                            <div style="font-weight:bold; font-size:10.5pt; border:1px solid #000; padding:2px 10px;">FORMULIR MODEL B.3</div>
-                        </div>
-                        <div style="text-align:center; margin-bottom:14px;">
-                            <div style="font-weight:bold; font-size:12pt;">${docTitle}</div>
-                            <div style="font-weight:bold; font-size:12pt; margin-top:2px;">
-                                NOMOR: <span data-field="nomor" class="doc-clean-field">${d?.nomor || ""}</span>*
-                            </div>
-                        </div>
-                        <table style="width:100%; border:none; margin-bottom:14px; line-height:1.55; font-size:12pt;">
-                            <tr><td colspan="3" style="padding-bottom:2px;">Telah diterima dari</td></tr>
-                            <tr><td style="width:195px;">Nama</td><td style="width:14px; text-align:center;">:</td><td><span data-field="pelapor" class="doc-clean-row-field">${d?.nama || d?.pelapor_nama || ""}</span></td></tr>
-                            <tr><td>Tempat Tanggal Lahir</td><td style="text-align:center;">:</td><td><span data-field="ttl" class="doc-clean-row-field">${d?.ttl || ""}</span></td></tr>
-                            <tr><td>Alamat</td><td style="text-align:center;">:</td><td><span data-field="alamat" class="doc-clean-row-field">${d?.alamat || ""}</span></td></tr>
-                            <tr><td>No.Telp/HP</td><td style="text-align:center;">:</td><td><span data-field="hp" class="doc-clean-row-field">${d?.hp || ""}</span></td></tr>
-                            <tr><td>Hari dan Tanggal</td><td style="text-align:center;">:</td><td><span data-field="tanggal" class="doc-clean-row-field">${d?.haritgl || d?.tanggal || ""}</span></td></tr>
-                            <tr><td>Waktu</td><td style="text-align:center;">:</td><td><span data-field="waktu" class="doc-clean-row-field">${d?.waktu || ""}</span></td></tr>
-                        </table>
-                        <div style="margin-bottom:6px;">Dokumen:</div>
-                        <table class="doc-table" style="margin-bottom:14px; font-size:12pt;">
-                            <thead><tr style="text-align:center; font-weight:normal;"><th style="width:45px;">No.</th><th>Bentuk Dokumen</th><th style="width:140px;">Jumlah</th></tr></thead>
-                            <tbody>
-                                <tr><td style="text-align:center; height:24px;">1.</td><td><span data-field="dok1">${d?.dok1_bentuk || "Formulir Laporan Model B.1"}</span></td><td style="text-align:center;"><span data-field="dok1_jml">${d?.dok1_jml || "1 Rangkap"}</span></td></tr>
-                                <tr><td style="text-align:center; height:24px;">2.</td><td><span data-field="bukti_a">${d?.dok2_bentuk || ""}</span></td><td style="text-align:center;"><span data-field="dok2_jml">${d?.dok2_jml || ""}</span></td></tr>
-                                <tr><td style="text-align:center; height:24px;">3.</td><td><span data-field="bukti_b">${d?.dok3_bentuk || ""}</span></td><td style="text-align:center;"><span data-field="dok3_jml">${d?.dok3_jml || ""}</span></td></tr>
-                            </tbody>
-                        </table>
-                        <p style="margin-bottom:18px; text-align:justify;">${pemiluText}</p>
-                        <div style="text-align:right; margin-bottom:8px;"><span data-field="tempat_tgl_ttd" class="doc-clean-field">${d?.tempat_tgl_ttd || ""}</span>***</div>
-                        <div style="margin-bottom:4px;">Diterima oleh,</div>
-                        <table style="width:100%; border:none; text-align:center; margin-top:4px; font-size:12pt;">
-                            <tr>
-                                <td style="width:50%; vertical-align:bottom;">
-                                    <div class="stamp-slot" data-stamp-slot="penerima" style="height:48px; display:flex; align-items:center; justify-content:center;"></div>
-                                    <div data-field="penerima" style="font-weight:bold;">${escapeHtmlText(d?.ttd_penerima || "")}</div>
-                                    <div>Penerima Laporan</div>
-                                </td>
-                                <td style="width:50%; vertical-align:bottom;">
-                                    <div style="height:48px;"></div>
-                                    <div data-field="pelapor_ttd" style="font-weight:bold;">${d?.ttd_pelapor || d?.pelapor_nama || "Nama"}</div>
-                                    <div>Pelapor</div>
-                                </td>
-                            </tr>
-                        </table>
-                        <div style="margin-top:20px; font-size:11pt; line-height:1.45;">
-                            <div>Keterangan:</div>
-                            <div>* &nbsp;diberi nomor penyampaian laporan</div>
-                            <div>** &nbsp;&nbsp;diisi sesuai dengan jenis pemilunya</div>
-                            <div>** &nbsp;diisi tempat, tanggal, bulan dan tahun</div>
-                        </div>
-                    </div>
-                `;
-    } else if (model === "B4") {
-      return `
-                    <div class="f4-sheet" style="${marginStyle}">
-                        <span class="f4-sheet-badge no-print">Kertas F4 \u2014 Halaman 1</span>
-                        <div class="b1-header">
-                            <div class="b1-logo">${getBawasluHeaderLogoHTML()}</div>
-                            <div class="b1-model-box">FORMULIR MODEL B.4</div>
-                        </div>
-                        <div style="margin-bottom:16px;"><span>Hal: Pencabutan Laporan</span></div>
-                        <div style="margin-bottom:20px; line-height:1.5;">
-                            <div>Kepada Yth.</div>
-                            <div>Ketua Bawaslu/Bawaslu Provinsi/Bawaslu Kabupaten/Bawaslu</div>
-                            <div>Kabupaten/Kota/Panwaslu Kecamatan/Panwaslu LN*</div>
-                            <div>di -</div>
-                            <div style="padding-left:16px;"><span data-field="di_tempat" class="doc-clean-field">${d?.di_tempat || ""}</span></div>
-                        </div>
-                        <p style="text-align:justify; line-height:1.75; margin-bottom:16px;">
-                            Sehubungan dengan laporan yang telah saya sampaikan pada hari <span data-field="hari_lapor" class="doc-clean-field" style="min-width:70px;">${d?.hari_lapor || ""}</span> tanggal <span data-field="tanggal" class="doc-clean-field" style="min-width:120px;">${d?.tgl_lapor || d?.tanggal || ""}</span> sebagaimana dimaksud Tanda Bukti Penyampaian Laporan Nomor: <span data-field="nomor" class="doc-clean-field">${d?.nomor_tbpl || d?.nomor || ""}</span>** dengan ini saya sebagai Pelapor menyatakan mencabut laporan dimaksud dengan alasan <span data-field="alasan" class="doc-clean-field">${d?.alasan || ""}</span>
-                        </p>
-                        <p style="margin-bottom:26px;">Demikian pencabutan ini disampaikan.</p>
-                        <div style="width:280px; margin-left:auto; text-align:center;">
-                            <div style="margin-bottom:8px;"><span data-field="tempat_tgl_ttd" class="doc-clean-field" style="min-width:190px;">${d?.tempat_tgl_ttd || ""}</span>***</div>
-                            <div style="margin-bottom:10px;">Pelapor</div>
-                            <div style="border:1px solid #000; width:105px; height:50px; margin:0 auto 10px auto; display:flex; align-items:center; justify-content:center; font-size:10pt;">Materai 10.000</div>
-                            <div>(<span data-field="pelapor">${d?.ttd_pelapor || d?.pelapor_nama || ""}</span>)</div>
-                        </div>
-                        <div style="margin-top:28px; font-size:11pt; line-height:1.45;">
-                            <div>Keterangan:</div>
-                            <div>* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;diisi sesuai dengan nama lembaganya.</div>
-                            <div>** &nbsp;&nbsp;&nbsp;&nbsp;diisi dengan nomor yang ada pada Tanda Bukti Penyampaian Laporan</div>
-                            <div>*** &nbsp;&nbsp;&nbsp;diisi tempat, tanggal, bulan, dan tahun</div>
-                        </div>
-                    </div>
-                `;
-    }
-    return "";
-  }
-  function bersihkanGayaLama(html) {
-    if (!html || html.indexOf("underline") === -1) return html;
-    return html.replace(/\s*text-decoration\s*:\s*underline\s*;?/gi, "");
-  }
-  function rapikanKopSnapshot(html) {
-    if (!html || html.indexOf("f4-sheet") === -1) return html;
-    let out = html;
-    if (out.indexOf("<svg") !== -1 && out.indexOf("b1-logo") !== -1) {
-      out = out.replace(
-        /<div class="b1-logo">[\s\S]*?(?=<div class="b1-model-box">)/g,
-        `<div class="b1-logo">${getBawasluHeaderLogoHTML()}</div>
-                            `
-      );
-    }
-    out = out.replace(
-      /<div style="display:flex;\s*justify-content:space-between;\s*align-items:flex-start;\s*margin-bottom:8px;">[\s\S]*?(<div style="font-weight:bold;\s*font-size:10\.5pt;\s*border:1px solid #000;\s*padding:2px 10px;">[\s\S]*?<\/div>)\s*<\/div>/g,
-      (_utuh, kotak) => `<div class="b1-header"><div class="b1-logo">${getBawasluHeaderLogoHTML()}</div>${kotak}</div>`
-    );
-    out = out.replace(
-      /--tpl-margin-top:15mm;\s*--tpl-margin-right:18mm;/g,
-      "--tpl-margin-top:18mm; --tpl-margin-right:18mm;"
-    );
-    out = out.replace(
-      /--tpl-margin-top:22mm;\s*--tpl-margin-right:22mm;/g,
-      "--tpl-margin-top:18mm; --tpl-margin-right:22mm;"
-    );
-    return out;
-  }
-  function generateOfficialPrintHTML(model, d) {
-    return terapkanStempelPadaHTML(
-      hapusTombolHapusDariHTML(
-        bersihkanGayaLama(rapikanKopSnapshot(generateOfficialDocumentHTML(model, d)))
-      )
-    );
   }
   function loadSheetIntoDirectWorkspace(modelCode) {
     const container = document.getElementById("directDocumentWorkspaceContainer");
@@ -4457,307 +4590,6 @@
   function ubahStatusBarisTabelKiri(select) {
     if (!select) return;
     setStatusBarisTabelKiri(select, select.value, false);
-  }
-  var psppEditorState = {};
-  function psppEditorPaths(d) {
-    const out = [];
-    function walk(obj, prefix) {
-      for (const k of Object.keys(obj)) {
-        const v2 = obj[k];
-        if (Array.isArray(v2)) {
-          v2.forEach((item, i) => {
-            if (item && typeof item === "object") walk(item, prefix + k + "[" + i + "].");
-            else out.push({ path: prefix + k + "[" + i + "]", value: item });
-          });
-        } else if (v2 && typeof v2 === "object") {
-          walk(v2, prefix + k + ".");
-        } else {
-          out.push({ path: prefix + k, value: v2 });
-        }
-      }
-    }
-    walk(d || {}, "");
-    return out;
-  }
-  function pathEditorDariInput(input) {
-    if (!input) return "";
-    if (input.dataset.field) return input.dataset.field;
-    if (input.dataset.rowField) return "rows[" + Number(input.dataset.idx) + "]." + input.dataset.rowField;
-    if (input.dataset.list) return input.dataset.list + "[" + Number(input.dataset.idx) + "]";
-    if (input.dataset.namedRow) return input.dataset.namedRow + "[" + Number(input.dataset.idx) + "]." + (input.dataset.fieldName || "");
-    if (input.dataset.check) return input.dataset.check;
-    if (input.dataset.alasan !== void 0) return "alasan[" + Number(input.dataset.alasan) + "]";
-    return "";
-  }
-  function sheetKeyUntukPath(modelCode, path) {
-    const keys = PSPP_SHEET_KEYS[modelCode] || [];
-    if (!path) return "";
-    const petaPasti = typeof PSPP_SHEET_KEY_MAP !== "undefined" && PSPP_SHEET_KEY_MAP[modelCode] || null;
-    if (petaPasti) {
-      if (Object.prototype.hasOwnProperty.call(petaPasti, path)) return petaPasti[path] || "";
-      return "";
-    }
-    const labelMap = PSPP_SHEET_LABELS[modelCode] || {};
-    const short = path.split(/[.\[\]]/).filter(Boolean).pop().toLowerCase();
-    const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-    const score = (a, b) => {
-      const na = norm(a), nb = norm(b);
-      if (!na || !nb) return 0;
-      if (na === nb) return 100;
-      if (na.includes(nb) || nb.includes(na)) return 80;
-      const ta = new Set(na.split(" ").filter(Boolean));
-      const tb = new Set(nb.split(" ").filter(Boolean));
-      let inter = 0;
-      for (const x of ta) if (tb.has(x)) inter++;
-      return inter * 10 / Math.min(ta.size, tb.size);
-    };
-    let best = "", bestScore = -1;
-    for (const k of keys) {
-      const suffix = k.replace(/^pspp\d+_/, "").replace(/_/g, " ");
-      let sc = Math.max(score(short, suffix), score(short, labelMap[k] || ""));
-      const idxMatch = path.match(/\[(\d+)\]/);
-      if (idxMatch) {
-        const no = Number(idxMatch[1]) + 1;
-        if (("pspp" + path.split(/[.\[\]]/)[0].slice(4) + "_r" + no + "_").length && k.includes("_r" + no + "_")) sc = Math.max(sc, 70);
-        if ((labelMap[k] || "").includes("Baris " + no)) sc = Math.max(sc, score(short, labelMap[k]));
-      }
-      if (sc > bestScore) {
-        bestScore = sc;
-        best = k;
-      }
-    }
-    if (best && bestScore >= 30) return best;
-    const found = keys.find((k) => k.toLowerCase().endsWith("_" + short));
-    if (found) return found;
-    const d = psppEditorState[modelCode] || {};
-    const idx = psppEditorPaths(d).findIndex((p) => p.path === path);
-    return idx >= 0 ? keys[idx] || "" : "";
-  }
-  function simpanPsppEditorKeLembar(modelCode, d, input) {
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    if (!container) return;
-    const keys = PSPP_SHEET_KEYS[modelCode] || [];
-    const paths = psppEditorPaths(d);
-    const hanyaPath = input ? pathEditorDariInput(input) : "";
-    const petaPasti = typeof PSPP_SHEET_KEY_MAP !== "undefined" && PSPP_SHEET_KEY_MAP[modelCode] || null;
-    const tulis = /* @__PURE__ */ new Map();
-    paths.forEach((p, i) => {
-      if (hanyaPath && p.path !== hanyaPath) return;
-      let key = sheetKeyUntukPath(modelCode, p.path);
-      if (!key && !petaPasti) key = keys[i] || "";
-      if (!key) return;
-      const nilai = Array.isArray(p.value) ? p.value.join(", ") : String(p.value == null ? "" : p.value);
-      const prev = tulis.get(key);
-      if (prev === void 0 || prev === "" && nilai !== "") tulis.set(key, nilai);
-    });
-    tulis.forEach((nilai, key) => {
-      container.querySelectorAll('[data-field="' + key + '"]').forEach((el) => tulisIsian(el, nilai));
-    });
-    if (typeof window.autoSaveForm === "function" && appState.activeFormModel) {
-      window.autoSaveForm(appState.activeFormModel);
-    }
-    if (typeof window.scheduleSentraArchiveAutosave === "function") {
-      window.scheduleSentraArchiveAutosave();
-    }
-  }
-  var psppEditorListenerPasang = false;
-  function cariSheetKeyDariLabelEditor(code, label) {
-    const peta = PSPP_SHEET_LABELS[code] || {};
-    const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-    const nl = norm(label);
-    if (!nl) return "";
-    let terbaik = "", skorTerbaik = 0;
-    for (const k of Object.keys(peta)) {
-      const nk = norm(peta[k]);
-      if (!nk) continue;
-      let skor = 0;
-      if (nk === nl) skor = 100;
-      else if (nk.includes(nl) || nl.includes(nk)) skor = 80;
-      else {
-        const a = new Set(nl.split(" ").filter(Boolean));
-        const b = new Set(nk.split(" ").filter(Boolean));
-        let inter = 0;
-        for (const x of a) if (b.has(x)) inter++;
-        skor = inter * 10 / Math.min(a.size, b.size);
-      }
-      if (skor > skorTerbaik) {
-        skorTerbaik = skor;
-        terbaik = k;
-      }
-    }
-    return skorTerbaik >= 40 ? terbaik : "";
-  }
-  function pasangDengarPsppEditor() {
-    if (psppEditorListenerPasang) return;
-    psppEditorListenerPasang = true;
-    window.addEventListener("message", function(e) {
-      const d = e && e.data;
-      if (!d) return;
-      const code = String(d.form || "").toUpperCase();
-      if (!PSPP_EDITOR_FORMS.includes(code)) return;
-      if (d.type === "SENTRA_PSPP_EDITOR_INPUT") {
-        const container = document.getElementById("directDocumentWorkspaceContainer");
-        if (!container) return;
-        let key = "";
-        if (d.rowField && d.idx !== "") {
-          key = sheetKeyUntukPath(code, "rows[" + Number(d.idx) + "]." + d.rowField);
-        } else if (d.list && d.idx !== "") {
-          key = sheetKeyUntukPath(code, d.list + "[" + Number(d.idx) + "]");
-        } else if (d.field) {
-          key = sheetKeyUntukPath(code, d.field);
-        }
-        if (!key && !(typeof PSPP_SHEET_KEY_MAP !== "undefined" && PSPP_SHEET_KEY_MAP[code])) {
-          key = cariSheetKeyDariLabelEditor(code, d.label || d.placeholder);
-        }
-        if (key) {
-          container.querySelectorAll('[data-field="' + key + '"]').forEach((el) => tulisIsian(el, String(d.value || "")));
-        }
-        return;
-      }
-      if (d.type === "SENTRA_PSPP_EDITOR_STATE") {
-        psppEditorState[code] = d.data || {};
-        simpanPsppEditorKeLembar(code, psppEditorState[code]);
-      }
-    });
-  }
-  function getPsppInputOverride(modelCode) {
-    const S = (title, fields) => ({ title, fields });
-    const T = (key, label, span, placeholder, rows) => ({ key, label, type: rows ? "textarea" : "text", rows, span: span || 1, placeholder: placeholder || "" });
-    const TA = (key, label, span, rows) => T(key, label, span || 2, "", rows || 3);
-    const schemas = {
-      PSPP2: [S("Informasi Surat Kuasa", [T("pspp2_nomor", "Nomor Surat Kuasa", 1), T("pspp2_val_1", "Tanggal (Pasuruan, ...)", 1)]), S("Pemberi Kuasa", [T("pspp2_jabatan", "Nama", 1), T("pspp2_jabatan_2", "Jabatan", 1), T("pspp2_val_2", "Tempat/Tgl Lahir", 1), T("pspp2_val_3", "Warga Negara", 1), T("pspp2_val_4", "Pekerjaan", 1), T("pspp2_alamat_kantor", "Alamat", 1), T("pspp2_val_5", "Nama", 1), T("pspp2_val_6", "Jabatan", 1), T("pspp2_val_7", "Tempat/Tgl Lahir", 1), T("pspp2_val_8", "Warga Negara", 1), T("pspp2_val_9", "Pekerjaan", 1), T("pspp2_val_10", "Alamat", 1)]), S("Daftar Penerima Kuasa (Advokat / Konsultan Hukum)", [T("pspp2_penerima_kuasa", "Alamat Kantor Advokat/Konsultan Hukum", 2)]), S("Penandatangan (Halaman 2)", [T("pspp2_penerima_kuasa_2", "Nama Pemberi Kuasa", 1), T("pspp2_penerima_kuasa_3", "Nama Penerima Kuasa", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp2_kota_tanggal", "kota tanggal", 1)])],
-      PSPP3: [S("Informasi Tanda Terima", [T("pspp3_nomor", "Nomor Tanda Terima", 1), T("pspp3_hari", "Hari", 1), T("pspp3_tanggal", "Tanggal", 1), T("pspp3_bulan", "Bulan", 1), T("pspp3_tahun", "Tahun", 1), T("pspp3_pukul", "Pukul", 1), T("pspp3_identitas", "Diserahkan Oleh", 1), T("pspp3_penyerah", "Jenis Dokumen Diterima", 1), T("pspp3_sel_1", "Sebagai", 1), T("pspp3_sel_2", "Cara Penyerahan", 1)]), S("Penandatangan (Halaman 2)", [T("pspp3_sel_3", "Yang Menyerahkan", 1), T("pspp3_sel_4", "Petugas Penerima", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp3_sel_5", "sel 5", 1), T("pspp3_sel_6", "sel 6", 1), T("pspp3_sel_7", "sel 7", 1), T("pspp3_sel_8", "sel 8", 1), T("pspp3_sel_9", "sel 9", 1), T("pspp3_sel_10", "sel 10", 1), T("pspp3_sel_11", "sel 11", 1), T("pspp3_sel_12", "sel 12", 1), T("pspp3_sel_13", "sel 13", 1), T("pspp3_sel_14", "sel 14", 1), T("pspp3_sel_15", "sel 15", 1), T("pspp3_sel_16", "sel 16", 1), T("pspp3_sel_17", "sel 17", 1), T("pspp3_sel_18", "sel 18", 1), T("pspp3_sel_19", "sel 19", 1), T("pspp3_sel_20", "sel 20", 1), T("pspp3_sel_21", "sel 21", 1), T("pspp3_sel_22", "sel 22", 1), T("pspp3_sel_23", "sel 23", 1), T("pspp3_sel_24", "sel 24", 1), T("pspp3_sel_25", "sel 25", 1), T("pspp3_sel_26", "sel 26", 1), T("pspp3_sel_27", "sel 27", 1), T("pspp3_sel_28", "sel 28", 1), T("pspp3_sel_29", "sel 29", 1), T("pspp3_sel_30", "sel 30", 1), T("pspp3_sel_31", "sel 31", 1), T("pspp3_sel_32", "sel 32", 1)])],
-      PSPP4: [S("Informasi Verifikasi", [T("pspp4_hari", "Hari", 1), T("pspp4_tanggal", "Tanggal", 1), T("pspp4_bulan", "Bulan", 1), T("pspp4_tahun", "Tahun", 1), T("pspp4_pukul", "Pukul", 1), T("pspp4_provinsi", "Instansi Bawaslu", 1), T("pspp4_kabupaten", "Nomor Tanda Terima", 1)]), S("Hasil Verifikasi & Penandatangan", [T("pspp4_tanggal_penyerahan", "Batas Tanggal Penyerahan", 1), T("pspp4_perbaikan", "Perbaikan Hasil Verifikasi Materiel", 2), T("pspp4_nomor_terima", "Jabatan Penandatangan", 1), T("pspp4_sel_1", "Nama Penandatangan", 1), T("pspp4_sel_2", "Status Permohonan", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp4_sel_3", "sel 3", 1), T("pspp4_sel_4", "sel 4", 1), T("pspp4_sel_5", "sel 5", 1), T("pspp4_sel_6", "sel 6", 1), T("pspp4_sel_7", "sel 7", 1), T("pspp4_sel_8", "sel 8", 1), T("pspp4_sel_9", "sel 9", 1), T("pspp4_sel_10", "sel 10", 1), T("pspp4_sel_11", "sel 11", 1), T("pspp4_sel_12", "sel 12", 1), T("pspp4_sel_13", "sel 13", 1), T("pspp4_sel_14", "sel 14", 1), T("pspp4_sel_15", "sel 15", 1), T("pspp4_sel_16", "sel 16", 1), T("pspp4_sel_17", "sel 17", 1), T("pspp4_sel_18", "sel 18", 1), T("pspp4_sel_19", "sel 19", 1), T("pspp4_sel_20", "sel 20", 1), T("pspp4_provinsi_2", "provinsi 2", 1), T("pspp4_kabupaten_2", "kabupaten 2", 1)])],
-      PSPP5: [S("Informasi Verifikasi Hasil Perbaikan", [T("pspp5_hari", "Hari", 1), T("pspp5_tanggal", "Tanggal", 1), T("pspp5_bulan", "Bulan", 1), T("pspp5_tahun", "Tahun", 1), T("pspp5_pukul", "Pukul", 1), T("pspp5_provinsi", "Instansi Bawaslu", 1), T("pspp5_kabupaten", "Nomor Tanda Terima", 1)]), S("Kesimpulan Pleno & Penandatangan", [T("pspp5_catatan", "Catatan Pleno", 1), T("pspp5_nomor_terima", "Jabatan", 1), T("pspp5_sel_1", "Nama Jelas (Halaman 2)", 1), T("pspp5_sel_2", "Syarat Formal & Materil", 1), T("pspp5_sel_3", "Status Registrasi", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp5_sel_4", "sel 4", 1), T("pspp5_sel_5", "sel 5", 1), T("pspp5_sel_6", "sel 6", 1), T("pspp5_sel_7", "sel 7", 1), T("pspp5_sel_8", "sel 8", 1), T("pspp5_sel_9", "sel 9", 1), T("pspp5_sel_10", "sel 10", 1), T("pspp5_sel_11", "sel 11", 1), T("pspp5_sel_12", "sel 12", 1), T("pspp5_sel_13", "sel 13", 1), T("pspp5_sel_14", "sel 14", 1), T("pspp5_sel_15", "sel 15", 1), T("pspp5_sel_16", "sel 16", 1), T("pspp5_sel_17", "sel 17", 1), T("pspp5_sel_18", "sel 18", 1), T("pspp5_sel_19", "sel 19", 1), T("pspp5_sel_20", "sel 20", 1)])],
-      PSPP6: [S("Dasar Berita Acara & Tanda Terima", [T("pspp6_auto_1", "Berita Acara Verifikasi", 1), T("pspp6_auto_7", "Nomor Tanda Terima", 1), T("pspp6_auto_2", "Tanggal", 1), T("pspp6_auto_3", "Bulan", 1), T("pspp6_auto_4", "Tahun", 1)]), S("Identitas Pemohon", [T("pspp6_kolom_1", "Nama & Pekerjaan", 1), T("pspp6_kolom_2", "Kewarganegaraan", 1), T("pspp6_kolom_4", "Nomor Telepon/HP", 1), T("pspp6_kolom_5", "Alamat Email", 1), T("pspp6_kolom_3", "Alamat", 1), T("pspp6_kolom_6", "Nama & Pekerjaan", 1), T("pspp6_kolom_7", "Kewarganegaraan", 1), T("pspp6_kolom_9", "Nomor Telepon/HP", 1), T("pspp6_kolom_10", "Alamat Email", 1), T("pspp6_kolom_8", "Alamat", 1)]), S("Status Registrasi & Penandatangan", [T("pspp6_auto_5", "Instansi", 1), T("pspp6_auto_8", "Nomor Register", 1), T("pspp6_auto_6", "Pasal Perbawaslu", 1), T("pspp6_auto_9", "Nomor Perbawaslu", 1)])],
-      PSPP7: [S("Informasi Verifikasi", [T("pspp7_auto_1", "Tanggal", 1), T("pspp7_auto_2", "Bulan", 1), T("pspp7_auto_3", "Tahun", 1), T("pspp7_auto_4", "Nomor Tanda Terima Permohonan", 2)]), S("Identitas Pemohon", [T("pspp7_kolom_1", "Nama & Pekerjaan", 1), T("pspp7_kolom_2", "Kewarganegaraan", 1), T("pspp7_kolom_4", "Nomor Telepon/HP", 1), T("pspp7_kolom_5", "Alamat Email", 1), T("pspp7_kolom_3", "Alamat", 1), T("pspp7_kolom_6", "Nama & Pekerjaan", 1), T("pspp7_kolom_7", "Kewarganegaraan", 1), T("pspp7_kolom_9", "Nomor Telepon/HP", 1), T("pspp7_kolom_10", "Alamat Email", 1), T("pspp7_kolom_8", "Alamat", 1)]), S("Penandatangan", [T("pspp7_auto_5", "Tanggal (Pasuruan, ...)", 1)])],
-      PSPP10: [S("Informasi Daftar Alat Bukti", [T("pspp10_auto_1", "Nomor Register", 1), T("pspp10_auto_2", "Kota Tujuan (di...)", 1), T("pspp10_auto_3", "Tanggal (Pasuruan, ...)", 1), T("pspp10_r1_no", "Pihak Pengaju", 1)]), S("Penandatangan", [T("pspp10_r1_nama_bukti", "Nama Jelas", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp10_r1_keterangan", "Baris 1 \u2014 Keterangan", 1), T("pspp10_r2_no", "Baris 2 \u2014 No", 1), T("pspp10_r2_nama_bukti", "Baris 2 \u2014 Nama Alat Bukti", 1), T("pspp10_r2_keterangan", "Baris 2 \u2014 Keterangan", 1), T("pspp10_r3_no", "Baris 3 \u2014 No", 1), T("pspp10_r3_nama_bukti", "Baris 3 \u2014 Nama Alat Bukti", 1), T("pspp10_r3_keterangan", "Baris 3 \u2014 Keterangan", 1), T("pspp10_r4_no", "Baris 4 \u2014 No", 1), T("pspp10_r4_nama_bukti", "Baris 4 \u2014 Nama Alat Bukti", 1), T("pspp10_r4_keterangan", "Baris 4 \u2014 Keterangan", 1), T("pspp10_r5_no", "Baris 5 \u2014 No", 1), T("pspp10_r5_nama_bukti", "Baris 5 \u2014 Nama Alat Bukti", 1), T("pspp10_r5_keterangan", "Baris 5 \u2014 Keterangan", 1)])],
-      PSPP11: [S("Nomor Register & Pihak Terkait", [T("pspp11_auto_1", "Nomor Register", 1), T("pspp11_kolom_1", "Nama & Pekerjaan", 1), T("pspp11_kolom_2", "Kewarganegaraan", 1), T("pspp11_kolom_4", "Nomor Telepon/HP", 1), T("pspp11_kolom_5", "Alamat e-mail", 1), T("pspp11_kolom_3", "Alamat", 1), T("pspp11_auto_2", "Tgl Permohonan Pihak Terkait", 1), T("pspp11_auto_5", "Memberikan Kuasa Kepada", 1)]), S("Pemanggilan & Dasar Hukum (Halaman 2)", [T("pspp11_auto_7", "Nomor Surat Panggilan", 1), T("pspp11_auto_4", "Tanggal Surat Panggilan", 1), T("pspp11_auto_9", "Nomor Tanda Terima Surat", 1), T("pspp11_auto_8", "Tanggal Tanda Terima Surat", 1), T("pspp11_auto_3", "Pasal", 1), T("pspp11_kolom_6", "Perbawaslu No", 1), T("pspp11_auto_18", "Tahun", 1)]), S("Rapat Pleno, Majelis & Sekretaris (Hal. 3\u20134)", [T("pspp11_kolom_7", "Instansi Bawaslu", 1), T("pspp11_auto_15", "Hari Pleno", 1), T("pspp11_auto_16", "Tanggal Pleno", 1), T("pspp11_auto_17", "Bulan Pleno", 1), T("pspp11_auto_25", "Tahun Pleno", 1), T("pspp11_auto_22", "Hari Pembacaan", 1), T("pspp11_auto_23", "Tanggal Pembacaan", 1), T("pspp11_auto_36", "Bulan Pembacaan", 1), T("pspp11_auto_37", "Tahun Pembacaan", 1), T("pspp11_kolom_8", "Anggota Majelis 1", 1), T("pspp11_kolom_9", "Ketua Majelis", 1), T("pspp11_auto_20", "Anggota Majelis 2", 1), T("pspp11_auto_6", "Nama Majelis Pengganti", 1), T("pspp11_auto_10", "Nama Sekretaris", 1), T("pspp11_auto_11", "NIP Sekretaris", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp11_auto_12", "Register", 1), T("pspp11_auto_13", "Provinsi", 1), T("pspp11_auto_14", "Kabupaten/Kota", 1), T("pspp11_auto_19", "Tahun *****) yang Dihadiri oleh 1", 2), T("pspp11_auto_21", "3", 1), T("pspp11_auto_24", "Tanggal", 1), T("pspp11_auto_26", "Tanggal Bulan Tahun *******) oleh 1", 2), T("pspp11_auto_27", "2", 1), T("pspp11_auto_28", "3", 1), T("pspp11_auto_29", "Provinsi", 1), T("pspp11_auto_30", "Kabupaten/Kota", 1), T("pspp11_auto_31", "/Bawaslu Kabupaten/Kota *) dan Dibantu oleh", 2), T("pspp11_auto_32", "Provinsi", 1), T("pspp11_auto_33", "Kabupaten/Kota", 1), T("pspp11_auto_34", "Hari", 1), T("pspp11_auto_35", "Tanggal", 1), T("pspp11_auto_38", "Tahun *****) yang Dihadiri oleh 1", 2), T("pspp11_auto_39", "2", 1), T("pspp11_auto_40", "3", 1), T("pspp11_auto_41", "Hari", 1), T("pspp11_auto_42", "Tanggal", 1), T("pspp11_auto_43", "Tanggal", 1), T("pspp11_auto_44", "Tahun", 1), T("pspp11_auto_45", "Tanggal Bulan Tahun *******) oleh 1", 2), T("pspp11_auto_46", "2", 1), T("pspp11_auto_47", "3", 1), T("pspp11_auto_48", "Provinsi", 1), T("pspp11_auto_49", "Kabupaten", 1), T("pspp11_auto_50", "Kabupaten", 1), T("pspp11_auto_51", "/ Bawaslu Kabupaten /Kota *) dan", 2), T("pspp11_auto_52", "Sebagai Majelis Pengganti serta Dibantu oleh", 2)])],
-      PSPP12: [S("Informasi Pemeriksaan Pihak Terkait", [T("pspp12_auto_1", "Instansi Bawaslu", 1), T("pspp12_auto_6", "Nomor Register", 1), T("pspp12_auto_3", "Tanggal", 1), T("pspp12_auto_4", "Bulan", 1), T("pspp12_auto_5", "Tahun", 1)]), S("Identitas Pihak Terkait", [T("pspp12_kolom_1", "Nama & Pekerjaan", 1), T("pspp12_kolom_2", "Kewarganegaraan", 1), T("pspp12_kolom_4", "Nomor Telepon/HP", 1), T("pspp12_kolom_5", "Alamat e-mail", 1), T("pspp12_kolom_3", "Alamat", 1), T("pspp12_kolom_6", "Nama & Pekerjaan", 1), T("pspp12_kolom_7", "Kewarganegaraan", 1), T("pspp12_kolom_9", "Nomor Telepon/HP", 1), T("pspp12_kolom_10", "Alamat e-mail", 1), T("pspp12_kolom_8", "Alamat", 1)]), S("Status & Penandatangan", [T("pspp12_auto_7", "Tanggal (Pasuruan, ...)", 1), T("pspp12_auto_2", "Perbawaslu Nomor", 1)])],
-      PSPP13: [S("Kepala Surat Panggilan", [T("pspp13_kolom_1", "Nomor Surat", 1), T("pspp13_kolom_2", "Lampiran", 1), T("pspp13_auto_1", "Perihal", 1), T("pspp13_auto_2", "Kepada Yth.", 1), T("pspp13_auto_3", "Di", 1)]), S("Isi Panggilan & Jadwal", [T("pspp13_auto_4", "Instansi Pemanggil", 1), T("pspp13_auto_5", "Memanggil", 1), T("pspp13_auto_6", "Nomor Register", 1)])],
-      PSPP14: [S("Informasi Jadwal", [T("pspp14_auto_1", "Nomor Register", 1), T("pspp14_r1_hari_tanggal", "Tanggal (Pasuruan, ...)", 1)]), S("Penandatangan", [T("pspp14_r1_jam", "Jabatan", 1), T("pspp14_r1_pimpinan", "Nama Lengkap", 1), T("pspp14_r1_agenda", "NIP", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp14_r1_tempat", "Baris 1 \u2014 Tempat", 1), T("pspp14_r2_hari_tanggal", "Baris 2 \u2014 Hari/Tanggal", 1), T("pspp14_r2_jam", "Baris 2 \u2014 Jam", 1), T("pspp14_r2_pimpinan", "Baris 2 \u2014 Pimpinan Mediasi/Majelis Adjudikasi", 2), T("pspp14_r2_agenda", "Baris 2 \u2014 Agenda", 1), T("pspp14_r2_tempat", "Baris 2 \u2014 Tempat", 1), T("pspp14_r3_hari_tanggal", "Baris 3 \u2014 Hari/Tanggal", 1), T("pspp14_r3_jam", "Baris 3 \u2014 Jam", 1), T("pspp14_r3_pimpinan", "Baris 3 \u2014 Pimpinan Mediasi/Majelis Adjudikasi", 2), T("pspp14_r3_agenda", "Baris 3 \u2014 Agenda", 1), T("pspp14_r3_tempat", "Baris 3 \u2014 Tempat", 1)])],
-      PSPP15: [S("Waktu Pelaksanaan Sumpah/Janji", [T("pspp15_auto_1", "Hari", 1), T("pspp15_auto_3", "Tanggal", 1), T("pspp15_auto_4", "Bulan", 1), T("pspp15_auto_2", "Tahun", 1), T("pspp15_auto_5", "Sekitar Pukul", 1)]), S("Identitas  & Sumpah", [T("pspp15_auto_7", "Agama", 1), T("pspp15_auto_8", "Nomor Register Permohonan", 1), T("pspp15_auto_6", "Sumpah / Janji", 1)])],
-      PSPP16: [S("Waktu Pelaksanaan Sumpah/Janji", [T("pspp16_auto_1", "Hari", 1), T("pspp16_auto_3", "Tanggal", 1), T("pspp16_auto_4", "Bulan", 1), T("pspp16_auto_2", "Tahun", 1), T("pspp16_auto_5", "Sekitar Pukul", 1)]), S("Identitas  & Sumpah", [T("pspp16_auto_7", "Agama", 1), T("pspp16_auto_8", "Nomor Register Permohonan", 1), T("pspp16_auto_6", "Sumpah / Janji", 1)])],
-      PSPP17: [S("Informasi Mediasi", [T("pspp17_kolom_1", "Nomor Register", 1), T("pspp17_auto_1", "Hari", 1), T("pspp17_auto_4", "Tanggal", 1), T("pspp17_auto_5", "Bulan", 1), T("pspp17_auto_2", "Tahun", 1), T("pspp17_kolom_2", "Pimpinan Mediasi 1", 1), T("pspp17_kolom_3", "Pimpinan Mediasi 2", 1), T("pspp17_kolom_4", "Pimpinan Mediasi 3", 1)]), S("Hasil Mediasi", [T("pspp17_auto_3", "Status Kesepakatan", 1)]), S("Penandatangan (Halaman 2)", [T("pspp17_auto_6", "Pimpinan Mediasi", 1), T("pspp17_auto_7", "Sekretaris", 1), T("pspp17_auto_8", "NIP Sekretaris", 1), T("pspp17_auto_9", "Pemohon", 1)])],
-      PSPP18: [S("Informasi Adjudikasi", [T("pspp18_kolom_1", "Nomor Register", 1), T("pspp18_auto_1", "Hari", 1), T("pspp18_auto_2", "Tanggal", 1), T("pspp18_kolom_2", "Bulan", 1), T("pspp18_kolom_3", "Tahun", 1), T("pspp18_kolom_4", "Ketua Majelis", 1)])],
-      PSPP19: [S("Putusan Kesepakatan & Pemohon", [T("pspp19_auto_1", "Nomor Register", 1), T("pspp19_auto_2", "Nama Pemohon 1", 1), T("pspp19_auto_3", "Pekerjaan", 1), T("pspp19_auto_4", "Kewarganegaraan", 1), T("pspp19_auto_14", "Alamat", 1), T("pspp19_auto_5", "Nomor SK/BA KPU", 1), T("pspp19_auto_8", "Tentang", 1), T("pspp19_auto_28", "Tanggal SK/BA", 1), T("pspp19_auto_35", "Tanggal BA Mediasi", 1)]), S("Rapat Pleno & Majelis Adjudikasi", [T("pspp19_auto_27", "Hari Pleno", 1), T("pspp19_auto_36", "Tanggal Pleno", 1), T("pspp19_auto_29", "Bulan Pleno", 1), T("pspp19_auto_22", "Tahun Pleno", 1), T("pspp19_auto_6", "Anggota Majelis 1", 1), T("pspp19_auto_7", "Ketua Majelis", 1), T("pspp19_auto_32", "Anggota Majelis 2", 1), T("pspp19_auto_9", "Sekretaris", 1), T("pspp19_auto_10", "NIP Sekretaris", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp19_auto_11", "Kabupaten/Kota", 1), T("pspp19_auto_12", "Berkedudukan di", 1), T("pspp19_auto_13", "Hukum", 1), T("pspp19_auto_15", "Nomor", 1), T("pspp19_auto_16", "Nomor", 1), T("pspp19_auto_17", "Provinsi", 1), T("pspp19_auto_18", "Kabupaten/Kota", 1), T("pspp19_auto_19", "Register", 1), T("pspp19_auto_20", "Register", 1), T("pspp19_auto_21", "Nomor", 1), T("pspp19_auto_23", "Provinsi", 1), T("pspp19_auto_24", "Kabupaten/Kota", 1), T("pspp19_auto_25", "Provinsi", 1), T("pspp19_auto_26", "Kabupaten/Kota", 1), T("pspp19_auto_30", "Tahun", 1), T("pspp19_auto_31", "Tahun ****) yang Dihadiri oleh 1", 2), T("pspp19_auto_33", "3", 1), T("pspp19_auto_34", "Hari", 1), T("pspp19_auto_37", "Tahun", 1), T("pspp19_auto_38", "Tanggal Bulan Tahun ******) oleh 1", 2), T("pspp19_auto_39", "2", 1), T("pspp19_auto_40", "3", 1), T("pspp19_auto_41", "Provinsi", 1), T("pspp19_auto_42", "Kabupaten/Kota", 1), T("pspp19_auto_43", "/Bawaslu Kabupaten/Kota *) dan Dibantu oleh", 2), T("pspp19_auto_44", "Provinsi", 1), T("pspp19_auto_45", "Kabupaten/Kota", 1), T("pspp19_auto_46", "Hari", 1), T("pspp19_auto_47", "Tanggal", 1), T("pspp19_auto_48", "Bulan", 1), T("pspp19_auto_49", "Tahun", 1), T("pspp19_auto_50", "Tahun *****) yang Dihadiri oleh 1", 2), T("pspp19_auto_51", "2", 1), T("pspp19_auto_52", "3", 1), T("pspp19_auto_53", "Hari", 1), T("pspp19_auto_54", "Tanggal", 1), T("pspp19_auto_55", "Tanggal", 1), T("pspp19_auto_56", "Tahun", 1), T("pspp19_auto_57", "Tanggal Bulan Tahun *******) oleh 1", 2), T("pspp19_auto_58", "2", 1), T("pspp19_auto_59", "3", 1), T("pspp19_auto_60", "Provinsi", 1), T("pspp19_auto_61", "Kabupaten", 1), T("pspp19_auto_62", "Kabupaten", 1), T("pspp19_auto_63", "/ Bawaslu Kabupaten /Kota *) dan", 2), T("pspp19_auto_64", "Sebagai Majelis Pengganti serta Dibantu oleh", 2), T("pspp19_auto_65", "Provinsi", 1), T("pspp19_auto_66", "Kab\u2026./Kota", 1)])],
-      PSPP20: [S("Putusan Gugur & Pemohon", [T("pspp20_kolom_1", "Nomor Register", 1), T("pspp20_kolom_2", "Instansi Bawaslu", 1), T("pspp20_kolom_5", "Nama Pemohon", 1), T("pspp20_kolom_6", "Pekerjaan", 1), T("pspp20_kolom_3", "Kewarganegaraan", 1), T("pspp20_kolom_4", "Alamat", 1), T("pspp20_kolom_7", "Nomor Surat Panggilan", 1), T("pspp20_kolom_8", "Nomor Tanda Terima Surat", 1)]), S("Majelis Adjudikasi & Sekretaris", [T("pspp20_auto_1", "Anggota Majelis 1", 1)])],
-      PSPP21: [S("Informasi Putusan & Pihak", [T("pspp21_auto_4", "Nomor Register", 1), T("pspp21_auto_1", "Instansi Bawaslu", 1), T("pspp21_auto_2", "Nama Pemohon", 1), T("pspp21_auto_5", "Partai Politik", 1), T("pspp21_auto_10", "Nomor SK/BA KPU", 1), T("pspp21_auto_18", "Tentang", 1), TA("pspp21_auto_3", "Pokok Permohonan Pemohon", 2, 3), TA("pspp21_auto_6", "Jawaban Termohon", 2, 3)]), S("Pendapat Hukum & Amar Putusan", [T("pspp21_auto_7", "Isi Perintah Penerbitan Keputusan", 2), T("pspp21_auto_8", "Anggota Majelis 1", 1), T("pspp21_auto_9", "Ketua Majelis", 1), T("pspp21_auto_58", "Anggota Majelis 2", 1), T("pspp21_auto_11", "Sekretaris", 1), T("pspp21_auto_12", "NIP Sekretaris", 1), T("pspp21_auto_13", "Pilihan Amar Putusan", 1), TA("pspp21_auto_14", "Pendapat Hukum Majelis", 2, 3)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp21_auto_15", "Kabupaten/Kota", 1), T("pspp21_auto_16", "Kabupaten/Kota", 1), T("pspp21_auto_17", "Nomor", 1), T("pspp21_auto_19", "Provinsi", 1), T("pspp21_auto_20", "Kabupaten/Kota", 1), T("pspp21_auto_21", "Berkedudukan Jika Menggunakan di", 2), T("pspp21_auto_22", "Berkedudukan di", 1), T("pspp21_auto_23", "Alamat", 1), T("pspp21_auto_24", "Tanggal", 1), T("pspp21_auto_25", "Provinsi", 1), T("pspp21_auto_26", "Kabupaten/Kota", 1), T("pspp21_auto_27", "Tanggal", 1), T("pspp21_auto_28", "Register", 1), T("pspp21_auto_29", "Provinsi", 1), T("pspp21_auto_30", "Kabupaten/Kota", 1), T("pspp21_auto_31", "Register", 1), T("pspp21_auto_32", "Register", 1), T("pspp21_auto_33", "Tanggal", 1), T("pspp21_auto_34", "Tahun", 1), T("pspp21_auto_35", "Telah Dileges dan Diberi Tanda P", 2), T("pspp21_auto_36", "Dst", 1), T("pspp21_auto_37", "Telah Dileges serta Diberi Tanda T", 2), T("pspp21_auto_38", "Telah Dileges serta Diberi Tanda T", 2), T("pspp21_auto_39", "Dst", 1), T("pspp21_auto_40", "Telah Dileges dan Diberi Tanda PT", 2), T("pspp21_auto_41", "Telah Dileges dan Diberi Tanda PT", 2), T("pspp21_auto_42", "Dst", 1), T("pspp21_auto_43", "Kab/Kota", 1), T("pspp21_auto_44", "Tanggal", 1), T("pspp21_auto_45", "KEWENANGAN BAWASLU/BAWASLU PROVINSI", 2), T("pspp21_auto_46", "KEWENANGAN BAWASLU/BAWASLU PROVINSI /BAWASLU KABUPATEN/KOTA", 2), T("pspp21_auto_47", "Tanggal", 1), T("pspp21_auto_48", "Nomor", 1), T("pspp21_auto_49", "Nomor", 1), T("pspp21_auto_50", "Kab/Kota", 1), T("pspp21_auto_51", "Memuat", 1), T("pspp21_auto_52", "auto 52", 1), T("pspp21_auto_53", "Provinsi", 1), T("pspp21_auto_54", "Kabupaten\u2026./Kota", 1), T("pspp21_auto_55", "Tanggal\u2026.bulan", 1), T("pspp21_auto_56", "Tahun", 1), T("pspp21_auto_57", "Tahun *******) yang Dihadiri oleh 1", 2), T("pspp21_auto_59", "3", 1), T("pspp21_auto_60", "Tanggal\u2026.bulan", 1), T("pspp21_auto_61", "Tahun", 1), T("pspp21_auto_62", "Hari\u2026 Tanggal\u2026.bulan Tahun *********) oleh 1", 2), T("pspp21_auto_63", "2", 1), T("pspp21_auto_64", "3", 1), T("pspp21_auto_65", "Provinsi", 1), T("pspp21_auto_66", "Kabupaten", 1), T("pspp21_auto_67", "Kabupaten", 1), T("pspp21_auto_68", "Provinsi", 1), T("pspp21_auto_69", "Kabupaten\u2026./Kota", 1), T("pspp21_auto_70", "Tanggal\u2026.bulan", 1), T("pspp21_auto_71", "Tahun", 1), T("pspp21_auto_72", "Tahun *******) yang Dihadiri oleh 1", 2), T("pspp21_auto_73", "2", 1), T("pspp21_auto_74", "3", 1), T("pspp21_auto_75", "Tanggal\u2026.bulan", 1), T("pspp21_auto_76", "Tahun", 1), T("pspp21_auto_77", "Hari\u2026 Tanggal\u2026.bulan Tahun *********) oleh 1", 2), T("pspp21_auto_78", "2", 1), T("pspp21_auto_79", "3", 1), T("pspp21_auto_80", "Provinsi", 1), T("pspp21_auto_81", "Kabupaten", 1), T("pspp21_auto_82", "Kabupaten", 1), T("pspp21_auto_83", "/ Bawaslu Kabupaten /Kota *) dan", 2), T("pspp21_auto_84", "Provinsi", 1), T("pspp21_auto_85", "Kab\u2026./Kota", 1)])],
-      PSPP22: [S("Data Sengketa Antarpeserta", [T("pspp22_tanggal", "Tanggal (dd/mm/yyyy)", 1), T("pspp22_kolom_1", "Tempat Kejadian", 1), T("pspp22_kolom_2", "Nama", 1), T("pspp22_kolom_3", "Nama", 1), T("pspp22_ktp_pemohon", "KTP", 1), T("pspp22_surat_kuasa_pemohon", "Surat Kuasa", 1), T("pspp22_ktp_termohon", "KTP", 1), T("pspp22_surat_kuasa_termohon", "Surat Kuasa", 1)]), S("Hasil Penyelesaian Sengketa (Halaman 2)", [T("pspp22_hasil", "Hasil Mediasi", 1)]), S("Penandatangan", [T("pspp22_permasalahan_1", "Pemohon", 1), T("pspp22_tanggapan_1", "Termohon", 1), T("pspp22_permasalahan_2", "Ketua/Anggota", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp22_permasalahan_3", "Permasalahan 3", 1), T("pspp22_permasalahan_4", "Permasalahan 4", 1), T("pspp22_permasalahan_5", "Permasalahan 5", 1), T("pspp22_tanggapan_2", "Tanggapan Termohon 2", 1), T("pspp22_tanggapan_3", "Tanggapan Termohon 3", 1), T("pspp22_tanggapan_4", "Tanggapan Termohon 4", 1), T("pspp22_tanggapan_5", "Tanggapan Termohon 5", 1), T("pspp22_bukti_1", "Bukti 1", 1), T("pspp22_bukti_2", "Bukti 2", 1), T("pspp22_bukti_3", "Bukti 3", 1), T("pspp22_bukti_4", "Bukti 4", 1), T("pspp22_bukti_5", "Bukti 5", 1), T("pspp22_putusan_pengawas", "Putusan Pengawas Pemilu", 1), T("pspp22_putusan_1", "Putusan Pengawas Pemilu 1", 1), T("pspp22_disepakati_1", "Hal yang Disepakati 1", 1), T("pspp22_putusan_2", "Putusan Pengawas Pemilu 2", 1), T("pspp22_disepakati_2", "Hal yang Disepakati 2", 1), T("pspp22_putusan_3", "Putusan Pengawas Pemilu 3", 1), T("pspp22_disepakati_3", "Hal yang Disepakati 3", 1), T("pspp22_putusan_4", "Putusan Pengawas Pemilu 4", 1), T("pspp22_disepakati_4", "Hal yang Disepakati 4", 1), T("pspp22_putusan_5", "Putusan Pengawas Pemilu 5", 1), T("pspp22_disepakati_5", "Hal yang Disepakati 5", 1), T("pspp22_auto_1", "(", 1), T("pspp22_auto_2", "( ) (", 1)])],
-      PSPP23: [S("Petikan Putusan & Pemohon", [T("pspp23_auto_4", "Nomor Register", 1), T("pspp23_auto_1", "Instansi Bawaslu", 1), T("pspp23_auto_2", "Nama Pemohon", 1), T("pspp23_auto_3", "Pekerjaan", 1), T("pspp23_auto_5", "Kewarganegaraan", 1), T("pspp23_auto_6", "Alamat", 1), T("pspp23_auto_7", "Termohon (KPU)", 1), T("pspp23_auto_8", "Nomor SK/BA", 1), T("pspp23_auto_9", "Tentang", 1), T("pspp23_auto_10", "Tanggal SK/BA", 1)]), S("Amar Petikan Putusan", [T("pspp23_auto_11", "Isi Perintah (Jika Dikabulkan)", 2), T("pspp23_auto_12", "Pilihan Amar", 1)]), S("Rapat Pleno & Majelis Adjudikasi", [T("pspp23_auto_13", "Hari Pleno", 1), T("pspp23_auto_14", "Tanggal Pleno", 1), T("pspp23_auto_15", "Bulan Pleno", 1), T("pspp23_auto_18", "Tahun Pleno", 1), T("pspp23_auto_16", "Anggota Majelis 1", 1), T("pspp23_auto_17", "Ketua Majelis", 1), T("pspp23_auto_20", "Anggota Majelis 2", 1), T("pspp23_auto_19", "Sekretaris", 1), T("pspp23_auto_21", "NIP Sekretaris", 1)]), S("Isian Tambahan (Sinkron Sheet)", [T("pspp23_auto_22", "Tanggal\u2026.bulan", 1), T("pspp23_auto_23", "Tahun", 1), T("pspp23_auto_24", "Hari\u2026 Tanggal\u2026.bulan Tahun ******) oleh 1", 2), T("pspp23_auto_25", "2", 1), T("pspp23_auto_26", "3", 1), T("pspp23_auto_27", "Provinsi", 1), T("pspp23_auto_28", "Kabupaten", 1), T("pspp23_auto_29", "Kabupaten", 1), T("pspp23_auto_30", "Provinsi", 1), T("pspp23_auto_31", "Kabupaten\u2026./Kota", 1), T("pspp23_auto_32", "Tanggal\u2026.bulan", 1), T("pspp23_auto_33", "Tahun", 1), T("pspp23_auto_34", "Tahun ****) yang Dihadiri oleh 1", 2), T("pspp23_auto_35", "2", 1), T("pspp23_auto_36", "3", 1), T("pspp23_auto_37", "Tanggal\u2026.bulan", 1), T("pspp23_auto_38", "Tahun", 1), T("pspp23_auto_39", "Hari\u2026 Tanggal\u2026.bulan Tahun ******) oleh 1", 2), T("pspp23_auto_40", "2", 1), T("pspp23_auto_41", "3", 1), T("pspp23_auto_42", "Provinsi", 1), T("pspp23_auto_43", "Kabupaten", 1), T("pspp23_auto_44", "Kabupaten", 1), T("pspp23_auto_45", "/ Bawaslu Kabupaten /Kota *) dan", 2)])]
-    };
-    return schemas[modelCode] || null;
-  }
-  function renderLaporanStructuredFormPspp(host, modelCode) {
-    modelCode = String(modelCode || "").trim().toUpperCase();
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    if (!container) {
-      host.innerHTML = "";
-      return;
-    }
-    if (PSPP_EDITOR_FORMS.includes(modelCode)) {
-      pasangDengarPsppEditor();
-      const form = String(modelCode).toLowerCase();
-      const src = "/sentra/pspp-editor.html?form=" + encodeURIComponent(form);
-      const existing = host.querySelector("iframe#psppEditorFrame");
-      if (!existing || existing.getAttribute("src") !== src) {
-        host.innerHTML = '<iframe id="psppEditorFrame" title="Editor PSPP" src="' + src + '" style="display:block;width:100%;min-height:1100px;border:0;background:#fff;"></iframe>';
-      }
-      return;
-    }
-    const override = getPsppInputOverride(modelCode);
-    if (override) {
-      host.innerHTML = override.map((section) => `<section class="sentra-form-section">
-                        <h4 class="sentra-form-section-title">${escapeHtmlText(section.title)}</h4>
-                        <div class="sentra-form-grid">
-                            ${section.fields.map(renderLaporanFormField).join("")}
-                        </div>
-                    </section>`).join("");
-      host.querySelectorAll("[data-form-field]").forEach((input) => {
-        const key = input.getAttribute("data-form-field");
-        input.value = ambilNilaiFieldLembar(key);
-      });
-      return;
-    }
-    const orderMap = /* @__PURE__ */ new Map();
-    let order = 0;
-    container.querySelectorAll("*").forEach((el) => orderMap.set(el, order++));
-    const tableFields = /* @__PURE__ */ new Set();
-    const tableSections = [];
-    container.querySelectorAll("table").forEach((t) => {
-      if (!t.querySelector("[data-field]")) return;
-      const html = renderTableKiriHtml(t);
-      if (!html) return;
-      t.querySelectorAll("[data-field]").forEach((el) => {
-        const k = el.getAttribute("data-field");
-        if (k) tableFields.add(k);
-      });
-      tableSections.push({
-        jenis: "tabel",
-        order: orderMap.get(t) ?? 0,
-        title: cariJudulBagianPspp(t) || judulTabelFallback(t),
-        html
-      });
-    });
-    const sudah = /* @__PURE__ */ new Set();
-    const fieldSections = [];
-    container.querySelectorAll("[data-field]").forEach((el) => {
-      const key = el.getAttribute("data-field");
-      if (!key || sudah.has(key) || tableFields.has(key)) return;
-      sudah.add(key);
-      const label = cariLabelFieldPspp(el) || labelDariKunciFieldPspp(key) || key;
-      const ph = el.getAttribute("data-placeholder") || "";
-      const multiline = el.getAttribute("data-input") === "textarea";
-      fieldSections.push({
-        jenis: "field",
-        order: orderMap.get(el) ?? 0,
-        title: cariJudulBagianPspp(el) || "Isian Blangko",
-        fields: [{
-          key,
-          label,
-          type: multiline ? "textarea" : "text",
-          rows: multiline ? 3 : void 0,
-          span: multiline || label.length > 28 ? 2 : 1,
-          placeholder: ph && !/^[.\s…]+$/.test(ph) ? ph : ""
-        }]
-      });
-    });
-    const semua = [...fieldSections, ...tableSections].sort((a, b) => a.order - b.order);
-    const bagian = [];
-    semua.forEach((item) => {
-      const prev = bagian[bagian.length - 1];
-      if (item.jenis === "field" && prev && prev.jenis === "field" && prev.title === item.title) {
-        prev.fields.push(...item.fields);
-      } else {
-        bagian.push(item);
-      }
-    });
-    if (!bagian.length) {
-      host.innerHTML = `
-                    <div class="sentra-form-empty">
-                        <i class="fa-solid fa-circle-info"></i>
-                        <p>Blangko ini tidak memiliki isian yang bisa dipetakan. Silakan isi langsung pada pratinjau.</p>
-                    </div>`;
-      return;
-    }
-    host.innerHTML = bagian.map((item) => {
-      if (item.jenis === "field") {
-        return `<section class="sentra-form-section">
-                        <h4 class="sentra-form-section-title">${escapeHtmlText(item.title)}</h4>
-                        <div class="sentra-form-grid">
-                            ${item.fields.map(renderLaporanFormField).join("")}
-                        </div>
-                    </section>`;
-      }
-      return `<section class="sentra-form-section sentra-table-section">
-                    <h4 class="sentra-form-section-title">${escapeHtmlText(item.title)}</h4>
-                    ${item.html}
-                </section>`;
-    }).join("");
-    host.querySelectorAll("[data-form-field]").forEach((input) => {
-      const key = input.getAttribute("data-form-field");
-      input.value = ambilNilaiFieldLembar(key);
-    });
   }
   function pasangNilaiSelectWadah(select, value) {
     if (!select) return;
@@ -7516,6 +7348,196 @@ Data yang dihapus tidak dapat dikembalikan.`;
     }
   });
 
+  // src/lib/core/forms-docx-upload.js
+  var forms_docx_upload_exports = {};
+  __export(forms_docx_upload_exports, {
+    extractDocxMarginsFromBuffer: () => extractDocxMarginsFromBuffer,
+    handleDirectDocxLoadInWorkspace: () => handleDirectDocxLoadInWorkspace,
+    handleReplaceSelectedFormFile: () => handleReplaceSelectedFormFile,
+    openSelectedFormFromSettings: () => openSelectedFormFromSettings,
+    parseUploadedFormFile: () => parseUploadedFormFile,
+    restoreDefaultFormTemplate: () => restoreDefaultFormTemplate,
+    submitNewUploadedFormFile: () => submitNewUploadedFormFile,
+    toggleAddFormBox: () => toggleAddFormBox
+  });
+  async function extractDocxMarginsFromBuffer(arrayBuffer) {
+    const defaultMargins = { top: "18mm", right: "20mm", bottom: "18mm", left: "22mm" };
+    if (typeof JSZip === "undefined") return defaultMargins;
+    try {
+      const zip = await JSZip.loadAsync(arrayBuffer);
+      const docXmlFile = zip.file("word/document.xml");
+      if (!docXmlFile) return defaultMargins;
+      const xmlText = await docXmlFile.async("string");
+      const pgMarMatch = xmlText.match(/<w:pgMar[^>]*>/i);
+      if (!pgMarMatch) return defaultMargins;
+      const tag = pgMarMatch[0];
+      const twipsToMm = (twips) => {
+        const val = parseInt(twips, 10);
+        if (isNaN(val) || val <= 0) return null;
+        return (val * 25.4 / 1440).toFixed(1) + "mm";
+      };
+      const topMatch = tag.match(/w:top="(\d+)"/i);
+      const rightMatch = tag.match(/w:right="(\d+)"/i);
+      const bottomMatch = tag.match(/w:bottom="(\d+)"/i);
+      const leftMatch = tag.match(/w:left="(\d+)"/i);
+      return {
+        top: topMatch && twipsToMm(topMatch[1]) || defaultMargins.top,
+        right: rightMatch && twipsToMm(rightMatch[1]) || defaultMargins.right,
+        bottom: bottomMatch && twipsToMm(bottomMatch[1]) || defaultMargins.bottom,
+        left: leftMatch && twipsToMm(leftMatch[1]) || defaultMargins.left
+      };
+    } catch (e) {
+      return defaultMargins;
+    }
+  }
+  async function parseUploadedFormFile(file, callback) {
+    const ext = file.name.split(".").pop().toLowerCase();
+    if (ext === "docx") {
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const arrayBuffer = e.target.result;
+        const extractedMargins = await extractDocxMarginsFromBuffer(arrayBuffer);
+        if (typeof docx !== "undefined" && docx.renderAsync) {
+          const tempContainer = document.createElement("div");
+          try {
+            await docx.renderAsync(arrayBuffer, tempContainer, null, {
+              className: "docx",
+              inWrapper: false,
+              ignoreWidth: false,
+              ignoreHeight: false,
+              ignoreFonts: false,
+              breakPages: true,
+              useBase64URL: true
+            });
+            callback(tempContainer.innerHTML, extractedMargins, true);
+            return;
+          } catch (err) {
+            console.warn("Fallback ke mammoth:", err);
+          }
+        }
+        if (typeof mammoth !== "undefined") {
+          mammoth.convertToHtml({ arrayBuffer }).then(function(result) {
+            callback(result.value || `<p>${file.name}</p>`, extractedMargins, false);
+          }).catch(function() {
+            callback(`<p><strong>${file.name}</strong></p>`, extractedMargins, false);
+          });
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    } else {
+      const defaultMargins = { top: "18mm", right: "20mm", bottom: "18mm", left: "22mm" };
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        callback(`<div style="white-space:pre-wrap;">${e.target.result}</div>`, defaultMargins, false);
+      };
+      reader.readAsText(file);
+    }
+  }
+  function handleReplaceSelectedFormFile(event) {
+    const file = event.target.files[0];
+    const selectedCode = document.getElementById("settingsFormSelectDropdown")?.value;
+    if (!file || !selectedCode) return;
+    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
+      if (selectedCode.startsWith("UPLOAD_")) {
+        const custom = appState.customTemplates.find((t) => t.code === selectedCode);
+        if (custom) {
+          custom.fileName = file.name;
+          custom.htmlContent = extractedHtml;
+          custom.margins = extractedMargins;
+          custom.isExactDocx = isExactDocx;
+        }
+      } else {
+        appState.replacedForms[selectedCode] = {
+          fileName: file.name,
+          htmlContent: extractedHtml,
+          margins: extractedMargins,
+          isExactDocx
+        };
+      }
+      event.target.value = "";
+      window.populateSettingsFormDropdown();
+      window.populateDashboardQuickSelects();
+      if (appState.activeFormModel === selectedCode) {
+        window.loadSheetIntoDirectWorkspace(selectedCode);
+      }
+      showToast(`File "${file.name}" berhasil dipasang 100% sesuai template asli!`);
+    });
+  }
+  function handleDirectDocxLoadInWorkspace(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const currentModel = appState.activeFormModel;
+    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
+      appState.replacedForms[currentModel] = {
+        fileName: file.name,
+        htmlContent: extractedHtml,
+        margins: extractedMargins,
+        isExactDocx
+      };
+      event.target.value = "";
+      window.loadSheetIntoDirectWorkspace(currentModel);
+      window.populateSettingsFormDropdown();
+      showToast(`File "${file.name}" dimuat langsung ke wadah F4 (100% sesuai file asli)!`);
+    });
+  }
+  function restoreDefaultFormTemplate() {
+    const selectedCode = document.getElementById("settingsFormSelectDropdown")?.value;
+    if (!selectedCode) return;
+    delete appState.replacedForms[selectedCode];
+    window.populateSettingsFormDropdown();
+    if (appState.activeFormModel === selectedCode) {
+      window.loadSheetIntoDirectWorkspace(selectedCode);
+    }
+    showToast("Formulir dikembalikan ke format bawaan Bawaslu.");
+  }
+  function toggleAddFormBox() {
+    const box = document.getElementById("addFormInlineBox");
+    if (box) box.classList.toggle("hidden");
+  }
+  function submitNewUploadedFormFile() {
+    const nameInput = document.getElementById("newUploadedFormName");
+    const fileInput = document.getElementById("newUploadedFormFile");
+    if (!nameInput || !fileInput) return;
+    const label = nameInput.value.trim();
+    const file = fileInput.files[0];
+    if (!label || !file) {
+      showToast("Masukkan nama formulir dan pilih file terlebih dahulu.");
+      return;
+    }
+    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
+      const newCode = "UPLOAD_" + Date.now();
+      appState.customTemplates.push({
+        code: newCode,
+        category: appState.settingsActiveCategory,
+        label,
+        fileName: file.name,
+        htmlContent: extractedHtml,
+        margins: extractedMargins,
+        isExactDocx
+      });
+      nameInput.value = "";
+      fileInput.value = "";
+      {
+        const kotakTambah = document.getElementById("addFormInlineBox");
+        if (kotakTambah) kotakTambah.classList.add("hidden");
+      }
+      window.populateSettingsFormDropdown();
+      {
+        const selBaru = document.getElementById("settingsFormSelectDropdown");
+        if (selBaru) selBaru.value = newCode;
+      }
+      window.handleSettingsFormSelectionChange();
+      window.populateDashboardQuickSelects();
+      showToast(`Formulir baru "${label}" berhasil ditambahkan ke wadah!`);
+    });
+  }
+  function openSelectedFormFromSettings() {
+    const code = document.getElementById("settingsFormSelectDropdown")?.value;
+    if (!code) return;
+    window.openLaporanCategory(appState.settingsActiveCategory);
+    window.openSpecificForm(code);
+  }
+
   // src/lib/core/index.js
   var RESERVED_WINDOW_KEYS = /* @__PURE__ */ new Set([
     "window",
@@ -7581,6 +7603,10 @@ Data yang dihapus tidak dapat dikembalikan.`;
     ...dst_behaviors_exports,
     ...table_behaviors_exports,
     ...evidence_stamp_exports,
+    ...forms_model_b_exports,
+    ...forms_docx_upload_exports,
+    ...pspp_render_exports,
+    ...pspp_host_exports,
     ...legacy_monolith_exports,
     esc,
     v,
