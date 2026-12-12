@@ -152,6 +152,20 @@ import {
   goToPreviousFormStep,
   finishFormFlow,
 } from "./forms-flow.js";
+import {
+  escapeJsAttr,
+  getPersonDisplayName,
+  getPersonKey,
+  groupArchivesByPerson,
+  populateArchiveFilterDropdown,
+  renderArchiveTables,
+} from "./archive.js";
+import { resetExternalFilePrint } from "./archive-file-picker.js";
+import {
+  populateDashboardQuickSelects,
+  renderDashboardData,
+  updateLiveClock,
+} from "./dashboard.js";
 
 
 
@@ -163,21 +177,6 @@ const getPsppTemplate = (code) => PSPP_TEMPLATES.find(t => t.code === code);
 const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
 
 
-        // JAM & TANGGAL REAL-TIME DI HEADER
-        function updateLiveClock() {
-            const now = new Date();
-            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-            const dateStr = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
-            const pad = n => String(n).padStart(2, '0');
-            const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} WIB`;
-
-            const dateEl = document.getElementById('headerLiveDate');
-            const clockEl = document.getElementById('headerLiveClock');
-            if (dateEl) dateEl.innerText = dateStr;
-            if (clockEl) clockEl.innerText = timeStr;
-        }
-        setInterval(updateLiveClock, 1000);
 
 
         /**
@@ -435,36 +434,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             });
         }
 
-        function populateDashboardQuickSelects() {
-            const pelSelect = document.getElementById('dashQuickPelanggaranSelect');
-            const sgkSelect = document.getElementById('dashQuickSengketaSelect');
-
-            if (pelSelect) {
-                pelSelect.innerHTML = '';
-                getAllModelsByCategory('pelanggaran').forEach(m => {
-                    const opt = document.createElement('option');
-                    opt.value = m.code;
-                    opt.textContent = m.label;
-                    pelSelect.appendChild(opt);
-                });
-            }
-            if (sgkSelect) {
-                sgkSelect.innerHTML = '';
-                getAllModelsByCategory('sengketa').forEach(m => {
-                    const opt = document.createElement('option');
-                    opt.value = m.code;
-                    opt.textContent = m.label;
-                    sgkSelect.appendChild(opt);
-                });
-            }
-        }
-
-        function openFormFromDashboard(category) {
-            const selectId = category === 'pelanggaran' ? 'dashQuickPelanggaranSelect' : 'dashQuickSengketaSelect';
-            const modelCode = document.getElementById(selectId)?.value;
-            openLaporanCategory(category);
-            if (modelCode) openSpecificForm(modelCode);
-        }
 
         /* =================================================================
            STEMPEL / CAP PADA LEMBAR CETAK
@@ -1364,110 +1333,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             renderSelectedPrintDocument();
         }
 
-        function openFilePickerModal() {
-            document.getElementById('filePickerModal').classList.remove('hidden');
-            renderFilePickerList();
-        }
-
-        function closeFilePickerModal() {
-            document.getElementById('filePickerModal').classList.add('hidden');
-        }
-
-        function renderFilePickerList() {
-            const q = (document.getElementById('modalFileSearch')?.value || '').toLowerCase();
-            const tbody = document.getElementById('modalFilePickerTableBody');
-            if (!tbody) return;
-            tbody.innerHTML = '';
-
-            const list = appState.archives.filter(item => {
-                if (!q) return true;
-                return `${item.nomor} ${item.pelapor} ${item.modelLabel}`.toLowerCase().includes(q);
-            });
-
-            // Dikelompokkan per orang: nama tampil sekali, tombol pilih
-            // diringkas menjadi kode formulir (B.1, B.3, B.3.1, B.4).
-            const groups = groupArchivesByPerson(list);
-
-            if (groups.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-400">Tidak ada berkas yang cocok.</td></tr>';
-                return;
-            }
-
-            groups.forEach(group => {
-                // Bila satu orang punya beberapa berkas dengan formulir yang
-                // sama, tombolnya dibedakan dengan potongan nomor dokumen.
-                const modelCount = {};
-                group.items.forEach(item => {
-                    modelCount[item.model] = (modelCount[item.model] || 0) + 1;
-                });
-
-                const buttons = group.items.map(item => {
-                    let label = getModelShortLabel(item.model);
-                    if (modelCount[item.model] > 1) {
-                        const nomorShort = String(item.nomor || '').split('/')[0];
-                        if (nomorShort) label += ` · ${nomorShort}`;
-                    }
-                    return `
-                    <button onclick="selectArchiveFileFromModal('${escapeJsAttr(item.id)}', '${escapeJsAttr(item.model)}', '${escapeJsAttr(item.category)}')" title="${escapeHtmlText(item.nomor)}" class="px-2 py-0.5 rounded bg-sentra-red text-white font-semibold text-[11px] hover:bg-sentra-redDark">${escapeHtmlText(label)}</button>
-                `;
-                }).join(' ');
-
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50';
-                tr.innerHTML = `
-                    <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtmlText(group.nama)}</td>
-                    <td class="py-2.5 px-3"><div class="flex flex-wrap items-center gap-1">${renderModelChips(group)}</div></td>
-                    <td class="py-2.5 px-3 text-slate-500">${escapeHtmlText(group.latest.tanggal || '-')}</td>
-                    <td class="py-2.5 px-3 text-right space-x-1">${buttons}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function selectArchiveFileFromModal(recordId, modelCode, category) {
-            closeFilePickerModal();
-            resetExternalFilePrint();
-            openPrintForRecord(recordId, modelCode, category);
-            showToast('File berhasil dimuat ke lembar cetak.');
-        }
-
-        function handleExternalFilePrint(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const url = URL.createObjectURL(file);
-            const extArea = document.getElementById('externalFilePreviewArea');
-            const extBox = document.getElementById('externalFileContentBox');
-            const extTitle = document.getElementById('externalFileTitle');
-            const printableArea = document.getElementById('printableArea');
-            const btnReset = document.getElementById('btnResetExternalFile');
-
-            document.getElementById('activePrintFileNameLabel').innerText = file.name;
-            extTitle.innerText = `File Terpilih: ${file.name}`;
-            extArea.classList.remove('hidden');
-            printableArea.classList.add('hidden');
-            btnReset.classList.remove('hidden');
-
-            if (file.type === 'application/pdf') {
-                extBox.innerHTML = `<iframe src="${url}" class="w-full h-[750px] border-0 rounded"></iframe>`;
-            } else if (file.type.startsWith('image/')) {
-                extBox.innerHTML = `<img src="${url}" class="max-w-full max-h-[750px] mx-auto object-contain" />`;
-            } else {
-                extBox.innerHTML = `<div class="p-6 text-center text-xs text-slate-600">File <strong>${file.name}</strong> siap dicetak.</div>`;
-            }
-            showToast(`File "${file.name}" berhasil dipilih.`);
-        }
-
-        function resetExternalFilePrint() {
-            const extArea = document.getElementById('externalFilePreviewArea');
-            const printableArea = document.getElementById('printableArea');
-            const btnReset = document.getElementById('btnResetExternalFile');
-            const fileInput = document.getElementById('externalPrintFileInput');
-            if (extArea) extArea.classList.add('hidden');
-            if (printableArea) printableArea.classList.remove('hidden');
-            if (btnReset) btnReset.classList.add('hidden');
-            if (fileInput) fileInput.value = '';
-        }
 
         /** Arsip pada kategori cetak yang sedang aktif (register terpisah). */
         function getPrintCategoryRecords() {
@@ -1857,478 +1722,9 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             }
         }
 
-        function openArchiveTab(tabName) {
-            appState.activeArchiveTab = tabName;
-            appState.archiveSubFilter = 'ALL';
-            switchMenu('arsip');
-            const btnPel = document.getElementById('btnArchiveTabPelanggaran');
-            const btnSgk = document.getElementById('btnArchiveTabSengketa');
-            const heading = document.getElementById('archiveTableHeading');
 
-            if (tabName === 'pelanggaran') {
-                btnPel.className = 'p-3.5 rounded border-2 border-sentra-red bg-red-50/40 text-left transition flex items-center justify-between';
-                btnSgk.className = 'p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between';
-                heading.innerText = 'Daftar Pelapor — Arsip Penanganan Pelanggaran';
-            } else {
-                btnSgk.className = 'p-3.5 rounded border-2 border-sentra-gold bg-amber-50/40 text-left transition flex items-center justify-between';
-                btnPel.className = 'p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between';
-                heading.innerText = 'Daftar Pemohon — Arsip Penyelesaian Sengketa';
-            }
-            populateArchiveFilterDropdown();
-            renderArchiveTables();
-        }
 
-        function populateArchiveFilterDropdown() {
-            const select = document.getElementById('archiveSubFilterDropdown');
-            if (!select) return;
-            select.innerHTML = '<option value="ALL">Semua Berkas Formulir</option>';
-            const models = getAllModelsByCategory(appState.activeArchiveTab);
-            models.forEach(m => {
-                const opt = document.createElement('option');
-                opt.value = m.code;
-                opt.textContent = m.label;
-                if (m.code === appState.archiveSubFilter) opt.selected = true;
-                select.appendChild(opt);
-            });
-        }
 
-        function setArchiveSubFilter(filterCode) {
-            appState.archiveSubFilter = filterCode;
-            renderArchiveTables();
-        }
-
-        /* =================================================================
-           DAFTAR ARSIP PER ORANG (PELAPOR / PEMOHON)
-
-           Satu orang biasanya punya beberapa formulir sekaligus
-           (B.1 → B.3 → B.3.1 → B.4). Karena itu daftar tidak lagi
-           menampilkan satu baris per berkas, melainkan satu baris per
-           orang; formulir-formulirnya dibuka di dalam baris tersebut.
-           Pengelompokan tetap dipisah per kategori karena arsip
-           pelanggaran dan sengketa adalah dua buku register berbeda.
-           ================================================================= */
-
-        /** Nama orang pada sebuah arsip; "-" dianggap belum diisi. */
-        function getPersonDisplayName(item) {
-            const nama = String((item && item.pelapor) || '').trim();
-            return (!nama || nama === '-') ? 'Tanpa Nama Pelapor' : nama;
-        }
-
-        /** Kunci pengelompokan: kategori + nama yang sudah dinormalkan. */
-        function getPersonKey(item) {
-            const nama = getPersonDisplayName(item).toLowerCase().replace(/\s+/g, ' ').trim();
-            return `${item.category}|${nama}`;
-        }
-
-        /** Sebutan untuk orang di tiap kategori. */
-        function getCategoryPersonLabel(category) {
-            return category === 'sengketa' ? 'Pemohon' : 'Pelapor';
-        }
-
-        /** Urutan formulir mengikuti urutan alur (B.1, B.3, B.3.1, B.4). */
-        function getModelOrderIndex(category, modelCode) {
-            const idx = getAllModelsByCategory(category).findIndex(m => m.code === modelCode);
-            return idx === -1 ? 99 : idx;
-        }
-
-        /**
-         * Kelompokkan arsip per orang. `latest` = arsip terbaru milik orang
-         * tersebut (arsip sudah terurut dari yang paling baru).
-         */
-        function groupArchivesByPerson(records) {
-            const groups = new Map();
-
-            (records || []).forEach(item => {
-                const key = getPersonKey(item);
-                if (!groups.has(key)) {
-                    groups.set(key, {
-                        key: key,
-                        nama: getPersonDisplayName(item),
-                        category: item.category,
-                        latest: item,
-                        items: []
-                    });
-                }
-                groups.get(key).items.push(item);
-            });
-
-            return Array.from(groups.values()).map(group => {
-                group.items.sort((a, b) => {
-                    const oa = getModelOrderIndex(a.category, a.model);
-                    const ob = getModelOrderIndex(b.category, b.model);
-                    if (oa !== ob) return oa - ob;
-                    return String(a.nomor || '').localeCompare(String(b.nomor || ''));
-                });
-
-                group.modelCodes = [];
-                group.items.forEach(item => {
-                    if (group.modelCodes.indexOf(item.model) === -1) group.modelCodes.push(item.model);
-                });
-                return group;
-            });
-        }
-
-        /** Label ringkas formulir yang dimiliki satu orang: B.1, B.3, dst. */
-        function renderModelChips(group) {
-            return group.modelCodes.map(code =>
-                `<span class="inline-block px-1.5 py-0.5 rounded border border-slate-200 bg-slate-100 text-[10px] font-semibold text-slate-700">${escapeHtmlText(getModelShortLabel(code))}</span>`
-            ).join(' ');
-        }
-
-        /**
-         * Nilai untuk disisipkan ke dalam tanda kutip tunggal pada atribut
-         * onclick. Nama orang bisa mengandung apostrof (mis. "O'Brien"),
-         * jadi kutip tunggal & garis miring wajib di-escape lebih dulu.
-         */
-        function escapeJsAttr(value) {
-            return escapeHtmlText(String(value ?? '')
-                .replace(/\\/g, '\\\\')
-                .replace(/'/g, "\\'"));
-        }
-
-        /** Tombol tindakan untuk satu berkas formulir. */
-        function renderArchiveActions(item) {
-            return `<button onclick="openArchivePreview('${escapeJsAttr(item.id)}')" title="Lihat isi dokumen" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-medium transition inline-flex items-center gap-1"><i class="fa-solid fa-eye text-[10px]"></i> Lihat</button>
-                    <button onclick="editArchiveRecord('${escapeJsAttr(item.id)}')" title="Edit isi formulir" class="px-2.5 py-1 rounded border border-slate-400 bg-white hover:bg-slate-100 text-slate-800 text-[11px] font-semibold transition inline-flex items-center gap-1"><i class="fa-solid fa-pen-to-square text-[10px]"></i> Edit</button>
-                    <button onclick="downloadArchiveRecordAsPDF('${escapeJsAttr(item.id)}')" class="px-2.5 py-1 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-[11px] font-medium transition">Unduh PDF</button>
-                    <button onclick="openPrintForRecord('${escapeJsAttr(item.id)}', '${escapeJsAttr(item.model)}', '${escapeJsAttr(item.category)}')" class="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 text-slate-700 text-[11px] transition">Buka Cetak</button>
-                    <button onclick="confirmDeleteArchive('${escapeJsAttr(item.id)}', '${escapeJsAttr(item.nomor || '-')}', 1)" title="Hapus berkas ${escapeHtmlText(item.nomor || '-')}" class="px-2 py-1 rounded border border-red-200 hover:bg-red-50 text-red-600 text-[11px] transition"><i class="fa-solid fa-trash-can text-[10px]"></i></button>`;
-        }
-
-        /** Buka / tutup daftar formulir milik satu orang. */
-        function toggleArchivePerson(personKey) {
-            if (!appState.expandedArchivePersons) appState.expandedArchivePersons = {};
-            appState.expandedArchivePersons[personKey] = !appState.expandedArchivePersons[personKey];
-            renderArchiveTables();
-        }
-
-        /* =================================================================
-           PRATINJAU DOKUMEN ARSIP ("Lihat" file)
-
-           Yang ditampilkan adalah lembar F4 asli hasil generate dokumen
-           resmi, bukan ringkasan tabel. Dengan begitu petugas dapat
-           memastikan isi berkas sebelum mencetak atau mengunduhnya.
-           ================================================================= */
-
-        /** Buka pratinjau satu berkas arsip. */
-        function openArchivePreview(recordId) {
-            const rec = appState.archives.find(r => r.id === recordId);
-            if (!rec) {
-                showToast('Berkas tidak ditemukan.');
-                return;
-            }
-
-            appState.previewRecordId = recordId;
-
-            const modal = document.getElementById('archivePreviewModal');
-            if (modal) modal.classList.remove('hidden');
-
-            renderArchivePreview();
-        }
-
-        /** Tutup pratinjau dan bersihkan lembar agar tidak berat di memori. */
-        function closeArchivePreview() {
-            const modal = document.getElementById('archivePreviewModal');
-            if (modal) modal.classList.add('hidden');
-
-            const sheet = document.getElementById('archivePreviewSheet');
-            if (sheet) sheet.innerHTML = '';
-        }
-
-        /** Gambar ulang isi pratinjau (lembar + tab berkas lain). */
-        function renderArchivePreview() {
-            const rec = appState.archives.find(r => r.id === appState.previewRecordId);
-            const sheet = document.getElementById('archivePreviewSheet');
-            if (!rec || !sheet) return;
-
-            const title = document.getElementById('archivePreviewTitle');
-            const meta = document.getElementById('archivePreviewMeta');
-
-            if (title) title.textContent = rec.pelapor && rec.pelapor !== '-' ? rec.pelapor : 'Tanpa Nama Pelapor';
-            if (meta) {
-                meta.textContent = `${getModelShortLabel(rec.model)} • ${rec.nomor || '-'} • ${rec.tanggal || '-'}`;
-            }
-
-            // Tab perpindahan antar formulir milik orang yang sama
-            const tabs = document.getElementById('archivePreviewTabs');
-            if (tabs) {
-                const group = getPersonGroupByKey(rec.category, getPersonKey(rec));
-                if (group && group.items.length > 1) {
-                    tabs.classList.remove('hidden');
-                    tabs.innerHTML = `
-                        <span class="text-[11px] text-slate-500 mr-1">Formulir:</span>
-                        ${group.items.map(item => {
-                            const active = item.id === rec.id;
-                            return `<button type="button" onclick="switchArchivePreview('${escapeJsAttr(item.id)}')" title="${escapeHtmlText(item.nomor)}"
-                                class="px-2.5 py-1 rounded border text-[11px] font-semibold transition ${active ? 'bg-sentra-red text-white border-sentra-red' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">
-                                ${escapeHtmlText(getModelShortLabel(item.model))}
-                            </button>`;
-                        }).join(' ')}
-                    `;
-                } else {
-                    tabs.classList.add('hidden');
-                    tabs.innerHTML = '';
-                }
-            }
-
-            // Lembar F4 resmi. Bila tersimpan snapshot hasil ketikan langsung,
-            // pakai itu; jika belum, bangun ulang dari data formulir.
-            // Stempel pilihan petugas ditempel di sini juga supaya pratinjau
-            // arsip sama persis dengan hasil cetaknya.
-            const html = bersihkanKataSimulasi((rec.data && rec.data.directSheetHTML)
-                ? rec.data.directSheetHTML
-                : generateOfficialDocumentHTML(rec.model, rec.data || {}));
-
-            sheet.innerHTML = terapkanStempelPadaHTML(html);
-            // Pratinjau arsip juga bisa diketik langsung — tanpa harus
-            // menekan Edit lebih dulu. Penanganannya sama dengan lembar
-            // Input Laporan / penanganan pelanggaran.
-            aktifkanLembarEditable(sheet);
-        }
-
-        /** Pindah ke formulir lain milik orang yang sama di dalam pratinjau. */
-        function switchArchivePreview(recordId) {
-            appState.previewRecordId = recordId;
-            renderArchivePreview();
-        }
-
-        /** Dari pratinjau: buka menu Cetak untuk berkas yang sedang dilihat. */
-        function printFromPreview() {
-            const rec = appState.archives.find(r => r.id === appState.previewRecordId);
-            if (!rec) return;
-            closeArchivePreview();
-            openPrintForRecord(rec.id, rec.model, rec.category);
-        }
-
-        /** Dari pratinjau: unduh PDF berkas yang sedang dilihat. */
-        function downloadFromPreview() {
-            const rec = appState.archives.find(r => r.id === appState.previewRecordId);
-            if (!rec) return;
-            downloadArchiveRecordAsPDF(rec.id);
-        }
-
-        /** Dari pratinjau: lanjutkan pengisian formulir untuk orang tersebut. */
-        function continueFormFromPreview() {
-            const rec = appState.archives.find(r => r.id === appState.previewRecordId);
-            if (!rec) return;
-            const personKey = getPersonKey(rec);
-            const category = rec.category;
-            closeArchivePreview();
-            openLaporanForPerson(category, personKey);
-        }
-
-        /**
-         * Dari dashboard: buka menu Arsip tepat pada orang yang dipilih,
-         * lalu tampilkan pratinjau dokumen terbarunya.
-         */
-        function openArchivePerson(category, personKey) {
-            const searchInput = document.getElementById('archiveSearchInput');
-            if (searchInput) searchInput.value = '';
-
-            openArchiveTab(category || 'pelanggaran');
-
-            const group = getPersonGroupByKey(category || 'pelanggaran', personKey);
-            if (group) {
-                openArchivePreview(group.latest.id);
-                return;
-            }
-
-            const rows = document.querySelectorAll('#archiveTableBody tr[data-person-key]');
-            for (let i = 0; i < rows.length; i++) {
-                if (rows[i].getAttribute('data-person-key') === personKey) {
-                    if (rows[i].scrollIntoView) rows[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    break;
-                }
-            }
-        }
-
-        /**
-         * Formulir berikutnya yang belum dimiliki seseorang. `null` berarti
-         * semua format pada kategori tersebut sudah lengkap.
-         */
-        function getNextModelForPerson(category, personKey) {
-            const models = getAllModelsByCategory(category);
-            const owned = {};
-            appState.archives.forEach(item => {
-                if (item.category === category && getPersonKey(item) === personKey) {
-                    owned[item.model] = true;
-                }
-            });
-            const next = models.find(m => !owned[m.code]);
-            return next ? next.code : null;
-        }
-
-        /** Ambil data orang dari kunci grup (nama + tanggal terakhir). */
-        function getPersonGroupByKey(category, personKey) {
-            const records = appState.archives.filter(item => item.category === category);
-            const groups = groupArchivesByPerson(records);
-            return groups.find(g => g.key === personKey) || null;
-        }
-
-        /**
-         * Dari menu Arsip: buka Input Laporan dengan nama pelapor/pemohon
-         * sudah terisi, lalu langsung menuju formulir yang belum ada.
-         */
-        function openLaporanForPerson(category, personKey) {
-            const group = getPersonGroupByKey(category, personKey);
-            if (!group) return;
-
-            const nextModel = getNextModelForPerson(category, personKey);
-            const targetModel = nextModel || group.items[0].model;
-
-            // Siapkan pilihan kategori & format sebelum menu dibuka
-            appState.activeLaporanCategory = category;
-            appState.activeFormModel = targetModel;
-
-            openLaporanCategory(category);
-            openSpecificForm(targetModel);
-
-            // Isi wadah indeks arsip dengan identitas orang tersebut
-            const setValue = (id, val) => {
-                const el = document.getElementById(id);
-                if (el) el.value = val;
-            };
-            setValue('wadah_pelapor', group.nama);
-            setValue('wadah_tanggal', group.latest.tanggal || '');
-
-            syncWadahMetadataToSheet('pelapor', group.nama);
-            if (group.latest.tanggal) syncWadahMetadataToSheet('tanggal', group.latest.tanggal);
-
-            updatePelaporStatus(group.nama);
-
-            if (typeof renderFormStepFlow === 'function') renderFormStepFlow();
-
-            if (typeof showToast === 'function') {
-                if (nextModel) {
-                    showToast(`Melanjutkan berkas ${group.nama} — formulir ${getModelShortLabel(nextModel)} siap diisi.`);
-                } else {
-                    showToast(`Semua formulir ${group.nama} sudah lengkap. Membuka ${getModelShortLabel(targetModel)} untuk diperiksa.`);
-                }
-            }
-
-            const workspace = document.getElementById('directDocumentWorkspaceContainer');
-            if (workspace && workspace.scrollIntoView) {
-                workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function renderArchiveTables() {
-            const searchVal = (document.getElementById('archiveSearchInput')?.value || '').toLowerCase().trim();
-            const category = appState.activeArchiveTab;
-            const byCategory = cat => appState.archives.filter(a => a.category === cat);
-
-            // Badge kategori menghitung ORANG, bukan berkas.
-            const badgePel = document.getElementById('badgeCountPelanggaran');
-            const badgeSgk = document.getElementById('badgeCountSengketa');
-            const sidebarCount = document.getElementById('sidebarArchiveCount');
-
-            if (badgePel) badgePel.innerText = `${groupArchivesByPerson(byCategory('pelanggaran')).length} Pelapor`;
-            if (badgeSgk) badgeSgk.innerText = `${groupArchivesByPerson(byCategory('sengketa')).length} Pemohon`;
-            // Badge sidebar mengikuti isi daftar arsip: jumlah ORANG.
-            if (sidebarCount) sidebarCount.innerText = groupArchivesByPerson(appState.archives).length;
-
-            const groups = groupArchivesByPerson(byCategory(category).filter(item => {
-                if (appState.archiveSubFilter !== 'ALL' && item.model !== appState.archiveSubFilter) return false;
-                return true;
-            })).filter(group => {
-                if (!searchVal) return true;
-                const hay = [group.nama]
-                    .concat(group.items.map(i => `${i.nomor} ${i.modelLabel}`))
-                    .join(' ')
-                    .toLowerCase();
-                return hay.includes(searchVal);
-            });
-
-            const tbody = document.getElementById('archiveTableBody');
-            if (!tbody) return;
-            tbody.innerHTML = '';
-
-            if (groups.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Belum ada ${getCategoryPersonLabel(category).toLowerCase()} yang cocok dengan pencarian.</td></tr>`;
-                return;
-            }
-
-            groups.forEach((group, idx) => {
-                const isOpen = !!(appState.expandedArchivePersons && appState.expandedArchivePersons[group.key]);
-                const multi = group.items.length > 1;
-
-                // "Lihat" membuka pratinjau DOKUMEN (lembar F4) berkas terbaru
-                // milik orang tersebut. Untuk yang punya beberapa formulir,
-                // tersedia tombol tambahan untuk membuka daftar formulirnya.
-                const viewBtn = `<button onclick="openArchivePreview('${escapeJsAttr(group.latest.id)}')" title="Lihat dokumen" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-semibold transition inline-flex items-center gap-1"><i class="fa-solid fa-eye text-[10px]"></i> Lihat</button>`;
-
-                const detailBtn = multi
-                    ? `<button data-person-key="${escapeHtmlText(group.key)}" onclick="toggleArchivePerson(this.getAttribute('data-person-key'))" title="${isOpen ? 'Tutup daftar formulir' : 'Lihat daftar formulir'}" class="px-2.5 py-1 rounded border text-[11px] font-semibold transition inline-flex items-center gap-1 ${isOpen ? 'border-slate-800 bg-slate-800 text-white hover:bg-slate-700' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'}"><i class="fa-solid ${isOpen ? 'fa-chevron-up' : 'fa-list'} text-[10px]"></i> ${isOpen ? 'Tutup' : group.items.length + ' Berkas'}</button>`
-                    : '';
-
-                // Tombol Hapus di baris utama menghapus SEMUA berkas milik
-                // orang tersebut (dengan konfirmasi). Untuk menghapus formulir
-                // satu per satu, buka dulu daftar formulirnya lalu pakai
-                // tombol Hapus pada baris formulir yang dimaksud.
-                const deleteBtn = `<button onclick="confirmDeleteAllForPerson('${escapeJsAttr(group.category)}', '${escapeJsAttr(group.nama)}', ${group.items.length})" title="Hapus semua berkas milik ${escapeHtmlText(group.nama)}" class="px-2 py-1 rounded border border-red-200 hover:bg-red-50 text-red-600 text-[11px] font-semibold transition inline-flex items-center gap-1"><i class="fa-solid fa-trash-can text-[10px]"></i> Hapus</button>`;
-                const actions = `${viewBtn} ${detailBtn} ${deleteBtn}`.trim();
-
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50 transition';
-                tr.setAttribute('data-person-key', group.key);
-                tr.innerHTML = `
-                    <td class="py-3 px-4 text-slate-500 align-top">${idx + 1}</td>
-                    <td class="py-3 px-4 align-top">
-                        <div class="font-semibold text-slate-800">${escapeHtmlText(group.nama)}</div>
-                        <div class="text-[11px] text-slate-500 mt-0.5">${group.items.length} formulir tersimpan</div>
-                    </td>
-                    <td class="py-3 px-4 align-top"><div class="flex flex-wrap items-center gap-1">${renderModelChips(group)}</div></td>
-                    <td class="py-3 px-4 align-top text-slate-600">${escapeHtmlText(group.latest.tanggal || '-')}</td>
-                    <td class="py-3 px-4 align-top">
-                        <div class="flex flex-wrap items-center justify-end gap-1">${actions}</div>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-
-                // Rincian formulir milik orang tersebut (dibuka lewat "Lihat")
-                if (isOpen) {
-                    const detail = document.createElement('tr');
-                    detail.className = 'bg-slate-50';
-                    detail.innerHTML = `
-                        <td colspan="5" class="px-4 pb-3 pt-0">
-                            <div class="rounded border border-slate-200 bg-white overflow-hidden">
-                                <table class="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr class="bg-slate-100 text-[10px] font-semibold text-slate-600 uppercase border-b border-slate-200">
-                                            <th class="py-2 px-3">Formulir</th>
-                                            <th class="py-2 px-3">Nomor Dokumen</th>
-                                            <th class="py-2 px-3">Tanggal</th>
-                                            <th class="py-2 px-3">TTD Penerima</th>
-                                            <th class="py-2 px-3 text-right">Tindakan</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-slate-100">
-                                        ${group.items.map(item => `
-                                            <tr>
-                                                <td class="py-2 px-3 font-medium text-slate-800">${escapeHtmlText(getModelShortLabel(item.model))}</td>
-                                                <td class="py-2 px-3 font-mono text-[11px] text-slate-700">${escapeHtmlText(item.nomor || '-')}</td>
-                                                <td class="py-2 px-3 text-slate-600">${escapeHtmlText(item.tanggal || '-')}</td>
-                                                <td class="py-2 px-3 text-slate-700">${escapeHtmlText(item.penerima || '-')}</td>
-                                                <td class="py-2 px-3 align-top">
-                                                    <div class="flex flex-wrap items-center justify-end gap-1">${renderArchiveActions(item)}</div>
-                                                </td>
-                                            </tr>
-                                        `).join('')}
-                                    </tbody>
-                                </table>
-                                <div class="px-3 py-2 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                                    <span class="text-[11px] text-slate-500">Klik <strong>Lihat</strong> pada salah satu baris untuk membuka isi dokumennya.</span>
-                                    <button data-person-key="${escapeHtmlText(group.key)}" onclick="openLaporanForPerson('${escapeJsAttr(group.category)}', this.getAttribute('data-person-key'))" class="px-2.5 py-1 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-[11px] font-semibold transition inline-flex items-center gap-1.5">
-                                        <i class="fa-solid fa-pen-nib text-[10px]"></i> Isi Formulir Lanjutan
-                                    </button>
-                                </div>
-                            </div>
-                        </td>
-                    `;
-                    tbody.appendChild(detail);
-                }
-            });
-        }
 
         function openPrintForRecord(recordId, modelCode, category) {
             appState.selectedPrintRecordId = recordId;
@@ -2339,106 +1735,7 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             setPrintModelTab(appState.activePrintModel);
         }
 
-        /**
-         * Konfirmasi sebelum menghapus berkas arsip. `label` (nama/nomor)
-         * ditampilkan pada dialog konfirmasi agar petugas tahu berkas mana
-         * yang akan dihapus. `totalOwned` = jumlah formulir milik orang
-         * tersebut (bila lebih dari 1, beri peringatan ekstra).
-         */
-        function confirmDeleteArchive(recordId, label, totalOwned) {
-            const pesan = totalOwned > 1
-                ? `Yakin menghapus berkas "${label}"?\n\nOrang ini memiliki ${totalOwned} formulir. Data yang dihapus tidak dapat dikembalikan.`
-                : `Yakin ingin menghapus berkas "${label}"?\n\nData yang dihapus tidak dapat dikembalikan.`;
-            if (!window.confirm(pesan)) return;
-            deleteArchiveRecord(recordId);
-        }
 
-        /**
-         * Konfirmasi sebelum menghapus SEMUA berkas milik satu orang.
-         * Tombol Hapus pada baris nama memakai fungsi ini: jumlah formulir
-         * diberi tahu lebih dulu supaya petugas sadar penghapusannya
-         * menyeluruh, bukan satu berkas saja.
-         */
-        function confirmDeleteAllForPerson(category, nama, jumlah) {
-            const pesan = jumlah > 1
-                ? `Yakin menghapus SEMUA ${jumlah} berkas milik "${nama}"?\n\nSemua formulir orang ini akan terhapus sekaligus dan tidak dapat dikembalikan.`
-                : `Yakin menghapus berkas milik "${nama}"?\n\nData yang dihapus tidak dapat dikembalikan.`;
-            if (!window.confirm(pesan)) return;
-            deletePersonArchives(category, nama);
-        }
-
-        /** Hapus semua berkas satu orang (versi jaring pengaman bila bridge belum terpasang). */
-        function deletePersonArchives(category, nama) {
-            const rapikan = (nilai) => {
-                const teks = String(nilai || '').trim();
-                const tampil = !teks || teks === '-' ? 'Tanpa Nama Pelapor' : teks;
-                return tampil.toLowerCase().replace(/\s+/g, ' ');
-            };
-            const sasaran = rapikan(nama);
-            const terkait = appState.archives.filter(
-                r => String(r.category || '') === String(category || '') && rapikan(r.pelapor) === sasaran
-            );
-            for (const r of terkait) {
-                if (appState.selectedPrintRecordId === r.id) appState.selectedPrintRecordId = null;
-            }
-            appState.archives = appState.archives.filter(r => !terkait.includes(r));
-            renderArchiveTables();
-            renderPrintPersonTable();
-            showToast(terkait.length > 1 ? `${terkait.length} berkas milik ${nama} dihapus dari arsip.` : 'Dokumen dihapus dari arsip.');
-        }
-
-        /** Eksekusi penghapusan berkas (dipakai setelah konfirmasi). */
-        function deleteArchiveRecord(recordId) {
-            if (appState.archives.length <= 1) { showToast('Minimal harus ada 1 dokumen.'); return; }
-            // Bila berkas yang dihapus sedang tampil di pusat cetak, kosongkan.
-            if (appState.selectedPrintRecordId === recordId) appState.selectedPrintRecordId = null;
-            appState.archives = appState.archives.filter(r => r.id !== recordId);
-            renderArchiveTables();
-            renderPrintPersonTable();
-            showToast('Dokumen dihapus dari arsip.');
-        }
-
-        function renderDashboardData() {
-            const elPel = document.getElementById('statPelanggaranCount');
-            const elSgk = document.getElementById('statSengketaCount');
-            const elReady = document.getElementById('statReadyPrint');
-            // Kartu kategori menghitung ORANG (pelapor/pemohon); kartu total
-            // tetap menghitung berkas formulir yang tersimpan.
-            if (elPel) elPel.innerText = groupArchivesByPerson(appState.archives.filter(a => a.category === 'pelanggaran')).length;
-            if (elSgk) elSgk.innerText = groupArchivesByPerson(appState.archives.filter(a => a.category === 'sengketa')).length;
-            if (elReady) elReady.innerText = appState.archives.length;
-
-            const tbody = document.getElementById('dashboardRecentTableBody');
-            if (!tbody) return;
-            tbody.innerHTML = '';
-
-            // Dashboard juga menampilkan ORANG, bukan berkas: satu baris per
-            // pelapor/pemohon terbaru beserta ringkasan formulirnya.
-            const groups = groupArchivesByPerson(appState.archives).slice(0, 5);
-
-            if (groups.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Belum ada dokumen yang diinput.</td></tr>`;
-                return;
-            }
-
-            groups.forEach(group => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50 transition';
-                tr.innerHTML = `
-                    <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtmlText(group.nama)}</td>
-                    <td class="py-3 px-4">
-                        <span class="font-bold text-[10px] uppercase px-1.5 py-0.5 rounded ${group.category === 'sengketa' ? 'bg-amber-50 text-sentra-gold border border-amber-200' : 'bg-red-50 text-sentra-red border border-red-200'}">${escapeHtmlText(group.category)}</span>
-                    </td>
-                    <td class="py-3 px-4"><div class="flex flex-wrap items-center gap-1">${renderModelChips(group)}</div></td>
-                    <td class="py-3 px-4 text-slate-600">${escapeHtmlText(group.latest.tanggal || '-')}</td>
-                    <td class="py-3 px-4 text-right space-x-1">
-                        <button onclick="openArchivePreview('${escapeJsAttr(group.latest.id)}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white font-semibold text-[11px] transition"><i class="fa-solid fa-eye text-[10px] mr-1"></i>Lihat Berkas</button>
-                        <button onclick="openPrintForRecord('${escapeJsAttr(group.latest.id)}', '${escapeJsAttr(group.latest.model)}', '${escapeJsAttr(group.latest.category)}')" class="px-2.5 py-1 rounded bg-sentra-red text-white font-bold text-[11px]">Cetak</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
 
         /**
          * Simpan username & password baru ke tabel `users`.
@@ -2977,166 +2274,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             });
         })();
 
-
-        // === REVISI SENTRA: FITUR LIHAT (MODAL F4) & EDIT FORMULIR ARSIP ===
-        window.ensureArchivePreviewModal = function () {
-            let modal = document.getElementById('archivePreviewModal');
-            if (modal) return modal;
-
-            modal = document.createElement('div');
-            modal.id = 'archivePreviewModal';
-            modal.className = 'hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4';
-            modal.innerHTML = `
-                <div class="bg-white rounded-md shadow-xl border border-slate-300 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
-                    <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
-                        <div class="min-w-0">
-                            <h3 id="archivePreviewTitle" class="text-sm font-bold truncate">Pratinjau Dokumen Arsip</h3>
-                            <p id="archivePreviewMeta" class="text-[11px] text-slate-300 truncate"></p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" id="btnArchivePreviewEdit" class="px-3 py-1.5 rounded bg-white text-slate-900 hover:bg-slate-100 text-xs font-semibold transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-pen-to-square"></i> Edit Formulir
-                            </button>
-                            <button type="button" id="btnArchivePreviewPrint" class="px-3 py-1.5 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-print"></i> Buka Cetak
-                            </button>
-                            <button type="button" onclick="closeArchivePreview()" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition">
-                                Tutup
-                            </button>
-                        </div>
-                    </div>
-                    <div id="archivePreviewTabs" class="px-5 py-2 bg-slate-100 border-b border-slate-200 flex flex-wrap gap-1.5 empty:hidden shrink-0"></div>
-                    <div class="flex-1 overflow-auto bg-slate-200 p-5 flex justify-center">
-                        <div id="archivePreviewSheet" class="archive-preview-sheet w-full max-w-[820px] flex flex-col items-center gap-4"></div>
-                    </div>
-                </div>
-            `;
-            modal.addEventListener('click', function (e) {
-                if (e.target === modal) closeArchivePreview();
-            });
-            document.body.appendChild(modal);
-            return modal;
-        };
-
-        // Override openArchivePreview agar selalu membuat modal bila belum ada & menampilkan isi F4 lengkap
-        window.openArchivePreview = function (recordId) {
-            const rec = (typeof appState !== 'undefined' && Array.isArray(appState.archives))
-                ? appState.archives.find(r => r.id === recordId)
-                : null;
-            if (!rec) {
-                if (typeof showToast === 'function') showToast('Berkas tidak ditemukan.');
-                return;
-            }
-            appState.previewRecordId = recordId;
-            const modal = window.ensureArchivePreviewModal();
-            modal.classList.remove('hidden');
-
-            const title = document.getElementById('archivePreviewTitle');
-            const meta = document.getElementById('archivePreviewMeta');
-            const sheet = document.getElementById('archivePreviewSheet');
-            const btnEdit = document.getElementById('btnArchivePreviewEdit');
-            const btnPrint = document.getElementById('btnArchivePreviewPrint');
-
-            if (title) title.textContent = (rec.pelapor && rec.pelapor !== '-') ? rec.pelapor : 'Dokumen Arsip';
-            if (meta) {
-                const shortCode = typeof getModelShortLabel === 'function' ? getModelShortLabel(rec.model) : rec.model;
-                meta.textContent = `${shortCode} • ${rec.nomor || '-'} • ${rec.tanggal || '-'}`;
-            }
-
-            if (btnEdit) {
-                btnEdit.onclick = function () {
-                    closeArchivePreview();
-                    window.editArchiveRecord(rec.id);
-                };
-            }
-            if (btnPrint) {
-                btnPrint.onclick = function () {
-                    closeArchivePreview();
-                    if (typeof switchMenu === 'function') switchMenu('cetak');
-                    setTimeout(function () {
-                        if (typeof window.initCetakTwoStepSelector === 'function') {
-                            window.initCetakTwoStepSelector(rec.pelapor, rec.id);
-                        }
-                    }, 50);
-                };
-            }
-
-            if (sheet) {
-                if (rec.data && rec.data.directSheetHTML) {
-                    sheet.innerHTML = `<div class="bg-white shadow border border-slate-300 p-6 w-full text-black" style="font-family: Arial, Helvetica, sans-serif; line-height: 1.45;">${rec.data.directSheetHTML}</div>`;
-                } else if (typeof generateOfficialDocumentHTML === 'function') {
-                    sheet.innerHTML = generateOfficialDocumentHTML(rec.model, rec.data || {});
-                } else {
-                    sheet.innerHTML = '<div class="bg-white p-6 rounded border border-slate-300 text-sm text-slate-600">Pratinjau isi dokumen belum tersedia.</div>';
-                }
-            }
-        };
-
-        window.closeArchivePreview = function () {
-            const modal = document.getElementById('archivePreviewModal');
-            if (modal) modal.classList.add('hidden');
-            const sheet = document.getElementById('archivePreviewSheet');
-            if (sheet) sheet.innerHTML = '';
-        };
-
-        window.editArchiveRecord = function (recordId) {
-            const rec = (typeof appState !== 'undefined' && Array.isArray(appState.archives))
-                ? appState.archives.find(r => r.id === recordId)
-                : null;
-            if (!rec) {
-                if (typeof showToast === 'function') showToast('Berkas tidak ditemukan.');
-                return;
-            }
-
-            window.__sentraEditingArchiveId = rec.id;
-            const code = String(rec.model || 'B1').trim().toUpperCase();
-            const isPel = (code === 'B1' || code === 'B3' || code === 'B3_1' || code === 'B4');
-
-            if (typeof switchMenu === 'function') switchMenu('laporan');
-            if (typeof openLaporanCategory === 'function') openLaporanCategory(isPel ? 'pelanggaran' : 'sengketa');
-            if (typeof openSpecificForm === 'function') openSpecificForm(code);
-
-            const sel = document.getElementById('modelBSelectDropdown');
-            if (sel) sel.value = code;
-
-            const nomorEl = document.getElementById('wadah_nomor');
-            const pelaporEl = document.getElementById('wadah_pelapor');
-            const tglEl = document.getElementById('wadah_tanggal');
-            if (nomorEl) nomorEl.value = rec.nomor || '';
-            if (pelaporEl) pelaporEl.value = rec.pelapor || '';
-            if (tglEl) tglEl.value = rec.tanggal || '';
-
-            // Petakan field dasar dari arsip lama agar isian langsung muncul saat diedit
-            const loadData = Object.assign({}, rec.data || {});
-            if (!loadData.nomor && rec.nomor) loadData.nomor = rec.nomor;
-            if (!loadData.pelapor_nama && rec.pelapor) loadData.pelapor_nama = rec.pelapor;
-            if (!loadData.nama && rec.pelapor) loadData.nama = rec.pelapor;
-            if (!loadData.p1_nama && rec.pelapor) loadData.p1_nama = rec.pelapor;
-            if (!loadData.hari_tgl_lapor && rec.tanggal) loadData.hari_tgl_lapor = rec.tanggal;
-            if (!loadData.hari_tgl && rec.tanggal) loadData.hari_tgl = rec.tanggal;
-
-            const sendLoad = function () {
-                const fr = document.getElementById('psppEditorFrame');
-                if (fr && fr.contentWindow) {
-                    try {
-                        fr.contentWindow.postMessage({
-                            type: 'SENTRA_EDITOR_LOAD_RECORD',
-                            recordId: rec.id,
-                            form: code.toLowerCase(),
-                            label: (rec.pelapor || '-') + ' (' + code + ')',
-                            data: loadData
-                        }, '*');
-                    } catch (e) {}
-                }
-            };
-
-            setTimeout(sendLoad, 120);
-            setTimeout(sendLoad, 450);
-
-            if (typeof showToast === 'function') {
-                showToast('Membuka berkas ' + (rec.pelapor || code) + ' untuk diedit.');
-            }
-        };
 
         // Perbarui berkas in-place bila sedang mengedit arsip (tidak membuat duplikat)
         window.addEventListener('message', function (ev) {
@@ -3766,34 +2903,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             window.populateCetakStep1Names(preselectName, preselectDocId);
         };
 
-        // Tambahkan tombol "Unduh Seluruh Arsip" di header Arsip Dokumen (#view-arsip)
-        window.ensureArchiveBulkDownloadButton = function () {
-            const heading = document.getElementById('archiveTableHeading');
-            if (!heading || !heading.parentElement) return;
-            if (document.getElementById('btnArsipUnduhSemua')) return;
-
-            const btnGroup = document.createElement('div');
-            btnGroup.className = 'flex flex-wrap items-center gap-2';
-            btnGroup.innerHTML = `
-                <button type="button" id="btnArsipUnduhKategori" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-layer-group"></i> Unduh per Kategori
-                </button>
-                <button type="button" id="btnArsipUnduhSemua" class="px-3 py-1.5 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-download"></i> Unduh Seluruh Arsip
-                </button>
-            `;
-            heading.parentElement.appendChild(btnGroup);
-
-            btnGroup.querySelector('#btnArsipUnduhKategori').addEventListener('click', function () {
-                const cat = appState.activeArchiveTab || 'pelanggaran';
-                const docs = (appState.archives || []).filter(r => r.category === cat);
-                const label = cat === 'sengketa' ? 'Arsip Penyelesaian Sengketa' : 'Arsip Penanganan Pelanggaran';
-                window.downloadBulkDocumentsF4(docs, label);
-            });
-            btnGroup.querySelector('#btnArsipUnduhSemua').addEventListener('click', function () {
-                window.downloadBulkDocumentsF4(appState.archives || [], 'Semua Dokumen Arsip SENTRA');
-            });
-        };
 
         (function () {
             if (typeof switchMenu === 'function') {
@@ -4148,42 +3257,25 @@ export {
   __PSPP__,
   applyQuickPrintOverrides,
   cetakPrinterTerpilih,
-  closeArchivePreview,
-  closeFilePickerModal,
   closeLogoutModal,
-  confirmDeleteAllForPerson,
-  confirmDeleteArchive,
   confirmLogout,
-  continueFormFromPreview,
-  deleteArchiveRecord,
-  deletePersonArchives,
   downloadAllPrintRecordsAsPDF,
   downloadArchiveRecordAsPDF,
   downloadArchiveRecordsAsPDF,
   downloadCheckedPrintRecordsAsPDF,
   downloadCurrentWorkspaceSheetAsPDF,
   downloadFilteredPrintRecordsAsPDF,
-  downloadFromPreview,
   downloadPersonRecordsAsPDF,
   downloadPsppDocumentAsPDF,
   downloadSelectedDocumentAsPDF,
   escapeHtmlText,
-  escapeJsAttr,
   getAllModelsByCategory,
   getCategoryForModel,
-  getCategoryPersonLabel,
   getModelLabelByCode,
-  getModelOrderIndex,
-  getNextModelForPerson,
-  getPersonDisplayName,
-  getPersonGroupByKey,
-  getPersonKey,
   getPrintCategoryRecords,
   getPrintRecordsSesuaiPencarian,
   getPsppTemplate,
-  groupArchivesByPerson,
   handleAddStaffSigner,
-  handleExternalFilePrint,
   handleLogin,
   handleSettingsFormSelectionChange,
   isPsppModel,
@@ -4193,40 +3285,22 @@ export {
   muatDaftarPegawai,
   muatPengaturanStempel,
   normalkanTautan,
-  openArchivePerson,
-  openArchivePreview,
-  openArchiveTab,
-  openFilePickerModal,
-  openFormFromDashboard,
-  openLaporanForPerson,
   openLogoutModal,
   openPrintCategory,
   openPrintForRecord,
   perbaruiPilihanBerkas,
   populateAllStaffSignerDropdowns,
-  populateArchiveFilterDropdown,
-  populateDashboardQuickSelects,
   populateSettingsFormDropdown,
-  printFromPreview,
   removeStaffSigner,
-  renderArchiveActions,
-  renderArchivePreview,
-  renderArchiveTables,
-  renderDashboardData,
-  renderFilePickerList,
   renderLoginIdentity,
-  renderModelChips,
   renderPrintPersonTable,
   renderSelectedPrintDocument,
   renderStaffSignersSettingsList,
-  resetExternalFilePrint,
   saveCredentialsSettings,
   saveDirectWorkspaceSheetToArchive,
   saveLoginIdentitySettings,
   saveLoginTextSettings,
-  selectArchiveFileFromModal,
   selectPrintRecordForPerson,
-  setArchiveSubFilter,
   setColorTheme,
   setPrintModelTab,
   setTombolUnduhMassalSibuk,
@@ -4234,13 +3308,10 @@ export {
   susunHalamanPdf,
   susunHalamanPdfF4,
   susunHalamanPdfPspp,
-  switchArchivePreview,
   switchMenu,
   switchSettingsFormCategory,
-  toggleArchivePerson,
   togglePasswordVisibility,
   togglePilihSemuaBerkas,
   togglePrintPerson,
   triggerHtml2PdfDownload,
-  updateLiveClock,
 };

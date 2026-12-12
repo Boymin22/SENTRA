@@ -28,6 +28,10 @@ import * as formsInput from "./forms-input.js";
 import * as formsTableEditor from "./forms-table-editor.js";
 import * as psppLabels from "./pspp-labels.js";
 import * as formsFlow from "./forms-flow.js";
+import * as archive from "./archive.js";
+import * as archivePreview from "./archive-preview.js";
+import * as archiveFilePicker from "./archive-file-picker.js";
+import * as dashboard from "./dashboard.js";
 import { esc, v, showToast } from "./utils.js";
 
 // Jangan menimpa properti bawaan window yang sensitif.
@@ -71,16 +75,11 @@ const LEGACY_WINDOW_ASSIGNMENTS = new Set([
   "appState",
   "applyStaticLoginBackground",
   "buildSingleRecordF4Html",
-  "closeArchivePreview",
   "deleteStaticLoginBg",
   "downloadBulkDocumentsF4",
-  "editArchiveRecord",
-  "ensureArchiveBulkDownloadButton",
-  "ensureArchivePreviewModal",
   "initCetakTwoStepSelector",
   "initLoginBgEditorSection",
   "loadCetakSelectedRecord",
-  "openArchivePreview",
   "populateCetakStep1Names",
   "populateCetakStep2Reports",
   "renderStaticLoginBgList",
@@ -112,6 +111,10 @@ const globals = {
   ...formsTableEditor,
   ...psppLabels,
   ...formsFlow,
+  ...archive,
+  ...archivePreview,
+  ...archiveFilePicker,
+  ...dashboard,
   ...legacy,
   esc,
   v,
