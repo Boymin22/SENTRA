@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { getBucket, getDB } from "@/lib/cloudflare";
-import { SESSION_COOKIE, getSessionUser } from "@/lib/session";
+import { fail, ok } from "@/server/http/json";
+import { withAuth } from "@/server/http/with-auth";
 
 /**
  * Foto latar halaman login.
@@ -69,53 +69,52 @@ export async function GET() {
   );
 }
 
-export async function POST(request: Request) {
-  const store = await cookies();
-  const user = await getSessionUser(store.get(SESSION_COOKIE)?.value);
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+export const POST = withAuth(async (request, _context, auth) => {
   try {
     const form = await request.formData();
     const files = form
       .getAll("files")
       .filter((f): f is File => f instanceof File && f.size > 0);
     if (files.length === 0) {
-      return NextResponse.json({ ok: false, message: "Pilih foto terlebih dahulu." }, { status: 400 });
+      return fail("Pilih foto terlebih dahulu.", 400);
     }
 
     const daftar = await bacaFoto();
     if (daftar.length + files.length > MAX_FOTO) {
-      return NextResponse.json(
-        { ok: false, message: `Maksimal ${MAX_FOTO} foto. Hapus sebagian dulu.` },
-        { status: 400 },
-      );
+      return fail(`Maksimal ${MAX_FOTO} foto. Hapus sebagian dulu.`, 400);
     }
 
     const bucket = await getBucket();
     const baru: Foto[] = [];
     for (const file of files) {
       if (file.size > MAX_SIZE) {
-        return NextResponse.json({ ok: false, message: `Ukuran ${file.name} melebihi 10 MB.` }, { status: 413 });
+        return fail(`Ukuran ${file.name} melebihi 10 MB.`, 413);
       }
       if (file.type && !ALLOWED.has(file.type)) {
-        return NextResponse.json({ ok: false, message: `Format ${file.name} tidak didukung.` }, { status: 415 });
+        return fail(`Format ${file.name} tidak didukung.`, 415);
       }
       const id = `bg_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       const safe = file.name.replace(/[^\w.\-]+/g, "_").slice(-60);
       const r2Key = `login-background/${id}-${safe}`;
       await bucket.put(r2Key, await file.arrayBuffer(), {
         httpMetadata: { contentType: file.type || "image/jpeg" },
-        customMetadata: { originalName: file.name, uploadedBy: String(user.id) },
+        customMetadata: {
+          originalName: file.name,
+          uploadedBy: String(auth.user.id),
+        },
       });
-      baru.push({ id, name: file.name, contentType: file.type || "image/jpeg", size: file.size, r2_key: r2Key });
+      baru.push({
+        id,
+        name: file.name,
+        contentType: file.type || "image/jpeg",
+        size: file.size,
+        r2_key: r2Key,
+      });
     }
 
     await tulisFoto([...daftar, ...baru]);
 
-    return NextResponse.json({
-      ok: true,
+    return ok({
       count: baru.length,
       photos: [...daftar, ...baru].map((f) => ({
         id: f.id,
@@ -125,27 +124,21 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("[login-background] unggah gagal:", error);
-    return NextResponse.json({ ok: false, message: "Gagal mengunggah foto." }, { status: 500 });
+    return fail("Gagal mengunggah foto.", 500);
   }
-}
+});
 
-export async function DELETE(request: Request) {
-  const store = await cookies();
-  const user = await getSessionUser(store.get(SESSION_COOKIE)?.value);
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+export const DELETE = withAuth(async (request, _context, _auth) => {
   try {
     const body = (await request.json()) as { id?: string };
     const id = String(body.id || "").trim();
     if (!id) {
-      return NextResponse.json({ ok: false, message: "ID foto wajib diisi." }, { status: 400 });
+      return fail("ID foto wajib diisi.", 400);
     }
     const daftar = (await bacaFoto()) as Array<Foto & { r2_key?: string }>;
     const foto = daftar.find((f) => f.id === id);
     if (!foto) {
-      return NextResponse.json({ ok: false, message: "Foto tidak ditemukan." }, { status: 404 });
+      return fail("Foto tidak ditemukan.", 404);
     }
     if (foto.r2_key) {
       try {
@@ -156,9 +149,9 @@ export async function DELETE(request: Request) {
       }
     }
     await tulisFoto(daftar.filter((f) => f.id !== id));
-    return NextResponse.json({ ok: true });
+    return ok({});
   } catch (error) {
     console.error("[login-background] hapus gagal:", error);
-    return NextResponse.json({ ok: false, message: "Gagal menghapus foto." }, { status: 500 });
+    return fail("Gagal menghapus foto.", 500);
   }
-}
+});

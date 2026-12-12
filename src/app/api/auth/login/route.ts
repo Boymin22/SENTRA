@@ -1,4 +1,3 @@
-import { NextResponse } from "next/server";
 import { getDB } from "@/lib/cloudflare";
 import { verifyPassword } from "@/lib/password";
 import {
@@ -6,6 +5,7 @@ import {
   createSession,
   sessionCookieOptions,
 } from "@/lib/session";
+import { fail, ok } from "@/server/http/json";
 
 interface UserRow {
   id: number;
@@ -28,10 +28,7 @@ export async function POST(request: Request) {
     const password = body.password ?? "";
 
     if (!username || !password) {
-      return NextResponse.json(
-        { ok: false, message: "Username dan password wajib diisi." },
-        { status: 400 },
-      );
+      return fail("Username dan password wajib diisi.", 400);
     }
 
     const db = await getDB();
@@ -44,10 +41,7 @@ export async function POST(request: Request) {
       .first<UserRow>();
 
     // Pesan sengaja dibuat sama untuk user tidak ada vs password salah.
-    const invalid = NextResponse.json(
-      { ok: false, message: "Username atau password tidak sesuai." },
-      { status: 401 },
-    );
+    const invalid = fail("Username atau password tidak sesuai.", 401);
 
     if (!user || !user.aktif) return invalid;
 
@@ -56,8 +50,7 @@ export async function POST(request: Request) {
 
     const token = await createSession(user.id);
 
-    const response = NextResponse.json({
-      ok: true,
+    const response = ok({
       user: {
         id: user.id,
         username: user.username,
@@ -71,13 +64,9 @@ export async function POST(request: Request) {
     return response;
   } catch (error) {
     console.error("[login] gagal:", error);
-    return NextResponse.json(
-      {
-        ok: false,
-        message:
-          "Gagal memproses login. Pastikan database sudah dimigrasi (npm run db:setup:local).",
-      },
-      { status: 500 },
+    return fail(
+      "Gagal memproses login. Pastikan database sudah dimigrasi (npm run db:setup:local).",
+      500,
     );
   }
 }

@@ -1,21 +1,9 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { getDB } from "@/lib/cloudflare";
-import { SESSION_COOKIE, getSessionUser } from "@/lib/session";
-
-async function requireUser() {
-  const store = await cookies();
-  const user = await getSessionUser(store.get(SESSION_COOKIE)?.value);
-  return user;
-}
+import { fail, ok } from "@/server/http/json";
+import { withAuth } from "@/server/http/with-auth";
 
 /** GET /api/settings — semua pengaturan sebagai objek key/value. */
-export async function GET() {
-  const user = await requireUser();
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+export const GET = withAuth(async (_request, _context, _auth) => {
   try {
     const db = await getDB();
     const { results } = await db
@@ -25,34 +13,28 @@ export async function GET() {
     const settings: Record<string, string> = {};
     for (const row of results ?? []) settings[row.key] = row.value;
 
-    return NextResponse.json({ ok: true, settings });
+    return ok({ settings });
   } catch (error) {
     console.error("[settings:GET] gagal:", error);
-    return NextResponse.json(
-      { ok: false, message: "Gagal memuat pengaturan." },
-      { status: 500 },
-    );
+    return fail("Gagal memuat pengaturan.", 500);
   }
-}
+});
 
 /** PUT /api/settings — simpan/perbarui beberapa pengaturan sekaligus. */
-export async function PUT(request: Request) {
-  const user = await requireUser();
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+export const PUT = withAuth(async (request, _context, _auth) => {
   try {
     const body = (await request.json()) as Record<string, unknown>;
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return fail("Body pengaturan tidak valid.", 400);
+    }
+
     const entries = Object.entries(body).filter(
       ([key, value]) => typeof key === "string" && key.length > 0 && value !== undefined,
     );
 
     if (entries.length === 0) {
-      return NextResponse.json(
-        { ok: false, message: "Tidak ada pengaturan yang dikirim." },
-        { status: 400 },
-      );
+      return fail("Tidak ada pengaturan yang dikirim.", 400);
     }
 
     const db = await getDB();
@@ -70,12 +52,9 @@ export async function PUT(request: Request) {
 
     await db.batch(statements);
 
-    return NextResponse.json({ ok: true, saved: entries.length });
+    return ok({ saved: entries.length });
   } catch (error) {
     console.error("[settings:PUT] gagal:", error);
-    return NextResponse.json(
-      { ok: false, message: "Gagal menyimpan pengaturan." },
-      { status: 500 },
-    );
+    return fail("Gagal menyimpan pengaturan.", 500);
   }
-}
+});

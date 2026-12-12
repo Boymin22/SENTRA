@@ -1,7 +1,6 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { getBucket, getDB } from "@/lib/cloudflare";
-import { SESSION_COOKIE, getSessionUser } from "@/lib/session";
+import { fail, ok } from "@/server/http/json";
+import { withAuth } from "@/server/http/with-auth";
 
 const MAX_SIZE = 10 * 1024 * 1024; // 10 MB
 
@@ -15,13 +14,7 @@ const ALLOWED = new Set([
 ]);
 
 /** POST /api/upload — unggah berkas bukti ke R2, metadata ke D1. */
-export async function POST(request: Request) {
-  const store = await cookies();
-  const user = await getSessionUser(store.get(SESSION_COOKIE)?.value);
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+export const POST = withAuth(async (request, _context, auth) => {
   try {
     const form = await request.formData();
     const file = form.get("file");
@@ -29,28 +22,16 @@ export async function POST(request: Request) {
     const jenisRaw = (form.get("jenis") as string | null) ?? "bukti";
 
     if (!(file instanceof File)) {
-      return NextResponse.json(
-        { ok: false, message: "Berkas tidak ditemukan." },
-        { status: 400 },
-      );
+      return fail("Berkas tidak ditemukan.", 400);
     }
     if (!documentId) {
-      return NextResponse.json(
-        { ok: false, message: "documentId wajib diisi." },
-        { status: 400 },
-      );
+      return fail("documentId wajib diisi.", 400);
     }
     if (file.size > MAX_SIZE) {
-      return NextResponse.json(
-        { ok: false, message: "Ukuran berkas maksimal 10 MB." },
-        { status: 413 },
-      );
+      return fail("Ukuran berkas maksimal 10 MB.", 413);
     }
     if (file.type && !ALLOWED.has(file.type)) {
-      return NextResponse.json(
-        { ok: false, message: `Tipe berkas tidak didukung: ${file.type}` },
-        { status: 415 },
-      );
+      return fail(`Tipe berkas tidak didukung: ${file.type}`, 415);
     }
 
     const jenis = ["bukti", "video", "dokumen", "stempel"].includes(jenisRaw)
@@ -64,10 +45,7 @@ export async function POST(request: Request) {
       .first<{ id: string }>();
 
     if (!doc) {
-      return NextResponse.json(
-        { ok: false, message: "Dokumen tidak ditemukan. Simpan dokumen dulu." },
-        { status: 404 },
-      );
+      return fail("Dokumen tidak ditemukan. Simpan dokumen dulu.", 404);
     }
 
     const bucket = await getBucket();
@@ -82,7 +60,7 @@ export async function POST(request: Request) {
       },
       customMetadata: {
         originalName: file.name,
-        uploadedBy: String(user.id),
+        uploadedBy: String(auth.user.id),
       },
     });
 
@@ -103,8 +81,7 @@ export async function POST(request: Request) {
       )
       .run();
 
-    return NextResponse.json({
-      ok: true,
+    return ok({
       file: {
         id,
         documentId,
@@ -118,9 +95,6 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("[upload] gagal:", error);
-    return NextResponse.json(
-      { ok: false, message: "Gagal mengunggah berkas." },
-      { status: 500 },
-    );
+    return fail("Gagal mengunggah berkas.", 500);
   }
-}
+});

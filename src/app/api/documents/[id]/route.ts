@@ -1,132 +1,196 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { getBucket, getDB } from "@/lib/cloudflare";
-import { SESSION_COOKIE, getSessionUser } from "@/lib/session";
+import { mapRow, type DocumentRow } from "@/server/db/mappers";
+import { fail, ok } from "@/server/http/json";
+import {
+  FIELD_LIMITS,
+  normalizeCategory,
+  normalizeStatus,
+  trimText,
+} from "@/server/http/validation";
+import { withAuth } from "@/server/http/with-auth";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
-async function requireUser() {
-  const store = await cookies();
-  const token = store.get(SESSION_COOKIE)?.value;
-  return getSessionUser(token);
+interface DocumentPatch {
+  category?: string | null;
+  model?: string | null;
+  modelLabel?: string | null;
+  nomor?: string | null;
+  pelapor?: string | null;
+  penerima?: string | null;
+  tanggal?: string | null;
+  status?: string | null;
+  data?: unknown;
+  snapshotHtml?: string | null;
 }
 
-/** PATCH /api/documents/[id] — perbarui isi dokumen. */
-export async function PATCH(request: Request, context: RouteContext) {
-  const user = await requireUser();
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+/** GET /api/documents/[id] — dokumen lengkap, termasuk snapshot_html. */
+export const GET = withAuth<RouteContext>(async (_request, context, _auth) => {
   try {
     const { id } = await context.params;
-    const body = (await request.json()) as {
-      category?: string;
-      model?: string;
-      modelLabel?: string;
-      nomor?: string;
-      pelapor?: string;
-      penerima?: string;
-      tanggal?: string;
-      status?: string;
-      data?: unknown;
-      snapshotHtml?: string | null;
-    };
-
     const db = await getDB();
-    const existing = await db
-      .prepare("SELECT id FROM documents WHERE id = ?")
-      .bind(id)
-      .first<{ id: string }>();
-
-    if (!existing) {
-      return NextResponse.json(
-        { ok: false, message: "Dokumen tidak ditemukan." },
-        { status: 404 },
-      );
-    }
-
-    const status = ["DRAF", "PROSES", "SELESAI"].includes(body.status ?? "")
-      ? body.status
-      : undefined;
-
-    await db
-      .prepare(
-        `UPDATE documents SET
-           kategori      = COALESCE(?, kategori),
-           model         = COALESCE(?, model),
-           model_label   = COALESCE(?, model_label),
-           nomor         = COALESCE(?, nomor),
-           pelapor       = COALESCE(?, pelapor),
-           penerima      = COALESCE(?, penerima),
-           tanggal       = COALESCE(?, tanggal),
-           status        = COALESCE(?, status),
-           data_json     = COALESCE(?, data_json),
-           snapshot_html = COALESCE(?, snapshot_html),
-           updated_at    = datetime('now')
-         WHERE id = ?`,
-      )
-      .bind(
-        body.category ?? null,
-        body.model ?? null,
-        body.modelLabel ?? null,
-        body.nomor ?? null,
-        body.pelapor ?? null,
-        body.penerima ?? null,
-        body.tanggal ?? null,
-        status ?? null,
-        body.data !== undefined ? JSON.stringify(body.data) : null,
-        body.snapshotHtml ?? null,
-        id,
-      )
-      .run();
-
-    const saved = await db
+    const row = await db
       .prepare("SELECT * FROM documents WHERE id = ?")
       .bind(id)
-      .first();
+      .first<DocumentRow>();
 
-    return NextResponse.json({ ok: true, document: saved });
-  } catch (error) {
-    console.error("[documents:PATCH] gagal:", error);
-    return NextResponse.json(
-      { ok: false, message: "Gagal memperbarui dokumen." },
-      { status: 500 },
-    );
-  }
-}
-
-/** DELETE /api/documents/[id] — hapus dokumen beserta berkas R2-nya. */
-export async function DELETE(_request: Request, context: RouteContext) {
-  const user = await requireUser();
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
-  try {
-    const { id } = await context.params;
-    const db = await getDB();
-
-    // Kumpulkan kunci R2 milik dokumen ini sebelum barisnya dihapus.
-    const { results: files } = await db
-      .prepare("SELECT r2_key FROM document_files WHERE document_id = ?")
-      .bind(id)
-      .all<{ r2_key: string }>();
-
-    const keys = (files ?? []).map((f) => f.r2_key);
-    if (keys.length > 0) {
-      const bucket = await getBucket();
-      await bucket.delete(keys);
+    if (!row) {
+      return fail("Dokumen tidak ditemukan.", 404);
     }
 
-    await db.prepare("DELETE FROM documents WHERE id = ?").bind(id).run();
-
-    return NextResponse.json({ ok: true, deleted: id, filesDeleted: keys.length });
+    return ok({ document: mapRow(row) });
   } catch (error) {
-    console.error("[documents:DELETE] gagal:", error);
-    return NextResponse.json(
-      { ok: false, message: "Gagal menghapus dokumen." },
-      { status: 500 },
-    );
+    console.error("[documents:GET:id] gagal:", error);
+    return fail("Gagal memuat dokumen.", 500);
   }
-}
+});
+
+/** PATCH /api/documents/[id] — perbarui isi dokumen. */
+export const PATCH = withAuth<RouteContext>(
+  async (request, context, _auth) => {
+    try {
+      const { id } = await context.params;
+      const body = (await request.json()) as DocumentPatch;
+
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return fail("Body dokumen tidak valid.", 400);
+      }
+
+      const db = await getDB();
+
+      const existing = await db
+        .prepare("SELECT id FROM documents WHERE id = ?")
+        .bind(id)
+        .first<{ id: string }>();
+
+      if (!existing) {
+        return fail("Dokumen tidak ditemukan.", 404);
+      }
+
+      const assignments: string[] = [];
+      const values: Array<string | number | null> = [];
+
+      if (body.category !== undefined) {
+        const kategori = normalizeCategory(body.category);
+        if (!kategori) return fail("Kategori tidak valid.", 400);
+        assignments.push("kategori = ?");
+        values.push(kategori);
+      }
+
+      if (body.nomor !== undefined) {
+        const nomor = trimText(body.nomor, FIELD_LIMITS.nomor);
+        if (!nomor || nomor === "-") {
+          return fail("Nomor Formulir / Surat wajib diisi.", 400);
+        }
+        assignments.push("nomor = ?");
+        values.push(nomor);
+      }
+
+      if (body.pelapor !== undefined) {
+        const pelapor = trimText(body.pelapor, FIELD_LIMITS.pelapor);
+        if (!pelapor || pelapor === "-") {
+          return fail("Nama Pelapor / Pemohon wajib diisi.", 400);
+        }
+        assignments.push("pelapor = ?");
+        values.push(pelapor);
+      }
+
+      if (body.model !== undefined) {
+        assignments.push("model = ?");
+        values.push(trimText(body.model, FIELD_LIMITS.model));
+      }
+
+      if (body.modelLabel !== undefined) {
+        assignments.push("model_label = ?");
+        values.push(trimText(body.modelLabel, FIELD_LIMITS.modelLabel));
+      }
+
+      if (body.penerima !== undefined) {
+        assignments.push("penerima = ?");
+        values.push(trimText(body.penerima, FIELD_LIMITS.penerima) || "-");
+      }
+
+      if (body.tanggal !== undefined) {
+        assignments.push("tanggal = ?");
+        values.push(trimText(body.tanggal, FIELD_LIMITS.tanggal) || "-");
+      }
+
+      if (body.status !== undefined) {
+        const status = normalizeStatus(body.status);
+        if (!status) return fail("Status tidak valid.", 400);
+        assignments.push("status = ?");
+        values.push(status);
+      }
+
+      if (body.data !== undefined) {
+        // `null` berarti kosongkan data form; kolomnya NOT NULL, jadi
+        // gunakan objek kosong, bukan SQL NULL.
+        assignments.push("data_json = ?");
+        values.push(
+          body.data === null ? "{}" : (JSON.stringify(body.data) ?? "{}"),
+        );
+      }
+
+      if (body.snapshotHtml !== undefined) {
+        if (body.snapshotHtml !== null && typeof body.snapshotHtml !== "string") {
+          return fail("Snapshot dokumen tidak valid.", 400);
+        }
+        assignments.push("snapshot_html = ?");
+        values.push(body.snapshotHtml);
+      }
+
+      if (assignments.length === 0) {
+        return fail("Tidak ada perubahan yang dikirim.", 400);
+      }
+
+      assignments.push("updated_at = datetime('now')");
+      values.push(id);
+
+      await db
+        .prepare(
+          `UPDATE documents SET ${assignments.join(", ")} WHERE id = ?`,
+        )
+        .bind(...values)
+        .run();
+
+      const saved = await db
+        .prepare("SELECT * FROM documents WHERE id = ?")
+        .bind(id)
+        .first<DocumentRow>();
+
+      return ok({ document: saved ? mapRow(saved) : null });
+    } catch (error) {
+      console.error("[documents:PATCH] gagal:", error);
+      return fail("Gagal memperbarui dokumen.", 500);
+    }
+  },
+);
+
+/** DELETE /api/documents/[id] — hapus dokumen beserta berkas R2-nya. */
+export const DELETE = withAuth<RouteContext>(
+  async (_request, context, _auth) => {
+    try {
+      const { id } = await context.params;
+      const db = await getDB();
+
+      // Kumpulkan kunci R2 milik dokumen ini sebelum barisnya dihapus.
+      const { results: files } = await db
+        .prepare("SELECT r2_key FROM document_files WHERE document_id = ?")
+        .bind(id)
+        .all<{ r2_key: string }>();
+
+      const keys = (files ?? []).map((f) => f.r2_key);
+      if (keys.length > 0) {
+        const bucket = await getBucket();
+        await bucket.delete(keys);
+      }
+
+      await db.prepare("DELETE FROM documents WHERE id = ?").bind(id).run();
+
+      return ok({ deleted: id, filesDeleted: keys.length });
+    } catch (error) {
+      console.error("[documents:DELETE] gagal:", error);
+      return fail("Gagal menghapus dokumen.", 500);
+    }
+  },
+);

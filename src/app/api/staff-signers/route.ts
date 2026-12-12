@@ -1,21 +1,9 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { getDB } from "@/lib/cloudflare";
-import { SESSION_COOKIE, getSessionUser } from "@/lib/session";
-
-async function requireUser() {
-  const store = await cookies();
-  const user = await getSessionUser(store.get(SESSION_COOKIE)?.value);
-  return user;
-}
+import { fail, ok } from "@/server/http/json";
+import { withAuth } from "@/server/http/with-auth";
 
 /** GET /api/staff-signers — daftar nama pegawai penerima laporan (aktif). */
-export async function GET() {
-  const user = await requireUser();
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+export const GET = withAuth(async (_request, _context, _auth) => {
   try {
     const db = await getDB();
     const { results } = await db
@@ -25,39 +13,25 @@ export async function GET() {
       )
       .all<{ id: number; nama: string; jabatan: string }>();
 
-    return NextResponse.json({ ok: true, signers: results ?? [] });
+    return ok({ signers: results ?? [] });
   } catch (error) {
     console.error("[staff-signers:GET] gagal:", error);
-    return NextResponse.json(
-      { ok: false, message: "Gagal memuat daftar pegawai." },
-      { status: 500 },
-    );
+    return fail("Gagal memuat daftar pegawai.", 500);
   }
-}
+});
 
 /** POST /api/staff-signers — tambah nama pegawai baru (abaikan bila sudah ada). */
-export async function POST(request: Request) {
-  const user = await requireUser();
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+export const POST = withAuth(async (request, _context, _auth) => {
   try {
     const body = (await request.json()) as { nama?: string; jabatan?: string };
     const nama = String(body?.nama ?? "").trim();
     const jabatan = String(body?.jabatan ?? "").trim();
 
     if (!nama) {
-      return NextResponse.json(
-        { ok: false, message: "Nama pegawai tidak boleh kosong." },
-        { status: 400 },
-      );
+      return fail("Nama pegawai tidak boleh kosong.", 400);
     }
     if (nama.length > 120) {
-      return NextResponse.json(
-        { ok: false, message: "Nama pegawai terlalu panjang." },
-        { status: 400 },
-      );
+      return fail("Nama pegawai terlalu panjang.", 400);
     }
 
     const db = await getDB();
@@ -70,30 +44,19 @@ export async function POST(request: Request) {
       .bind(nama, jabatan)
       .run();
 
-    return NextResponse.json({ ok: true, nama });
+    return ok({ nama });
   } catch (error) {
     console.error("[staff-signers:POST] gagal:", error);
-    return NextResponse.json(
-      { ok: false, message: "Gagal menambah pegawai." },
-      { status: 500 },
-    );
+    return fail("Gagal menambah pegawai.", 500);
   }
-}
+});
 
 /** DELETE /api/staff-signers?nama=... — tandai pegawai tidak aktif. */
-export async function DELETE(request: Request) {
-  const user = await requireUser();
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+export const DELETE = withAuth(async (request, _context, _auth) => {
   try {
     const nama = new URL(request.url).searchParams.get("nama")?.trim() ?? "";
     if (!nama) {
-      return NextResponse.json(
-        { ok: false, message: "Nama pegawai tidak diketahui." },
-        { status: 400 },
-      );
+      return fail("Nama pegawai tidak diketahui.", 400);
     }
 
     const db = await getDB();
@@ -102,12 +65,9 @@ export async function DELETE(request: Request) {
       .bind(nama)
       .run();
 
-    return NextResponse.json({ ok: true, nama });
+    return ok({ nama });
   } catch (error) {
     console.error("[staff-signers:DELETE] gagal:", error);
-    return NextResponse.json(
-      { ok: false, message: "Gagal menghapus pegawai." },
-      { status: 500 },
-    );
+    return fail("Gagal menghapus pegawai.", 500);
   }
-}
+});

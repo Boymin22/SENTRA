@@ -1,47 +1,29 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { getBucket, getDB } from "@/lib/cloudflare";
-import { SESSION_COOKIE, getSessionUser } from "@/lib/session";
-
-async function requireUser() {
-  const store = await cookies();
-  const token = store.get(SESSION_COOKIE)?.value;
-  return getSessionUser(token);
-}
+import { fail, ok } from "@/server/http/json";
+import { withAuth } from "@/server/http/with-auth";
 
 const MAX_BYTES = 2 * 1024 * 1024; // 2 MB
 
 /** POST /api/stamp — unggah scan stempel ke R2, simpan URL-nya di settings. */
-export async function POST(request: Request) {
-  const user = await requireUser();
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+export const POST = withAuth(async (request, _context, _auth) => {
   try {
     const form = await request.formData();
     const file = form.get("file");
     if (!(file instanceof File)) {
-      return NextResponse.json(
-        { ok: false, message: "File stempel wajib diunggah." },
-        { status: 400 },
-      );
+      return fail("File stempel wajib diunggah.", 400);
     }
     if (!file.type.startsWith("image/")) {
-      return NextResponse.json(
-        { ok: false, message: "Berkas harus berupa gambar." },
-        { status: 400 },
-      );
+      return fail("Berkas harus berupa gambar.", 400);
     }
     if (file.size > MAX_BYTES) {
-      return NextResponse.json(
-        { ok: false, message: "Ukuran stempel maksimal 2 MB." },
-        { status: 400 },
-      );
+      return fail("Ukuran stempel maksimal 2 MB.", 400);
     }
 
     const bucket = await getBucket();
-    const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+    const ext =
+      (file.name.split(".").pop() || "png")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "") || "png";
     const key = `stamps/custom.${ext}`;
     await bucket.put(key, await file.arrayBuffer(), {
       httpMetadata: { contentType: file.type || "image/png" },
@@ -72,34 +54,26 @@ export async function POST(request: Request) {
     ];
     await db.batch(statements);
 
-    return NextResponse.json({ ok: true, url });
+    return ok({ url });
   } catch (error) {
     console.error("[stamp:POST] gagal:", error);
-    return NextResponse.json(
-      { ok: false, message: "Gagal mengunggah stempel." },
-      { status: 500 },
-    );
+    return fail("Gagal mengunggah stempel.", 500);
   }
-}
+});
 
 /** GET /api/stamp?key=... — sajikan gambar stempel dari R2. */
-export async function GET(request: Request) {
-  const user = await requireUser();
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+export const GET = withAuth(async (request, _context, _auth) => {
   const { searchParams } = new URL(request.url);
   const key = searchParams.get("key");
   if (!key || !key.startsWith("stamps/")) {
-    return NextResponse.json({ ok: false, message: "Kunci stempel tidak valid." }, { status: 400 });
+    return fail("Kunci stempel tidak valid.", 400);
   }
 
   try {
     const bucket = await getBucket();
     const obj = await bucket.get(key);
     if (!obj) {
-      return NextResponse.json({ ok: false, message: "Stempel tidak ditemukan." }, { status: 404 });
+      return fail("Stempel tidak ditemukan.", 404);
     }
     return new Response(obj.body, {
       headers: {
@@ -109,6 +83,6 @@ export async function GET(request: Request) {
     });
   } catch (error) {
     console.error("[stamp:GET] gagal:", error);
-    return NextResponse.json({ ok: false, message: "Gagal memuat stempel." }, { status: 500 });
+    return fail("Gagal memuat stempel.", 500);
   }
-}
+});

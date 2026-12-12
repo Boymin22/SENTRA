@@ -1,6 +1,6 @@
-import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, destroySession } from "@/lib/session";
+import { fail, ok } from "@/server/http/json";
 
 export async function POST() {
   try {
@@ -9,7 +9,7 @@ export async function POST() {
 
     await destroySession(token);
 
-    const response = NextResponse.json({ ok: true });
+    const response = ok({});
     response.cookies.set(SESSION_COOKIE, "", {
       httpOnly: true,
       sameSite: "lax",
@@ -20,6 +20,6 @@ export async function POST() {
     return response;
   } catch (error) {
     console.error("[logout] gagal:", error);
-    return NextResponse.json({ ok: false }, { status: 500 });
+    return fail("Gagal logout.", 500);
   }
 }

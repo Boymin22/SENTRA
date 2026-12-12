@@ -1,19 +1,12 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { getDB } from "@/lib/cloudflare";
-import { SESSION_COOKIE, getSessionUser } from "@/lib/session";
+import { fail, ok } from "@/server/http/json";
+import { withAuth } from "@/server/http/with-auth";
 
 /**
  * GET /api/documents/files — daftar semua berkas yang tersimpan di R2,
  * dikelompokkan per dokumen. Dipakai halaman arsip & lampiran.
  */
-export async function GET() {
-  const store = await cookies();
-  const user = await getSessionUser(store.get(SESSION_COOKIE)?.value);
-  if (!user) {
-    return NextResponse.json({ ok: false, message: "Belum login." }, { status: 401 });
-  }
-
+export const GET = withAuth(async (_request, _context, _auth) => {
   try {
     const db = await getDB();
     const { results } = await db
@@ -43,12 +36,9 @@ export async function GET() {
       createdAt: row.created_at,
     }));
 
-    return NextResponse.json({ ok: true, files });
+    return ok({ files });
   } catch (error) {
     console.error("[documents:files] gagal:", error);
-    return NextResponse.json(
-      { ok: false, message: "Gagal memuat daftar berkas." },
-      { status: 500 },
-    );
+    return fail("Gagal memuat daftar berkas.", 500);
   }
-}
+});
