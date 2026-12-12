@@ -80,8 +80,8 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             replacedForms: {},
             customTemplates: [],
             credentials: {
-                username: 'bawaslukotapasuruan@gmail.com',
-                password: 'peci_ppps@2026'
+                username: '',
+                password: ''
             },
             loginContent: {
                 heading: 'Pelayanan Administrasi Penanganan Pelanggaran dan Penyelesaian Sengketa Pemilu',

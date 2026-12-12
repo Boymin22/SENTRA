@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import SentraApp from "@/components/SentraApp";
 
 export const metadata: Metadata = {
   title:

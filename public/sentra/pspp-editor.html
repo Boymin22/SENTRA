@@ -2407,14 +2407,16 @@
       }
     }
 
-    let state = getDefaultState();
+    let state = blankFormObj(getDefaultState());
 
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed === "object") {
-          state = Object.assign(getDefaultState(), parsed);
+          // Jangan isi field yang tidak ada di data tersimpan dengan nilai
+          // contoh dari getDefaultState().
+          state = Object.assign(blankFormObj(getDefaultState()), parsed);
         }
       }
     } catch (e) {}
@@ -5169,11 +5171,11 @@
     });
 
     document.getElementById("btnReset")?.addEventListener("click", () => {
-      state[currentForm] = getDefaultState()[currentForm];
+      state[currentForm] = blankFormObj(getDefaultState()[currentForm]);
       saveState();
       renderEditor();
       renderPreview();
-      showToast("Data formulir dikembalikan ke contoh awal.");
+      showToast("Formulir dikosongkan.");
     });
 
     const editorBody = document.getElementById("editorBody");
@@ -5602,7 +5604,7 @@
           if (typeof FORM_META !== "undefined" && FORM_META[target]) {
             currentForm = target;
             currentCategory = (target === "b1" || target === "b3" || target === "b3_1" || target === "b4") ? "pelanggaran" : "sengketa";
-            var defs = getDefaultState();
+            var defs = blankFormObj(getDefaultState());
             var merged = Object.assign({}, defs[target] || {}, d.data || {});
             delete merged.directSheetHTML;
             state[target] = merged;

@@ -1,15 +1,27 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { getBucket, getDB } from "@/lib/cloudflare";
+import { SESSION_COOKIE, getSessionUser } from "@/lib/session";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
 /**
  * GET /api/files/[id] — menyajikan berkas dari R2.
  *
- * Tidak memakai sesi karena <img src> tidak mengirim cookie lintas konteks
- * dengan andal; ID berkas bersifat acak dan tidak bisa ditebak.
+ * Wajib sesi aktif: berkas bukti dapat berisi data pribadi. Untuk <img>
+ * same-origin, cookie tetap terkirim sehingga autentikasi cookie aman.
  */
 export async function GET(_request: Request, context: RouteContext) {
+  const store = await cookies();
+  const user = await getSessionUser(store.get(SESSION_COOKIE)?.value);
+
+  if (!user) {
+    return NextResponse.json(
+      { ok: false, message: "Belum login." },
+      { status: 401 },
+    );
+  }
+
   try {
     const { id } = await context.params;
     const db = await getDB();
@@ -40,7 +52,8 @@ export async function GET(_request: Request, context: RouteContext) {
 
     const headers = new Headers();
     headers.set("Content-Type", row.content_type || "application/octet-stream");
-    headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    headers.set("Cache-Control", "private, no-store");
+    headers.set("X-Content-Type-Options", "nosniff");
     headers.set(
       "Content-Disposition",
       `inline; filename="${encodeURIComponent(row.nama_file)}"`,
