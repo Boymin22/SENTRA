@@ -13,6 +13,9 @@
  */
 
 import * as legacy from "./legacy-monolith.js";
+import * as state from "./state.js";
+import * as psppData from "./pspp-data.js";
+import * as domInput from "./dom-input.js";
 import { esc, v, showToast } from "./utils.js";
 
 // Jangan menimpa properti bawaan window yang sensitif.
@@ -76,6 +79,9 @@ const LEGACY_WINDOW_ASSIGNMENTS = new Set([
 ]);
 
 const globals = {
+  ...state,
+  ...psppData,
+  ...domInput,
   ...legacy,
   esc,
   v,

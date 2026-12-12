@@ -9,6 +9,46 @@
 // di-escape di dalam berkas ini. Data ini diisi SentraApp.tsx dari
 // /api/pspp SEBELUM skrip ini dieksekusi.
 import { esc, v, showToast } from "./utils.js";
+import {
+  appState,
+  BUILTIN_MODELS,
+  KELAS_TOMBOL_HAPUS_BARIS,
+  dstAutoState,
+  tabelAutoState,
+  GRUP_NAMA,
+  GRUP_DARI_FIELD,
+  GRUP_KEMBAR,
+  KEMBAR_DARI_FIELD,
+  WADAH_DARI_GRUP,
+  LABEL_FIELD_WAJIB_LAPORAN,
+  FORM_FLOW_ORDER,
+  unduhanMassalAktif,
+  setUnduhanMassalAktif,
+} from "./state.js";
+import {
+  PSPP_EDITOR_FORMS,
+  PSPP_SHEET_KEYS,
+  PSPP_SHEET_LABELS,
+  PSPP_SHEET_KEY_MAP,
+} from "./pspp-data.js";
+import {
+  isianKosong,
+  siapkanIsianUntukKursor,
+  cariEditingHost,
+  letakkanKursorDiAkhir,
+  sisipkanBarisBaruDiIsian,
+  pasangKursorDiIsian,
+  rapikanPenandaKursor,
+  jagaPenandaKursor,
+  normalizeDotField,
+  attachDotFieldBehavior,
+  attachPsppFieldBehavior,
+  attachSheetPasteCleanup,
+  snapshotHTMLDariLembar,
+  aktifkanLembarEditable,
+  simpanKetikkanPratinjauSekarang,
+} from "./dom-input.js";
+
 
 const __PSPP__ = window.__SENTRA_PSPP__ || { PSPP_TEMPLATES: [], PSPP_SHARED_CSS: '' };
 const PSPP_TEMPLATES = __PSPP__.PSPP_TEMPLATES;
@@ -17,138 +57,6 @@ const PSPP_SHARED_CSS = __PSPP__.PSPP_SHARED_CSS;
 const getPsppTemplate = (code) => PSPP_TEMPLATES.find(t => t.code === code);
 const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
 
-        const BUILTIN_MODELS = [
-            { code: 'B1', category: 'pelanggaran', label: 'Formulir Model B.1 — Formulir Laporan', builtin: true },
-            { code: 'B3', category: 'pelanggaran', label: 'Formulir Model B.3 — Tanda Bukti Penyampaian Laporan', builtin: true },
-            { code: 'B3_1', category: 'pelanggaran', label: 'Formulir Model B.3.1 — Tanda Bukti Perbaikan Laporan', builtin: true },
-            { code: 'B4', category: 'pelanggaran', label: 'Formulir Model B.4 — Pencabutan Laporan', builtin: true },
-            // Blangko resmi PSPP (dari berkas Bawaslu) — markup & CSS asli
-            // dipertahankan, lihat src/lib/pspp/pspp-templates.ts
-            // Seluruh menu Penyelesaian Sengketa memakai blangko resmi PSPP.
-            // PSPP 8, 9 belum tersedia sebagai HTML.
-            { code: 'PSPP1', category: 'sengketa', label: 'Formulir PSPP 1 — Permohonan Penyelesaian Sengketa Proses Pemilu', builtin: true },
-            { code: 'PSPP2', category: 'sengketa', label: 'Formulir PSPP 2 — Surat Kuasa Khusus', builtin: true },
-            { code: 'PSPP3', category: 'sengketa', label: 'Formulir PSPP 3 — Tanda Terima Dokumen', builtin: true },
-            { code: 'PSPP4', category: 'sengketa', label: 'Formulir PSPP 4 — Berita Acara Verifikasi Permohonan Penyelesaian Sengketa Proses Pemilu', builtin: true },
-            { code: 'PSPP5', category: 'sengketa', label: 'Formulir PSPP 5 — Berita Acara Verifikasi Hasil Perbaikan Permohonan Penyelesaian Sengketa Proses Pemilu', builtin: true },
-            { code: 'PSPP6', category: 'sengketa', label: 'Formulir PSPP 6 — Pemberitahuan Registrasi Permohonan Penyelesaian Sengketa Proses Pemilu', builtin: true },
-            { code: 'PSPP7', category: 'sengketa', label: 'Formulir PSPP 7 — Pemberitahuan Permohonan Tidak Dapat Diterima', builtin: true },
-            { code: 'PSPP10', category: 'sengketa', label: 'Formulir PSPP 10 — Daftar Alat Bukti Pemohon/Termohon/Pihak Terkait', builtin: true },
-            { code: 'PSPP11', category: 'sengketa', label: 'Formulir PSPP 11 — Putusan Gugur Permohonan Pihak Terkait', builtin: true },
-            { code: 'PSPP12', category: 'sengketa', label: 'Formulir PSPP 12 — Pemberitahuan Status Permohonan Pihak Terkait', builtin: true },
-            { code: 'PSPP13', category: 'sengketa', label: 'Formulir PSPP 13 — Panggilan Mediasi/Adjudikasi', builtin: true },
-            { code: 'PSPP14', category: 'sengketa', label: 'Formulir PSPP 14 — Jadwal Pelaksanaan Penyelesaian Sengketa Proses Pemilu', builtin: true },
-            { code: 'PSPP15', category: 'sengketa', label: 'Formulir PSPP 15 — Berita Acara Keterangan Ahli di Bawah Sumpah/Janji', builtin: true },
-            { code: 'PSPP16', category: 'sengketa', label: 'Formulir PSPP 16 — Berita Acara Keterangan Saksi di Bawah Sumpah/Janji', builtin: true },
-            { code: 'PSPP17', category: 'sengketa', label: 'Formulir PSPP 17 — Berita Acara Mediasi', builtin: true },
-            { code: 'PSPP18', category: 'sengketa', label: 'Formulir PSPP 18 — Berita Acara Adjudikasi', builtin: true },
-            { code: 'PSPP19', category: 'sengketa', label: 'Formulir PSPP 19 — Putusan Terjadinya Kesepakatan Penyelesaian Sengketa', builtin: true },
-            { code: 'PSPP20', category: 'sengketa', label: 'Formulir PSPP 20 — Putusan Gugur Penyelesaian Sengketa Proses Pemilu', builtin: true },
-            { code: 'PSPP21', category: 'sengketa', label: 'Formulir PSPP 21 — Putusan Penyelesaian Sengketa Proses Pemilu', builtin: true },
-            { code: 'PSPP22', category: 'sengketa', label: 'Formulir PSPP 22 — Formulir Penyelesaian Sengketa Antarpeserta Pemilu', builtin: true },
-            { code: 'PSPP23', category: 'sengketa', label: 'Formulir PSPP 23 — Petikan Putusan', builtin: true },
-            { code: 'PSPP24', category: 'sengketa', label: 'Formulir PSPP 24 — Buku Penerimaan Permohonan', builtin: true },
-            { code: 'PSPP25', category: 'sengketa', label: 'Formulir PSPP 25 — Buku Register Permohonan Penyelesaian Sengketa', builtin: true },
-            { code: 'PSPP26', category: 'sengketa', label: 'Formulir PSPP 26 — Tanda Terima Salinan Putusan', builtin: true },
-            { code: 'PSPP27', category: 'sengketa', label: 'Formulir PSPP 27 — Buku Pencatatan Penyelesaian Sengketa Antarpeserta Pemilu', builtin: true }
-        ];
-
-        const appState = {
-            colorTheme: 'light',
-            currentMenu: 'dashboard',
-            activeLaporanCategory: 'pelanggaran',
-            activeFormModel: 'B1',
-            activePrintCategory: 'pelanggaran',
-            activePrintModel: 'B1',
-            activeArchiveTab: 'pelanggaran',
-            archiveSubFilter: 'ALL',
-            // Orang (pelapor/pemohon) yang daftar formulirnya sedang dibuka
-            expandedArchivePersons: {},
-            // Orang yang daftar berkasnya dibuka di menu Cetak Laporan
-            // (untuk memilih berkas mana yang diunduh).
-            expandedPrintPersons: {},
-            // Berkas yang dicentang untuk diunduh. Disimpan di state supaya
-            // centang tidak hilang saat tabel digambar ulang (mis. setelah
-            // menekan "Muat" atau memakai kotak pencarian).
-            checkedPrintRecords: {},
-            settingsActiveCategory: 'pelanggaran',
-            selectedPrintRecordId: 'rec_b1_default',
-            stampMode: 'box',
-            customStampDataUrl: null,
-            evidenceImages: [],
-            evidenceVideoDriveLink: 'https://drive.google.com/drive/folders/1BawasluPasuruanBuktiVideo',
-            staffSigners: [],
-            deletedStaffNames: [],
-            replacedForms: {},
-            customTemplates: [],
-            credentials: {
-                username: '',
-                password: ''
-            },
-            loginContent: {
-                heading: 'Pelayanan Administrasi Penanganan Pelanggaran dan Penyelesaian Sengketa Pemilu',
-                desc: 'Portal internal petugas Bawaslu Kota Pasuruan untuk pencatatan laporan, pembuatan tanda bukti penyampaian maupun perbaikan laporan (Model B.1, B.3, B.3.1, B.4), registrasi sengketa, serta pengelolaan arsip dokumen secara terstruktur.'
-            },
-            // Foto pimpinan pada halaman login dan pengaturannya dihapus.
-            // Identitas resmi lembaga (Instagram, YouTube, website) yang
-            // tampil di bagian bawah halaman login.
-            loginIdentity: {
-                instagram: '',
-                youtube: '',
-                website: ''
-            },
-            archives: [
-                {
-                    id: 'rec_b1_default',
-                    category: 'pelanggaran',
-                    model: 'B1',
-                    modelLabel: 'Formulir Model B.1 (Laporan)',
-                    nomor: '001/LP/PL/Kota-Pasuruan/16.05/XI/2026',
-                    pelapor: 'Budi Santoso, S.Sos.',
-                    tanggal: 'Senin, 2 November 2026',
-                    penerima: '',
-                    data: null
-                },
-                {
-                    id: 'rec_b3_default',
-                    category: 'pelanggaran',
-                    model: 'B3',
-                    modelLabel: 'Formulir Model B.3 (Bukti Penyampaian)',
-                    nomor: '001/TBPL/PL/Kota-Pasuruan/16.05/XI/2026',
-                    pelapor: 'Budi Santoso, S.Sos.',
-                    tanggal: 'Senin, 2 November 2026',
-                    penerima: '',
-                    data: null
-                },
-                {
-                    id: 'rec_b31_default',
-                    category: 'pelanggaran',
-                    model: 'B3_1',
-                    modelLabel: 'Formulir Model B.3.1 (Perbaikan)',
-                    nomor: '001/TBPL-P/PL/Kota-Pasuruan/16.05/XI/2026',
-                    pelapor: 'Budi Santoso, S.Sos.',
-                    tanggal: 'Senin, 2 November 2026',
-                    penerima: '',
-                    data: null
-                },
-                {
-                    id: 'rec_b4_default',
-                    category: 'pelanggaran',
-                    model: 'B4',
-                    modelLabel: 'Formulir Model B.4 (Pencabutan)',
-                    nomor: '001/TBPL/PL/Kota-Pasuruan/16.05/XI/2026',
-                    pelapor: 'Budi Santoso, S.Sos.',
-                    tanggal: 'Pasuruan, 2 November 2026',
-                    penerima: '-',
-                    data: null
-                }
-            ]
-        };
-
-        // Ekspos state ke `window` supaya app-bridge.js bisa membacanya.
-        // `const` di skrip klasik hanya membuat binding leksikal global,
-        // BUKAN properti window — tanpa baris ini `window.appState` undefined.
-        window.appState = appState;
 
         // JAM & TANGGAL REAL-TIME DI HEADER
         function updateLiveClock() {
@@ -193,356 +101,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
          * dinormalisasi menjadi benar-benar kosong agar titik muncul lagi.
          */
 
-        /* Penanda kursor: zero-width space.
-           Chrome TIDAK bisa menaruh kursor di dalam elemen yang benar-benar
-           kosong (tidak punya simpul teks), sehingga klik pada isian kosong
-           menjatuhkan kursor ke paragraf induk dan ketikan tumpah ke luar
-           isian. Menyisipkan satu karakter tak terlihat membuat isian punya
-           tempat kursor, tanpa mengubah lebar maupun tampilan blangko. */
-        const PENANDA_KURSOR = '\u200B';
-
-        /** Isian tidak berisi teks nyata (hanya penanda kursor / sisa spasi). */
-        function isianKosong(el) {
-            if (!el) return true;
-            const teks = (el.textContent || '').replace(/[\u200B\u00a0\s]+/g, '');
-            return teks === '';
-        }
-
-        /** Beri penanda kursor pada isian yang kosong supaya bisa diketik.
-         *
-         *  Berlaku untuk semua bentuk isian — <span> bertitik, kolom identitas
-         *  (<div>), dan sel tabel (<td>). Semuanya punya masalah yang sama:
-         *  elemen kosong tidak punya simpul teks, sehingga Chrome tidak bisa
-         *  menaruh kursor di dalamnya. */
-        function siapkanIsianUntukKursor(el) {
-            if (!el) return;
-            if (!isianKosong(el)) return;
-            if (el.textContent !== PENANDA_KURSOR) el.textContent = PENANDA_KURSOR;
-            el.setAttribute('data-kosong', '1');
-        }
-
-        /**
-         * Elemen yang benar-benar menjadi "editing host" (pemegang fokus).
-         *
-         * Isian bertitik adalah <span contenteditable="true"> yang berada DI
-         * DALAM wadah contenteditable lain. Chrome hanya memberi fokus kepada
-         * elemen terluar; memanggil focus() pada span-nya tidak berpengaruh
-         * (fokus tetap pindah ke wadah) sehingga kursor tidak pernah masuk ke
-         * isian. Karena itu kursor harus dipasang lewat wadah ini.
-         */
-        function cariEditingHost(el) {
-            let simpul = el;
-            while (simpul && simpul.parentElement && simpul.parentElement.isContentEditable) {
-                simpul = simpul.parentElement;
-            }
-            return simpul;
-        }
-
-        /** Letakkan kursor di ujung isi isian. */
-        function letakkanKursorDiAkhir(el) {
-            const sel = window.getSelection();
-            if (!sel) return;
-            const rentang = document.createRange();
-            rentang.selectNodeContents(el);
-            rentang.collapse(false);
-            sel.removeAllRanges();
-            sel.addRange(rentang);
-        }
-
-        /**
-         * Sisipkan baris baru (<br>) di dalam isian, di posisi kursor.
-         *
-         * `document.execCommand('insertLineBreak')` tidak bisa diandalkan:
-         * hasilnya bergantung pada editing host dan bisa menyisipkan karakter
-         * baris biasa, bukan <br>. Penyisipan manual membuat perilakunya pasti.
-         *
-         * Catatan penting: setelah <br>, kursor TIDAK bisa diletakkan langsung
-         * dengan setStartAfter(br) — Chrome mengabaikannya dan ketikan
-         * berikutnya hilang. Yang bekerja adalah menyediakan simpul teks
-         * penanda kursor tepat setelah <br> lalu menaruh kursor di awal simpul
-         * itu. Penanda tidak terlihat dan dibuang saat disimpan/dicetak.
-         */
-        function sisipkanBarisBaruDiIsian(isian) {
-            if (!isian) return;
-            const sel = window.getSelection();
-            if (!sel || !sel.rangeCount) {
-                letakkanKursorDiAkhir(isian);
-                return;
-            }
-
-            let rentang = sel.getRangeAt(0);
-            if (!isian.contains(rentang.startContainer)) {
-                letakkanKursorDiAkhir(isian);
-                rentang = sel.getRangeAt(0);
-            }
-
-            // Buang teks yang sedang terpilih, seperti Enter di Word.
-            if (!rentang.collapsed) rentang.deleteContents();
-
-            const br = document.createElement('br');
-            rentang.insertNode(br);
-
-            // Simpul teks penanda kursor sebagai tempat kursor di baris baru.
-            const penanda = document.createTextNode(PENANDA_KURSOR);
-            if (br.nextSibling) {
-                br.parentNode.insertBefore(penanda, br.nextSibling);
-            } else {
-                br.parentNode.appendChild(penanda);
-            }
-
-            const baru = document.createRange();
-            baru.setStart(penanda, 0);
-            baru.collapse(true);
-            sel.removeAllRanges();
-            sel.addRange(baru);
-        }
-
-        /**
-         * Pasang kursor di dalam isian dengan benar.
-         *
-         * Isian adalah <span> di dalam wadah contenteditable. Chrome TIDAK
-         * memberikan fokus kepada span seperti itu — fokus selalu naik ke
-         * wadah, dan isian tanpa isi tidak punya simpul teks untuk ditempati
-         * kursor. Akibatnya klik pada isian kosong menjatuhkan kursor ke
-         * paragraf induk dan ketikan tumpah ke tengah kalimat.
-         *
-         * Dua hal yang dilakukan di sini:
-         *   1. fokuskan wadah (editing host) lebih dulu,
-         *   2. beri isian penanda kursor bila kosong, lalu pasang Range di
-         *      dalamnya — sehingga ketikan pasti masuk ke isian.
-         */
-        function pasangKursorDiIsian(el, opsi) {
-            if (!el) return;
-            const diAkhir = !opsi || opsi.diAkhir !== false;
-            const posisiX = opsi && typeof opsi.x === 'number' ? opsi.x : null;
-
-            const host = cariEditingHost(el);
-            if (host && document.activeElement !== host) {
-                if (!host.hasAttribute('tabindex')) host.setAttribute('tabindex', '-1');
-                host.focus({ preventScroll: true });
-            }
-
-            if (isianKosong(el)) siapkanIsianUntukKursor(el);
-
-            const sel = window.getSelection();
-            if (!sel) return;
-
-            const rentang = document.createRange();
-            rentang.selectNodeContents(el);
-            rentang.collapse(!diAkhir);
-
-            // Isian berisi + klik di tengah teks: hormati posisi klik.
-            if (!diAkhir && posisiX != null && !isianKosong(el)) {
-                const simpulTeks = el.firstChild;
-                if (simpulTeks && simpulTeks.nodeType === 3) {
-                    try {
-                        const r = el.getBoundingClientRect();
-                        const klik = document.caretRangeFromPoint(posisiX, r.top + r.height / 2);
-                        if (klik && el.contains(klik.startContainer)) {
-                            rentang.setStart(klik.startContainer, klik.startOffset);
-                            rentang.collapse(true);
-                        }
-                    } catch (_e) {
-                        /* tetap di ujung isi */
-                    }
-                }
-            }
-
-            sel.removeAllRanges();
-            sel.addRange(rentang);
-        }
-
-        /**
-         * Buang penanda kursor begitu isian benar-benar berisi teks.
-         *
-         * Penanda hanya diperlukan saat isian kosong (supaya kursor punya
-         * tempat). Kalau dibiarkan, penanda ikut terbaca sebagai isi isian —
-         * misalnya saat menyimpan arsip atau memeriksa nilai isian. Karena
-         * penanda selalu disisipkan sebagai karakter PERTAMA, pembersihannya
-         * cukup memotong satu karakter di depan dan menggeser posisi kursor.
-         */
-        function rapikanPenandaKursor(el) {
-            const anak = el.firstChild;
-            if (!anak || anak.nodeType !== 3) return;
-            if (anak.nodeValue.charAt(0) !== PENANDA_KURSOR) return;
-            if (anak.nodeValue.length <= 1) return; // masih kosong
-
-            const sel = window.getSelection();
-            const kena = sel && sel.rangeCount > 0 && sel.anchorNode === anak;
-            const offset = kena ? sel.anchorOffset : 0;
-
-            anak.nodeValue = anak.nodeValue.slice(1);
-
-            if (kena) {
-                try {
-                    const rentang = document.createRange();
-                    rentang.setStart(anak, Math.max(0, offset - 1));
-                    rentang.collapse(true);
-                    sel.removeAllRanges();
-                    sel.addRange(rentang);
-                } catch (_e) {
-                    /* biarkan posisi kursor apa adanya */
-                }
-            }
-        }
-
-        /** Jaga isian tetap punya tempat kursor selama dipakai mengetik. */
-        function jagaPenandaKursor(el) {
-            if (!el) return;
-            rapikanPenandaKursor(el);
-            if (isianKosong(el)) {
-                // Semua isi dihapus: pasang lagi penanda agar ketikan
-                // berikutnya tidak tumpah ke luar isian.
-                siapkanIsianUntukKursor(el);
-                pasangKursorDiIsian(el);
-            } else {
-                el.removeAttribute('data-kosong');
-            }
-        }
-
-        function normalizeDotField(el) {
-            if (!el) return;
-            if (isianKosong(el)) {
-                if (el.innerHTML !== '') el.innerHTML = '';
-                el.removeAttribute('data-kosong');
-            } else {
-                el.removeAttribute('data-kosong');
-            }
-        }
-
-        function attachDotFieldBehavior(root) {
-            const scope = root || document;
-            // Satu-satunya penanganan isian untuk SEMUA formulir — baik
-            // penanganan pelanggaran (.b1-dot-field) maupun penyelesaian
-            // sengketa (.pspp-field / .pspp-blank). Tidak ada lagi jalur
-            // khusus yang berbeda perilakunya saat diketik.
-            const FIELD_SEL = '.b1-dot-field, .pspp-doc .pspp-field, .pspp-doc .pspp-blank';
-            scope.querySelectorAll(FIELD_SEL).forEach(el => {
-                el.setAttribute('contenteditable', 'true');
-            });
-
-            // Event dari contenteditable sampai ke editing host (wadah), bukan
-            // ke <span> isiannya. Jadi semuanya ditangani lewat delegasi.
-            // Event input/klik dari isian sampai ke EDITING HOST (elemen
-            // terluar yang memegang contenteditable), yaitu container lembar.
-            // Memasang delegasi di `.f4-sheet` (anaknya) salah: ketikan
-            // tidak pernah sampai ke sana karena event naik ke host.
-            const wadah = cariEditingHost(scope) || scope;
-            if (!wadah || !wadah.dataset || wadah.dataset.dotDelegasi === '1') return;
-            wadah.dataset.dotDelegasi = '1';
-
-            const isianDari = (event) => {
-                const langsung =
-                    event.target && event.target.closest
-                        ? event.target.closest(FIELD_SEL)
-                        : null;
-                if (langsung) return langsung;
-
-                // Event keyboard bisa dikirim ke editing host, bukan ke isian.
-                const sel = window.getSelection();
-                if (!sel || !sel.anchorNode) return null;
-                let simpul = sel.anchorNode;
-                if (simpul.nodeType === 3) simpul = simpul.parentElement;
-                if (!simpul || !simpul.closest) return null;
-                const isian = simpul.closest(FIELD_SEL);
-                return isian && wadah.contains(isian) ? isian : null;
-            };
-
-            wadah.addEventListener('input', (event) => {
-                const isian = isianDari(event);
-                if (isian) jagaPenandaKursor(isian);
-
-                // Event input dari contenteditable kadang sampai ke wadah
-                // (editing host) tanpa isian yang bisa dikenali, sehingga
-                // atribut data-kosong bisa tertinggal walau isian sudah
-                // berisi — akibatnya titik tetap tampil dan teks terdorong
-                // ke bawah. Sapu semua isian: yang sudah ada teks aslinya
-                // pasti kehilangan atribut kosong, titik pun langsung hilang.
-                wadah.querySelectorAll(FIELD_SEL).forEach(field => {
-                    if (!isianKosong(field)) field.removeAttribute('data-kosong');
-                });
-            });
-
-            wadah.addEventListener('paste', (event) => {
-                const isian = isianDari(event);
-                if (!isian) return;
-                // Tempel sebagai teks biasa agar tidak membawa markup asing.
-                event.preventDefault();
-                const text = (event.clipboardData || window.clipboardData)?.getData('text') || '';
-                document.execCommand('insertText', false, text);
-            });
-
-            wadah.addEventListener('keydown', (event) => {
-                const isian = isianDari(event);
-                if (!isian) return;
-
-                // Enter menyisipkan <br> di dalam isian, bukan memecah
-                // elemennya — sama seperti blok PSPP. Lihat catatan pada
-                // attachPsppFieldBehavior.
-                if (event.key === 'Enter') {
-                    event.preventDefault();
-                    sisipkanBarisBaruDiIsian(isian);
-                    return;
-                }
-
-                // Backspace/Delete pada karakter terakhir: jaga kursor tetap di
-                // dalam isian (lihat catatan pada attachPsppFieldBehavior).
-                if (event.key !== 'Backspace' && event.key !== 'Delete') return;
-
-                const sel = window.getSelection();
-                if (!sel || !sel.rangeCount) return;
-                const rentang = sel.getRangeAt(0);
-                if (!isian.contains(rentang.startContainer)) return;
-                if (!rentang.collapsed) return;
-
-                const terlihat = (isian.textContent || '').replace(/\u200B/g, '');
-                if (terlihat.length > 1) return;
-
-                event.preventDefault();
-                isian.innerHTML = '';
-                siapkanIsianUntukKursor(isian);
-                pasangKursorDiIsian(isian);
-                isian.dispatchEvent(new Event('input', { bubbles: true }));
-            });
-
-            wadah.addEventListener('focusout', (event) => {
-                const isian = isianDari(event);
-                if (!isian) return;
-                if (isianKosong(isian)) isian.innerHTML = '';
-                isian.removeAttribute('data-kosong');
-            });
-
-            // Klik pada isian kosong harus menaruh kursor DI DALAM isian.
-            // Alasannya sama dengan blangko PSPP: elemen kosong tidak punya
-            // simpul teks, sehingga Chrome menjatuhkan kursor ke paragraf
-            // induk dan ketikan tumpah ke kalimat.
-            wadah.addEventListener('mousedown', (event) => {
-                if (event.button !== 0) return;
-                let isian =
-                    event.target && event.target.closest
-                        ? event.target.closest(FIELD_SEL)
-                        : null;
-                // Toleransi beberapa piksel juga berlaku untuk semua isian,
-                // termasuk blangko sengketa, supaya klik yang meleset tetap
-                // masuk ke kolom yang dimaksud.
-                if (!isian) {
-                    wadah.querySelectorAll(FIELD_SEL).forEach((k) => {
-                        if (isian) return;
-                        const r = k.getBoundingClientRect();
-                        if (
-                            event.clientX >= r.left - 4 &&
-                            event.clientX <= r.right + 4 &&
-                            event.clientY >= r.top - 4 &&
-                            event.clientY <= r.bottom + 4
-                        ) isian = k;
-                    });
-                }
-                if (!isian) return;
-                if (!isianKosong(isian)) return;
-                event.preventDefault();
-                pasangKursorDiIsian(isian, { x: event.clientX });
-            });
-        }
 
         function escapeHtmlText(value) {
             return String(value ?? '')
@@ -1531,141 +1089,10 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             });
         }
 
-        function attachPsppFieldBehavior(root) {
-            const scope = root || document;
-            // 1. Kunci lebar isian dari panjang titik blangko
-            //    (data-placeholder) — dilakukan sebelum penanganan ketikan.
-            kunciLebarFieldPspp(scope);
-            // 2. Seluruh perilaku mengetik (Enter, Backspace, paste, input,
-            //    focusout, klik) memakai attachDotFieldBehavior — fungsi
-            //    yang SAMA PERSIS dengan penanganan pelanggaran
-            //    (.b1-dot-field, .pspp-field, .pspp-blank). Callers
-            //    (loadSheetIntoDirectWorkspace, aktifkanLembarEditable)
-            //    selalu panggil attachDotFieldBehavior lebih dulu; di sini
-            //    juga dipanggil agar jalan satu pemanggil tetap sama.
-            return attachDotFieldBehavior(scope);
-        }
 
-        /**
-         * Bersihkan paste di luar isian (di badan lembar) agar lembar tetap
-         * bisa diedit bebas tanpa merusak tata letak.
-         *
-         * Saat lembar bisa diketik seperti Word, pengguna bisa menempel teks
-         * dari Word/WhatsApp. Tanpa pembersihan, markup asing (font, warna,
-         * tabel, style) ikut masuk dan mengacaukan blangko. Yang diizinkan
-         * hanya teks biasa + baris baru.
-         */
-        function attachSheetPasteCleanup(container) {
-            if (!container || container.dataset.pasteBersih === '1') return;
-            container.dataset.pasteBersih = '1';
 
-            container.addEventListener('paste', (event) => {
-                // Isian punya penanganannya sendiri (lihat
-                // attachPsppFieldBehavior / attachDotFieldBehavior).
-                if (event.target.closest && event.target.closest('.pspp-field, .pspp-blank, .b1-dot-field')) {
-                    return;
-                }
 
-                const teks = (event.clipboardData || window.clipboardData)?.getData('text/plain');
-                if (teks == null) return;
 
-                event.preventDefault();
-                // Sisipkan sebagai teks biasa; baris baru jadi <br> supaya
-                // tidak memecah elemen di sekitarnya.
-                const bagian = teks.split(/\r?\n/);
-                bagian.forEach((baris, i) => {
-                    if (i > 0) document.execCommand('insertLineBreak');
-                    if (baris) document.execCommand('insertText', false, baris);
-                });
-            });
-        }
-
-        /**
-         * Ambil HTML bersih dari sebuah lembar (dipakai pratinjau Cetak &
-         * Arsip). Sama seperti getCurrentDirectWorkspaceSnapshotHTML:
-         * tombol bantu, penanda kursor, dan atribut bantu dibuang supaya
-         * hasil cetak/simpan tetap bersih.
-         */
-        function snapshotHTMLDariLembar(container) {
-            if (!container) return '';
-            const salinan = container.cloneNode(true);
-            salinan.querySelectorAll('.' + KELAS_TOMBOL_HAPUS_BARIS).forEach(el => el.remove());
-            return salinan.innerHTML
-                .replace(/\u200B/g, '')
-                .replace(/\s+data-kosong="1"/g, '')
-                .replace(/\s+tabindex="-1"/g, '');
-        }
-
-        /**
-         * Aktifkan lembar pratinjau (Cetak Laporan & Arsip Dokumen) supaya
-         * bisa langsung diketik.
-         *
-         * Penanganannya SAMA PERSIS dengan menu Input Laporan — memakai
-         * attachDotFieldBehavior + attachPsppFieldBehavior yang juga dipakai
-         * penanganan pelanggaran. Jadi tidak ada lagi lembar yang tampak
-         * seperti formulir tetapi tidak bisa diketik.
-         */
-        function aktifkanLembarEditable(container) {
-            if (!container) return;
-            container.contentEditable = 'true';
-            container.setAttribute('spellcheck', 'false');
-
-            attachDotFieldBehavior(container);
-            attachPsppFieldBehavior(container);
-            attachSheetPasteCleanup(container);
-
-            if (container.dataset.simpanKetikPratinjau === '1') return;
-            container.dataset.simpanKetikPratinjau = '1';
-
-            let timer = null;
-            container.addEventListener('input', () => {
-                clearTimeout(timer);
-                timer = setTimeout(() => {
-                    const rec = container.id === 'archivePreviewSheet'
-                        ? appState.archives.find(r => r.id === appState.previewRecordId)
-                        : (appState.archives.find(r => r.id === appState.selectedPrintRecordId)
-                            || appState.archives.filter(r => r.model === appState.activePrintModel)[0]);
-                    if (!rec) return;
-                    if (!rec.data) rec.data = {};
-                    // Simpan hasil ketikan ke record (di memori) supaya ikut
-                    // tercetak/terunduh dan tidak hilang saat pratinjau
-                    // digambar ulang. Stempel tidak ikut dibekukan.
-                    rec.data.directSheetHTML = lepaskanStempelDariHTML(
-                        snapshotHTMLDariLembar(container)
-                    );
-                }, 250);
-            });
-        }
-
-        /**
-         * Simpan ketikan pada lembar pratinjau yang sedang terbuka SEBELUM
-         * dicetak/diunduh. Dipanggil langsung oleh tombol Cetak/Unduh supaya
-         * tidak ada ketikan terakhir yang tertinggal karena jeda debounce.
-         */
-        function simpanKetikkanPratinjauSekarang() {
-            const pasangan = [
-                {
-                    id: 'a4DocumentCanvas',
-                    ambil: () => appState.archives.find(r => r.id === appState.selectedPrintRecordId)
-                        || appState.archives.filter(r => r.model === appState.activePrintModel)[0]
-                },
-                {
-                    id: 'archivePreviewSheet',
-                    ambil: () => appState.archives.find(r => r.id === appState.previewRecordId)
-                }
-            ];
-
-            pasangan.forEach(({ id, ambil }) => {
-                const el = document.getElementById(id);
-                if (!el || !el.innerHTML.trim()) return;
-                const rec = ambil();
-                if (!rec) return;
-                if (!rec.data) rec.data = {};
-                rec.data.directSheetHTML = lepaskanStempelDariHTML(
-                    snapshotHTMLDariLembar(el)
-                );
-            });
-        }
 
         /* =================================================================
            BARIS "dst" YANG TURUN SENDIRI (DAFTAR BERURUT)
@@ -1703,7 +1130,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
                ikut berubah dan "dst" tetap utuh.
            ================================================================= */
         const dstPristin = new WeakMap();   // baris "… dst" -> outerHTML aslinya
-        const dstAutoState = new WeakMap(); // baris terisi -> { salinan, ekor }
         let dstAutoSeq = 0;
 
         // Kelompok: 1 penanda nomor, 2 spasi, 3 isi, 4 "dst", 5 catatan kaki
@@ -2191,7 +1617,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
         // Penutup "dst" TIDAK termasuk di sini — penutup itu dikelola
         // lewat `dstDi` (lihat materikanBarisTabel / salinBarisTabel).
         const POLA_SEL_FILLER = /^dan seterusnya/i;
-        const tabelAutoState = new WeakMap(); // <table> -> bentuk pristin baris terakhir
         let tabelAutoSeq = 0;
 
         /** Teks sebuah sel tanpa penanda kursor & spasi tak-terlihat. */
@@ -2781,7 +2206,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
            `generateOfficialPrintHTML`). Teks tombol memakai ::before supaya
            tidak ikut terhitung sebagai isian sel oleh logika baris otomatis.
            ================================================================= */
-        const KELAS_TOMBOL_HAPUS_BARIS = 'hapus-baris-tabel';
 
         function tambahTombolHapusBaris(baris) {
             if (!baris || baris.tagName !== 'TR' || !baris.cells || !baris.cells.length) return;
@@ -3510,74 +2934,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
             showToast('Lembar formulir direset ke tampilan awal template.');
         }
 
-        /* =================================================================
-           SATU NAMA, BANYAK TEMPAT (nama pelapor & nama penerima)
-
-           Nama pelapor muncul berkali-kali dalam satu berkas: pada baris
-           identitas ("a. Nama"), pada kolom tanda tangan, dan lagi di
-           blangko lanjutan (PSPP 3, 19, 21, …). Nama penerima laporan juga
-           muncul di kolom tanda tangan B.1/B.3. Bila tidak dikaitkan,
-           petugas harus mengetik nama yang sama berulang kali — dan satu
-           salah ketik membuat isi dokumen saling bertentangan.
-
-           Setiap kolom nama karena itu didaftarkan pada satu grup:
-             - mengetik di bar wadah   -> semua kolom grup ikut terisi;
-             - mengetik di SALAH SATU kolom lembar -> kolom lain + bar wadah
-               ikut terisi.
-           Kolom yang sedang diketik tidak pernah ditulis ulang, supaya
-           posisi kursor tidak meloncat.
-           ================================================================= */
-
-        /** Kolom `data-field` yang berisi orang yang sama. */
-        const GRUP_NAMA = {
-            pelapor: [
-                // Blangko F4 (penanganan pelanggaran)
-                'pelapor_nama', 'pelapor_ttd', 'pelapor',
-                // PSPP 1: identitas pemohon (1.a Nama)
-                'pspp1_id_1',
-                // PSPP 2: pemberi kuasa pertama (pemohon). Pemberi kuasa kedua
-                // (pspp2_val_6) sengaja tidak digabung: orangnya bisa berbeda.
-                'pspp2_val_1',
-                // PSPP 3: atas nama + yang menyerahkan dokumen
-                'pspp3_identitas', 'pspp3_penyerah',
-                // PSPP 17 & 18: pemohon pada berita acara
-                'pemohon_mediasi_a',
-                // PSPP 19 & 21: "1. a. Nama" pada putusan
-                'pspp19_h1_label0', 'pspp21_h1_label0'
-            ],
-            penerima: ['penerima']
-        };
-
-        /** Peta balik: nama field -> grup. */
-        const GRUP_DARI_FIELD = new Map();
-        Object.entries(GRUP_NAMA).forEach(([grup, daftar]) => {
-            daftar.forEach((field) => GRUP_DARI_FIELD.set(field, grup));
-        });
-
-        /**
-         * Isian yang disebut ULANG di halaman lain blangko yang sama.
-         *
-         * PSPP 4 menyebut pejabat yang sama dua kali: "Bawaslu Provinsi … /
-         * Kabupaten/Kota …" pada halaman 1 (saat verifikasi) dan lagi pada
-         * halaman 2 (saat penyerahan dokumen perbaikan). Keduanya harus
-         * berbunyi sama — kalau diketik terpisah, satu salah ketik membuat
-         * satu berita acara saling bertentangan.
-         */
-        const GRUP_KEMBAR = [
-            ['pspp4_provinsi', 'pspp4_provinsi_2'],
-            ['pspp4_kabupaten', 'pspp4_kabupaten_2']
-        ];
-
-        /** Peta balik: nama field -> daftar kembarannya. */
-        const KEMBAR_DARI_FIELD = new Map();
-        GRUP_KEMBAR.forEach((daftar) => {
-            daftar.forEach((field) => {
-                KEMBAR_DARI_FIELD.set(field, daftar.filter((f) => f !== field));
-            });
-        });
-
-        /** Id bar wadah untuk tiap grup nama. */
-        const WADAH_DARI_GRUP = { pelapor: 'wadah_pelapor', penerima: 'wadah_penerima' };
 
         /** Tulis satu isian; kosong dibuat benar-benar kosong agar titik kembali. */
         function tulisIsian(el, teks) {
@@ -3911,10 +3267,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
            kosong. Pakai sumber = null untuk membaca formulir yang sedang
            diisi, atau sumber = record arsip untuk berkas yang sudah ada.
            ================================================================= */
-        const LABEL_FIELD_WAJIB_LAPORAN = {
-            nomor: 'Nomor Formulir / Surat',
-            pelapor: 'Nama Pelapor / Pemohon'
-        };
 
         function getNilaiFieldWajibLaporan(sumber) {
             if (!sumber) {
@@ -4433,7 +3785,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
            ================================================================= */
 
         /** Sedang ada unduhan massal berjalan? Mencegah klik ganda. */
-        let unduhanMassalAktif = false;
 
         /** Ubah label bebas menjadi potongan nama berkas yang aman. */
         function jadikanNamaBerkasAman(teks) {
@@ -4480,7 +3831,7 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
                 return;
             }
 
-            unduhanMassalAktif = true;
+            setUnduhanMassalAktif(true);
             setTombolUnduhMassalSibuk(true, 0, berkas.length);
 
             try {
@@ -4521,7 +3872,7 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
                 console.error('[SENTRA] Gagal membuat PDF gabungan:', error);
                 showToast('Gagal membuat PDF gabungan. Silakan gunakan tombol Cetak.');
             } finally {
-                unduhanMassalAktif = false;
+                setUnduhanMassalAktif(false);
                 setTombolUnduhMassalSibuk(false, 0, 0);
             }
         }
@@ -5759,11 +5110,6 @@ const isPsppModel = (code) => PSPP_TEMPLATES.some(t => t.code === code);
 
     
 
-        const PSPP_EDITOR_FORMS = ["PSPP2","PSPP3","PSPP4","PSPP5","PSPP6","PSPP7","PSPP10","PSPP11","PSPP12","PSPP13","PSPP14","PSPP15","PSPP16","PSPP17","PSPP18","PSPP19","PSPP20","PSPP21","PSPP22","PSPP23"];
-        const PSPP_SHEET_KEYS = {"PSPP2":["pspp2_nomor","pspp2_val_1","pspp2_jabatan","pspp2_val_2","pspp2_val_3","pspp2_val_4","pspp2_val_5","pspp2_val_6","pspp2_jabatan_2","pspp2_val_7","pspp2_val_8","pspp2_val_9","pspp2_val_10","pspp2_penerima_kuasa","pspp2_penerima_kuasa_2","pspp2_penerima_kuasa_3","pspp2_alamat_kantor","pspp2_kota_tanggal"],"PSPP3":["pspp3_nomor","pspp3_hari","pspp3_tanggal","pspp3_bulan","pspp3_tahun","pspp3_pukul","pspp3_identitas","pspp3_penyerah","pspp3_sel_1","pspp3_sel_2","pspp3_sel_3","pspp3_sel_4","pspp3_sel_5","pspp3_sel_6","pspp3_sel_7","pspp3_sel_8","pspp3_sel_9","pspp3_sel_10","pspp3_sel_11","pspp3_sel_12","pspp3_sel_13","pspp3_sel_14","pspp3_sel_15","pspp3_sel_16","pspp3_sel_17","pspp3_sel_18","pspp3_sel_19","pspp3_sel_20","pspp3_sel_21","pspp3_sel_22","pspp3_sel_23","pspp3_sel_24","pspp3_sel_25","pspp3_sel_26","pspp3_sel_27","pspp3_sel_28","pspp3_sel_29","pspp3_sel_30","pspp3_sel_31","pspp3_sel_32"],"PSPP4":["pspp4_hari","pspp4_tanggal","pspp4_bulan","pspp4_tahun","pspp4_pukul","pspp4_provinsi","pspp4_kabupaten","pspp4_nomor_terima","pspp4_sel_1","pspp4_sel_2","pspp4_sel_3","pspp4_sel_4","pspp4_sel_5","pspp4_sel_6","pspp4_sel_7","pspp4_sel_8","pspp4_sel_9","pspp4_sel_10","pspp4_sel_11","pspp4_sel_12","pspp4_sel_13","pspp4_sel_14","pspp4_sel_15","pspp4_sel_16","pspp4_sel_17","pspp4_sel_18","pspp4_sel_19","pspp4_sel_20","pspp4_perbaikan","pspp4_tanggal_penyerahan","pspp4_provinsi_2","pspp4_kabupaten_2"],"PSPP5":["pspp5_hari","pspp5_tanggal","pspp5_bulan","pspp5_tahun","pspp5_pukul","pspp5_provinsi","pspp5_kabupaten","pspp5_nomor_terima","pspp5_sel_1","pspp5_sel_2","pspp5_sel_3","pspp5_sel_4","pspp5_sel_5","pspp5_sel_6","pspp5_sel_7","pspp5_sel_8","pspp5_sel_9","pspp5_sel_10","pspp5_sel_11","pspp5_sel_12","pspp5_sel_13","pspp5_sel_14","pspp5_sel_15","pspp5_sel_16","pspp5_sel_17","pspp5_sel_18","pspp5_sel_19","pspp5_sel_20","pspp5_catatan"],"PSPP6":["pspp6_auto_1","pspp6_auto_2","pspp6_auto_3","pspp6_auto_4","pspp6_kolom_1","pspp6_kolom_2","pspp6_kolom_3","pspp6_kolom_4","pspp6_kolom_5","pspp6_kolom_6","pspp6_kolom_7","pspp6_kolom_8","pspp6_kolom_9","pspp6_kolom_10","pspp6_auto_5","pspp6_auto_6","pspp6_auto_7","pspp6_auto_8","pspp6_auto_9"],"PSPP7":["pspp7_auto_1","pspp7_auto_2","pspp7_auto_3","pspp7_auto_4","pspp7_kolom_1","pspp7_kolom_2","pspp7_kolom_3","pspp7_kolom_4","pspp7_kolom_5","pspp7_kolom_6","pspp7_kolom_7","pspp7_kolom_8","pspp7_kolom_9","pspp7_kolom_10","pspp7_auto_5"],"PSPP10":["pspp10_auto_1","pspp10_auto_2","pspp10_r1_no","pspp10_r1_nama_bukti","pspp10_r1_keterangan","pspp10_r2_no","pspp10_r2_nama_bukti","pspp10_r2_keterangan","pspp10_r3_no","pspp10_r3_nama_bukti","pspp10_r3_keterangan","pspp10_r4_no","pspp10_r4_nama_bukti","pspp10_r4_keterangan","pspp10_r5_no","pspp10_r5_nama_bukti","pspp10_r5_keterangan","pspp10_auto_3"],"PSPP11":["pspp11_auto_1","pspp11_auto_2","pspp11_auto_3","pspp11_kolom_1","pspp11_kolom_2","pspp11_kolom_3","pspp11_kolom_4","pspp11_kolom_5","pspp11_kolom_6","pspp11_kolom_7","pspp11_kolom_8","pspp11_kolom_9","pspp11_auto_4","pspp11_auto_5","pspp11_auto_6","pspp11_auto_7","pspp11_auto_8","pspp11_auto_9","pspp11_auto_10","pspp11_auto_11","pspp11_auto_12","pspp11_auto_13","pspp11_auto_14","pspp11_auto_15","pspp11_auto_16","pspp11_auto_17","pspp11_auto_18","pspp11_auto_19","pspp11_auto_20","pspp11_auto_21","pspp11_auto_22","pspp11_auto_23","pspp11_auto_24","pspp11_auto_25","pspp11_auto_26","pspp11_auto_27","pspp11_auto_28","pspp11_auto_29","pspp11_auto_30","pspp11_auto_31","pspp11_auto_32","pspp11_auto_33","pspp11_auto_34","pspp11_auto_35","pspp11_auto_36","pspp11_auto_37","pspp11_auto_38","pspp11_auto_39","pspp11_auto_40","pspp11_auto_41","pspp11_auto_42","pspp11_auto_43","pspp11_auto_44","pspp11_auto_45","pspp11_auto_46","pspp11_auto_47","pspp11_auto_48","pspp11_auto_49","pspp11_auto_50","pspp11_auto_51","pspp11_auto_52"],"PSPP12":["pspp12_auto_1","pspp12_auto_2","pspp12_auto_3","pspp12_auto_4","pspp12_auto_5","pspp12_auto_6","pspp12_kolom_1","pspp12_kolom_2","pspp12_kolom_3","pspp12_kolom_4","pspp12_kolom_5","pspp12_kolom_6","pspp12_kolom_7","pspp12_kolom_8","pspp12_kolom_9","pspp12_kolom_10","pspp12_auto_7"],"PSPP13":["pspp13_kolom_1","pspp13_kolom_2","pspp13_auto_1","pspp13_auto_2","pspp13_auto_3","pspp13_auto_4","pspp13_auto_5","pspp13_auto_6"],"PSPP14":["pspp14_auto_1","pspp14_r1_hari_tanggal","pspp14_r1_jam","pspp14_r1_pimpinan","pspp14_r1_agenda","pspp14_r1_tempat","pspp14_r2_hari_tanggal","pspp14_r2_jam","pspp14_r2_pimpinan","pspp14_r2_agenda","pspp14_r2_tempat","pspp14_r3_hari_tanggal","pspp14_r3_jam","pspp14_r3_pimpinan","pspp14_r3_agenda","pspp14_r3_tempat"],"PSPP15":["pspp15_auto_1","pspp15_auto_2","pspp15_auto_3","pspp15_auto_4","pspp15_auto_5","pspp15_auto_6","pspp15_auto_7","pspp15_auto_8"],"PSPP16":["pspp16_auto_1","pspp16_auto_2","pspp16_auto_3","pspp16_auto_4","pspp16_auto_5","pspp16_auto_6","pspp16_auto_7","pspp16_auto_8"],"PSPP17":["pspp17_auto_1","pspp17_kolom_1","pspp17_auto_2","pspp17_auto_3","pspp17_auto_4","pspp17_auto_5","pspp17_kolom_2","pspp17_kolom_3","pspp17_kolom_4","pspp17_auto_6","pspp17_auto_7","pspp17_auto_8","pspp17_auto_9"],"PSPP18":["pspp18_auto_1","pspp18_kolom_1","pspp18_auto_2","pspp18_kolom_2","pspp18_kolom_3","pspp18_kolom_4"],"PSPP19":["pspp19_auto_1","pspp19_auto_2","pspp19_auto_3","pspp19_auto_4","pspp19_auto_5","pspp19_auto_6","pspp19_auto_7","pspp19_auto_8","pspp19_auto_9","pspp19_auto_10","pspp19_auto_11","pspp19_auto_12","pspp19_auto_13","pspp19_auto_14","pspp19_auto_15","pspp19_auto_16","pspp19_auto_17","pspp19_auto_18","pspp19_auto_19","pspp19_auto_20","pspp19_auto_21","pspp19_auto_22","pspp19_auto_23","pspp19_auto_24","pspp19_auto_25","pspp19_auto_26","pspp19_auto_27","pspp19_auto_28","pspp19_auto_29","pspp19_auto_30","pspp19_auto_31","pspp19_auto_32","pspp19_auto_33","pspp19_auto_34","pspp19_auto_35","pspp19_auto_36","pspp19_auto_37","pspp19_auto_38","pspp19_auto_39","pspp19_auto_40","pspp19_auto_41","pspp19_auto_42","pspp19_auto_43","pspp19_auto_44","pspp19_auto_45","pspp19_auto_46","pspp19_auto_47","pspp19_auto_48","pspp19_auto_49","pspp19_auto_50","pspp19_auto_51","pspp19_auto_52","pspp19_auto_53","pspp19_auto_54","pspp19_auto_55","pspp19_auto_56","pspp19_auto_57","pspp19_auto_58","pspp19_auto_59","pspp19_auto_60","pspp19_auto_61","pspp19_auto_62","pspp19_auto_63","pspp19_auto_64","pspp19_auto_65","pspp19_auto_66"],"PSPP20":["pspp20_kolom_1","pspp20_kolom_2","pspp20_kolom_3","pspp20_kolom_4","pspp20_kolom_5","pspp20_kolom_6","pspp20_kolom_7","pspp20_kolom_8","pspp20_auto_1"],"PSPP21":["pspp21_auto_1","pspp21_auto_2","pspp21_auto_3","pspp21_auto_4","pspp21_auto_5","pspp21_auto_6","pspp21_auto_7","pspp21_auto_8","pspp21_auto_9","pspp21_auto_10","pspp21_auto_11","pspp21_auto_12","pspp21_auto_13","pspp21_auto_14","pspp21_auto_15","pspp21_auto_16","pspp21_auto_17","pspp21_auto_18","pspp21_auto_19","pspp21_auto_20","pspp21_auto_21","pspp21_auto_22","pspp21_auto_23","pspp21_auto_24","pspp21_auto_25","pspp21_auto_26","pspp21_auto_27","pspp21_auto_28","pspp21_auto_29","pspp21_auto_30","pspp21_auto_31","pspp21_auto_32","pspp21_auto_33","pspp21_auto_34","pspp21_auto_35","pspp21_auto_36","pspp21_auto_37","pspp21_auto_38","pspp21_auto_39","pspp21_auto_40","pspp21_auto_41","pspp21_auto_42","pspp21_auto_43","pspp21_auto_44","pspp21_auto_45","pspp21_auto_46","pspp21_auto_47","pspp21_auto_48","pspp21_auto_49","pspp21_auto_50","pspp21_auto_51","pspp21_auto_52","pspp21_auto_53","pspp21_auto_54","pspp21_auto_55","pspp21_auto_56","pspp21_auto_57","pspp21_auto_58","pspp21_auto_59","pspp21_auto_60","pspp21_auto_61","pspp21_auto_62","pspp21_auto_63","pspp21_auto_64","pspp21_auto_65","pspp21_auto_66","pspp21_auto_67","pspp21_auto_68","pspp21_auto_69","pspp21_auto_70","pspp21_auto_71","pspp21_auto_72","pspp21_auto_73","pspp21_auto_74","pspp21_auto_75","pspp21_auto_76","pspp21_auto_77","pspp21_auto_78","pspp21_auto_79","pspp21_auto_80","pspp21_auto_81","pspp21_auto_82","pspp21_auto_83","pspp21_auto_84","pspp21_auto_85"],"PSPP22":["pspp22_tanggal","pspp22_kolom_1","pspp22_kolom_2","pspp22_ktp_pemohon","pspp22_surat_kuasa_pemohon","pspp22_kolom_3","pspp22_ktp_termohon","pspp22_surat_kuasa_termohon","pspp22_permasalahan_1","pspp22_permasalahan_2","pspp22_permasalahan_3","pspp22_permasalahan_4","pspp22_permasalahan_5","pspp22_tanggapan_1","pspp22_tanggapan_2","pspp22_tanggapan_3","pspp22_tanggapan_4","pspp22_tanggapan_5","pspp22_bukti_1","pspp22_bukti_2","pspp22_bukti_3","pspp22_bukti_4","pspp22_bukti_5","pspp22_hasil","pspp22_putusan_pengawas","pspp22_putusan_1","pspp22_disepakati_1","pspp22_putusan_2","pspp22_disepakati_2","pspp22_putusan_3","pspp22_disepakati_3","pspp22_putusan_4","pspp22_disepakati_4","pspp22_putusan_5","pspp22_disepakati_5","pspp22_auto_1","pspp22_auto_2"],"PSPP23":["pspp23_auto_1","pspp23_auto_2","pspp23_auto_3","pspp23_auto_4","pspp23_auto_5","pspp23_auto_6","pspp23_auto_7","pspp23_auto_8","pspp23_auto_9","pspp23_auto_10","pspp23_auto_11","pspp23_auto_12","pspp23_auto_13","pspp23_auto_14","pspp23_auto_15","pspp23_auto_16","pspp23_auto_17","pspp23_auto_18","pspp23_auto_19","pspp23_auto_20","pspp23_auto_21","pspp23_auto_22","pspp23_auto_23","pspp23_auto_24","pspp23_auto_25","pspp23_auto_26","pspp23_auto_27","pspp23_auto_28","pspp23_auto_29","pspp23_auto_30","pspp23_auto_31","pspp23_auto_32","pspp23_auto_33","pspp23_auto_34","pspp23_auto_35","pspp23_auto_36","pspp23_auto_37","pspp23_auto_38","pspp23_auto_39","pspp23_auto_40","pspp23_auto_41","pspp23_auto_42","pspp23_auto_43","pspp23_auto_44","pspp23_auto_45"]};
-        const PSPP_SHEET_LABELS = {"PSPP2":{"pspp2_nomor":"-block\\\"> SURAT KUASA KHUSUS Nomor<span class=\\\"pspp-field\\\"","pspp2_val_1":"emberi-label\\\">Nama : <span class=\\\"pemberi-val pspp-blank\\\"","pspp2_jabatan":": Ketua Umum/Ketua Partai Politik<span class=\\\"pspp-field\\\"","pspp2_val_2":"\\\">Tempat/Tgl Lahir : <span class=\\\"pemberi-val pspp-blank\\\"","pspp2_val_3":"abel\\\">Warga Negara : <span class=\\\"pemberi-val pspp-blank\\\"","pspp2_val_4":"i-label\\\">Pekerjaan : <span class=\\\"pemberi-val pspp-blank\\\"","pspp2_val_5":"beri-label\\\">Alamat : <span class=\\\"pemberi-val pspp-blank\\\"","pspp2_val_6":"emberi-label\\\">Nama : <span class=\\\"pemberi-val pspp-blank\\\"","pspp2_jabatan_2":": Ketua Umum/Ketua Partai Politik<span class=\\\"pspp-field\\\"","pspp2_val_7":"\\\">Tempat/Tgl Lahir : <span class=\\\"pemberi-val pspp-blank\\\"","pspp2_val_8":"abel\\\">Warga Negara : <span class=\\\"pemberi-val pspp-blank\\\"","pspp2_val_9":"i-label\\\">Pekerjaan : <span class=\\\"pemberi-val pspp-blank\\\"","pspp2_val_10":"beri-label\\\">Alamat : <span class=\\\"pemberi-val pspp-blank\\\"","pspp2_penerima_kuasa":"class=\\\"penerima-numbered\\\"> 1. <span class=\\\"pspp-field\\\"","pspp2_penerima_kuasa_2":"\\\"true\\\"> 2. <span class=\\\"pspp-field\\\"","pspp2_penerima_kuasa_3":"\\\"true\\\"> 3. <span class=\\\"pspp-field\\\"","pspp2_alamat_kantor":"nsultan Hukum beralamat kantor di <span class=\\\"pspp-field\\\"","pspp2_kota_tanggal":"ila sedang berhalangan. Pasuruan, <span class=\\\"pspp-field\\\""},"PSPP3":{"pspp3_nomor":"k\\\"> TANDA TERIMA DOKUMEN Nomor : <span class=\\\"pspp-field\\\"","pspp3_hari":"=\\\"text-indented\\\"> Pada hari ini,<span class=\\\"pspp-field\\\"","pspp3_tanggal":" contenteditable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp3_bulan":"\\\" contenteditable=\\\"true\\\"> bulan<span class=\\\"pspp-field\\\"","pspp3_tahun":"\\\" contenteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp3_pukul":"\\\" contenteditable=\\\"true\\\"> pukul<span class=\\\"pspp-field\\\"","pspp3_identitas":"a-list\\\"> 1. <span class=\\\"pspp-field\\\"","pspp3_penyerah":"Proses Pemilu yang diserahkan oleh<span class=\\\"pspp-field\\\"","pspp3_sel_1":"Termohon / Permohonan Pihak terkait <td class=\\\"pspp-blank\\\"","pspp3_sel_2":"<td class=\\\"pspp-blank\\\"","pspp3_sel_3":"2 Kartu Tanda Penduduk Pemohon <td class=\\\"pspp-blank\\\"","pspp3_sel_4":"<td class=\\\"pspp-blank\\\"","pspp3_sel_5":"<td class=\\\"pspp-blank\\\"","pspp3_sel_6":"td\\\"> 3 Objek Sengketa <td class=\\\"pspp-blank\\\"","pspp3_sel_7":"<td class=\\\"pspp-blank\\\"","pspp3_sel_8":"<td class=\\\"pspp-blank\\\"","pspp3_sel_9":"ow-std\\\"> 4 Alat Bukti <td class=\\\"pspp-blank\\\"","pspp3_sel_10":"<td class=\\\"pspp-blank\\\"","pspp3_sel_11":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_12":"\"> 5 Daftar Alat Bukti <td class=\\\"pspp-blank\\\"","pspp3_sel_13":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_14":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_15":"6 Surat Kuasa Khusus ****) <td class=\\\"pspp-blank\\\"","pspp3_sel_16":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_17":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_18":"tu Tanda Penduduk Kuasa Hukum ****) <td class=\\\"pspp-blank\\\"","pspp3_sel_19":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_20":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_21":"8 Kartu Advokat ****) <td class=\\\"pspp-blank\\\"","pspp3_sel_22":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_23":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_24":"dvokat/SuratKeterangan Sumpah ****) <td class=\\\"pspp-blank\\\"","pspp3_sel_25":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_26":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_27":"n 10 dan seterusnya..... <td class=\\\"pspp-blank\\\"","pspp3_sel_28":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_29":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_30":"class=\\\"row-std\\\"> 11 <td class=\\\"pspp-blank\\\"","pspp3_sel_31":"/td> <td class=\\\"pspp-blank\\\"","pspp3_sel_32":"/td> <td class=\\\"pspp-blank\\\""},"PSPP4":{"pspp4_hari":" &nbsp;&nbsp;hari &nbsp;&nbsp;ini,<span class=\\\"pspp-field\\\"","pspp4_tanggal":"able=\\\"true\\\"> &nbsp;&nbsp;tanggal<span class=\\\"pspp-field\\\"","pspp4_bulan":"itable=\\\"true\\\"> &nbsp;&nbsp;bulan<span class=\\\"pspp-field\\\"","pspp4_tahun":"itable=\\\"true\\\"> &nbsp;&nbsp;tahun<span class=\\\"pspp-field\\\"","pspp4_pukul":"itable=\\\"true\\\"> &nbsp;&nbsp;pukul<span class=\\\"pspp-field\\\"","pspp4_provinsi":"*), Bawaslu/Bawaslu &nbsp;Provinsi<span class=\\\"pspp-field\\\"","pspp4_kabupaten":"e\\\"> /Bawaslu &nbsp;Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp4_nomor_terima":"s Pemilu dengan Nomor Tanda Terima<span class=\\\"pspp-field\\\"","pspp4_sel_1":"> 1 Permohonan Pemohon <td class=\\\"pspp-blank\\\"","pspp4_sel_2":"<td class=\\\"pspp-blank\\\"","pspp4_sel_3":"2 Kartu Tanda Penduduk Pemohon <td class=\\\"pspp-blank\\\"","pspp4_sel_4":"<td class=\\\"pspp-blank\\\"","pspp4_sel_5":"td\\\"> 3 Objek Sengketa <td class=\\\"pspp-blank\\\"","pspp4_sel_6":"<td class=\\\"pspp-blank\\\"","pspp4_sel_7":"ow-std\\\"> 4 Alat Bukti <td class=\\\"pspp-blank\\\"","pspp4_sel_8":"<td class=\\\"pspp-blank\\\"","pspp4_sel_9":"\"> 5 Daftar Alat Bukti <td class=\\\"pspp-blank\\\"","pspp4_sel_10":"<td class=\\\"pspp-blank\\\"","pspp4_sel_11":"6 Surat Kuasa Khusus *****) <td class=\\\"pspp-blank\\\"","pspp4_sel_12":"/td> <td class=\\\"pspp-blank\\\"","pspp4_sel_13":"u Tanda Penduduk Kuasa Hukum *****) <td class=\\\"pspp-blank\\\"","pspp4_sel_14":"/td> <td class=\\\"pspp-blank\\\"","pspp4_sel_15":"n 8 Kartu Advokat *****) <td class=\\\"pspp-blank\\\"","pspp4_sel_16":"/td> <td class=\\\"pspp-blank\\\"","pspp4_sel_17":"/div> Keterangan Sumpah *****) <td class=\\\"pspp-blank\\\"","pspp4_sel_18":"/td> <td class=\\\"pspp-blank\\\"","pspp4_sel_19":"n 10 dan seterusnya..... <td class=\\\"pspp-blank\\\"","pspp4_sel_20":"/td> <td class=\\\"pspp-blank\\\"","pspp4_perbaikan":"nbsp;&nbsp;&nbsp;permohonan berupa<span class=\\\"pspp-field\\\"","pspp4_tanggal_penyerahan":"p;tanggal &nbsp;&nbsp;&nbsp;&nbsp;<span class=\\\"pspp-field\\\"","pspp4_provinsi_2":"bsp;Bawaslu/Bawaslu &nbsp;Provinsi<span class=\\\"pspp-field\\\"","pspp4_kabupaten_2":"=\\\"true\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\""},"PSPP5":{"pspp5_hari":"\"> Pada &nbsp;hari &nbsp;ini,<span class=\\\"pspp-field\\\"","pspp5_tanggal":"nteditable=\\\"true\\\"> &nbsp;tanggal<span class=\\\"pspp-field\\\"","pspp5_bulan":"tenteditable=\\\"true\\\"> &nbsp;bulan<span class=\\\"pspp-field\\\"","pspp5_tahun":"tenteditable=\\\"true\\\"> &nbsp;tahun<span class=\\\"pspp-field\\\"","pspp5_pukul":"tenteditable=\\\"true\\\"> &nbsp;pukul<span class=\\\"pspp-field\\\"","pspp5_provinsi":"waslu/Bawaslu &nbsp;&nbsp;Provinsi<span class=\\\"pspp-field\\\"","pspp5_kabupaten":"Bawaslu &nbsp;&nbsp;Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp5_nomor_terima":"s Pemilu dengan Nomor Tanda Terima<span class=\\\"pspp-field\\\"","pspp5_sel_1":"> 1 Permohonan Pemohon <td class=\\\"pspp-blank\\\"","pspp5_sel_2":"<td class=\\\"pspp-blank\\\"","pspp5_sel_3":"2 Kartu Tanda Penduduk Pemohon <td class=\\\"pspp-blank\\\"","pspp5_sel_4":"<td class=\\\"pspp-blank\\\"","pspp5_sel_5":"td\\\"> 3 Objek Sengketa <td class=\\\"pspp-blank\\\"","pspp5_sel_6":"<td class=\\\"pspp-blank\\\"","pspp5_sel_7":"ow-std\\\"> 4 Alat Bukti <td class=\\\"pspp-blank\\\"","pspp5_sel_8":"<td class=\\\"pspp-blank\\\"","pspp5_sel_9":"\"> 5 Daftar Alat Bukti <td class=\\\"pspp-blank\\\"","pspp5_sel_10":"<td class=\\\"pspp-blank\\\"","pspp5_sel_11":"6 Surat Kuasa Khusus *****) <td class=\\\"pspp-blank\\\"","pspp5_sel_12":"/td> <td class=\\\"pspp-blank\\\"","pspp5_sel_13":"u Tanda Penduduk Kuasa Hukum *****) <td class=\\\"pspp-blank\\\"","pspp5_sel_14":"/td> <td class=\\\"pspp-blank\\\"","pspp5_sel_15":"n 8 Kartu Advokat *****) <td class=\\\"pspp-blank\\\"","pspp5_sel_16":"/td> <td class=\\\"pspp-blank\\\"","pspp5_sel_17":"/div> Keterangan Sumpah *****) <td class=\\\"pspp-blank\\\"","pspp5_sel_18":"/td> <td class=\\\"pspp-blank\\\"","pspp5_sel_19":"n 10 dan seterusnya..... <td class=\\\"pspp-blank\\\"","pspp5_sel_20":"/td> <td class=\\\"pspp-blank\\\"","pspp5_catatan":"ister*) &nbsp;dengan &nbsp;catatan<span class=\\\"pspp-field\\\""},"PSPP6":{"pspp6_auto_1":"t-size:12.00pt\\\">Acara Verifikasi<span class=\\\"pspp-field\\\"","pspp6_auto_2":"table=\\\"true\\\"> *), tanggal<span class=\\\"pspp-field\\\"","pspp6_auto_3":"font-size:12.00pt\\\">bulan…, tahun<span class=\\\"pspp-field\\\"","pspp6_auto_4":"-size:12.00pt\\\">terima permohonan<span class=\\\"pspp-field\\\"","pspp6_kolom_1":"kerjaan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp6_kolom_2":"egaraan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp6_kolom_3":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp6_kolom_4":"epon/HP : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp6_kolom_5":"\">Email : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp6_kolom_6":"kerjaan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp6_kolom_7":"egaraan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp6_kolom_8":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp6_kolom_9":"epon/HP : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp6_kolom_10":"\">Email : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp6_auto_5":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp6_auto_6":"\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp6_auto_7":"t-size:12.00pt\\\">Perbawaslu Nomor<span class=\\\"pspp-field\\\"","pspp6_auto_8":"font-size:12.00pt\\\">Tahun Register<span class=\\\"pspp-field\\\"","pspp6_auto_9":".30pt;height:833.50pt\\\"> Pasuruan,<span class=\\\"pspp-field\\\""},"PSPP7":{"pspp7_auto_1":"ize:12.00pt\\\">Verifikasi, tanggal<span class=\\\"pspp-field\\\"","pspp7_auto_2":"teditable=\\\"true\\\"> , bulan<span class=\\\"pspp-field\\\"","pspp7_auto_3":"t-size:12.00pt\\\">Berdasarkan tahun<span class=\\\"pspp-field\\\"","pspp7_auto_4":"t-size:12.00pt\\\">terima permohonan<span class=\\\"pspp-field\\\"","pspp7_kolom_1":"kerjaan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp7_kolom_2":"egaraan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp7_kolom_3":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp7_kolom_4":"epon/HP : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp7_kolom_5":"\">Email : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp7_kolom_6":"kerjaan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp7_kolom_7":"egaraan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp7_kolom_8":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp7_kolom_9":"epon/HP : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp7_kolom_10":"\">Email : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp7_auto_5":"size:12.00pt\\\">Politik; Pasuruan,<span class=\\\"pspp-field\\\""},"PSPP10":{"pspp10_auto_1":"ont-size:12.00pt\\\">NOMOR REGISTER<span class=\\\"pspp-field\\\"","pspp10_auto_2":"t;font-size:12.00pt\\\">Pasuruan di<span class=\\\"pspp-field\\\"","pspp10_r1_no":"n> KETERANGAN <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r1_nama_bukti":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r1_keterangan":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r2_no":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r2_nama_bukti":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r2_keterangan":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r3_no":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r3_nama_bukti":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r3_keterangan":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r4_no":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r4_nama_bukti":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r4_keterangan":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r5_no":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r5_nama_bukti":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_r5_keterangan":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp10_auto_3":"t-size:12.00pt\\\">kasih. Pasuruan,<span class=\\\"pspp-field\\\""},"PSPP11":{"pspp11_auto_1":"nt-size:12.00pt\\\">Nomor Register:<span class=\\\"pspp-field\\\"","pspp11_auto_2":"font-size:12.00pt\\\">Nomor Register<span class=\\\"pspp-field\\\"","pspp11_auto_3":"ont-size:12.00pt\\\">Nomor Register<span class=\\\"pspp-field\\\"","pspp11_kolom_1":"kerjaan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp11_kolom_2":"egaraan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp11_kolom_3":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp11_kolom_4":"epon/HP : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp11_kolom_5":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp11_kolom_6":"\\\">Nama : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp11_kolom_7":"egaraan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp11_kolom_8":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp11_kolom_9":"epon/HP : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp11_auto_4":"nt-size:12.00pt\\\">Terkait tanggal<span class=\\\"pspp-field\\\"","pspp11_auto_5":";font-size:12.00pt\\\">kuasa kepada<span class=\\\"pspp-field\\\"","pspp11_auto_6":"ont-size:12.00pt\\\">Nomor Register<span class=\\\"pspp-field\\\"","pspp11_auto_7":"nt-size:12.00pt\\\">Panggilan Nomor<span class=\\\"pspp-field\\\"","pspp11_auto_8":"editable=\\\"true\\\"> Tanggal<span class=\\\"pspp-field\\\"","pspp11_auto_9":"pt;font-size:12.00pt\\\">surat nomor<span class=\\\"pspp-field\\\"","pspp11_auto_10":" contenteditable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp11_auto_11":"1.74pt;font-size:12.00pt\\\">Tahun <span class=\\\"pspp-field\\\"","pspp11_auto_12":"font-size:12.00pt\\\">Nomor Register<span class=\\\"pspp-field\\\"","pspp11_auto_13":"12.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp11_auto_14":"e\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp11_auto_15":"34pt;font-size:12.00pt\\\">pada hari<span class=\\\"pspp-field\\\"","pspp11_auto_16":"teditable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp11_auto_17":"enteditable=\\\"true\\\"> bulan<span class=\\\"pspp-field\\\"","pspp11_auto_18":"nteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp11_auto_19":".94pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp11_auto_20":"tenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp11_auto_21":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp11_auto_22":"4pt;font-size:12.00pt\\\">pada hari<span class=\\\"pspp-field\\\"","pspp11_auto_23":"editable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp11_auto_24":"\\\" contenteditable=\\\"true\\\"> bulan<span class=\\\"pspp-field\\\"","pspp11_auto_25":"nteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp11_auto_26":"p:182.74pt;font-size:12.00pt\\\">1) <span class=\\\"pspp-field\\\"","pspp11_auto_27":"tenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp11_auto_28":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp11_auto_29":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp11_auto_30":"\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp11_auto_31":";font-size:12.00pt\\\">dibantu oleh<span class=\\\"pspp-field\\\"","pspp11_auto_32":"12.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp11_auto_33":"\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp11_auto_34":"4pt;font-size:12.00pt\\\">pada hari<span class=\\\"pspp-field\\\"","pspp11_auto_35":"editable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp11_auto_36":"enteditable=\\\"true\\\"> bulan<span class=\\\"pspp-field\\\"","pspp11_auto_37":"nteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp11_auto_38":".44pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp11_auto_39":"tenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp11_auto_40":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp11_auto_41":"4pt;font-size:12.00pt\\\">pada hari<span class=\\\"pspp-field\\\"","pspp11_auto_42":"editable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp11_auto_43":"\\\" contenteditable=\\\"true\\\"> bulan<span class=\\\"pspp-field\\\"","pspp11_auto_44":"nteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp11_auto_45":".24pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp11_auto_46":"ntenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp11_auto_47":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp11_auto_48":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp11_auto_49":"-size:12.00pt\\\">Bawaslu Kabupaten<span class=\\\"pspp-field\\\"","pspp11_auto_50":"\\\" contenteditable=\\\"true\\\"> /Kota<span class=\\\"pspp-field\\\"","pspp11_auto_51":"enteditable=\\\"true\\\"> *) dan<span class=\\\"pspp-field\\\"","pspp11_auto_52":";font-size:12.00pt\\\">dibantu oleh<span class=\\\"pspp-field\\\""},"PSPP12":{"pspp12_auto_1":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp12_auto_2":"e\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp12_auto_3":"le=\\\"true\\\"> *)pada tanggal<span class=\\\"pspp-field\\\"","pspp12_auto_4":"teditable=\\\"true\\\"> , bulan<span class=\\\"pspp-field\\\"","pspp12_auto_5":"teditable=\\\"true\\\"> , tahun<span class=\\\"pspp-field\\\"","pspp12_auto_6":"ont-size:12.00pt\\\">Nomor Register<span class=\\\"pspp-field\\\"","pspp12_kolom_1":"kerjaan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp12_kolom_2":"egaraan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp12_kolom_3":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp12_kolom_4":"epon/HP : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp12_kolom_5":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp12_kolom_6":"kerjaan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp12_kolom_7":"egaraan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp12_kolom_8":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp12_kolom_9":"epon/HP : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp12_kolom_10":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp12_auto_7":"-size:12.00pt\\\">Pemilu. Pasuruan,<span class=\\\"pspp-field\\\""},"PSPP13":{"pspp13_kolom_1":"\">Nomor : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp13_kolom_2":"Perihal : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp13_auto_1":".04pt;font-size:12.00pt\\\">Yht… Di<span class=\\\"pspp-field\\\"","pspp13_auto_2":"font-size:12.00pt\\\">Umum Provinsi<span class=\\\"pspp-field\\\"","pspp13_auto_3":"ont-size:12.00pt\\\">Umum Kabupaten<span class=\\\"pspp-field\\\"","pspp13_auto_4":"\\\" contenteditable=\\\"true\\\"> /Kota<span class=\\\"pspp-field\\\"","pspp13_auto_5":"font-size:12.00pt\\\">ini memanggil<span class=\\\"pspp-field\\\"","pspp13_auto_6":"4pt;font-size:12.00pt\\\">Register <span class=\\\"pspp-field\\\""},"PSPP14":{"pspp14_auto_1":"pt;font-size:12.00pt\\\">Register :<span class=\\\"pspp-field\\\"","pspp14_r1_hari_tanggal":"n> ADJUDIKASI <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r1_jam":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r1_pimpinan":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r1_agenda":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r1_tempat":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r2_hari_tanggal":"dden\\\"> 1 <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r2_jam":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r2_pimpinan":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r2_agenda":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r2_tempat":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r3_hari_tanggal":"dden\\\"> 2 <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r3_jam":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r3_pimpinan":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r3_agenda":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp14_r3_tempat":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\""},"PSPP15":{"pspp15_auto_1":"24pt;font-size:12.00pt\\\">hari ini<span class=\\\"pspp-field\\\"","pspp15_auto_2":"contenteditable=\\\"true\\\"> ,tanggal<span class=\\\"pspp-field\\\"","pspp15_auto_3":"\" contenteditable=\\\"true\\\"> ,bulan<span class=\\\"pspp-field\\\"","pspp15_auto_4":"\" contenteditable=\\\"true\\\"> ,tahun<span class=\\\"pspp-field\\\"","pspp15_auto_5":"le=\\\"true\\\"> ,sekitar pukul<span class=\\\"pspp-field\\\"","pspp15_auto_6":"teditable=\\\"true\\\"> ,*) Saya<span class=\\\"pspp-field\\\"","pspp15_auto_7":"t;font-size:12.00pt\\\">yakni agama<span class=\\\"pspp-field\\\"","pspp15_auto_8":"ont-size:12.00pt\\\">Nomor Register<span class=\\\"pspp-field\\\""},"PSPP16":{"pspp16_auto_1":"44pt;font-size:12.00pt\\\">hari ini<span class=\\\"pspp-field\\\"","pspp16_auto_2":"contenteditable=\\\"true\\\"> ,tanggal<span class=\\\"pspp-field\\\"","pspp16_auto_3":"\" contenteditable=\\\"true\\\"> ,bulan<span class=\\\"pspp-field\\\"","pspp16_auto_4":"\" contenteditable=\\\"true\\\"> ,tahun<span class=\\\"pspp-field\\\"","pspp16_auto_5":"le=\\\"true\\\"> ,sekitar pukul<span class=\\\"pspp-field\\\"","pspp16_auto_6":"editable=\\\"true\\\"> ,*) Saya<span class=\\\"pspp-field\\\"","pspp16_auto_7":"t;font-size:12.00pt\\\">yakni agama<span class=\\\"pspp-field\\\"","pspp16_auto_8":"ont-size:12.00pt\\\">Nomor Register<span class=\\\"pspp-field\\\""},"PSPP17":{"pspp17_auto_1":"pt;font-size:12.00pt\\\">Register :<span class=\\\"pspp-field\\\"","pspp17_kolom_1":"itable=\\\"true\\\"> <span class=\\\"pspp-field pspp-colon-field\\\"","pspp17_auto_2":"44pt;font-size:12.00pt\\\">hari ini<span class=\\\"pspp-field\\\"","pspp17_auto_3":" contenteditable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp17_auto_4":"\\\" contenteditable=\\\"true\\\"> bulan<span class=\\\"pspp-field\\\"","pspp17_auto_5":"\\\" contenteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp17_kolom_2":"Mediasi : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp17_kolom_3":"Mediasi : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp17_kolom_4":"Mediasi : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp17_auto_6":":443.74pt;font-size:12.00pt\\\">c. <span class=\\\"pspp-field\\\"","pspp17_auto_7":":530.14pt;font-size:12.00pt\\\">c. <span class=\\\"pspp-field\\\"","pspp17_auto_8":":644.34pt;font-size:12.00pt\\\">2. <span class=\\\"pspp-field\\\"","pspp17_auto_9":":725.94pt;font-size:12.00pt\\\">2. <span class=\\\"pspp-field\\\""},"PSPP18":{"pspp18_auto_1":"pt;font-size:12.00pt\\\">Register :<span class=\\\"pspp-field\\\"","pspp18_kolom_1":"itable=\\\"true\\\"> <span class=\\\"pspp-field pspp-colon-field\\\"","pspp18_auto_2":":24.00pt;overflow:hidden\\\"> bulan<span class=\\\"pspp-field\\\"","pspp18_kolom_2":"Majelis : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp18_kolom_3":"Majelis : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp18_kolom_4":"Majelis : <span class=\\\"pspp-field pspp-colon-field\\\""},"PSPP19":{"pspp19_auto_1":"nt-size:12.00pt\\\">Nomor Register:<span class=\\\"pspp-field\\\"","pspp19_auto_2":";font-size:12.00pt\\\">kantor hukum<span class=\\\"pspp-field\\\"","pspp19_auto_3":"table=\\\"true\\\"> beralamat di<span class=\\\"pspp-field\\\"","pspp19_auto_4":";font-size:12.00pt\\\">khusus Nomor<span class=\\\"pspp-field\\\"","pspp19_auto_5":"tenteditable=\\\"true\\\"> ,tertanggal<span class=\\\"pspp-field\\\"","pspp19_auto_6":"00pt\\\">Provinsi/KPU Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp19_auto_7":"teditable=\\\"true\\\"> *) Nomor<span class=\\\"pspp-field\\\"","pspp19_auto_8":"teditable=\\\"true\\\"> tentang<span class=\\\"pspp-field\\\"","pspp19_auto_9":" contenteditable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp19_auto_10":"t-size:12.00pt\\\">KPU/KPU Provinsi<span class=\\\"pspp-field\\\"","pspp19_auto_11":"true\\\"> /KPU Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp19_auto_12":"ont-size:12.00pt\\\">berkedudukan di<span class=\\\"pspp-field\\\"","pspp19_auto_13":";font-size:12.00pt\\\">Kantor Hukum<span class=\\\"pspp-field\\\"","pspp19_auto_14":";font-size:12.00pt\\\">beralamat di<span class=\\\"pspp-field\\\"","pspp19_auto_15":";font-size:12.00pt\\\">khusus Nomor<span class=\\\"pspp-field\\\"","pspp19_auto_16":" contenteditable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp19_auto_17":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp19_auto_18":"\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp19_auto_19":"ont-size:12.00pt\\\">Nomor Register<span class=\\\"pspp-field\\\"","pspp19_auto_20":" contenteditable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp19_auto_21":"font-size:12.00pt\\\">Bawaslu Nomor<span class=\\\"pspp-field\\\"","pspp19_auto_22":"nteditable=\\\"true\\\"> Tahun<span class=\\\"pspp-field\\\"","pspp19_auto_23":"t-size:12.00pt\\\">KPU/KPU Provinsi<span class=\\\"pspp-field\\\"","pspp19_auto_24":"true\\\"> /KPU Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp19_auto_25":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp19_auto_26":"\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp19_auto_27":"84pt;font-size:12.00pt\\\">pada hari<span class=\\\"pspp-field\\\"","pspp19_auto_28":"editable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp19_auto_29":"nteditable=\\\"true\\\"> bulan<span class=\\\"pspp-field\\\"","pspp19_auto_30":"nteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp19_auto_31":".34pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp19_auto_32":"p:235.34pt;font-size:12.00pt\\\">2) <span class=\\\"pspp-field\\\"","pspp19_auto_33":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp19_auto_34":"4pt;font-size:12.00pt\\\">pada hari<span class=\\\"pspp-field\\\"","pspp19_auto_35":"editable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp19_auto_36":"\\\" contenteditable=\\\"true\\\"> bulan<span class=\\\"pspp-field\\\"","pspp19_auto_37":"enteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp19_auto_38":".14pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp19_auto_39":"tenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp19_auto_40":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp19_auto_41":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp19_auto_42":"e\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp19_auto_43":";font-size:12.00pt\\\">dibantu oleh<span class=\\\"pspp-field\\\"","pspp19_auto_44":"12.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp19_auto_45":"\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp19_auto_46":"4pt;font-size:12.00pt\\\">pada hari<span class=\\\"pspp-field\\\"","pspp19_auto_47":"editable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp19_auto_48":"enteditable=\\\"true\\\"> bulan<span class=\\\"pspp-field\\\"","pspp19_auto_49":"nteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp19_auto_50":".74pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp19_auto_51":"tenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp19_auto_52":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp19_auto_53":"4pt;font-size:12.00pt\\\">pada hari<span class=\\\"pspp-field\\\"","pspp19_auto_54":"editable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp19_auto_55":"\\\" contenteditable=\\\"true\\\"> bulan<span class=\\\"pspp-field\\\"","pspp19_auto_56":"nteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp19_auto_57":"p:574.54pt;font-size:12.00pt\\\">1) <span class=\\\"pspp-field\\\"","pspp19_auto_58":"tenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp19_auto_59":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp19_auto_60":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp19_auto_61":"-size:12.00pt\\\">Bawaslu Kabupaten<span class=\\\"pspp-field\\\"","pspp19_auto_62":"\\\" contenteditable=\\\"true\\\"> /Kota<span class=\\\"pspp-field\\\"","pspp19_auto_63":"enteditable=\\\"true\\\"> *) dan<span class=\\\"pspp-field\\\"","pspp19_auto_64":";font-size:12.00pt\\\">dibantu oleh<span class=\\\"pspp-field\\\"","pspp19_auto_65":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp19_auto_66":"true\\\"> /Bawaslu Kab…./Kota<span class=\\\"pspp-field\\\""},"PSPP20":{"pspp20_kolom_1":"\\\">Nama : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp20_kolom_2":"kerjaan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp20_kolom_3":"egaraan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp20_kolom_4":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp20_kolom_5":"\\\">Nama : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp20_kolom_6":"kerjaan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp20_kolom_7":"egaraan : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp20_kolom_8":">Alamat : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp20_auto_1":":37.35pt;overflow:hidden\\\"> Bulan<span class=\\\"pspp-field\\\""},"PSPP21":{"pspp21_auto_1":"font-size:12.00pt\\\">UMUM PROVINSI<span class=\\\"pspp-field\\\"","pspp21_auto_2":"ont-size:12.00pt\\\">UMUM KABUPATEN<span class=\\\"pspp-field\\\"","pspp21_auto_3":"\\\" contenteditable=\\\"true\\\"> /KOTA<span class=\\\"pspp-field\\\"","pspp21_auto_4":"nt-size:12.00pt\\\">Nomor Register:<span class=\\\"pspp-field\\\"","pspp21_auto_5":"e:12.00pt\\\">sendiri/Partai Politik<span class=\\\"pspp-field\\\"","pspp21_auto_6":"t-size:12.00pt\\\">KPU/KPU Provinsi<span class=\\\"pspp-field\\\"","pspp21_auto_7":"ize:12.00pt\\\">(jika Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp21_auto_8":";font-size:12.00pt\\\">kantor hukum<span class=\\\"pspp-field\\\"","pspp21_auto_9":"table=\\\"true\\\"> beralamat di<span class=\\\"pspp-field\\\"","pspp21_auto_10":";font-size:12.00pt\\\">khusus Nomor<span class=\\\"pspp-field\\\"","pspp21_auto_11":"ntenteditable=\\\"true\\\"> tertanggal<span class=\\\"pspp-field\\\"","pspp21_auto_12":"t-size:12.00pt\\\">KPU/KPU Provinsi<span class=\\\"pspp-field\\\"","pspp21_auto_13":"\"true\\\"> /KPU Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp21_auto_14":"t-size:12.00pt\\\">KPU/KPU Provinsi<span class=\\\"pspp-field\\\"","pspp21_auto_15":"\"true\\\"> /KPU Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp21_auto_16":" contenteditable=\\\"true\\\"> *)Nomor<span class=\\\"pspp-field\\\"","pspp21_auto_17":" contenteditable=\\\"true\\\"> tentang<span class=\\\"pspp-field\\\"","pspp21_auto_18":" contenteditable=\\\"true\\\"> Tanggal<span class=\\\"pspp-field\\\"","pspp21_auto_19":"t-size:12.00pt\\\">KPU/KPU Provinsi<span class=\\\"pspp-field\\\"","pspp21_auto_20":"true\\\"> /KPU Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp21_auto_21":"font-size:12.00pt\\\">menggunakan di<span class=\\\"pspp-field\\\"","pspp21_auto_22":"nt-size:12.00pt\\\">berkedudukan di<span class=\\\"pspp-field\\\"","pspp21_auto_23":"able=\\\"true\\\"> dengan alamat<span class=\\\"pspp-field\\\"","pspp21_auto_24":";font-size:12.00pt\\\">pada tanggal<span class=\\\"pspp-field\\\"","pspp21_auto_25":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp21_auto_26":"\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp21_auto_27":";font-size:12.00pt\\\">pada tanggal<span class=\\\"pspp-field\\\"","pspp21_auto_28":"ont-size:12.00pt\\\">Nomor Register<span class=\\\"pspp-field\\\"","pspp21_auto_29":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp21_auto_30":"\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp21_auto_31":"ont-size:12.00pt\\\">Nomor Register<span class=\\\"pspp-field\\\"","pspp21_auto_32":" contenteditable=\\\"true\\\"> tanggal<span class=\\\"pspp-field\\\"","pspp21_auto_33":"\\\" contenteditable=\\\"true\\\"> bulan<span class=\\\"pspp-field\\\"","pspp21_auto_34":"enteditable=\\\"true\\\"> Tahun<span class=\\\"pspp-field\\\"","pspp21_auto_35":".44pt;font-size:12.00pt\\\">tanda P<span class=\\\"pspp-field\\\"","pspp21_auto_36":".94pt;font-size:12.00pt\\\">P-3 dst<span class=\\\"pspp-field\\\"","pspp21_auto_37":"5.24pt;font-size:12.00pt\\\">tanda T<span class=\\\"pspp-field\\\"","pspp21_auto_38":"…..\\\" contenteditable=\\\"true\\\"> -T<span class=\\\"pspp-field\\\"","pspp21_auto_39":".94pt;font-size:12.00pt\\\">P-3 dst<span class=\\\"pspp-field\\\"","pspp21_auto_40":"74pt;font-size:12.00pt\\\">tanda PT<span class=\\\"pspp-field\\\"","pspp21_auto_41":"..\\\" contenteditable=\\\"true\\\"> -PT<span class=\\\"pspp-field\\\"","pspp21_auto_42":".24pt;font-size:12.00pt\\\">P-3 dst<span class=\\\"pspp-field\\\"","pspp21_auto_43":"0pt\\\">Provinsi…./Bawaslu Kab/Kota<span class=\\\"pspp-field\\\"","pspp21_auto_44":";font-size:12.00pt\\\">pada tanggal<span class=\\\"pspp-field\\\"","pspp21_auto_45":"4pt;font-size:12.00pt\\\">PROVINSI <span class=\\\"pspp-field\\\"","pspp21_auto_46":"nt-size:12.00pt\\\">KABUPATEN/KOTA <span class=\\\"pspp-field\\\"","pspp21_auto_47":";font-size:12.00pt\\\">pada Tanggal<span class=\\\"pspp-field\\\"","pspp21_auto_48":"font-size:12.00pt\\\">Bawaslu Nomor<span class=\\\"pspp-field\\\"","pspp21_auto_49":"\\\" contenteditable=\\\"true\\\"> Tahun<span class=\\\"pspp-field\\\"","pspp21_auto_50":"e:12.00pt\\\">Provinsi/KPU Kab/Kota<span class=\\\"pspp-field\\\"","pspp21_auto_51":"t;font-size:12.00pt\\\">yang memuat<span class=\\\"pspp-field\\\"","pspp21_auto_52":":559.84pt;font-size:12.00pt\\\">2. <span class=\\\"pspp-field\\\"","pspp21_auto_53":"12.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp21_auto_54":"> /Bawaslu Kabupaten…./Kota<span class=\\\"pspp-field\\\"","pspp21_auto_55":"ize:12.00pt\\\">hari… tanggal….bulan<span class=\\\"pspp-field\\\"","pspp21_auto_56":"nteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp21_auto_57":".64pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp21_auto_58":"p:683.64pt;font-size:12.00pt\\\">2) <span class=\\\"pspp-field\\\"","pspp21_auto_59":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp21_auto_60":"ze:12.00pt\\\">hari… tanggal….bulan<span class=\\\"pspp-field\\\"","pspp21_auto_61":":595.30pt;height:833.50pt\\\"> tahun<span class=\\\"pspp-field\\\"","pspp21_auto_62":"4.74pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp21_auto_63":"ntenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp21_auto_64":"ntenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp21_auto_65":"12.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp21_auto_66":"-size:12.00pt\\\">Bawaslu Kabupaten<span class=\\\"pspp-field\\\"","pspp21_auto_67":"\\\" contenteditable=\\\"true\\\"> /Kota<span class=\\\"pspp-field\\\"","pspp21_auto_68":"12.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp21_auto_69":"> /Bawaslu Kabupaten…./Kota<span class=\\\"pspp-field\\\"","pspp21_auto_70":"ize:12.00pt\\\">hari… tanggal….bulan<span class=\\\"pspp-field\\\"","pspp21_auto_71":"nteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp21_auto_72":".44pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp21_auto_73":"p:261.44pt;font-size:12.00pt\\\">2) <span class=\\\"pspp-field\\\"","pspp21_auto_74":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp21_auto_75":"ze:12.00pt\\\">hari… tanggal….bulan<span class=\\\"pspp-field\\\"","pspp21_auto_76":"enteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp21_auto_77":".24pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp21_auto_78":"tenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp21_auto_79":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp21_auto_80":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp21_auto_81":"-size:12.00pt\\\">Bawaslu Kabupaten<span class=\\\"pspp-field\\\"","pspp21_auto_82":"\\\" contenteditable=\\\"true\\\"> /Kota<span class=\\\"pspp-field\\\"","pspp21_auto_83":"nteditable=\\\"true\\\"> *) dan<span class=\\\"pspp-field\\\"","pspp21_auto_84":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp21_auto_85":"true\\\"> /Bawaslu Kab…./Kota<span class=\\\"pspp-field\\\""},"PSPP22":{"pspp22_tanggal":"an> …/…./20.. <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_kolom_1":"ejadian : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp22_kolom_2":"\\\">Nama : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp22_ktp_pemohon":"a..) Di <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_surat_kuasa_pemohon":"tempat <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_kolom_3":"\\\">Nama : <span class=\\\"pspp-field pspp-colon-field\\\"","pspp22_ktp_termohon":"/span> ada..) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_surat_kuasa_termohon":"/span> ada..) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_permasalahan_1":"kan (1) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_permasalahan_2":"en\\\"> (2) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_permasalahan_3":"en\\\"> (3) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_permasalahan_4":"en\\\"> (4) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_permasalahan_5":"en\\\"> (5) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_tanggapan_1":"hon (1) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_tanggapan_2":"en\\\"> (2) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_tanggapan_3":"en\\\"> (3) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_tanggapan_4":"en\\\"> (4) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_tanggapan_5":"\\\"> (5) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_bukti_1":"ukti (1) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_bukti_2":"den\\\"> (2) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_bukti_3":"en\\\"> (3) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_bukti_4":"en\\\"> (4) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_bukti_5":"en\\\"> (5) <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_hasil":"milu ( <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_putusan_pengawas":"ff;z-index:4\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_putusan_1":"ti: 1. <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_disepakati_1":">1. 2. <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_putusan_2":"rflow:hidden\\\"> <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_disepakati_2":"den\\\"> 2. <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_putusan_3":"en\\\"> 3. <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_disepakati_3":"den\\\"> 3. <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_putusan_4":"en\\\"> 4. <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_disepakati_4":"den\\\"> 4. <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_putusan_5":"en\\\"> 5. <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_disepakati_5":"den\\\"> 5. <span class=\\\"pspp-field pspp-manual-field\\\"","pspp22_auto_1":"font-size:11.50pt\\\">Memutus***), (<span class=\\\"pspp-field\\\"","pspp22_auto_2":"ntenteditable=\\\"true\\\"> ) (<span class=\\\"pspp-field\\\""},"PSPP23":{"pspp23_auto_1":"2.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp23_auto_2":"\\\"> /Bawaslu Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp23_auto_3":"nt-size:12.00pt\\\">Kabupaten/Kota <span class=\\\"pspp-field\\\"","pspp23_auto_4":"editable=\\\"true\\\"> *) Nomor<span class=\\\"pspp-field\\\"","pspp23_auto_5":" contenteditable=\\\"true\\\"> tentang<span class=\\\"pspp-field\\\"","pspp23_auto_6":" contenteditable=\\\"true\\\"> Tanggal<span class=\\\"pspp-field\\\"","pspp23_auto_7":"t-size:12.00pt\\\">KPU/KPU Provinsi<span class=\\\"pspp-field\\\"","pspp23_auto_8":"true\\\"> /KPU Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp23_auto_9":"nt-size:12.00pt\\\">berkedudukan di<span class=\\\"pspp-field\\\"","pspp23_auto_10":"t-size:12.00pt\\\">KPU/KPU Provinsi<span class=\\\"pspp-field\\\"","pspp23_auto_11":"true\\\"> /KPU Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp23_auto_12":"t-size:12.00pt\\\">KPU/KPU Provinsi<span class=\\\"pspp-field\\\"","pspp23_auto_13":"true\\\"> /KPU Kabupaten/Kota<span class=\\\"pspp-field\\\"","pspp23_auto_14":"t;font-size:12.00pt\\\">yang memuat<span class=\\\"pspp-field\\\"","pspp23_auto_15":"12.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp23_auto_16":"> /Bawaslu Kabupaten…./Kota<span class=\\\"pspp-field\\\"","pspp23_auto_17":"ize:12.00pt\\\">hari… tanggal….bulan<span class=\\\"pspp-field\\\"","pspp23_auto_18":"nteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp23_auto_19":".54pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp23_auto_20":"tenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp23_auto_21":"width:595.30pt;height:833.50pt\\\"> <span class=\\\"pspp-field\\\"","pspp23_auto_22":"ze:12.00pt\\\">hari… tanggal….bulan<span class=\\\"pspp-field\\\"","pspp23_auto_23":"enteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp23_auto_24":".54pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp23_auto_25":"tenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp23_auto_26":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp23_auto_27":"t-size:12.00pt\\\">Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp23_auto_28":"-size:12.00pt\\\">Bawaslu Kabupaten<span class=\\\"pspp-field\\\"","pspp23_auto_29":"\\\" contenteditable=\\\"true\\\"> /Kota<span class=\\\"pspp-field\\\"","pspp23_auto_30":"12.00pt\\\">Bawaslu/Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp23_auto_31":"> /Bawaslu Kabupaten…./Kota<span class=\\\"pspp-field\\\"","pspp23_auto_32":"ize:12.00pt\\\">hari… tanggal….bulan<span class=\\\"pspp-field\\\"","pspp23_auto_33":"nteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp23_auto_34":".84pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp23_auto_35":"tenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp23_auto_36":"p:348.84pt;font-size:12.00pt\\\">3) <span class=\\\"pspp-field\\\"","pspp23_auto_37":"ze:12.00pt\\\">hari… tanggal….bulan<span class=\\\"pspp-field\\\"","pspp23_auto_38":"enteditable=\\\"true\\\"> tahun<span class=\\\"pspp-field\\\"","pspp23_auto_39":".24pt;font-size:12.00pt\\\">oleh 1)<span class=\\\"pspp-field\\\"","pspp23_auto_40":"tenteditable=\\\"true\\\"> , 2)<span class=\\\"pspp-field\\\"","pspp23_auto_41":"tenteditable=\\\"true\\\"> , 3)<span class=\\\"pspp-field\\\"","pspp23_auto_42":"t-size:12.00pt\\\">Bawaslu Provinsi<span class=\\\"pspp-field\\\"","pspp23_auto_43":"-size:12.00pt\\\">Bawaslu Kabupaten<span class=\\\"pspp-field\\\"","pspp23_auto_44":"\\\" contenteditable=\\\"true\\\"> /Kota<span class=\\\"pspp-field\\\"","pspp23_auto_45":"nteditable=\\\"true\\\"> *) dan<span class=\\\"pspp-field\\\""}};
-
-        const PSPP_SHEET_KEY_MAP = {"PSPP2":{"nomor":"pspp2_nomor","p1_nama":"pspp2_val_1","p1_jabatan":"pspp2_jabatan","p1_ttl":"pspp2_val_2","p1_wn":"pspp2_val_3","p1_pekerjaan":"pspp2_val_4","p1_alamat":"pspp2_val_5","p2_nama":"pspp2_val_6","p2_jabatan":"pspp2_jabatan_2","p2_ttl":"pspp2_val_7","p2_wn":"pspp2_val_8","p2_pekerjaan":"pspp2_val_9","p2_alamat":"pspp2_val_10","kuasa[0]":"pspp2_penerima_kuasa","kuasa[1]":"pspp2_penerima_kuasa_2","kuasa[2]":"pspp2_penerima_kuasa_3","alamat_kantor":"pspp2_alamat_kantor","tanggal_ttd":"pspp2_kota_tanggal","ttd_pemberi":"","ttd_penerima":""},"PSPP3":{"rows[0].cetak":"pspp3_sel_1","rows[0].digital":"pspp3_sel_2","rows[1].cetak":"pspp3_sel_3","rows[1].digital":"pspp3_sel_4","rows[1].ket":"pspp3_sel_5","rows[2].cetak":"pspp3_sel_6","rows[2].digital":"pspp3_sel_7","rows[2].ket":"pspp3_sel_8","rows[3].cetak":"pspp3_sel_9","rows[3].digital":"pspp3_sel_10","rows[3].ket":"pspp3_sel_11","rows[4].cetak":"pspp3_sel_12","rows[4].digital":"pspp3_sel_13","rows[4].ket":"pspp3_sel_14","rows[5].cetak":"pspp3_sel_15","rows[5].digital":"pspp3_sel_16","rows[5].ket":"pspp3_sel_17","rows[6].cetak":"pspp3_sel_18","rows[6].digital":"pspp3_sel_19","rows[6].ket":"pspp3_sel_20","rows[7].cetak":"pspp3_sel_21","rows[7].digital":"pspp3_sel_22","rows[7].ket":"pspp3_sel_23","rows[8].cetak":"pspp3_sel_24","rows[8].digital":"pspp3_sel_25","rows[8].ket":"pspp3_sel_26","rows[9].cetak":"pspp3_sel_27","rows[9].digital":"pspp3_sel_28","rows[9].ket":"pspp3_sel_29","nomor":"pspp3_nomor","hari":"pspp3_hari","tanggal":"pspp3_tanggal","bulan":"pspp3_bulan","tahun":"pspp3_tahun","pukul":"pspp3_pukul","jenis_dok":"pspp3_identitas","sebagai":"pspp3_penyerah","nama_list[0]":"","diserahkan_oleh":"","rows[0].jenis":"","rows[0].ket":"","rows[1].jenis":"","rows[2].jenis":"","rows[3].jenis":"","rows[4].jenis":"","rows[5].jenis":"","rows[6].jenis":"","rows[7].jenis":"pspp3_sel_31","rows[8].jenis":"","rows[9].jenis":"","cara_serah":"","menyerahkan_nama":"","petugas_nama":""},"PSPP4":{"rows[0].cetak":"pspp4_sel_1","rows[0].digital":"pspp4_sel_2","rows[1].cetak":"pspp4_sel_3","rows[1].digital":"pspp4_sel_4","rows[2].cetak":"pspp4_sel_5","rows[2].digital":"pspp4_sel_6","rows[3].cetak":"pspp4_sel_7","rows[3].digital":"pspp4_sel_8","rows[4].cetak":"pspp4_sel_9","rows[4].digital":"pspp4_sel_10","rows[5].cetak":"pspp4_sel_11","rows[5].digital":"pspp4_sel_12","rows[6].cetak":"pspp4_sel_13","rows[6].digital":"pspp4_sel_14","rows[7].cetak":"pspp4_sel_15","rows[7].digital":"pspp4_sel_16","rows[8].cetak":"pspp4_sel_17","rows[8].digital":"pspp4_sel_18","hari":"pspp4_hari","tanggal":"pspp4_tanggal","bulan":"pspp4_bulan","tahun":"pspp4_tahun","pukul":"pspp4_pukul","nomor_tt":"pspp4_nomor_terima","status_hasil":"pspp4_perbaikan","tanggal_batas":"pspp4_tanggal_penyerahan","instansi":"pspp4_provinsi_2","rows[0].jenis":"","rows[0].status":"","rows[1].jenis":"","rows[1].status":"","rows[2].jenis":"","rows[2].status":"","rows[3].jenis":"","rows[3].status":"","rows[4].jenis":"","rows[4].status":"pspp4_sel_19","rows[5].jenis":"pspp4_sel_20","rows[5].status":"","rows[6].jenis":"pspp4_kabupaten_2","rows[6].status":"","rows[7].jenis":"","rows[7].status":"","rows[8].jenis":"","rows[8].status":"","perbaikan_materiel":"","jabatan_ttd":"","nama_ttd":""},"PSPP5":{"rows[0].cetak":"pspp5_sel_1","rows[0].digital":"pspp5_sel_2","rows[1].cetak":"pspp5_sel_3","rows[1].digital":"pspp5_sel_4","rows[2].cetak":"pspp5_sel_5","rows[2].digital":"pspp5_sel_6","rows[3].cetak":"pspp5_sel_7","rows[3].digital":"pspp5_sel_8","rows[4].cetak":"pspp5_sel_9","rows[4].digital":"pspp5_sel_10","rows[5].cetak":"pspp5_sel_11","rows[5].digital":"pspp5_sel_12","rows[6].cetak":"pspp5_sel_13","rows[6].digital":"pspp5_sel_14","rows[7].cetak":"pspp5_sel_15","rows[7].digital":"pspp5_sel_16","rows[8].cetak":"pspp5_sel_17","rows[8].digital":"pspp5_sel_18","hari":"pspp5_hari","tanggal":"pspp5_tanggal","bulan":"pspp5_bulan","tahun":"pspp5_tahun","pukul":"pspp5_pukul","nomor_tt":"pspp5_nomor_terima","memenuhi":"pspp5_catatan","instansi":"pspp5_provinsi","rows[0].jenis":"","rows[0].status":"","rows[1].jenis":"","rows[1].status":"","rows[2].jenis":"","rows[2].status":"","rows[3].jenis":"","rows[3].status":"","rows[4].jenis":"","rows[4].status":"pspp5_sel_19","rows[5].jenis":"pspp5_sel_20","rows[5].status":"","rows[6].jenis":"","rows[6].status":"","rows[7].jenis":"","rows[7].status":"","rows[8].jenis":"","rows[8].status":"","register":"","catatan":"","jabatan_ttd":"","nama_ttd":""},"PSPP6":{"tanggal":"pspp6_auto_2","tahun":"tahun_perbawaslu","tanggal_ttd":"pspp6_auto_9","ba_verif":"pspp6_auto_1","bulan":"pspp6_auto_3","nomor_tt":"pspp6_kolom_1","p1_nama":"pspp6_kolom_2","p1_wn":"pspp6_kolom_3","p1_alamat":"pspp6_kolom_4","p1_telp":"pspp6_kolom_5","p1_email":"pspp6_kolom_6","p2_nama":"pspp6_kolom_7","p2_wn":"pspp6_kolom_8","p2_alamat":"pspp6_kolom_9","p2_telp":"pspp6_kolom_10","p2_email":"pspp6_auto_5","syarat":"pspp6_auto_6","status_reg":"pspp6_auto_7","instansi":"pspp6_auto_8","pasal":"","perbawaslu_no":"","perbawaslu_tahun":"","nomor_reg":"","nama_ttd":""},"PSPP7":{"bulan":"pspp7_auto_2","nomor_tt":"pspp7_auto_4","p1_nama":"pspp7_kolom_1","p1_wn":"pspp7_kolom_2","p1_alamat":"pspp7_kolom_3","p1_telp":"pspp7_kolom_4","p1_email":"pspp7_kolom_5","p2_nama":"pspp7_kolom_6","p2_wn":"pspp7_kolom_7","p2_alamat":"pspp7_kolom_8","p2_telp":"pspp7_kolom_9","p2_email":"pspp7_kolom_10","tanggal_ttd":"pspp7_auto_5","tanggal":"pspp7_auto_1","tahun":"pspp7_auto_3","nama_ttd":""},"PSPP10":{"nomor_reg":"pspp10_r1_no","kota":"pspp10_auto_2","pihak":"pspp10_auto_3","rows[0].nama":"pspp10_r1_nama_bukti","rows[0].ket":"pspp10_r2_nama_bukti","rows[1].nama":"pspp10_r2_keterangan","rows[1].ket":"pspp10_r3_no","rows[2].nama":"pspp10_r3_nama_bukti","rows[2].ket":"pspp10_r3_keterangan","tanggal_ttd":"pspp10_r4_keterangan","nama_ttd":"pspp10_r5_no"},"PSPP11":{"nomor_reg":"pspp11_auto_12","p1_nama":"pspp11_kolom_1","p1_wn":"pspp11_kolom_2","p1_alamat":"pspp11_kolom_3","p1_telp":"pspp11_kolom_4","p2_nama":"pspp11_kolom_6","p2_wn":"pspp11_kolom_7","p2_alamat":"pspp11_kolom_8","p2_telp":"pspp11_kolom_9","tgl_permohonan_pt":"pspp11_auto_4","kuasa_kepada":"pspp11_auto_5","no_panggilan":"pspp11_auto_7","tgl_panggilan":"pspp11_auto_8","no_tt_surat":"pspp11_auto_9","tgl_tt_surat":"pspp11_auto_10","pasal":"nomor_perbawaslu","perbawaslu_tahun":"pspp11_auto_11","kesimpulan[0]":"kesimpulan_1","kesimpulan[1]":"pspp11_auto_20","anggota_3":"pspp11_auto_40","instansi":"pspp11_auto_48","hari_baca":"pspp11_auto_34","tgl_baca":"pspp11_auto_35","bln_baca":"pspp11_auto_36","thn_baca":"pspp11_auto_37","anggota_1":"pspp11_auto_38","anggota_2":"pspp11_auto_39","majelis_pengganti":"pspp11_auto_51","sekretaris":"pspp11_auto_52","p1_email":"pspp11_kolom_5","p2_email":"","perbawaslu_no":"pspp11_auto_13","hari_pleno":"","tgl_pleno":"","bln_pleno":"pspp11_auto_23","thn_pleno":"pspp11_auto_24","nip_sekretaris":"pspp11_auto_43"},"PSPP12":{"tanggal":"pspp12_auto_3","bulan":"pspp12_auto_4","tahun":"pspp12_auto_5","nomor_reg":"pspp12_auto_6","p1_nama":"pspp12_kolom_1","p1_wn":"pspp12_kolom_2","p1_alamat":"pspp12_kolom_3","p1_telp":"pspp12_kolom_4","p2_nama":"pspp12_kolom_6","p2_wn":"pspp12_kolom_7","p2_alamat":"pspp12_kolom_8","p2_telp":"pspp12_kolom_9","status":"nomor_perbawaslu","perbawaslu_tahun":"tahun_perbawaslu","tanggal_ttd":"pspp12_auto_7","instansi":"pspp12_auto_1","p1_email":"","p2_email":"","perbawaslu_no":"","nama_ttd":""},"PSPP13":{"lampiran":"pspp13_kolom_2","kepada":"pspp13_auto_1","memanggil":"pspp13_auto_5","sebagai":"pspp13_auto_6","acara":"hari_tanggal","waktu":"waktu","tempat":"tempat","agenda":"agenda","nomor":"pspp13_kolom_1","perihal":"","di":"pspp13_auto_3","instansi":"pspp13_auto_4","nomor_reg":"","hari_tgl":"","jabatan_ttd":"","nama_ttd":"","nip_ttd":""},"PSPP14":{"nomor_reg":"pspp14_auto_1","rows[1].hari_tgl":"pspp14_r3_hari_tanggal","rows[0].hari_tgl":"pspp14_r1_hari_tanggal","rows[0].jam":"pspp14_r1_jam","rows[0].pimpinan":"pspp14_r1_pimpinan","rows[0].agenda":"pspp14_r1_agenda","rows[0].tempat":"pspp14_r1_tempat","rows[1].jam":"pspp14_r2_jam","rows[1].pimpinan":"pspp14_r2_pimpinan","rows[1].agenda":"pspp14_r2_agenda","rows[1].tempat":"pspp14_r2_tempat","tanggal_ttd":"","jabatan_ttd":"pspp14_r3_jam","nama_ttd":"pspp14_r3_pimpinan","nip_ttd":"pspp14_r3_agenda"},"PSPP15":{"hari":"pspp15_auto_1","tanggal":"pspp15_auto_2","bulan":"pspp15_auto_3","tahun":"pspp15_auto_4","pukul":"pspp15_auto_5","nama_ahli":"pspp15_auto_6","agama":"pspp15_auto_7","nomor_reg":"pspp15_auto_8","jenis_sumpah":""},"PSPP16":{"hari":"pspp16_auto_1","tanggal":"pspp16_auto_2","bulan":"pspp16_auto_3","tahun":"pspp16_auto_4","pukul":"pspp16_auto_5","nama_saksi":"pspp16_auto_6","agama":"pspp16_auto_7","nomor_reg":"pspp16_auto_8","jenis_sumpah":""},"PSPP17":{"nomor_reg":"pspp17_auto_1","hari":"pspp17_auto_2","tanggal":"pspp17_auto_3","bulan":"pspp17_auto_4","tahun":"pspp17_auto_5","pimpinan1":"pspp17_kolom_2","pimpinan2":"pspp17_kolom_3","pimpinan3":"pspp17_kolom_4","pemohon_hadir[0]":"pemohon_mediasi_a","pemohon_hadir[1]":"pemohon_mediasi_b","termohon_hadir[0]":"termohon_mediasi_a","termohon_hadir[1]":"termohon_mediasi_b","status_sepakat":"catatan_proses_mediasi","hasil_sepakat[1]":"pspp17_auto_8","hasil_sepakat[0]":"","ttd_pimpinan":"","ttd_sekretaris":"","nip_sekretaris":"","ttd_pemohon":"","ttd_termohon":""},"PSPP18":{"nomor_reg":"pspp18_auto_1","hari":"hari_tanggal_mediasi","bulan":"pspp18_auto_2","ketua_majelis":"pspp18_kolom_2","anggota1":"pspp18_kolom_3","anggota2":"pspp18_kolom_4","pemohon_hadir[0]":"pemohon_mediasi_a","pemohon_hadir[1]":"pemohon_mediasi_b","termohon_hadir[0]":"termohon_mediasi_a","saksi_pemohon[0]":"saksi_pemohon_a","saksi_pemohon[1]":"saksi_pemohon_b","saksi_termohon[0]":"saksi_termohon_a","saksi_pt[0]":"saksi_pihak_terkait_a","tanggal":"","tahun":"","ttd_sekretaris":"","nip_sekretaris":""},"PSPP19":{"nomor_reg":"pspp19_auto_1","p1_pek":"penerima_kuasa_pemohon_1","kesepakatan[1]":"penerima_kuasa_pemohon_2","perbawaslu_no":"pspp19_auto_8","perbawaslu_tahun":"pspp19_auto_22","kpu_nama":"pspp19_auto_23","hari_pleno":"pspp19_auto_27","tgl_pleno":"pspp19_auto_28","bln_pleno":"pspp19_auto_29","thn_pleno":"pspp19_auto_30","anggota1":"pspp19_auto_50","ketua":"pspp19_auto_51","anggota2":"pspp19_auto_52","hari_baca":"pspp19_auto_46","tgl_baca":"pspp19_auto_47","bln_baca":"pspp19_auto_48","thn_baca":"pspp19_auto_49","sekretaris":"pspp19_auto_65","p1_nama":"pspp19_auto_2","p1_wn":"pspp19_auto_4","p1_alamat":"pspp19_auto_5","kuasa_pemohon[0]":"pspp19_auto_6","kantor_pemohon":"pspp19_auto_7","alamat_kantor_p":"","skk_p_no":"pspp19_auto_9","skk_p_tgl":"pspp19_auto_10","sk_kpu_no":"pspp19_auto_12","sk_kpu_tentang":"pspp19_auto_13","sk_kpu_tgl":"pspp19_auto_14","kpu_kedudukan":"pspp19_auto_16","kuasa_termohon[0]":"pspp19_auto_17","kantor_termohon":"pspp19_auto_18","alamat_kantor_t":"pspp19_auto_19","skk_t_no":"pspp19_auto_20","skk_t_tgl":"pspp19_auto_21","ba_mediasi_tgl":"","kesepakatan[0]":"pspp19_auto_24","nip_sekretaris":""},"PSPP20":{"instansi":"pspp20_kolom_1","p1_pek":"pspp20_kolom_2","p1_wn":"pspp20_kolom_3","p1_alamat":"pspp20_kolom_4","no_panggilan":"nomor_surat_panggilan","tgl_panggilan":"tanggal_surat_panggilan","bln_panggilan":"pspp20_auto_1","thn_panggilan":"bulan_tahun_surat_panggilan","no_tt_surat":"nomor_surat_tanda_terima","tgl_tt_surat":"tanggal_tanda_terima","bln_tt_surat":"bulan_tanda_terima","thn_tt_surat":"tahun_tanda_terima","ketua":"alasan_gugur_2","anggota2":"kesimpulan_3","nomor_reg":"","p1_nama":"pspp20_kolom_6","alasan_gugur[0]":"","kesimpulan[0]":"","hari_pleno":"","tgl_pleno":"","bln_pleno":"","thn_pleno":"","anggota1":"","sekretaris":"","nip_sekretaris":""},"PSPP21":{"nomor_reg":"pspp21_auto_4","instansi":"pspp21_auto_84","status_pemohon":"pspp21_auto_6","sk_kpu_no":"pspp21_auto_16","sk_kpu_tentang":"pspp21_auto_17","sk_kpu_tgl":"pspp21_auto_18","tgl_pengajuan":"pspp21_auto_24","tgl_register":"pspp21_auto_32","bln_pleno":"pspp21_auto_33","thn_pleno":"pspp21_auto_34","anggota1":"nama_anggota_majelis_1","ketua":"pspp21_auto_58","anggota2":"pspp21_auto_59","tgl_baca":"pspp21_auto_60","thn_baca":"pspp21_auto_61","sekretaris":"nama_sekretaris_ttd","p1_nama":"","p1_pek":"","p1_wn":"","p1_alamat":"pspp21_auto_7","partai":"pspp21_auto_8","kpu_nama":"pspp21_auto_10","pokok_pemohon":"","jawaban_termohon":"","bukti_p[0].nama":"pspp21_auto_19","bukti_p[0].ket":"pspp21_auto_20","bukti_t[0].nama":"pspp21_auto_21","bukti_t[0].ket":"pspp21_auto_22","bukti_pt[0].nama":"pspp21_auto_23","bukti_pt[0].ket":"","tgl_kesimpulan":"pspp21_auto_25","lama_mediasi":"pspp21_auto_27","tgl_mediasi":"pspp21_auto_28","pendapat_majelis":"pspp21_auto_29","perbawaslu_no":"pspp21_auto_30","perbawaslu_tahun":"pspp21_auto_31","perintah_petitum":"","hari_pleno":"pspp21_auto_36","tgl_pleno":"pspp21_auto_37","hari_baca":"pspp21_auto_43","bln_baca":"pspp21_auto_45","nip_sekretaris":"pspp21_auto_53"},"PSPP22":{"tempat_kejadian":"pspp22_kolom_1","ttd_pemohon":"pspp22_kolom_2","ttd_termohon":"pspp22_kolom_3","tanggal":"pspp22_tanggal","p_nama":"","p_ktp":"pspp22_ktp_pemohon","p_skk":"pspp22_surat_kuasa_pemohon","t_nama":"","t_ktp":"pspp22_ktp_termohon","t_skk":"pspp22_surat_kuasa_termohon","masalah[0]":"pspp22_permasalahan_1","tanggapan[0]":"pspp22_permasalahan_2","bukti[0]":"pspp22_permasalahan_3","status_hasil":"pspp22_hasil","disepakati[0]":"pspp22_permasalahan_5","putusan_pengawas[0]":"pspp22_tanggapan_1","ttd_ketua":"pspp22_tanggapan_4"},"PSPP23":{"instansi":"pspp23_auto_1","p1_nama":"pspp23_auto_3","sk_kpu_no":"pspp23_auto_4","tgl_pleno":"pspp23_auto_6","thn_pleno":"pspp23_auto_18","anggota1":"pspp23_auto_24","ketua":"pspp23_auto_25","anggota2":"pspp23_auto_26","tgl_baca":"pspp23_auto_22","thn_baca":"pspp23_auto_23","sekretaris":"pspp23_auto_30","nomor_reg":"","p1_pek":"","p1_wn":"pspp23_auto_5","p1_alamat":"","kpu_nama":"pspp23_auto_7","sk_kpu_tentang":"pspp23_auto_9","sk_kpu_tgl":"pspp23_auto_10","kpu_kedudukan":"pspp23_auto_12","perintah_petitum":"pspp23_auto_15","hari_pleno":"pspp23_auto_17","bln_pleno":"","hari_baca":"","bln_baca":"","nip_sekretaris":"pspp23_auto_36"}};
 
 
         const psppEditorState = {};
@@ -6393,7 +5739,6 @@ PSPP23: [S("Petikan Putusan & Pemohon",[T("pspp23_auto_4","Nomor Register",1),T(
            berkumpul dalam satu berkas arsip.
            ===================================================================== */
 
-        const FORM_FLOW_ORDER = ['B1', 'B3', 'B3_1', 'B4'];
 
         function getFormFlowIndex(modelCode) {
             return FORM_FLOW_ORDER.indexOf(modelCode);
@@ -9538,45 +8883,26 @@ PSPP23: [S("Petikan Putusan & Pemohon",[T("pspp23_auto_4","Nomor Register",1),T(
 /* ==== EKSPOR GLOBAL (transisi modularisasi) ==== */
 export {
   BATAS_TEKS_BARIS_DST,
-  BUILTIN_MODELS,
-  FORM_FLOW_ORDER,
-  GRUP_DARI_FIELD,
-  GRUP_KEMBAR,
-  GRUP_NAMA,
-  KELAS_TOMBOL_HAPUS_BARIS,
-  KEMBAR_DARI_FIELD,
   KERTAS_CETAK,
   KOP_LOGO_LEBAR,
   KOP_LOGO_SRC,
-  LABEL_FIELD_WAJIB_LAPORAN,
   LAPORAN_FORM_SCHEMAS,
-  PENANDA_KURSOR,
   POLA_BARIS_DST,
   POLA_PENANDA_SEL,
   POLA_SEL_FILLER,
-  PSPP_EDITOR_FORMS,
   PSPP_SHARED_CSS,
-  PSPP_SHEET_KEYS,
-  PSPP_SHEET_KEY_MAP,
-  PSPP_SHEET_LABELS,
   PSPP_TEMPLATES,
   SEL_ISIAN_TABEL,
   SENTRA_UNIFIED_F4_FORMS,
   STEMPEL_SVG_HTML,
-  WADAH_DARI_GRUP,
   __PSPP__,
   adalahBarisPenutup,
-  aktifkanLembarEditable,
   ambilNilaiFieldLembar,
-  appState,
   applyQuickPrintOverrides,
   applyWadahMetadataToCurrentSheet,
-  attachDotFieldBehavior,
   attachDstAutoBehavior,
   attachHapusBarisBehavior,
   attachNamaTerkonek,
-  attachPsppFieldBehavior,
-  attachSheetPasteCleanup,
   attachTabelAutoBehavior,
   bacaBarisDst,
   bacaTabelDaftar,
@@ -9590,7 +8916,6 @@ export {
   bersihkanIsianBaris,
   bersihkanKataSimulasi,
   buildPsppFieldValues,
-  cariEditingHost,
   cariJudulBagianPspp,
   cariLabelFieldPspp,
   cariSheetKeyDariLabelEditor,
@@ -9617,7 +8942,6 @@ export {
   downloadPsppDocumentAsPDF,
   downloadSelectedDocumentAsPDF,
   dstAutoSeq,
-  dstAutoState,
   dstPristin,
   escapeHtmlText,
   escapeJsAttr,
@@ -9670,10 +8994,8 @@ export {
   insertDriveLinkIntoActiveSheet,
   isPsppModel,
   isiFormIdentitasLogin,
-  isianKosong,
   jadikanNamaBerkasAman,
   jagaKursorDiBaris,
-  jagaPenandaKursor,
   judulTabelFallback,
   jumpToFormStep,
   kembalikanBarisPenutup,
@@ -9686,7 +9008,6 @@ export {
   lepasDstDiSel,
   lepasKataDst,
   lepaskanStempelDariHTML,
-  letakkanKursorDiAkhir,
   loadSheetIntoDirectWorkspace,
   materikanBarisTabel,
   membungkusBarisDst,
@@ -9695,7 +9016,6 @@ export {
   naikkanLabel,
   naikkanNomorBaris,
   nomorBarisBerikutnya,
-  normalizeDotField,
   normalkanTautan,
   openArchivePerson,
   openArchivePreview,
@@ -9711,7 +9031,6 @@ export {
   openSpecificForm,
   parseUploadedFormFile,
   pasangDengarPsppEditor,
-  pasangKursorDiIsian,
   pasangNilaiSelectWadah,
   pasangTombolHapusBaris,
   pathEditorDariInput,
@@ -9730,7 +9049,6 @@ export {
   psppEditorState,
   rapikanKetikanDiPenanda,
   rapikanKopSnapshot,
-  rapikanPenandaKursor,
   refreshPelaporStatus,
   refreshStructuredFormValues,
   removeEvidenceImage,
@@ -9775,16 +9093,12 @@ export {
   setTombolUnduhMassalSibuk,
   sheetKeyUntukPath,
   showPelaporSuggestions,
-  siapkanIsianUntukKursor,
   simpanHalamanSebagaiPdf,
-  simpanKetikkanPratinjauSekarang,
   simpanPristinBarisDst,
   simpanPristinBarisTabel,
   simpanPsppEditorKeLembar,
   sinkronkanPilihanStempel,
   sisaKetikanPenanda,
-  sisipkanBarisBaruDiIsian,
-  snapshotHTMLDariLembar,
   submitNewUploadedFormFile,
   susunHalamanPdf,
   susunHalamanPdfF4,
@@ -9798,7 +9112,6 @@ export {
   syncVideoDriveLinkToForms,
   syncWadahMetadataToSheet,
   tabelAutoSeq,
-  tabelAutoState,
   tabelPratinjauDariTombol,
   tambahBarisTabelKiri,
   tambahTombolHapusBaris,
@@ -9818,7 +9131,6 @@ export {
   tulisIsian,
   tulisNamaKeGrup,
   ubahStatusBarisTabelKiri,
-  unduhanMassalAktif,
   updateLiveClock,
   updatePelaporStatus,
   validasiLaporanWajib,
