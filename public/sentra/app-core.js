@@ -9,18 +9,10 @@
   // src/lib/core/legacy-monolith.js
   var legacy_monolith_exports = {};
   __export(legacy_monolith_exports, {
-    LAPORAN_FORM_SCHEMAS: () => LAPORAN_FORM_SCHEMAS,
     PSPP_SHARED_CSS: () => PSPP_SHARED_CSS,
     PSPP_TEMPLATES: () => PSPP_TEMPLATES,
-    SENTRA_UNIFIED_F4_FORMS: () => SENTRA_UNIFIED_F4_FORMS,
     __PSPP__: () => __PSPP__,
-    ambilNilaiFieldLembar: () => ambilNilaiFieldLembar,
     applyQuickPrintOverrides: () => applyQuickPrintOverrides,
-    applyWadahMetadataToCurrentSheet: () => applyWadahMetadataToCurrentSheet,
-    attachNamaTerkonek: () => attachNamaTerkonek,
-    barisAdalahDst: () => barisAdalahDst,
-    cariJudulBagianPspp: () => cariJudulBagianPspp,
-    cariLabelFieldPspp: () => cariLabelFieldPspp,
     cetakPrinterTerpilih: () => cetakPrinterTerpilih,
     closeArchivePreview: () => closeArchivePreview,
     closeFilePickerModal: () => closeFilePickerModal,
@@ -29,7 +21,6 @@
     confirmDeleteArchive: () => confirmDeleteArchive,
     confirmLogout: () => confirmLogout,
     continueFormFromPreview: () => continueFormFromPreview,
-    daftarFieldWajibLaporanKosong: () => daftarFieldWajibLaporanKosong,
     deleteArchiveRecord: () => deleteArchiveRecord,
     deletePersonArchives: () => deletePersonArchives,
     downloadAllPrintRecordsAsPDF: () => downloadAllPrintRecordsAsPDF,
@@ -44,48 +35,27 @@
     downloadSelectedDocumentAsPDF: () => downloadSelectedDocumentAsPDF,
     escapeHtmlText: () => escapeHtmlText,
     escapeJsAttr: () => escapeJsAttr,
-    fieldDalamSel: () => fieldDalamSel,
-    filterPersonGroups: () => filterPersonGroups,
-    finishFormFlow: () => finishFormFlow,
     getAllModelsByCategory: () => getAllModelsByCategory,
     getCategoryForModel: () => getCategoryForModel,
     getCategoryPersonLabel: () => getCategoryPersonLabel,
-    getCurrentDirectWorkspaceSnapshotHTML: () => getCurrentDirectWorkspaceSnapshotHTML,
-    getFormFlowIndex: () => getFormFlowIndex,
-    getLaporanPersonGroups: () => getLaporanPersonGroups,
     getModelLabelByCode: () => getModelLabelByCode,
     getModelOrderIndex: () => getModelOrderIndex,
-    getModelShortLabel: () => getModelShortLabel,
     getNextModelForPerson: () => getNextModelForPerson,
-    getNilaiFieldWajibLaporan: () => getNilaiFieldWajibLaporan,
-    getOwnedFormsForActivePerson: () => getOwnedFormsForActivePerson,
     getPersonDisplayName: () => getPersonDisplayName,
     getPersonGroupByKey: () => getPersonGroupByKey,
     getPersonKey: () => getPersonKey,
     getPrintCategoryRecords: () => getPrintCategoryRecords,
     getPrintRecordsSesuaiPencarian: () => getPrintRecordsSesuaiPencarian,
     getPsppTemplate: () => getPsppTemplate,
-    goToNextFormStep: () => goToNextFormStep,
-    goToPreviousFormStep: () => goToPreviousFormStep,
     groupArchivesByPerson: () => groupArchivesByPerson,
     handleAddStaffSigner: () => handleAddStaffSigner,
     handleExternalFilePrint: () => handleExternalFilePrint,
     handleLogin: () => handleLogin,
-    handlePelaporInput: () => handlePelaporInput,
-    handlePelaporKeydown: () => handlePelaporKeydown,
     handleSettingsFormSelectionChange: () => handleSettingsFormSelectionChange,
-    hapusBarisTabelKiri: () => hapusBarisTabelKiri,
-    hidePelaporSuggestions: () => hidePelaporSuggestions,
     isPsppModel: () => isPsppModel,
     isiFormIdentitasLogin: () => isiFormIdentitasLogin,
     jadikanNamaBerkasAman: () => jadikanNamaBerkasAman,
-    judulTabelFallback: () => judulTabelFallback,
-    jumpToFormStep: () => jumpToFormStep,
-    labelDariKunciFieldPspp: () => labelDariKunciFieldPspp,
-    labelKolomTabel: () => labelKolomTabel,
     labelTautan: () => labelTautan,
-    lanjutkanKeFormulirTerpilih: () => lanjutkanKeFormulirTerpilih,
-    loadSheetIntoDirectWorkspace: () => loadSheetIntoDirectWorkspace,
     muatDaftarPegawai: () => muatDaftarPegawai,
     muatPengaturanStempel: () => muatPengaturanStempel,
     normalkanTautan: () => normalkanTautan,
@@ -94,59 +64,38 @@
     openArchiveTab: () => openArchiveTab,
     openFilePickerModal: () => openFilePickerModal,
     openFormFromDashboard: () => openFormFromDashboard,
-    openLaporanCategory: () => openLaporanCategory,
     openLaporanForPerson: () => openLaporanForPerson,
     openLogoutModal: () => openLogoutModal,
     openPrintCategory: () => openPrintCategory,
     openPrintForRecord: () => openPrintForRecord,
-    openSpecificForm: () => openSpecificForm,
-    pasangNilaiSelectWadah: () => pasangNilaiSelectWadah,
     perbaruiPilihanBerkas: () => perbaruiPilihanBerkas,
-    pickPelaporSuggestion: () => pickPelaporSuggestion,
-    pilihStatusBarisTabelKiri: () => pilihStatusBarisTabelKiri,
     populateAllStaffSignerDropdowns: () => populateAllStaffSignerDropdowns,
     populateArchiveFilterDropdown: () => populateArchiveFilterDropdown,
     populateDashboardQuickSelects: () => populateDashboardQuickSelects,
-    populateLaporanFormDropdown: () => populateLaporanFormDropdown,
     populateSettingsFormDropdown: () => populateSettingsFormDropdown,
     printFromPreview: () => printFromPreview,
-    refreshPelaporStatus: () => refreshPelaporStatus,
-    refreshStructuredFormValues: () => refreshStructuredFormValues,
     removeStaffSigner: () => removeStaffSigner,
     renderArchiveActions: () => renderArchiveActions,
     renderArchivePreview: () => renderArchivePreview,
     renderArchiveTables: () => renderArchiveTables,
-    renderContinueFormSelect: () => renderContinueFormSelect,
     renderDashboardData: () => renderDashboardData,
     renderFilePickerList: () => renderFilePickerList,
-    renderFormStepFlow: () => renderFormStepFlow,
-    renderLanjutSimpanPanel: () => renderLanjutSimpanPanel,
-    renderLaporanFormField: () => renderLaporanFormField,
-    renderLaporanStructuredForm: () => renderLaporanStructuredForm,
     renderLoginIdentity: () => renderLoginIdentity,
     renderModelChips: () => renderModelChips,
     renderPrintPersonTable: () => renderPrintPersonTable,
     renderSelectedPrintDocument: () => renderSelectedPrintDocument,
     renderStaffSignersSettingsList: () => renderStaffSignersSettingsList,
-    renderTableKiriHtml: () => renderTableKiriHtml,
-    resetCurrentSheetToTemplate: () => resetCurrentSheetToTemplate,
     resetExternalFilePrint: () => resetExternalFilePrint,
-    ringkasLabelFieldPspp: () => ringkasLabelFieldPspp,
-    ringkasLabelIsian: () => ringkasLabelIsian,
     saveCredentialsSettings: () => saveCredentialsSettings,
     saveDirectWorkspaceSheetToArchive: () => saveDirectWorkspaceSheetToArchive,
     saveLoginIdentitySettings: () => saveLoginIdentitySettings,
     saveLoginTextSettings: () => saveLoginTextSettings,
-    selBarisTabel: () => selBarisTabel,
     selectArchiveFileFromModal: () => selectArchiveFileFromModal,
     selectPrintRecordForPerson: () => selectPrintRecordForPerson,
     setArchiveSubFilter: () => setArchiveSubFilter,
     setColorTheme: () => setColorTheme,
-    setNilaiWadahNama: () => setNilaiWadahNama,
     setPrintModelTab: () => setPrintModelTab,
-    setStatusBarisTabelKiri: () => setStatusBarisTabelKiri,
     setTombolUnduhMassalSibuk: () => setTombolUnduhMassalSibuk,
-    showPelaporSuggestions: () => showPelaporSuggestions,
     simpanHalamanSebagaiPdf: () => simpanHalamanSebagaiPdf,
     susunHalamanPdf: () => susunHalamanPdf,
     susunHalamanPdfF4: () => susunHalamanPdfF4,
@@ -154,24 +103,12 @@
     switchArchivePreview: () => switchArchivePreview,
     switchMenu: () => switchMenu,
     switchSettingsFormCategory: () => switchSettingsFormCategory,
-    syncStructuredFieldToSheet: () => syncStructuredFieldToSheet,
-    syncWadahMetadataToSheet: () => syncWadahMetadataToSheet,
-    tabelPratinjauDariTombol: () => tabelPratinjauDariTombol,
-    tambahBarisTabelKiri: () => tambahBarisTabelKiri,
-    teksRingkasPspp: () => teksRingkasPspp,
-    teksSebelumFieldPspp: () => teksSebelumFieldPspp,
     toggleArchivePerson: () => toggleArchivePerson,
-    toggleLaporanPreview: () => toggleLaporanPreview,
     togglePasswordVisibility: () => togglePasswordVisibility,
     togglePilihSemuaBerkas: () => togglePilihSemuaBerkas,
     togglePrintPerson: () => togglePrintPerson,
     triggerHtml2PdfDownload: () => triggerHtml2PdfDownload,
-    tulisIsian: () => tulisIsian,
-    tulisNamaKeGrup: () => tulisNamaKeGrup,
-    ubahStatusBarisTabelKiri: () => ubahStatusBarisTabelKiri,
-    updateLiveClock: () => updateLiveClock,
-    updatePelaporStatus: () => updatePelaporStatus,
-    validasiLaporanWajib: () => validasiLaporanWajib
+    updateLiveClock: () => updateLiveClock
   });
 
   // src/lib/core/utils.js
@@ -2674,6 +2611,1695 @@
     });
   }
 
+  // src/lib/core/sheet-workspace.js
+  var sheet_workspace_exports = {};
+  __export(sheet_workspace_exports, {
+    ambilNilaiFieldLembar: () => ambilNilaiFieldLembar,
+    applyWadahMetadataToCurrentSheet: () => applyWadahMetadataToCurrentSheet,
+    attachNamaTerkonek: () => attachNamaTerkonek,
+    daftarFieldWajibLaporanKosong: () => daftarFieldWajibLaporanKosong,
+    getCurrentDirectWorkspaceSnapshotHTML: () => getCurrentDirectWorkspaceSnapshotHTML,
+    getNilaiFieldWajibLaporan: () => getNilaiFieldWajibLaporan,
+    loadSheetIntoDirectWorkspace: () => loadSheetIntoDirectWorkspace,
+    renderLanjutSimpanPanel: () => renderLanjutSimpanPanel,
+    resetCurrentSheetToTemplate: () => resetCurrentSheetToTemplate,
+    setNilaiWadahNama: () => setNilaiWadahNama,
+    syncWadahMetadataToSheet: () => syncWadahMetadataToSheet,
+    tulisIsian: () => tulisIsian,
+    tulisNamaKeGrup: () => tulisNamaKeGrup,
+    validasiLaporanWajib: () => validasiLaporanWajib
+  });
+  function loadSheetIntoDirectWorkspace(modelCode) {
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    if (!container) return;
+    const templateKustom = !!appState.replacedForms[modelCode] || appState.customTemplates.some((t) => t.code === modelCode);
+    const pakaiFormTerstruktur = !templateKustom && (!!window.LAPORAN_FORM_SCHEMAS[modelCode] || window.isPsppModel(modelCode));
+    container.contentEditable = pakaiFormTerstruktur ? "false" : "true";
+    const wadah = (id) => document.getElementById(id)?.value || "";
+    const defaultData = {
+      nomor: wadah("wadah_nomor"),
+      nomor_tbpl: wadah("wadah_nomor"),
+      pelapor_nama: wadah("wadah_pelapor"),
+      nama: wadah("wadah_pelapor"),
+      pemohon: wadah("wadah_pelapor"),
+      ttd_pelapor: wadah("wadah_pelapor"),
+      ttd_pemohon: wadah("wadah_pelapor"),
+      dilaporkan_tgl: wadah("wadah_tanggal"),
+      haritgl: wadah("wadah_tanggal"),
+      tgl_lapor: wadah("wadah_tanggal"),
+      tanggal: wadah("wadah_tanggal"),
+      ttd_penerima: wadah("wadah_penerima")
+    };
+    const htmlPspp = window.isPsppModel(modelCode) ? renderPsppDocument(modelCode, defaultData) : "";
+    const html = generateOfficialDocumentHTML(modelCode, defaultData);
+    container.innerHTML = html && html.trim() ? html : htmlPspp;
+    if (window.isPsppModel(modelCode)) container.classList.add("pspp-active");
+    else container.classList.remove("pspp-active");
+    if (pakaiFormTerstruktur) {
+      container.querySelectorAll("[contenteditable]").forEach((el) => {
+        el.removeAttribute("contenteditable");
+      });
+    }
+    if (!pakaiFormTerstruktur) {
+      attachDotFieldBehavior(container);
+      attachPsppFieldBehavior(container);
+      attachSheetPasteCleanup(container);
+      attachNamaTerkonek(container);
+      simpanPristinBarisDst(container);
+      attachDstAutoBehavior(container);
+      simpanPristinBarisTabel(container);
+      attachTabelAutoBehavior(container);
+      pasangTombolHapusBaris(container);
+      attachHapusBarisBehavior(container);
+    }
+    toggleAttachedImagesOnSheet();
+    applyWadahMetadataToCurrentSheet();
+    window.renderLaporanStructuredForm(modelCode);
+    if (typeof window.restoreAutoSaveForm === "function") {
+      window.restoreAutoSaveForm(modelCode);
+    }
+  }
+  function resetCurrentSheetToTemplate() {
+    if (typeof window.__sentraResetActiveEditor === "function") window.__sentraResetActiveEditor();
+    try {
+      localStorage.removeItem("sentra_autosave_" + (appState && appState.activeFormModel ? appState.activeFormModel : ""));
+    } catch (e) {
+    }
+    const hostReset = document.getElementById("laporanStructuredForm");
+    if (hostReset) {
+      hostReset.querySelectorAll("[data-form-field]").forEach(function(el) {
+        if (el.type === "checkbox" || el.type === "radio") {
+          el.checked = false;
+        } else if (el.tagName === "SELECT") {
+          el.value = "";
+          if (el.selectedIndex < 0) el.selectedIndex = 0;
+        } else {
+          el.value = "";
+        }
+      });
+    }
+    const containerReset = document.getElementById("directDocumentWorkspaceContainer");
+    if (containerReset) {
+      containerReset.querySelectorAll("[data-field]").forEach(function(el) {
+        el.innerHTML = "";
+        el.removeAttribute("data-kosong");
+        el.classList.remove("data-kosong");
+      });
+    }
+    document.querySelectorAll('input[type="file"]').forEach(function(el) {
+      el.value = "";
+    });
+    if (appState) {
+      appState.evidenceImages = [];
+      appState.evidenceVideoDriveLink = "";
+    }
+    const evidencePreviewReset = document.getElementById("evidenceImagesPreviewList");
+    if (evidencePreviewReset) evidencePreviewReset.innerHTML = "";
+    const evidenceVideoReset = document.getElementById("evidence_video_drive_link");
+    if (evidenceVideoReset) evidenceVideoReset.value = "";
+    const editorFrameReset = document.getElementById("psppEditorFrame");
+    if (editorFrameReset && editorFrameReset.contentWindow) {
+      editorFrameReset.contentWindow.postMessage({ type: "SENTRA_PSPP_EDITOR_CLEAR" }, "*");
+    }
+    ["wadah_nomor", "wadah_pelapor", "wadah_tanggal", "wadah_penerima"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.value = "";
+    });
+    document.querySelectorAll("[data-sentra-status]").forEach(function(el) {
+      el.removeAttribute("data-sentra-status");
+    });
+    const hostReset2 = document.getElementById("laporanStructuredForm");
+    if (hostReset2) hostReset2.querySelectorAll(".sentra-status-btn").forEach(function(el) {
+      el.classList.remove("aktif");
+      el.setAttribute("aria-pressed", "false");
+    });
+    if (typeof window.renderEvidenceImageThumbnails === "function") {
+      window.renderEvidenceImageThumbnails();
+    }
+    if (typeof window.refreshPelaporStatus === "function") {
+      window.refreshPelaporStatus();
+    }
+    if (typeof window.renderFormStepFlow === "function") {
+      window.renderFormStepFlow();
+    }
+    loadSheetIntoDirectWorkspace(appState.activeFormModel);
+    showToast("Lembar formulir direset ke tampilan awal template.");
+  }
+  function tulisIsian(el, teks) {
+    if (!el) return;
+    el.innerText = teks ?? "";
+    normalizeDotField(el);
+  }
+  function tulisNamaKeGrup(grup, nilai, kecuali) {
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    if (!container) return;
+    (GRUP_NAMA[grup] || []).forEach((field) => {
+      container.querySelectorAll(`[data-field="${field}"]`).forEach((el) => {
+        if (kecuali && el === kecuali) return;
+        if ((el.innerText || "").trim() === String(nilai ?? "").trim()) return;
+        tulisIsian(el, nilai);
+      });
+    });
+  }
+  function syncWadahMetadataToSheet(fieldType, value) {
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    if (!container) return;
+    const write = (selector, text) => {
+      container.querySelectorAll(selector).forEach((el) => tulisIsian(el, text));
+    };
+    if (fieldType === "nomor") {
+      write('[data-field="nomor"]', value);
+      write('[data-field="pspp3_nomor"]', value);
+    } else if (fieldType === "pelapor" || fieldType === "penerima") {
+      tulisNamaKeGrup(fieldType, value);
+    } else if (fieldType === "tanggal") {
+      write('[data-field="tanggal"]', value);
+      write('[data-field="pspp1_kota_tanggal"], [data-field="pspp2_kota_tanggal"]', value);
+    }
+    if (typeof refreshStructuredFormValues === "function") window.refreshStructuredFormValues();
+    if (typeof window.autoSaveForm === "function" && appState.activeFormModel) {
+      window.autoSaveForm(appState.activeFormModel);
+    }
+    if (typeof window.scheduleSentraArchiveAutosave === "function") {
+      window.scheduleSentraArchiveAutosave();
+    }
+  }
+  function attachNamaTerkonek(container) {
+    if (!container || container.dataset.namaTerkonek === "1") return;
+    container.dataset.namaTerkonek = "1";
+    const kolomDiKursor = (event) => {
+      const langsung = event.target && event.target.closest ? event.target.closest("[data-field]") : null;
+      if (langsung && container.contains(langsung)) return langsung;
+      const sel = window.getSelection();
+      if (!sel || !sel.anchorNode) return null;
+      let simpul = sel.anchorNode;
+      if (simpul.nodeType === 3) simpul = simpul.parentElement;
+      if (!simpul || !simpul.closest) return null;
+      const el = simpul.closest("[data-field]");
+      return el && container.contains(el) ? el : null;
+    };
+    container.addEventListener("input", (event) => {
+      const kolom = kolomDiKursor(event);
+      if (!kolom) return;
+      const field = kolom.getAttribute("data-field");
+      const nilai = (kolom.innerText || "").replace(/\u200B/g, "").trim();
+      const kembar = KEMBAR_DARI_FIELD.get(field);
+      if (kembar) {
+        kembar.forEach((lain) => {
+          container.querySelectorAll(`[data-field="${lain}"]`).forEach((el) => {
+            if ((el.innerText || "").trim() === nilai) return;
+            tulisIsian(el, nilai);
+          });
+        });
+        return;
+      }
+      const grup = GRUP_DARI_FIELD.get(field);
+      if (!grup) return;
+      tulisNamaKeGrup(grup, nilai, kolom);
+      setNilaiWadahNama(grup, nilai);
+    });
+  }
+  function setNilaiWadahNama(grup, nilai) {
+    const bar = document.getElementById(WADAH_DARI_GRUP[grup]);
+    if (!bar || bar.value === nilai) return;
+    if (bar.tagName === "SELECT") {
+      if (!nilai) {
+        bar.value = "";
+        return;
+      }
+      const ada = Array.from(bar.options).some((o) => o.value === nilai);
+      if (!ada) {
+        const opt = document.createElement("option");
+        opt.value = nilai;
+        opt.textContent = nilai;
+        opt.dataset.sementara = "1";
+        bar.appendChild(opt);
+      }
+      bar.value = nilai;
+      return;
+    }
+    bar.value = nilai;
+    if (grup === "pelapor") window.updatePelaporStatus(nilai);
+  }
+  function applyWadahMetadataToCurrentSheet() {
+    const nomor = document.getElementById("wadah_nomor")?.value || "";
+    const pelapor = document.getElementById("wadah_pelapor")?.value || "";
+    const tanggal = document.getElementById("wadah_tanggal")?.value || "";
+    const penerima = document.getElementById("wadah_penerima")?.value || "";
+    syncWadahMetadataToSheet("nomor", nomor);
+    syncWadahMetadataToSheet("pelapor", pelapor);
+    syncWadahMetadataToSheet("tanggal", tanggal);
+    if (penerima) syncWadahMetadataToSheet("penerima", penerima);
+  }
+  function renderLanjutSimpanPanel() {
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    if (!container) return;
+    let panel = document.getElementById("sentraLanjutSimpanPanel");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "sentraLanjutSimpanPanel";
+      panel.className = "no-print";
+      panel.style.cssText = "margin:16px auto;max-width:215mm;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:Arial,Helvetica,sans-serif;";
+      if (container.parentNode) container.parentNode.insertBefore(panel, container.nextSibling);
+      else container.appendChild(panel);
+    }
+    const kategori = appState.activeLaporanCategory || "pelanggaran";
+    const daftar = window.getAllModelsByCategory(kategori);
+    const aktif = appState.activeFormModel || "";
+    const options = daftar.map(
+      (m) => `<option value="${m.code}"${m.code === aktif ? " selected" : ""}>${m.label}${m.builtin ? "" : " (kustom)"}</option>`
+    ).join("");
+    panel.innerHTML = `
+                <span style="font-size:11px;font-weight:600;color:#334155;">Setelah mengisi formulir:</span>
+                <button type="button"
+                    onclick="window.saveDirectWorkspaceSheetToArchive({silent:false})"
+                    style="padding:7px 12px;border-radius:5px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:11px;font-weight:600;cursor:pointer;">
+                    Simpan formulir ini
+                </button>
+                <span style="font-size:11px;color:#64748b;">atau</span>
+                <label style="font-size:11px;color:#334155;">Lanjut ke formulir berikutnya (pilih sendiri):</label>
+                <select id="sentraLanjutFormSelect"
+                    style="padding:6px 8px;border-radius:5px;border:1px solid #cbd5e1;background:#fff;font-size:11px;max-width:260px;">
+                    ${options}
+                </select>
+                <button type="button"
+                    onclick="var s=document.getElementById('sentraLanjutFormSelect'); if(s && typeof window.openSpecificForm==='function') window.openSpecificForm(s.value);"
+                    style="padding:7px 12px;border-radius:5px;border:1px solid #b91c1c;background:#b91c1c;color:#fff;font-size:11px;font-weight:600;cursor:pointer;">
+                    Lanjut
+                </button>
+                <button type="button"
+                    onclick="window.saveDirectWorkspaceSheetToArchive({silent:false}); var s=document.getElementById('sentraLanjutFormSelect'); if(s && typeof window.openSpecificForm==='function') window.openSpecificForm(s.value);"
+                    style="padding:7px 12px;border-radius:5px;border:1px solid #0f766e;background:#0f766e;color:#fff;font-size:11px;font-weight:600;cursor:pointer;">
+                    Simpan &amp; Lanjut
+                </button>
+            `;
+  }
+  function getCurrentDirectWorkspaceSnapshotHTML() {
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    const photoBox = document.getElementById("directWorkspaceAttachedPhotos");
+    const salinan = container ? container.cloneNode(true) : null;
+    if (salinan) salinan.querySelectorAll("." + KELAS_TOMBOL_HAPUS_BARIS).forEach((el) => el.remove());
+    let mainHTML = salinan ? salinan.innerHTML : "";
+    const photoHTML = photoBox && !photoBox.classList.contains("hidden") ? photoBox.innerHTML : "";
+    mainHTML = mainHTML.replace(/\u200B/g, "").replace(/\s+data-kosong="1"/g, "").replace(/\s+tabindex="-1"/g, "");
+    return mainHTML + photoHTML;
+  }
+  function getNilaiFieldWajibLaporan(sumber) {
+    if (!sumber) {
+      return {
+        nomor: document.getElementById("wadah_nomor")?.value ?? "",
+        pelapor: document.getElementById("wadah_pelapor")?.value ?? ""
+      };
+    }
+    return {
+      nomor: sumber.data?.nomor || sumber.nomor || "",
+      pelapor: sumber.data?.pelapor_nama || sumber.pelapor || ""
+    };
+  }
+  function daftarFieldWajibLaporanKosong(sumber) {
+    const nilai = getNilaiFieldWajibLaporan(sumber);
+    const bersihkan = (v2) => String(v2 ?? "").replace(/\s+/g, " ").trim();
+    const kosong = [];
+    if (!bersihkan(nilai.nomor) || bersihkan(nilai.nomor) === "-") {
+      kosong.push(LABEL_FIELD_WAJIB_LAPORAN.nomor);
+    }
+    if (!bersihkan(nilai.pelapor) || bersihkan(nilai.pelapor) === "-") {
+      kosong.push(LABEL_FIELD_WAJIB_LAPORAN.pelapor);
+    }
+    return kosong;
+  }
+  function validasiLaporanWajib(sumber, konteks, senyap) {
+    const kosong = daftarFieldWajibLaporanKosong(sumber);
+    if (kosong.length === 0) return true;
+    if (!senyap && typeof showToast === "function") {
+      const kata = konteks === "cetak" ? "dicetak" : "disimpan";
+      showToast(`${kosong.join(" dan ")} wajib diisi sebelum dokumen ${kata}.`);
+    }
+    if (!sumber) {
+      const id = kosong.includes(LABEL_FIELD_WAJIB_LAPORAN.pelapor) ? "wadah_pelapor" : "wadah_nomor";
+      document.getElementById(id)?.focus();
+    }
+    return false;
+  }
+  function ambilNilaiFieldLembar(key) {
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    if (!container) return "";
+    const el = container.querySelector(`[data-field="${key}"]`);
+    return el ? (el.innerText || "").replace(/\s+/g, " ").trim() : "";
+  }
+
+  // src/lib/core/forms-input.js
+  var forms_input_exports = {};
+  __export(forms_input_exports, {
+    LAPORAN_FORM_SCHEMAS: () => LAPORAN_FORM_SCHEMAS,
+    SENTRA_UNIFIED_F4_FORMS: () => SENTRA_UNIFIED_F4_FORMS,
+    openLaporanCategory: () => openLaporanCategory,
+    openSpecificForm: () => openSpecificForm,
+    pasangNilaiSelectWadah: () => pasangNilaiSelectWadah,
+    populateLaporanFormDropdown: () => populateLaporanFormDropdown,
+    refreshStructuredFormValues: () => refreshStructuredFormValues2,
+    renderLaporanFormField: () => renderLaporanFormField,
+    renderLaporanStructuredForm: () => renderLaporanStructuredForm,
+    syncStructuredFieldToSheet: () => syncStructuredFieldToSheet,
+    toggleLaporanPreview: () => toggleLaporanPreview
+  });
+  function populateLaporanFormDropdown(category) {
+    const select = document.getElementById("modelBSelectDropdown");
+    const label = document.getElementById("labelDropdownFormSelect");
+    if (!select) return;
+    select.innerHTML = "";
+    if (label) {
+      label.innerText = category === "pelanggaran" ? "Pilih Format Formulir Penanganan Pelanggaran:" : "Pilih Format Formulir Penyelesaian Sengketa:";
+    }
+    const models = window.getAllModelsByCategory(category);
+    models.forEach((m) => {
+      const opt = document.createElement("option");
+      opt.value = m.code;
+      opt.textContent = m.label;
+      if (m.code === appState.activeFormModel) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+  function openLaporanCategory(category) {
+    appState.activeLaporanCategory = category;
+    window.switchMenu("laporan");
+    const btnPel = document.getElementById("btnCatPelanggaran");
+    const btnSgk = document.getElementById("btnCatSengketa");
+    const iconPel = document.getElementById("iconCatPelanggaran");
+    const iconSgk = document.getElementById("iconCatSengketa");
+    if (category === "pelanggaran") {
+      if (btnPel) btnPel.className = "p-3.5 rounded border-2 border-sentra-red bg-red-50/40 text-left transition flex items-center justify-between";
+      if (btnSgk) btnSgk.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
+      if (iconPel) iconPel.className = "fa-solid fa-circle-check text-sentra-red text-base";
+      if (iconSgk) iconSgk.className = "fa-regular fa-circle text-slate-400 text-base";
+    } else {
+      if (btnSgk) btnSgk.className = "p-3.5 rounded border-2 border-sentra-gold bg-amber-50/40 text-left transition flex items-center justify-between";
+      if (btnPel) btnPel.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
+      if (iconSgk) iconSgk.className = "fa-solid fa-circle-check text-sentra-gold text-base";
+      if (iconPel) iconPel.className = "fa-regular fa-circle text-slate-400 text-base";
+    }
+    const models = window.getAllModelsByCategory(category);
+    const currentValid = models.some((m) => m.code === appState.activeFormModel);
+    const targetModel = currentValid ? appState.activeFormModel : models[0]?.code || "B1";
+    populateLaporanFormDropdown(category);
+    window.refreshPelaporStatus();
+    openSpecificForm(targetModel);
+  }
+  function openSpecificForm(modelCode) {
+    appState.activeFormModel = modelCode;
+    const dropdown = document.getElementById("modelBSelectDropdown");
+    if (dropdown) dropdown.value = modelCode;
+    const titleEl = document.getElementById("activeFormHeaderTitle");
+    if (titleEl) {
+      titleEl.innerText = window.getModelLabelByCode(modelCode);
+    }
+    const pdfLabel = document.getElementById("btnUnduhPdfLabel");
+    if (pdfLabel) {
+      pdfLabel.innerText = "Unduh PDF (F4)";
+    }
+    window.loadSheetIntoDirectWorkspace(modelCode);
+    window.renderFormStepFlow();
+    window.applyWadahMetadataToCurrentSheet();
+  }
+  var LAPORAN_FORM_SCHEMAS = {
+    B1: [
+      {
+        title: "Identitas Laporan",
+        fields: [
+          { key: "nomor", label: "Nomor Laporan", type: "text", span: 2, placeholder: "Contoh: 001/LP/PL/Kota-Pasuruan/\u2026" }
+        ]
+      },
+      {
+        title: "1. Identitas Pelapor",
+        fields: [
+          { key: "pelapor_nama", label: "Nama", type: "text", placeholder: "Nama lengkap pelapor" },
+          { key: "pelapor_ttl", label: "Tempat / Tanggal Lahir", type: "text", placeholder: "Contoh: Pasuruan, 1 Januari 1990" },
+          { key: "pelapor_jk", label: "Jenis Kelamin", type: "select", options: ["Laki-laki", "Perempuan"] },
+          { key: "pelapor_pekerjaan", label: "Pekerjaan", type: "text" },
+          { key: "pelapor_wni", label: "Kewarganegaraan", type: "text", placeholder: "WNI / WNA" },
+          { key: "pelapor_alamat", label: "Alamat", type: "textarea", span: 2 },
+          { key: "pelapor_hp", label: "No. Telp / HP", type: "text" },
+          { key: "pelapor_email", label: "E-Mail", type: "text" }
+        ]
+      },
+      {
+        title: "2. Identitas Terlapor",
+        fields: [
+          { key: "terlapor_nama", label: "Nama", type: "text" },
+          { key: "terlapor_hp", label: "No. Telp / HP", type: "text" },
+          { key: "terlapor_alamat", label: "Alamat", type: "textarea", span: 2 }
+        ]
+      },
+      {
+        title: "3. Peristiwa yang Dilaporkan",
+        fields: [
+          { key: "peristiwa_nama", label: "Peristiwa", type: "text", span: 2 },
+          { key: "peristiwa_tempat", label: "Tempat Kejadian", type: "text", span: 2 },
+          { key: "peristiwa_tgl_kejadian", label: "Hari & Tanggal Kejadian", type: "text" },
+          { key: "peristiwa_tgl_diketahui", label: "Hari & Tanggal Diketahui", type: "text" }
+        ]
+      },
+      {
+        title: "4. Saksi-saksi",
+        fields: [
+          { key: "saksi1_nama", label: "Saksi 1 \u2014 Nama", type: "text" },
+          { key: "saksi1_hp", label: "Saksi 1 \u2014 No. Telp / HP", type: "text" },
+          { key: "saksi1_alamat", label: "Saksi 1 \u2014 Alamat", type: "text", span: 2 },
+          { key: "saksi2_nama", label: "Saksi 2 \u2014 Nama", type: "text" },
+          { key: "saksi2_hp", label: "Saksi 2 \u2014 No. Telp / HP", type: "text" },
+          { key: "saksi2_alamat", label: "Saksi 2 \u2014 Alamat", type: "text", span: 2 },
+          { key: "saksi3_nama", label: "Saksi 3 \u2014 Nama", type: "text" },
+          { key: "saksi3_hp", label: "Saksi 3 \u2014 No. Telp / HP", type: "text" },
+          { key: "saksi3_alamat", label: "Saksi 3 \u2014 Alamat", type: "text", span: 2 }
+        ]
+      },
+      {
+        title: "5. Bukti-Bukti",
+        fields: [
+          { key: "bukti_a", label: "Bukti a", type: "text", span: 2 },
+          { key: "bukti_b", label: "Bukti b", type: "text", span: 2 }
+        ]
+      },
+      {
+        title: "6. Uraian Singkat Kejadian",
+        fields: [
+          { key: "uraian", label: "Uraian kronologis", type: "textarea", span: 2, rows: 6 }
+        ]
+      },
+      {
+        title: "7. Tempat, Tanggal & Tanda Tangan",
+        fields: [
+          { key: "dilaporkan_di", label: "Dilaporkan di", type: "text" },
+          { key: "dilaporkan_pukul", label: "Pukul", type: "text" },
+          { key: "tanggal", label: "Hari & Tanggal Laporan", type: "text", span: 2 },
+          { key: "penerima", label: "Nama Penerima Laporan", type: "text" }
+        ]
+      }
+    ],
+    B3: [
+      {
+        title: "Identitas Penerima Laporan",
+        fields: [
+          { key: "nomor", label: "Nomor Tanda Bukti", type: "text", span: 2 },
+          { key: "pelapor", label: "Nama", type: "text" },
+          { key: "ttl", label: "Tempat / Tanggal Lahir", type: "text" },
+          { key: "hp", label: "No. Telp / HP", type: "text" },
+          { key: "waktu", label: "Waktu", type: "text" },
+          { key: "alamat", label: "Alamat", type: "textarea", span: 2 },
+          { key: "tanggal", label: "Hari & Tanggal", type: "text" }
+        ]
+      },
+      {
+        title: "Dokumen yang Disampaikan",
+        fields: [
+          { key: "dok1", label: "Dokumen 1 \u2014 Bentuk", type: "text", span: 2 },
+          { key: "dok1_jml", label: "Dokumen 1 \u2014 Jumlah", type: "text" },
+          { key: "bukti_a", label: "Dokumen 2 \u2014 Bentuk", type: "text", span: 2 },
+          { key: "dok2_jml", label: "Dokumen 2 \u2014 Jumlah", type: "text" },
+          { key: "bukti_b", label: "Dokumen 3 \u2014 Bentuk", type: "text", span: 2 },
+          { key: "dok3_jml", label: "Dokumen 3 \u2014 Jumlah", type: "text" }
+        ]
+      },
+      {
+        title: "Tempat, Tanggal & Tanda Tangan",
+        fields: [
+          { key: "tempat_tgl_ttd", label: "Tempat & Tanggal", type: "text", span: 2 },
+          { key: "penerima", label: "Nama Penerima Laporan", type: "text" }
+        ]
+      }
+    ],
+    B4: [
+      {
+        title: "Tujuan Pencabutan",
+        fields: [
+          { key: "di_tempat", label: "Ditujukan ke (di)", type: "text", span: 2 }
+        ]
+      },
+      {
+        title: "Isi Pencabutan Laporan",
+        fields: [
+          { key: "hari_lapor", label: "Hari Laporan", type: "text" },
+          { key: "tanggal", label: "Tanggal Laporan", type: "text" },
+          { key: "nomor", label: "Nomor Tanda Bukti Penyampaian Laporan", type: "text", span: 2 },
+          { key: "alasan", label: "Alasan Pencabutan", type: "textarea", span: 2, rows: 4 }
+        ]
+      },
+      {
+        title: "Tanda Tangan",
+        fields: [
+          { key: "tempat_tgl_ttd", label: "Tempat & Tanggal", type: "text", span: 2 },
+          { key: "pelapor", label: "Nama Pelapor", type: "text" }
+        ]
+      }
+    ]
+  };
+  function renderLaporanFormField(field) {
+    const id = `laporanField_${field.key}`;
+    const full = field.span === 2 ? " sentra-form-field--full" : "";
+    const attr = `id="${window.escapeHtmlText(id)}" data-form-field="${window.escapeHtmlText(field.key)}" oninput="syncStructuredFieldToSheet(this)"`;
+    let control = "";
+    if (field.type === "textarea") {
+      control = `<textarea ${attr} rows="${Number(field.rows) || 3}" class="sentra-form-input" placeholder="${window.escapeHtmlText(field.placeholder || "")}"></textarea>`;
+    } else if (field.type === "select") {
+      control = `<select ${attr} class="sentra-form-input">
+                    <option value="">\u2014 Pilih \u2014</option>
+                    ${(field.options || []).map((opt) => `<option value="${window.escapeHtmlText(opt)}">${window.escapeHtmlText(opt)}</option>`).join("")}
+                </select>`;
+    } else {
+      control = `<input type="text" ${attr} class="sentra-form-input" placeholder="${window.escapeHtmlText(field.placeholder || "")}">`;
+    }
+    const numHtml = "";
+    const numbered = "";
+    return `<div class="sentra-form-field${full}${numbered}">
+                ${numHtml}
+                <label for="${window.escapeHtmlText(id)}" class="sentra-form-label">${window.escapeHtmlText(field.label)}</label>
+                ${control}
+            </div>`;
+  }
+  var SENTRA_UNIFIED_F4_FORMS = ["B1", "B3", "B3_1", "B4", "PSPP1", "PSPP2", "PSPP3", "PSPP4", "PSPP5", "PSPP6", "PSPP7", "PSPP10", "PSPP11", "PSPP12", "PSPP13", "PSPP14", "PSPP15", "PSPP16", "PSPP17", "PSPP18", "PSPP19", "PSPP20", "PSPP21", "PSPP22", "PSPP23", "PSPP24", "PSPP25", "PSPP26", "PSPP27"];
+  function renderLaporanStructuredForm(modelCode) {
+    const host = document.getElementById("laporanStructuredForm");
+    if (!host) return;
+    const wsGrid = document.getElementById("laporanWorkspaceGrid");
+    const badge = document.getElementById("laporanFormModelBadge");
+    if (badge) {
+      badge.innerText = modelCode === "B3_1" ? "B.3.1" : String(modelCode || "").replace("UPLOAD_", "UPLOAD");
+    }
+    const kustom = !!appState.replacedForms[modelCode] || appState.customTemplates.some((t) => t.code === modelCode);
+    if (kustom) {
+      if (wsGrid) wsGrid.classList.remove("pspp-full-mode");
+      host.innerHTML = `
+                    <div class="sentra-form-empty">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <p>Template kustom ini tidak memiliki skema isian terstruktur. Silakan isi langsung pada pratinjau di sebelah kanan.</p>
+                    </div>`;
+      return;
+    }
+    const normCode = String(modelCode || "").trim().toUpperCase();
+    if (SENTRA_UNIFIED_F4_FORMS.includes(normCode)) {
+      pasangDengarPsppEditor();
+      if (wsGrid) wsGrid.classList.add("pspp-full-mode");
+      const formKey = normCode.toLowerCase();
+      const src = "/sentra/pspp-editor.html?form=" + encodeURIComponent(formKey);
+      const existing = host.querySelector("iframe#psppEditorFrame");
+      if (window.__SENTRA_PSPP_EDITOR_HTML__) {
+        if (!existing) {
+          const fr = document.createElement("iframe");
+          fr.id = "psppEditorFrame";
+          fr.title = "Editor Input Laporan SENTRA F4";
+          fr.style.cssText = "display:block;width:100%;height:82vh;min-height:760px;border:0;background:#fff;";
+          fr.srcdoc = window.__SENTRA_PSPP_EDITOR_HTML__;
+          fr.addEventListener("load", function() {
+            try {
+              fr.contentWindow.postMessage({ type: "SENTRA_EDITOR_SELECT_FORM", form: formKey }, "*");
+            } catch (e) {
+            }
+          });
+          host.innerHTML = "";
+          host.appendChild(fr);
+        } else {
+          try {
+            existing.contentWindow.postMessage({ type: "SENTRA_EDITOR_SELECT_FORM", form: formKey }, "*");
+          } catch (e) {
+          }
+        }
+      } else if (!existing) {
+        const fr = document.createElement("iframe");
+        fr.id = "psppEditorFrame";
+        fr.title = "Editor Input Laporan SENTRA F4";
+        fr.src = src;
+        fr.style.cssText = "display:block;width:100%;height:82vh;min-height:760px;border:0;background:#fff;";
+        fr.addEventListener("load", function() {
+          try {
+            fr.contentWindow.postMessage({ type: "SENTRA_EDITOR_SELECT_FORM", form: formKey }, "*");
+          } catch (e) {
+          }
+        });
+        host.innerHTML = "";
+        host.appendChild(fr);
+      } else {
+        try {
+          existing.contentWindow.postMessage({ type: "SENTRA_EDITOR_SELECT_FORM", form: formKey }, "*");
+        } catch (e) {
+        }
+      }
+      return;
+    }
+    if (wsGrid) wsGrid.classList.remove("pspp-full-mode");
+    const schema = LAPORAN_FORM_SCHEMAS[modelCode];
+    if (!schema) {
+      if (window.isPsppModel(modelCode)) {
+        renderLaporanStructuredFormPspp(host, modelCode);
+      } else {
+        host.innerHTML = `
+                        <div class="sentra-form-empty">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <p>Formulir ini belum memiliki skema isian. Silakan isi langsung pada pratinjau di sebelah kanan.</p>
+                        </div>`;
+      }
+      return;
+    }
+    host.innerHTML = schema.map((section) => `
+                <section class="sentra-form-section">
+                    <h4 class="sentra-form-section-title">${window.escapeHtmlText(section.title)}</h4>
+                    <div class="sentra-form-grid">
+                        ${section.fields.map(renderLaporanFormField).join("")}
+                    </div>
+                </section>
+            `).join("");
+    host.querySelectorAll("[data-form-field]").forEach((input) => {
+      const key = input.getAttribute("data-form-field");
+      const value = window.ambilNilaiFieldLembar(key);
+      if (input.tagName === "SELECT") {
+        if (value && !Array.from(input.options).some((opt) => opt.value === value)) {
+          const opt = document.createElement("option");
+          opt.value = value;
+          opt.textContent = value;
+          input.appendChild(opt);
+        }
+      }
+      input.value = value;
+    });
+  }
+  function pasangNilaiSelectWadah(select, value) {
+    if (!select) return;
+    if (value && !Array.from(select.options).some((opt) => opt.value === value)) {
+      const opt = document.createElement("option");
+      opt.value = value;
+      opt.textContent = value;
+      select.appendChild(opt);
+    }
+    select.value = value;
+  }
+  function syncStructuredFieldToSheet(input) {
+    const key = input?.getAttribute("data-form-field");
+    if (!key) return;
+    const value = input.value;
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    if (!container) return;
+    container.querySelectorAll(`[data-field="${key}"]`).forEach((el) => window.tulisIsian(el, value));
+    const grup = GRUP_DARI_FIELD.get(key);
+    if (grup) {
+      window.tulisNamaKeGrup(grup, value);
+      const host = document.getElementById("laporanStructuredForm");
+      if (host) {
+        (GRUP_NAMA[grup] || []).forEach((fieldKey) => {
+          if (fieldKey === key) return;
+          host.querySelectorAll(`[data-form-field="${fieldKey}"]`).forEach((lain) => {
+            if (lain.value !== value) lain.value = value;
+          });
+        });
+      }
+      if (grup === "pelapor") {
+        const w = document.getElementById("wadah_pelapor");
+        if (w && w.value !== value) w.value = value;
+        if (typeof refreshPelaporStatus === "function") window.refreshPelaporStatus();
+        if (typeof renderFormStepFlow === "function") window.renderFormStepFlow();
+      } else if (grup === "penerima") {
+        pasangNilaiSelectWadah(document.getElementById("wadah_penerima"), value);
+      }
+    }
+    if (key === "nomor") {
+      const w = document.getElementById("wadah_nomor");
+      if (w && w.value !== value) w.value = value;
+    } else if (key === "tanggal") {
+      const w = document.getElementById("wadah_tanggal");
+      if (w && w.value !== value) w.value = value;
+    }
+    if (typeof window.autoSaveForm === "function" && appState.activeFormModel) {
+      window.autoSaveForm(appState.activeFormModel);
+    }
+    if (typeof window.scheduleSentraArchiveAutosave === "function") {
+      window.scheduleSentraArchiveAutosave();
+    }
+  }
+  function refreshStructuredFormValues2() {
+    const host = document.getElementById("laporanStructuredForm");
+    if (!host) return;
+    host.querySelectorAll("[data-form-field]").forEach((input) => {
+      const key = input.getAttribute("data-form-field");
+      const value = window.ambilNilaiFieldLembar(key);
+      if (input.tagName === "SELECT") {
+        if (value && !Array.from(input.options).some((opt) => opt.value === value)) {
+          const opt = document.createElement("option");
+          opt.value = value;
+          opt.textContent = value;
+          input.appendChild(opt);
+        }
+      }
+      if (input.value !== value) input.value = value;
+    });
+  }
+  function toggleLaporanPreview(force) {
+    const body = document.getElementById("laporanPreviewBody");
+    const panel = document.getElementById("laporanPreviewPanel");
+    const form = document.getElementById("laporanFormPanel");
+    const label = document.getElementById("laporanPreviewToggleLabel");
+    const icon = document.querySelector("#laporanPreviewToggle i");
+    if (!body) return;
+    const buka = typeof force === "boolean" ? force : body.classList.contains("hidden");
+    body.classList.toggle("hidden", !buka);
+    if (panel) {
+      panel.classList.toggle("col-span-12", !buka);
+      panel.classList.toggle("col-span-7", buka);
+    }
+    if (form) {
+      form.classList.toggle("col-span-12", !buka);
+      form.classList.toggle("col-span-5", buka);
+    }
+    if (label) label.textContent = buka ? "Tutup" : "Lihat";
+    if (icon) icon.className = buka ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
+  }
+
+  // src/lib/core/forms-table-editor.js
+  var forms_table_editor_exports = {};
+  __export(forms_table_editor_exports, {
+    barisAdalahDst: () => barisAdalahDst,
+    hapusBarisTabelKiri: () => hapusBarisTabelKiri,
+    pilihStatusBarisTabelKiri: () => pilihStatusBarisTabelKiri,
+    renderTableKiriHtml: () => renderTableKiriHtml,
+    setStatusBarisTabelKiri: () => setStatusBarisTabelKiri,
+    tabelPratinjauDariTombol: () => tabelPratinjauDariTombol,
+    tambahBarisTabelKiri: () => tambahBarisTabelKiri,
+    ubahStatusBarisTabelKiri: () => ubahStatusBarisTabelKiri
+  });
+  function renderTableKiriHtml(table) {
+    const tbody = table.tBodies && table.tBodies[0] ? table.tBodies[0] : table.querySelector("tbody");
+    if (!tbody) return "";
+    const bodyRows = Array.from(tbody.querySelectorAll("tr")).filter((tr) => window.selBarisTabel(tr).length >= 2);
+    if (!bodyRows.length) return "";
+    const lebar = Math.max(...bodyRows.map((tr) => window.selBarisTabel(tr).length));
+    if (lebar < 3) return "";
+    const labels = window.labelKolomTabel(table);
+    const kolomIsian = [];
+    for (let c = 0; c < lebar; c++) {
+      if (bodyRows.some((tr) => {
+        const sel = window.selBarisTabel(tr)[c];
+        return window.fieldDalamSel(sel);
+      })) {
+        kolomIsian.push(c);
+      }
+    }
+    if (!kolomIsian.length) return "";
+    const barisPertama = bodyRows[0];
+    const selPertama = window.selBarisTabel(barisPertama)[0];
+    let kolomNomor = -1;
+    if (selPertama && !window.fieldDalamSel(selPertama) && (/^no$/i.test(labels[0] || "") || /^\d+$/.test((selPertama.textContent || "").trim()) || selPertama.classList.contains("td-no"))) {
+      kolomNomor = 0;
+    }
+    let kolomLabel = -1;
+    const kandidatLabel = kolomNomor === 0 ? 1 : 0;
+    const selLabel = window.selBarisTabel(barisPertama)[kandidatLabel];
+    if (selLabel && !window.fieldDalamSel(selLabel) && (selLabel.classList.contains("td-jenis") || /jenis dokumen/i.test(labels[kandidatLabel] || ""))) {
+      kolomLabel = kandidatLabel;
+    }
+    let kolomStatus = -1;
+    for (let c = lebar - 1; c >= 0; c--) {
+      if (c === kolomNomor || c === kolomLabel || kolomIsian.includes(c)) continue;
+      const sel = window.selBarisTabel(barisPertama)[c];
+      if (!sel) break;
+      const teks = (sel.textContent || "").replace(/\s+/g, " ").trim();
+      if (/^(lengkap|tidak lengkap)(\s*\/\s*(lengkap|tidak lengkap))?\*?\)?$/i.test(teks) || sel.hasAttribute("data-sentra-status")) {
+        kolomStatus = c;
+      }
+      break;
+    }
+    let catatan = "";
+    if (kolomStatus < 0) {
+      for (let c = lebar - 1; c >= 0; c--) {
+        if (c === kolomNomor || c === kolomLabel || kolomIsian.includes(c)) continue;
+        const teks = (window.selBarisTabel(barisPertama)[c]?.textContent || "").replace(/\s+/g, " ").trim();
+        if (teks) catatan = teks;
+        break;
+      }
+    }
+    let tableId = table.getAttribute("data-sentra-table-id");
+    if (!tableId) {
+      tableId = "pspp-tbl-" + Math.random().toString(36).slice(2, 9);
+      table.setAttribute("data-sentra-table-id", tableId);
+    }
+    const kolomTampil = [];
+    if (kolomLabel >= 0) {
+      kolomTampil.push({ jenis: "dokumen", label: "Dokumen" });
+    } else if (kolomNomor >= 0) {
+      kolomTampil.push({ jenis: "nomor", label: "No" });
+    }
+    kolomIsian.forEach((c) => {
+      kolomTampil.push({ jenis: "isian", kolom: c, label: window.ringkasLabelIsian(labels[c], "") });
+    });
+    if (kolomStatus >= 0) {
+      kolomTampil.push({ jenis: "status", label: "Status" });
+    }
+    const headHtml = `<tr>${kolomTampil.map((k) => `<th>${window.escapeHtmlText(k.label)}</th>`).join("")}<th class="sentra-col-aksi" aria-label="Aksi"></th></tr>`;
+    const bodyHtml = bodyRows.map((tr) => {
+      const selBaris = window.selBarisTabel(tr);
+      const selHtml = kolomTampil.map((k) => {
+        if (k.jenis === "dokumen") {
+          const no = kolomNomor >= 0 ? (selBaris[kolomNomor]?.textContent || "").trim() : "";
+          const teks = (selBaris[kolomLabel]?.textContent || "").replace(/\s+/g, " ").trim();
+          return `<td class="sentra-td-dokumen">${window.escapeHtmlText((no ? no + ". " : "") + teks)}</td>`;
+        }
+        if (k.jenis === "nomor") {
+          return `<td class="sentra-td-nomor">${window.escapeHtmlText((selBaris[kolomNomor]?.textContent || "").trim())}</td>`;
+        }
+        if (k.jenis === "isian") {
+          const sel = selBaris[k.kolom];
+          const fieldEl = window.fieldDalamSel(sel);
+          if (!fieldEl) {
+            const teks = (sel?.textContent || "").replace(/\s+/g, " ").trim();
+            return teks ? `<td class="sentra-cell-static">${window.escapeHtmlText(teks)}</td>` : "<td></td>";
+          }
+          const key = fieldEl.getAttribute("data-field") || "";
+          const nilai = window.ambilNilaiFieldLembar(key);
+          const lebarInput = /uraian|keterangan|nama|alamat|agenda|tempat|pimpinan|dokumen|hari|tanggal/i.test(k.label);
+          return `<td class="sentra-cell-fill"><input type="text" class="sentra-form-input${lebarInput ? " sentra-form-input--wide" : ""}" data-form-field="${window.escapeHtmlText(key)}" oninput="syncStructuredFieldToSheet(this)" placeholder="isi" value="${window.escapeHtmlText(nilai)}" aria-label="${window.escapeHtmlText(k.label)}" title="${window.escapeHtmlText(k.label)}"></td>`;
+        }
+        if (k.jenis === "status") {
+          const sel = selBaris[kolomStatus];
+          if (sel && !sel.hasAttribute("data-sentra-ket-asli")) {
+            sel.setAttribute("data-sentra-ket-asli", (sel.textContent || "").replace(/\s+/g, " ").trim());
+          }
+          const teks = (sel?.textContent || "").replace(/\s+/g, " ").trim();
+          const attr = (sel?.getAttribute("data-sentra-status") || "").trim();
+          let status = "";
+          if (attr === "Lengkap" || attr === "Tidak Lengkap") {
+            status = attr;
+          } else if (/^tidak lengkap\*?\)?$/i.test(teks)) {
+            status = "Tidak Lengkap";
+          } else if (/^lengkap\*?\)?$/i.test(teks)) {
+            status = "Lengkap";
+          }
+          return `<td class="sentra-cell-status">
+                            <div class="sentra-status-pilih" role="group" aria-label="Status kelengkapan">
+                                <button type="button" class="sentra-status-btn is-lengkap${status === "Lengkap" ? " aktif" : ""}" data-status="Lengkap" onclick="pilihStatusBarisTabelKiri(this, 'Lengkap')" aria-pressed="${status === "Lengkap" ? "true" : "false"}">Lengkap</button>
+                                <button type="button" class="sentra-status-btn is-tidak${status === "Tidak Lengkap" ? " aktif" : ""}" data-status="Tidak Lengkap" onclick="pilihStatusBarisTabelKiri(this, 'Tidak Lengkap')" aria-pressed="${status === "Tidak Lengkap" ? "true" : "false"}">Tidak Lengkap</button>
+                            </div>
+                        </td>`;
+        }
+        return "<td></td>";
+      }).join("");
+      return `<tr>${selHtml}<td class="sentra-col-aksi"><button type="button" class="sentra-row-delete" onclick="hapusBarisTabelKiri(this)" title="Hapus baris ini" aria-label="Hapus baris"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+    }).join("");
+    const minWidth = Math.max(360, kolomTampil.length * 96 + 44);
+    return `<div class="sentra-table-wrap" data-sentra-table-id="${window.escapeHtmlText(tableId)}">
+                <div class="sentra-table-scroll">
+                    <table class="sentra-table sentra-table--form" style="min-width:${minWidth}px">
+                        <thead>${headHtml}</thead>
+                        <tbody>${bodyHtml}</tbody>
+                    </table>
+                </div>
+                ${catatan ? `<p class="sentra-table-note">Keterangan: ${window.escapeHtmlText(catatan)}</p>` : ""}
+                <button type="button" class="sentra-add-row" onclick="tambahBarisTabelKiri(this)"><i class="fa-solid fa-plus"></i> Tambah Baris</button>
+            </div>`;
+  }
+  function tabelPratinjauDariTombol(tombol) {
+    const wrap = tombol ? tombol.closest(".sentra-table-wrap") : null;
+    const id = wrap ? wrap.getAttribute("data-sentra-table-id") : "";
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    if (!id || !container) return { wrap, table: null };
+    return { wrap, table: container.querySelector(`table[data-sentra-table-id="${id}"]`) };
+  }
+  function barisAdalahDst(baris) {
+    const selSel = baris.querySelectorAll("td");
+    for (let j = 0; j < selSel.length; j++) {
+      if (/dan seterusnya|^dst\b/i.test((selSel[j].textContent || "").trim())) return true;
+    }
+    return false;
+  }
+  function tambahBarisTabelKiri(tombol) {
+    const { wrap, table } = tabelPratinjauDariTombol(tombol);
+    if (!wrap || !table) return;
+    const tbody = table.tBodies && table.tBodies[0] ? table.tBodies[0] : table.querySelector("tbody");
+    if (!tbody) return;
+    const daftarBaris = Array.from(tbody.querySelectorAll("tr"));
+    let indeksDst = -1;
+    for (let i = daftarBaris.length - 1; i >= 0; i--) {
+      if (barisAdalahDst(daftarBaris[i])) {
+        indeksDst = i;
+        break;
+      }
+    }
+    let sumber = null;
+    if (indeksDst > 0) {
+      for (let i = indeksDst - 1; i >= 0; i--) {
+        if (!barisAdalahDst(daftarBaris[i])) {
+          sumber = daftarBaris[i];
+          break;
+        }
+      }
+      if (!sumber) sumber = daftarBaris[indeksDst - 1];
+    } else {
+      for (let i = daftarBaris.length - 1; i >= 0; i--) {
+        if (!barisAdalahDst(daftarBaris[i]) && daftarBaris[i].querySelector("[data-field]")) {
+          sumber = daftarBaris[i];
+          break;
+        }
+      }
+    }
+    if (!sumber) return;
+    let labelBaru = "";
+    if (sumber.querySelector("td.td-jenis")) {
+      const jawab = window.prompt("Nama dokumen untuk baris baru:", "");
+      if (jawab === null) return;
+      labelBaru = jawab.trim();
+      if (!labelBaru) {
+        if (typeof window.showToast === "function") window.showToast("Nama dokumen belum diisi.");
+        return;
+      }
+    }
+    const salinan = sumber.cloneNode(true);
+    const cap = Date.now().toString(36);
+    let urut = 1;
+    salinan.querySelectorAll("[data-field]").forEach((el) => {
+      const lama = el.getAttribute("data-field") || "tambahan";
+      let key = `${lama}_t${cap}_${urut++}`;
+      while (document.querySelector(`[data-field="${key}"]`)) key += "x";
+      el.setAttribute("data-field", key);
+      el.removeAttribute("contenteditable");
+      el.textContent = "";
+    });
+    salinan.querySelectorAll("td.td-ket").forEach((el) => {
+      el.removeAttribute("data-sentra-status");
+      const asli = el.getAttribute("data-sentra-ket-asli");
+      if (asli) el.textContent = asli;
+      el.classList.remove("sentra-ket-tidak-lengkap");
+    });
+    if (labelBaru) {
+      const selJenis = salinan.querySelector("td.td-jenis");
+      if (selJenis) selJenis.textContent = labelBaru;
+    }
+    const barisDst = indeksDst >= 0 ? daftarBaris[indeksDst] : null;
+    if (barisDst && barisDst.parentNode === tbody) {
+      barisDst.parentNode.insertBefore(salinan, barisDst);
+    } else {
+      tbody.appendChild(salinan);
+    }
+    Array.from(tbody.querySelectorAll("tr")).forEach((baris, i) => {
+      if (barisAdalahDst(baris)) return;
+      const no = baris.querySelector("td.td-no");
+      if (no) {
+        no.textContent = String(i + 1);
+        return;
+      }
+      const selPertamaBaris = window.selBarisTabel(baris)[0];
+      if (selPertamaBaris && !window.fieldDalamSel(selPertamaBaris) && /^\d+$/.test((selPertamaBaris.textContent || "").trim())) {
+        selPertamaBaris.textContent = String(i + 1);
+      }
+    });
+    wrap.outerHTML = renderTableKiriHtml(table);
+  }
+  function hapusBarisTabelKiri(tombol) {
+    const { wrap, table } = tabelPratinjauDariTombol(tombol);
+    const barisKiri = tombol ? tombol.closest("tr") : null;
+    if (!wrap || !table || !barisKiri) return;
+    const tbody = table.tBodies && table.tBodies[0] ? table.tBodies[0] : table.querySelector("tbody");
+    if (!tbody) return;
+    const kunci = barisKiri.querySelector("[data-form-field]")?.getAttribute("data-form-field") || "";
+    let barisPratinjau = null;
+    if (kunci) {
+      const sel = table.querySelector(`[data-field="${kunci}"]`);
+      barisPratinjau = sel ? sel.closest("tr") : null;
+    }
+    if (!barisPratinjau) {
+      const idx = Array.from(barisKiri.parentElement.children).indexOf(barisKiri);
+      barisPratinjau = tbody.querySelectorAll("tr")[idx] || null;
+    }
+    if (!barisPratinjau) return;
+    if (tbody.querySelectorAll("tr").length <= 1) {
+      if (typeof window.showToast === "function") window.showToast("Minimal satu baris harus ada.");
+      return;
+    }
+    if (!window.confirm("Hapus baris ini? Isian pada baris tersebut ikut hilang.")) return;
+    barisPratinjau.remove();
+    Array.from(tbody.querySelectorAll("tr")).forEach((baris, i) => {
+      const no = baris.querySelector("td.td-no");
+      if (no) {
+        no.textContent = String(i + 1);
+        return;
+      }
+      const selPertamaBaris = window.selBarisTabel(baris)[0];
+      if (selPertamaBaris && !window.fieldDalamSel(selPertamaBaris) && /^\d+$/.test((selPertamaBaris.textContent || "").trim())) {
+        selPertamaBaris.textContent = String(i + 1);
+      }
+    });
+    wrap.outerHTML = renderTableKiriHtml(table);
+  }
+  function setStatusBarisTabelKiri(el, nilai, bolehBatal) {
+    const { table } = tabelPratinjauDariTombol(el);
+    const barisKiri = el ? el.closest("tr") : null;
+    if (!table || !barisKiri) return;
+    const tbody = table.tBodies && table.tBodies[0] ? table.tBodies[0] : table.querySelector("tbody");
+    if (!tbody) return;
+    const kunci = barisKiri.querySelector("[data-form-field]")?.getAttribute("data-form-field") || "";
+    let baris = null;
+    if (kunci) {
+      const sel = table.querySelector(`[data-field="${kunci}"]`);
+      baris = sel ? sel.closest("tr") : null;
+    }
+    if (!baris) {
+      const idx = Array.from(barisKiri.parentElement.children).indexOf(barisKiri);
+      baris = tbody.querySelectorAll("tr")[idx] || null;
+    }
+    if (!baris) return;
+    let selKet = baris.querySelector("td.td-ket");
+    if (!selKet) {
+      const selBaris = window.selBarisTabel(baris);
+      selKet = selBaris[selBaris.length - 1];
+    }
+    if (!selKet) return;
+    const statusSekarang = (selKet.getAttribute("data-sentra-status") || "").trim();
+    const nilaiBaru = bolehBatal && nilai === statusSekarang ? "" : nilai;
+    const asli = (selKet.getAttribute("data-sentra-ket-asli") || "Lengkap/Tidak Lengkap*)").replace(/\s+/g, " ").trim();
+    const bisaPilih = /^(lengkap\s*\/\s*tidak lengkap|lengkap|tidak lengkap)\*?\)?$/i.test(asli);
+    if (bisaPilih) {
+      if (!nilaiBaru) {
+        selKet.removeAttribute("data-sentra-status");
+        selKet.textContent = asli;
+        selKet.classList.remove("sentra-ket-tidak-lengkap");
+      } else {
+        selKet.setAttribute("data-sentra-status", nilaiBaru);
+        const lengkapCoret = nilaiBaru === "Tidak Lengkap" ? " dicoret" : "";
+        const tidakCoret = nilaiBaru === "Lengkap" ? " dicoret" : "";
+        selKet.innerHTML = `<span class="sentra-status-opsi sentra-status-lengkap${lengkapCoret}">Lengkap</span><span class="sentra-status-pemisah"> / </span><span class="sentra-status-opsi sentra-status-tidak${tidakCoret}">Tidak Lengkap</span>*)`;
+        selKet.classList.toggle("sentra-ket-tidak-lengkap", nilaiBaru === "Tidak Lengkap");
+      }
+    } else if (nilaiBaru) {
+      selKet.setAttribute("data-sentra-status", nilaiBaru);
+    } else {
+      selKet.removeAttribute("data-sentra-status");
+    }
+    barisKiri.querySelectorAll(".sentra-status-btn").forEach((btn) => {
+      const aktif = btn.getAttribute("data-status") === nilaiBaru;
+      btn.classList.toggle("aktif", aktif);
+      btn.setAttribute("aria-pressed", aktif ? "true" : "false");
+    });
+    if (el.tagName === "SELECT") {
+      el.classList.toggle("is-lengkap", nilaiBaru === "Lengkap");
+      el.classList.toggle("is-tidak", nilaiBaru === "Tidak Lengkap");
+    }
+  }
+  function pilihStatusBarisTabelKiri(tombol, nilai) {
+    setStatusBarisTabelKiri(tombol, nilai, true);
+  }
+  function ubahStatusBarisTabelKiri(select) {
+    if (!select) return;
+    setStatusBarisTabelKiri(select, select.value, false);
+  }
+
+  // src/lib/core/pspp-labels.js
+  var pspp_labels_exports = {};
+  __export(pspp_labels_exports, {
+    cariJudulBagianPspp: () => cariJudulBagianPspp,
+    cariLabelFieldPspp: () => cariLabelFieldPspp,
+    fieldDalamSel: () => fieldDalamSel,
+    judulTabelFallback: () => judulTabelFallback,
+    labelDariKunciFieldPspp: () => labelDariKunciFieldPspp,
+    labelKolomTabel: () => labelKolomTabel,
+    ringkasLabelFieldPspp: () => ringkasLabelFieldPspp,
+    ringkasLabelIsian: () => ringkasLabelIsian,
+    selBarisTabel: () => selBarisTabel,
+    teksRingkasPspp: () => teksRingkasPspp,
+    teksSebelumFieldPspp: () => teksSebelumFieldPspp
+  });
+  function teksRingkasPspp(el) {
+    return (el?.textContent || "").replace(/\s+/g, " ").trim();
+  }
+  function cariJudulBagianPspp(field) {
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    let halaman = null;
+    let node = field;
+    while (node && node !== document.body) {
+      if (node.classList && node.classList.contains("page")) {
+        halaman = node;
+        break;
+      }
+      node = node.parentElement;
+    }
+    const scope = halaman || container || document;
+    const kandidat = Array.from(scope.querySelectorAll(
+      ".roman-title, .main-heading, .sub-heading, .section-title, .title-underline, h1, h2, h3, h4"
+    ));
+    let judul = "";
+    kandidat.forEach((el) => {
+      if (el.contains(field)) return;
+      if (el.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        const teks = teksRingkasPspp(el);
+        if (teks && teks.length > 2) judul = teks;
+      }
+    });
+    if (judul) return judul.slice(0, 90);
+    if (halaman) {
+      let fieldTop = 0;
+      let penelusur = field;
+      while (penelusur && penelusur !== halaman && fieldTop === 0) {
+        const top = parseFloat((penelusur.style?.top || "").replace("pt", ""));
+        if (Number.isFinite(top) && top > 0) fieldTop = top;
+        penelusur = penelusur.parentElement;
+      }
+      const spans = Array.from(halaman.querySelectorAll("span")).map((el) => ({
+        teks: teksRingkasPspp(el),
+        top: parseFloat((el.style?.top || "").replace("pt", "")) || 0,
+        left: parseFloat((el.style?.left || "").replace("pt", "")) || 0
+      })).filter((s) => s.teks && s.top < fieldTop - 8 && !/^[\s\d.*/)\-]+$/i.test(s.teks) && !/^(no|dst)$/i.test(s.teks));
+      spans.sort((a, b) => a.top - b.top || a.left - b.left);
+      const topPertama = spans.length ? spans[0].top : 0;
+      const dariSpans = spans.filter((s) => s.top - topPertama <= 4).slice(0, 8).map((s) => s.teks).join(" ").replace(/\s+/g, " ").trim();
+      if (dariSpans.length > 3) return dariSpans.slice(0, 90);
+      const pages = Array.from((container || document).querySelectorAll(".page"));
+      const indeks = pages.indexOf(halaman);
+      if (indeks >= 0) return `Halaman ${indeks + 1}`;
+    }
+    return "Isian Blangko";
+  }
+  function judulTabelFallback(table) {
+    const teks = (table.querySelector("thead")?.textContent || "").replace(/\s+/g, " ").toLowerCase();
+    if (/jenis dokumen/.test(teks)) return "KELENGKAPAN DOKUMEN";
+    if (/alat bukti/.test(teks)) return "DAFTAR ALAT BUKTI";
+    if (/nama bukti/.test(teks)) return "DAFTAR BUKTI";
+    if (/hari\/tanggal|pimpinan mediasi/.test(teks)) return "JADWAL PERSIDANGAN";
+    return "Tabel Isian";
+  }
+  function teksSebelumFieldPspp(field) {
+    const dilewati = /* @__PURE__ */ new Set(["STYLE", "SCRIPT", "NOSCRIPT", "TEMPLATE"]);
+    let node = field;
+    for (let naik = 0; naik < 4 && node && node !== document.body; naik++) {
+      if (node.classList && (node.classList.contains("page") || node.classList.contains("pspp-doc"))) break;
+      let teks = "";
+      let prev = node.previousSibling;
+      while (prev) {
+        if (prev.nodeType === 3) {
+          teks = prev.textContent + teks;
+        } else if (prev.nodeType === 1 && !dilewati.has(prev.tagName)) {
+          if (prev.matches("[data-field]") || prev.querySelector("[data-field]")) break;
+          teks = (prev.textContent || "") + teks;
+        }
+        prev = prev.previousSibling;
+      }
+      teks = teks.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+      if (teks && !/^[\s.,:;*)+/\-]*$/.test(teks)) return teks;
+      node = node.parentElement;
+    }
+    return "";
+  }
+  function ringkasLabelFieldPspp(teks) {
+    let t = String(teks || "").replace(/\u00a0/g, " ").replace(/\*+\)?/g, " ").replace(/[.,;:]+$/g, "").replace(/\s+/g, " ").trim();
+    if (!t) return "";
+    t = t.replace(/^[\s/)\-]+/, "").trim();
+    const bagian = t.split(/(?:[.;:]\s+|,\s+)/).filter(Boolean);
+    if (bagian.length > 1 && bagian[bagian.length - 1].length >= 3) {
+      t = bagian[bagian.length - 1].trim();
+    }
+    t = t.replace(/\s+(?:sesuai|berdasarkan)\s+dengan\s+.*$/i, "").trim();
+    let kata = t.split(" ").filter(Boolean);
+    const buang = /* @__PURE__ */ new Set([
+      "pada",
+      "di",
+      "ke",
+      "dari",
+      "untuk",
+      "bagi",
+      "dengan",
+      "dan",
+      "atau",
+      "serta",
+      "ini",
+      "itu",
+      "tersebut",
+      "wajib",
+      "bahwa",
+      "yaitu",
+      "yakni",
+      "a.",
+      "b.",
+      "c.",
+      "d.",
+      "e.",
+      "f.",
+      "g.",
+      "h.",
+      "1.",
+      "2.",
+      "3.",
+      "4.",
+      "5."
+    ]);
+    while (kata.length > 1 && buang.has(kata[0].toLowerCase())) kata.shift();
+    if (kata.length > 6) kata = kata.slice(-6);
+    t = kata.join(" ").trim();
+    if (t.length > 52) t = t.slice(0, 52).replace(/\s+\S*$/, "").trim();
+    return t;
+  }
+  function labelDariKunciFieldPspp(key) {
+    return String(key || "").replace(/^pspp\d+_/i, "").replace(/_sel_\d+$/i, "").replace(/_?\d+$/i, "").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).trim();
+  }
+  function cariLabelFieldPspp(field) {
+    const rawKey = field.getAttribute("data-field") || "";
+    const kunci = labelDariKunciFieldPspp(rawKey);
+    const labelBuruk = (teks) => !teks || /^\d+[.)]?$/i.test(teks) || /pratinjau|panel kiri|langsung tampil/i.test(teks);
+    const kunciBaik = kunci && kunci.split(" ").length >= 2 && !/^(?:Auto|Baris|Kolom)\s+\d+$/i.test(kunci) && !/^pspp\d+_/i.test(rawKey);
+    const eksplisit = field.getAttribute("data-label") || "";
+    if (/^Baris\s+\d+/i.test(eksplisit)) return eksplisit.trim();
+    if (eksplisit) {
+      const dariEksplisit = ringkasLabelFieldPspp(eksplisit);
+      if (dariEksplisit && !labelBuruk(dariEksplisit) && dariEksplisit.split(" ").length <= 6) return dariEksplisit;
+    }
+    const baris = field.closest(".meta-row, .id-row, .pemberi-row, .row, tr");
+    if (baris) {
+      const label2 = baris.querySelector(".meta-label, .id-label, .pemberi-label, .label, th");
+      if (label2 && !label2.contains(field)) {
+        const teks = teksRingkasPspp(label2);
+        if (teks) return teks;
+      }
+      if (baris.tagName === "TR") {
+        const sel = field.closest("td");
+        if (sel) {
+          const idx = Array.from(baris.children).indexOf(sel);
+          const tabel = baris.closest("table");
+          const header = tabel?.querySelector("thead tr");
+          if (header && header.children[idx]) {
+            const teks = teksRingkasPspp(header.children[idx]);
+            if (teks) return teks;
+          }
+          const pertama = baris.children[0];
+          if (pertama && pertama !== sel) {
+            const teks = teksRingkasPspp(pertama);
+            if (teks) return teks;
+          }
+        }
+      }
+    }
+    const label = ringkasLabelFieldPspp(teksSebelumFieldPspp(field));
+    const umum = /^(hari|hari ini|tanggal|bulan|tahun|pukul|berupa)$/i;
+    if (kunciBaik && !umum.test(kunci)) return kunci;
+    if (!labelBuruk(label) && !umum.test(label)) return label;
+    if (kunci) {
+      if (/^perbaikan$/i.test(kunci)) return "Dokumen Perbaikan";
+      if (/^nomor terima$/i.test(kunci)) return "Nomor Tanda Terima";
+      return kunci;
+    }
+    if (!labelBuruk(label)) return label;
+    const ph = field.getAttribute("data-placeholder") || "";
+    if (ph && !/^[.\s…]+$/.test(ph)) return ringkasLabelFieldPspp(ph);
+    return kunci;
+  }
+  function labelKolomTabel(table) {
+    const rows = Array.from(table.querySelectorAll("thead tr"));
+    if (!rows.length) return [];
+    const grid = [];
+    rows.forEach((tr, r) => {
+      if (!grid[r]) grid[r] = [];
+      let c = 0;
+      Array.from(tr.children).forEach((cell) => {
+        while (grid[r][c] !== void 0) c++;
+        const rowspan = Math.max(1, parseInt(cell.getAttribute("rowspan") || "1", 10));
+        const colspan = Math.max(1, parseInt(cell.getAttribute("colspan") || "1", 10));
+        const teks = (cell.innerHTML || "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").replace(/\*+/g, "").trim();
+        for (let dr = 0; dr < rowspan; dr++) {
+          if (!grid[r + dr]) grid[r + dr] = [];
+          for (let dc = 0; dc < colspan; dc++) grid[r + dr][c + dc] = teks;
+        }
+        c += colspan;
+      });
+    });
+    const lebar = Math.max(0, ...grid.map((row) => row.length));
+    const labels = [];
+    for (let c = 0; c < lebar; c++) {
+      let label = "";
+      for (let r = grid.length - 1; r >= 0; r--) {
+        const teks = grid[r] && grid[r][c] || "";
+        if (teks && !/^jumlah$/i.test(teks)) {
+          label = teks;
+          break;
+        }
+      }
+      labels.push(label);
+    }
+    return labels;
+  }
+  function ringkasLabelIsian(label, key) {
+    const teks = String(label || "").replace(/\s+/g, " ").trim();
+    if (/cetak/i.test(teks)) return "Cetak";
+    if (/digital/i.test(teks)) return "Digital";
+    if (/jenis dokumen/i.test(teks)) return "Dokumen";
+    if (/^no$/i.test(teks)) return "No";
+    return teks || String(key || "");
+  }
+  function selBarisTabel(tr) {
+    return Array.from(tr ? tr.children : []).filter((el) => el.tagName === "TD" || el.tagName === "TH");
+  }
+  function fieldDalamSel(sel) {
+    if (!sel) return null;
+    if (sel.matches && sel.matches("[data-field]")) return sel;
+    return sel.querySelector("[data-field]");
+  }
+
+  // src/lib/core/forms-flow.js
+  var forms_flow_exports = {};
+  __export(forms_flow_exports, {
+    filterPersonGroups: () => filterPersonGroups,
+    finishFormFlow: () => finishFormFlow,
+    getFormFlowIndex: () => getFormFlowIndex,
+    getLaporanPersonGroups: () => getLaporanPersonGroups,
+    getModelShortLabel: () => getModelShortLabel,
+    getOwnedFormsForActivePerson: () => getOwnedFormsForActivePerson,
+    goToNextFormStep: () => goToNextFormStep,
+    goToPreviousFormStep: () => goToPreviousFormStep,
+    handlePelaporInput: () => handlePelaporInput,
+    handlePelaporKeydown: () => handlePelaporKeydown,
+    hidePelaporSuggestions: () => hidePelaporSuggestions,
+    jumpToFormStep: () => jumpToFormStep,
+    lanjutkanKeFormulirTerpilih: () => lanjutkanKeFormulirTerpilih,
+    pickPelaporSuggestion: () => pickPelaporSuggestion,
+    refreshPelaporStatus: () => refreshPelaporStatus2,
+    renderContinueFormSelect: () => renderContinueFormSelect,
+    renderFormStepFlow: () => renderFormStepFlow2,
+    showPelaporSuggestions: () => showPelaporSuggestions,
+    updatePelaporStatus: () => updatePelaporStatus
+  });
+  function getLaporanPersonGroups() {
+    const category = appState.activeLaporanCategory || "pelanggaran";
+    return window.groupArchivesByPerson(
+      appState.archives.filter((item) => item.category === category)
+    );
+  }
+  function filterPersonGroups(keyword) {
+    const q = String(keyword || "").toLowerCase().replace(/\s+/g, " ").trim();
+    const groups = getLaporanPersonGroups();
+    if (!q) return groups.slice(0, 6);
+    return groups.filter((g) => g.nama.toLowerCase().indexOf(q) !== -1).slice(0, 6);
+  }
+  function showPelaporSuggestions(keyword) {
+    const box = document.getElementById("pelaporSuggestions");
+    if (!box) return;
+    const groups = filterPersonGroups(keyword);
+    if (groups.length === 0) {
+      hidePelaporSuggestions();
+      return;
+    }
+    appState.pelaporSuggestionIndex = -1;
+    box.innerHTML = groups.map((group, i) => {
+      const next = window.getNextModelForPerson(group.category, group.key);
+      const info = next ? `lanjut ${getModelShortLabel(next)}` : "formulir lengkap";
+      const tone = next ? "text-slate-500" : "text-emerald-700";
+      return `<button type="button" data-index="${i}"
+                    onmousedown="pickPelaporSuggestion(event, '${window.escapeJsAttr(group.key)}')"
+                    class="w-full text-left px-2.5 py-1.5 hover:bg-slate-50 border-b border-slate-100 last:border-0 transition">
+                    <div class="text-[11px] font-semibold text-slate-800 truncate">${window.escapeHtmlText(group.nama)}</div>
+                    <div class="text-[10px] ${tone}">${group.items.length} berkas \u2022 ${window.escapeHtmlText(group.modelCodes.map(getModelShortLabel).join(", "))} \u2022 ${window.escapeHtmlText(info)}</div>
+                </button>`;
+    }).join("");
+    box.classList.remove("hidden");
+  }
+  function hidePelaporSuggestions() {
+    const box = document.getElementById("pelaporSuggestions");
+    if (box) box.classList.add("hidden");
+  }
+  function pickPelaporSuggestion(event, personKey) {
+    if (event) event.preventDefault();
+    hidePelaporSuggestions();
+    const group = window.getPersonGroupByKey(appState.activeLaporanCategory || "pelanggaran", personKey);
+    if (!group) return;
+    const input = document.getElementById("wadah_pelapor");
+    if (input) input.value = group.nama;
+    const tanggal = document.getElementById("wadah_tanggal");
+    if (tanggal && group.latest.tanggal) tanggal.value = group.latest.tanggal;
+    window.syncWadahMetadataToSheet("pelapor", group.nama);
+    if (group.latest.tanggal) window.syncWadahMetadataToSheet("tanggal", group.latest.tanggal);
+    const nextModel = window.getNextModelForPerson(group.category, group.key);
+    if (nextModel) window.openSpecificForm(nextModel);
+    updatePelaporStatus(group.nama);
+    showToast(nextModel ? `Nama ${group.nama} terisi \u2014 formulir ${getModelShortLabel(nextModel)} siap diisi.` : `${group.nama} sudah memiliki semua formulir.`);
+  }
+  function handlePelaporKeydown(event) {
+    const box = document.getElementById("pelaporSuggestions");
+    const isOpen = box && !box.classList.contains("hidden");
+    if (event.key === "Escape") {
+      hidePelaporSuggestions();
+      return;
+    }
+    if (!isOpen) {
+      if (event.key === "ArrowDown") showPelaporSuggestions(event.target.value);
+      return;
+    }
+    const items = Array.from(box.querySelectorAll("button[data-index]"));
+    if (items.length === 0) return;
+    let index = typeof appState.pelaporSuggestionIndex === "number" ? appState.pelaporSuggestionIndex : -1;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      index = (index + 1) % items.length;
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      index = index <= 0 ? items.length - 1 : index - 1;
+    } else if (event.key === "Enter") {
+      if (index >= 0 && items[index]) {
+        event.preventDefault();
+        items[index].dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+      }
+      return;
+    } else {
+      return;
+    }
+    appState.pelaporSuggestionIndex = index;
+    items.forEach((el, i) => {
+      el.className = i === index ? "w-full text-left px-2.5 py-1.5 bg-slate-100 border-b border-slate-100 last:border-0 transition" : "w-full text-left px-2.5 py-1.5 hover:bg-slate-50 border-b border-slate-100 last:border-0 transition";
+    });
+  }
+  function handlePelaporInput(value) {
+    window.syncWadahMetadataToSheet("pelapor", value);
+    showPelaporSuggestions(value);
+    updatePelaporStatus(value);
+    if (typeof renderFormStepFlow2 === "function") renderFormStepFlow2();
+  }
+  function updatePelaporStatus(nama) {
+    const el = document.getElementById("laporanPersonStatus");
+    if (!el) return;
+    const q = String(nama || "").toLowerCase().replace(/\s+/g, " ").trim();
+    if (!q) {
+      el.className = "text-[10px] font-semibold text-slate-400";
+      el.textContent = "";
+      return;
+    }
+    const groups = getLaporanPersonGroups();
+    const found = groups.find((g) => g.nama.toLowerCase().replace(/\s+/g, " ").trim() === q);
+    if (found) {
+      el.className = "text-[10px] font-semibold text-emerald-700";
+      el.textContent = `${found.items.length} formulir \u2022 1 berkas`;
+    } else {
+      el.className = "text-[10px] font-semibold text-amber-700";
+      el.textContent = "Nama baru";
+    }
+  }
+  function refreshPelaporStatus2() {
+    const input = document.getElementById("wadah_pelapor");
+    updatePelaporStatus(input ? input.value : "");
+  }
+  function getFormFlowIndex(modelCode) {
+    return FORM_FLOW_ORDER.indexOf(modelCode);
+  }
+  function getOwnedFormsForActivePerson() {
+    const category = appState.activeLaporanCategory || "pelanggaran";
+    const nama = (document.getElementById("wadah_pelapor")?.value || "").trim();
+    if (!nama || nama === "-") return { nama: "", models: [], total: 0 };
+    const kunci = `${category}|${nama.toLowerCase().replace(/\s+/g, " ").trim()}`;
+    const models = [];
+    let total = 0;
+    appState.archives.forEach((item) => {
+      if (window.getPersonKey(item) !== kunci) return;
+      total++;
+      if (models.indexOf(item.model) === -1) models.push(item.model);
+    });
+    return { nama, models, total };
+  }
+  function renderContinueFormSelect(ownedModels) {
+    const select = document.getElementById("continueFormSelect");
+    if (!select) return;
+    const category = appState.activeLaporanCategory || "pelanggaran";
+    const models = window.getAllModelsByCategory(category);
+    const aktif = appState.activeFormModel;
+    const dipilihSebelumnya = select.value;
+    const bolehPertahankan = dipilihSebelumnya && dipilihSebelumnya !== aktif && models.some((m) => m.code === dipilihSebelumnya);
+    select.innerHTML = "";
+    models.forEach((m) => {
+      const sudah = ownedModels.indexOf(m.code) !== -1;
+      const tanda = m.code === aktif ? "\u25CF " : sudah ? "\u2713 " : "";
+      const judul = String(m.label || "").split("\u2014").slice(1).join("\u2014").trim() || m.label;
+      const opt = document.createElement("option");
+      opt.value = m.code;
+      opt.textContent = `${tanda}${getModelShortLabel(m.code)} \u2014 ${judul}`;
+      select.appendChild(opt);
+    });
+    select.value = bolehPertahankan ? dipilihSebelumnya : aktif;
+    if (!select.value) select.value = aktif;
+  }
+  function renderFormStepFlow2() {
+    const panel = document.getElementById("nextFormStepPanel");
+    if (!panel) return;
+    const isPelanggaran = appState.activeLaporanCategory !== "sengketa";
+    const current = appState.activeFormModel;
+    const idx = getFormFlowIndex(current);
+    const isLast = idx === FORM_FLOW_ORDER.length - 1;
+    const owned = getOwnedFormsForActivePerson();
+    renderContinueFormSelect(owned.models);
+    const badge = document.getElementById("nextFormStepBadge");
+    if (badge) {
+      if (isPelanggaran && idx >= 0) {
+        badge.innerText = `Langkah ${idx + 1} dari ${FORM_FLOW_ORDER.length}`;
+      } else if (owned.total > 0) {
+        badge.innerText = `${owned.total} formulir tersimpan`;
+      } else {
+        badge.innerText = "Berkas baru";
+      }
+    }
+    const status = document.getElementById("personFormStatus");
+    if (status) {
+      if (!owned.nama) {
+        status.innerHTML = '<i class="fa-solid fa-circle-info text-slate-400 mr-1"></i> Ketik <strong>nama pelapor/pemohon</strong> lebih dulu \u2014 semua formulir dengan nama yang sama akan tersimpan dalam satu berkas.';
+      } else if (owned.total === 0) {
+        status.innerHTML = `<i class="fa-solid fa-folder-plus text-slate-400 mr-1"></i> Belum ada formulir tersimpan untuk <strong>${window.escapeHtmlText(owned.nama)}</strong>. Formulir pertama yang disimpan menjadi berkas nama ini.`;
+      } else {
+        const semua = owned.models.map((c) => getModelShortLabel(c));
+        const tampil = semua.slice(0, 6).join(", ");
+        const sisa = semua.length > 6 ? ` +${semua.length - 6} lainnya` : "";
+        status.innerHTML = `<i class="fa-solid fa-folder-open text-emerald-600 mr-1"></i> Berkas <strong>${window.escapeHtmlText(owned.nama)}</strong>: ${owned.total} formulir tersimpan (${window.escapeHtmlText(tampil)}${sisa}). Menyimpan formulir yang sama akan <strong>memperbarui</strong> berkas itu, bukan menambah baris baru.`;
+      }
+    }
+    const tools = document.getElementById("pelanggaranFlowTools");
+    if (tools) tools.classList.toggle("hidden", !isPelanggaran);
+    const btnNext = document.getElementById("btnNextFormStep");
+    const btnLabel = document.getElementById("btnNextFormStepLabel");
+    const btnPrev = document.getElementById("btnPrevFormStep");
+    const btnFinish = document.getElementById("btnFinishFormFlow");
+    const hint = document.getElementById("nextFormStepHint");
+    if (!isPelanggaran) {
+      if (btnNext) btnNext.classList.add("hidden");
+      if (btnPrev) btnPrev.classList.add("hidden");
+      if (btnFinish) btnFinish.classList.remove("hidden");
+      if (hint) {
+        hint.innerText = `Formulir aktif: ${getModelShortLabel(current)}. Pilih blangko lain yang diinginkan, atau tutup berkas dengan "Selesai & Buka Cetak".`;
+      }
+    } else if (isLast) {
+      if (btnNext) btnNext.classList.add("hidden");
+      if (btnFinish) btnFinish.classList.remove("hidden");
+      if (hint) hint.innerText = "Semua formulir pada alur ini sudah selesai. Buka pusat cetak untuk mengunduh atau mencetak.";
+    } else {
+      if (btnNext) btnNext.classList.remove("hidden");
+      if (btnFinish) btnFinish.classList.add("hidden");
+      const nextCode = FORM_FLOW_ORDER[idx + 1];
+      if (btnLabel) {
+        btnLabel.innerText = `Lanjut ke Formulir ${getModelShortLabel(nextCode)}`;
+      }
+      if (hint) {
+        hint.innerText = `Formulir aktif: ${getModelShortLabel(current)}. Simpan dulu, lalu lanjut ke ${getModelShortLabel(nextCode)} atau kembali untuk memperbaiki.`;
+      }
+    }
+    if (btnPrev) {
+      if (!isPelanggaran || idx <= 0) {
+        btnPrev.classList.add("hidden");
+      } else {
+        btnPrev.classList.remove("hidden");
+        const prevCode = FORM_FLOW_ORDER[idx - 1];
+        const prevLabel = document.getElementById("btnPrevFormStepLabel");
+        if (prevLabel) prevLabel.innerText = `Kembali ke Formulir ${getModelShortLabel(prevCode)}`;
+      }
+    }
+    panel.querySelectorAll("#formStepTrail [data-step-code]").forEach((el) => {
+      const code = el.getAttribute("data-step-code");
+      const pos = getFormFlowIndex(code);
+      if (pos < idx) {
+        el.className = "px-2.5 py-1 rounded border border-emerald-200 bg-emerald-50 text-emerald-700";
+      } else if (pos === idx) {
+        el.className = "px-2.5 py-1 rounded border-2 border-sentra-red bg-red-50/40 text-sentra-red";
+      } else {
+        el.className = "px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-400";
+      }
+    });
+  }
+  function lanjutkanKeFormulirTerpilih() {
+    const select = document.getElementById("continueFormSelect");
+    const target = select ? select.value : "";
+    if (!target) return;
+    if (target === appState.activeFormModel) {
+      showToast(`Formulir ${getModelShortLabel(target)} sudah terbuka.`);
+      return;
+    }
+    jumpToFormStep(target);
+  }
+  function getModelShortLabel(code) {
+    const label = {
+      B1: "B.1",
+      B3: "B.3",
+      B3_1: "B.3.1",
+      B4: "B.4",
+      PSPP1: "PSPP 1",
+      PSPP2: "PSPP 2",
+      PSPP3: "PSPP 3"
+    }[code];
+    if (label) return label;
+    const cocok = /^PSPP(\d+)$/.exec(String(code || ""));
+    if (cocok) return `PSPP ${cocok[1]}`;
+    return code;
+  }
+  async function jumpToFormStep(targetCode) {
+    if (!targetCode || targetCode === appState.activeFormModel) return;
+    const kategoriAktif = appState.activeLaporanCategory || "pelanggaran";
+    if (window.getCategoryForModel(targetCode) !== kategoriAktif) return;
+    const idx = getFormFlowIndex(appState.activeFormModel);
+    const targetIdx = getFormFlowIndex(targetCode);
+    const carriedNomor = document.getElementById("wadah_nomor")?.value || "";
+    const carriedPelapor = document.getElementById("wadah_pelapor")?.value || "";
+    const carriedTanggal = document.getElementById("wadah_tanggal")?.value || "";
+    const carriedPenerima = document.getElementById("wadah_penerima")?.value || "";
+    const sudahDiisi = !!(carriedPelapor.trim() && carriedPelapor.trim() !== "-");
+    if (sudahDiisi) {
+      const saved = await window.saveDirectWorkspaceSheetToArchive({ silent: true });
+      if (!saved) return;
+    }
+    window.openSpecificForm(targetCode);
+    const setValue = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    };
+    setValue("wadah_nomor", carriedNomor);
+    setValue("wadah_pelapor", carriedPelapor);
+    setValue("wadah_tanggal", carriedTanggal);
+    setValue("wadah_penerima", carriedPenerima);
+    window.syncWadahMetadataToSheet("nomor", carriedNomor);
+    window.syncWadahMetadataToSheet("pelapor", carriedPelapor);
+    window.syncWadahMetadataToSheet("tanggal", carriedTanggal);
+    if (carriedPenerima) window.syncWadahMetadataToSheet("penerima", carriedPenerima);
+    refreshPelaporStatus2();
+    renderFormStepFlow2();
+    const arah = targetIdx > idx && targetIdx >= 0 ? "Lanjut ke" : "Pindah ke";
+    showToast(`${arah} ${getModelShortLabel(targetCode)}. Identitas pelapor ikut dibawa \u2014 periksa kembali sebelum menyimpan.`);
+    const workspace = document.getElementById("directDocumentWorkspaceContainer");
+    if (workspace && workspace.scrollIntoView) {
+      workspace.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  function goToNextFormStep() {
+    const idx = getFormFlowIndex(appState.activeFormModel);
+    if (idx < 0 || idx >= FORM_FLOW_ORDER.length - 1) return;
+    jumpToFormStep(FORM_FLOW_ORDER[idx + 1]);
+  }
+  function goToPreviousFormStep() {
+    const idx = getFormFlowIndex(appState.activeFormModel);
+    if (idx <= 0) return;
+    jumpToFormStep(FORM_FLOW_ORDER[idx - 1]);
+  }
+  async function finishFormFlow() {
+    const kategori = appState.activeLaporanCategory || "pelanggaran";
+    const model = appState.activeFormModel;
+    const pelapor = (document.getElementById("wadah_pelapor")?.value || "").trim();
+    if (pelapor && pelapor !== "-") {
+      await window.saveDirectWorkspaceSheetToArchive({ silent: true });
+    }
+    showToast("Berkas selesai. Membuka pusat cetak...");
+    window.switchMenu("cetak");
+    window.openPrintCategory(kategori);
+    window.setPrintModelTab(model);
+  }
+
   // src/lib/core/legacy-monolith.js
   var __PSPP__ = window.__SENTRA_PSPP__ || { PSPP_TEMPLATES: [], PSPP_SHARED_CSS: "" };
   var PSPP_TEMPLATES = __PSPP__.PSPP_TEMPLATES;
@@ -2950,319 +4576,6 @@
         }
       });
     });
-  }
-  function loadSheetIntoDirectWorkspace(modelCode) {
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    if (!container) return;
-    const templateKustom = !!appState.replacedForms[modelCode] || appState.customTemplates.some((t) => t.code === modelCode);
-    const pakaiFormTerstruktur = !templateKustom && (!!LAPORAN_FORM_SCHEMAS[modelCode] || isPsppModel(modelCode));
-    container.contentEditable = pakaiFormTerstruktur ? "false" : "true";
-    const wadah = (id) => document.getElementById(id)?.value || "";
-    const defaultData = {
-      nomor: wadah("wadah_nomor"),
-      nomor_tbpl: wadah("wadah_nomor"),
-      pelapor_nama: wadah("wadah_pelapor"),
-      nama: wadah("wadah_pelapor"),
-      pemohon: wadah("wadah_pelapor"),
-      ttd_pelapor: wadah("wadah_pelapor"),
-      ttd_pemohon: wadah("wadah_pelapor"),
-      dilaporkan_tgl: wadah("wadah_tanggal"),
-      haritgl: wadah("wadah_tanggal"),
-      tgl_lapor: wadah("wadah_tanggal"),
-      tanggal: wadah("wadah_tanggal"),
-      ttd_penerima: wadah("wadah_penerima")
-    };
-    const htmlPspp = isPsppModel(modelCode) ? renderPsppDocument(modelCode, defaultData) : "";
-    const html = generateOfficialDocumentHTML(modelCode, defaultData);
-    container.innerHTML = html && html.trim() ? html : htmlPspp;
-    if (isPsppModel(modelCode)) container.classList.add("pspp-active");
-    else container.classList.remove("pspp-active");
-    if (pakaiFormTerstruktur) {
-      container.querySelectorAll("[contenteditable]").forEach((el) => {
-        el.removeAttribute("contenteditable");
-      });
-    }
-    if (!pakaiFormTerstruktur) {
-      attachDotFieldBehavior(container);
-      attachPsppFieldBehavior(container);
-      attachSheetPasteCleanup(container);
-      attachNamaTerkonek(container);
-      simpanPristinBarisDst(container);
-      attachDstAutoBehavior(container);
-      simpanPristinBarisTabel(container);
-      attachTabelAutoBehavior(container);
-      pasangTombolHapusBaris(container);
-      attachHapusBarisBehavior(container);
-    }
-    toggleAttachedImagesOnSheet();
-    applyWadahMetadataToCurrentSheet();
-    renderLaporanStructuredForm(modelCode);
-    if (typeof window.restoreAutoSaveForm === "function") {
-      window.restoreAutoSaveForm(modelCode);
-    }
-  }
-  function resetCurrentSheetToTemplate() {
-    if (typeof window.__sentraResetActiveEditor === "function") window.__sentraResetActiveEditor();
-    try {
-      localStorage.removeItem("sentra_autosave_" + (appState && appState.activeFormModel ? appState.activeFormModel : ""));
-    } catch (e) {
-    }
-    const hostReset = document.getElementById("laporanStructuredForm");
-    if (hostReset) {
-      hostReset.querySelectorAll("[data-form-field]").forEach(function(el) {
-        if (el.type === "checkbox" || el.type === "radio") {
-          el.checked = false;
-        } else if (el.tagName === "SELECT") {
-          el.value = "";
-          if (el.selectedIndex < 0) el.selectedIndex = 0;
-        } else {
-          el.value = "";
-        }
-      });
-    }
-    const containerReset = document.getElementById("directDocumentWorkspaceContainer");
-    if (containerReset) {
-      containerReset.querySelectorAll("[data-field]").forEach(function(el) {
-        el.innerHTML = "";
-        el.removeAttribute("data-kosong");
-        el.classList.remove("data-kosong");
-      });
-    }
-    document.querySelectorAll('input[type="file"]').forEach(function(el) {
-      el.value = "";
-    });
-    if (appState) {
-      appState.evidenceImages = [];
-      appState.evidenceVideoDriveLink = "";
-    }
-    const evidencePreviewReset = document.getElementById("evidenceImagesPreviewList");
-    if (evidencePreviewReset) evidencePreviewReset.innerHTML = "";
-    const evidenceVideoReset = document.getElementById("evidence_video_drive_link");
-    if (evidenceVideoReset) evidenceVideoReset.value = "";
-    const editorFrameReset = document.getElementById("psppEditorFrame");
-    if (editorFrameReset && editorFrameReset.contentWindow) {
-      editorFrameReset.contentWindow.postMessage({ type: "SENTRA_PSPP_EDITOR_CLEAR" }, "*");
-    }
-    ["wadah_nomor", "wadah_pelapor", "wadah_tanggal", "wadah_penerima"].forEach(function(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.value = "";
-    });
-    document.querySelectorAll("[data-sentra-status]").forEach(function(el) {
-      el.removeAttribute("data-sentra-status");
-    });
-    const hostReset2 = document.getElementById("laporanStructuredForm");
-    if (hostReset2) hostReset2.querySelectorAll(".sentra-status-btn").forEach(function(el) {
-      el.classList.remove("aktif");
-      el.setAttribute("aria-pressed", "false");
-    });
-    if (typeof window.renderEvidenceImageThumbnails === "function") {
-      window.renderEvidenceImageThumbnails();
-    }
-    if (typeof window.refreshPelaporStatus === "function") {
-      window.refreshPelaporStatus();
-    }
-    if (typeof window.renderFormStepFlow === "function") {
-      window.renderFormStepFlow();
-    }
-    loadSheetIntoDirectWorkspace(appState.activeFormModel);
-    showToast("Lembar formulir direset ke tampilan awal template.");
-  }
-  function tulisIsian(el, teks) {
-    if (!el) return;
-    el.innerText = teks ?? "";
-    normalizeDotField(el);
-  }
-  function tulisNamaKeGrup(grup, nilai, kecuali) {
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    if (!container) return;
-    (GRUP_NAMA[grup] || []).forEach((field) => {
-      container.querySelectorAll(`[data-field="${field}"]`).forEach((el) => {
-        if (kecuali && el === kecuali) return;
-        if ((el.innerText || "").trim() === String(nilai ?? "").trim()) return;
-        tulisIsian(el, nilai);
-      });
-    });
-  }
-  function syncWadahMetadataToSheet(fieldType, value) {
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    if (!container) return;
-    const write = (selector, text) => {
-      container.querySelectorAll(selector).forEach((el) => tulisIsian(el, text));
-    };
-    if (fieldType === "nomor") {
-      write('[data-field="nomor"]', value);
-      write('[data-field="pspp3_nomor"]', value);
-    } else if (fieldType === "pelapor" || fieldType === "penerima") {
-      tulisNamaKeGrup(fieldType, value);
-    } else if (fieldType === "tanggal") {
-      write('[data-field="tanggal"]', value);
-      write('[data-field="pspp1_kota_tanggal"], [data-field="pspp2_kota_tanggal"]', value);
-    }
-    if (typeof refreshStructuredFormValues === "function") refreshStructuredFormValues();
-    if (typeof window.autoSaveForm === "function" && appState.activeFormModel) {
-      window.autoSaveForm(appState.activeFormModel);
-    }
-    if (typeof window.scheduleSentraArchiveAutosave === "function") {
-      window.scheduleSentraArchiveAutosave();
-    }
-  }
-  function attachNamaTerkonek(container) {
-    if (!container || container.dataset.namaTerkonek === "1") return;
-    container.dataset.namaTerkonek = "1";
-    const kolomDiKursor = (event) => {
-      const langsung = event.target && event.target.closest ? event.target.closest("[data-field]") : null;
-      if (langsung && container.contains(langsung)) return langsung;
-      const sel = window.getSelection();
-      if (!sel || !sel.anchorNode) return null;
-      let simpul = sel.anchorNode;
-      if (simpul.nodeType === 3) simpul = simpul.parentElement;
-      if (!simpul || !simpul.closest) return null;
-      const el = simpul.closest("[data-field]");
-      return el && container.contains(el) ? el : null;
-    };
-    container.addEventListener("input", (event) => {
-      const kolom = kolomDiKursor(event);
-      if (!kolom) return;
-      const field = kolom.getAttribute("data-field");
-      const nilai = (kolom.innerText || "").replace(/\u200B/g, "").trim();
-      const kembar = KEMBAR_DARI_FIELD.get(field);
-      if (kembar) {
-        kembar.forEach((lain) => {
-          container.querySelectorAll(`[data-field="${lain}"]`).forEach((el) => {
-            if ((el.innerText || "").trim() === nilai) return;
-            tulisIsian(el, nilai);
-          });
-        });
-        return;
-      }
-      const grup = GRUP_DARI_FIELD.get(field);
-      if (!grup) return;
-      tulisNamaKeGrup(grup, nilai, kolom);
-      setNilaiWadahNama(grup, nilai);
-    });
-  }
-  function setNilaiWadahNama(grup, nilai) {
-    const bar = document.getElementById(WADAH_DARI_GRUP[grup]);
-    if (!bar || bar.value === nilai) return;
-    if (bar.tagName === "SELECT") {
-      if (!nilai) {
-        bar.value = "";
-        return;
-      }
-      const ada = Array.from(bar.options).some((o) => o.value === nilai);
-      if (!ada) {
-        const opt = document.createElement("option");
-        opt.value = nilai;
-        opt.textContent = nilai;
-        opt.dataset.sementara = "1";
-        bar.appendChild(opt);
-      }
-      bar.value = nilai;
-      return;
-    }
-    bar.value = nilai;
-    if (grup === "pelapor") updatePelaporStatus(nilai);
-  }
-  function applyWadahMetadataToCurrentSheet() {
-    const nomor = document.getElementById("wadah_nomor")?.value || "";
-    const pelapor = document.getElementById("wadah_pelapor")?.value || "";
-    const tanggal = document.getElementById("wadah_tanggal")?.value || "";
-    const penerima = document.getElementById("wadah_penerima")?.value || "";
-    syncWadahMetadataToSheet("nomor", nomor);
-    syncWadahMetadataToSheet("pelapor", pelapor);
-    syncWadahMetadataToSheet("tanggal", tanggal);
-    if (penerima) syncWadahMetadataToSheet("penerima", penerima);
-  }
-  function renderLanjutSimpanPanel() {
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    if (!container) return;
-    let panel = document.getElementById("sentraLanjutSimpanPanel");
-    if (!panel) {
-      panel = document.createElement("div");
-      panel.id = "sentraLanjutSimpanPanel";
-      panel.className = "no-print";
-      panel.style.cssText = "margin:16px auto;max-width:215mm;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:Arial,Helvetica,sans-serif;";
-      if (container.parentNode) container.parentNode.insertBefore(panel, container.nextSibling);
-      else container.appendChild(panel);
-    }
-    const kategori = appState.activeLaporanCategory || "pelanggaran";
-    const daftar = getAllModelsByCategory(kategori);
-    const aktif = appState.activeFormModel || "";
-    const options = daftar.map(
-      (m) => `<option value="${m.code}"${m.code === aktif ? " selected" : ""}>${m.label}${m.builtin ? "" : " (kustom)"}</option>`
-    ).join("");
-    panel.innerHTML = `
-                <span style="font-size:11px;font-weight:600;color:#334155;">Setelah mengisi formulir:</span>
-                <button type="button"
-                    onclick="window.saveDirectWorkspaceSheetToArchive({silent:false})"
-                    style="padding:7px 12px;border-radius:5px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:11px;font-weight:600;cursor:pointer;">
-                    Simpan formulir ini
-                </button>
-                <span style="font-size:11px;color:#64748b;">atau</span>
-                <label style="font-size:11px;color:#334155;">Lanjut ke formulir berikutnya (pilih sendiri):</label>
-                <select id="sentraLanjutFormSelect"
-                    style="padding:6px 8px;border-radius:5px;border:1px solid #cbd5e1;background:#fff;font-size:11px;max-width:260px;">
-                    ${options}
-                </select>
-                <button type="button"
-                    onclick="var s=document.getElementById('sentraLanjutFormSelect'); if(s && typeof window.openSpecificForm==='function') window.openSpecificForm(s.value);"
-                    style="padding:7px 12px;border-radius:5px;border:1px solid #b91c1c;background:#b91c1c;color:#fff;font-size:11px;font-weight:600;cursor:pointer;">
-                    Lanjut
-                </button>
-                <button type="button"
-                    onclick="window.saveDirectWorkspaceSheetToArchive({silent:false}); var s=document.getElementById('sentraLanjutFormSelect'); if(s && typeof window.openSpecificForm==='function') window.openSpecificForm(s.value);"
-                    style="padding:7px 12px;border-radius:5px;border:1px solid #0f766e;background:#0f766e;color:#fff;font-size:11px;font-weight:600;cursor:pointer;">
-                    Simpan &amp; Lanjut
-                </button>
-            `;
-  }
-  function getCurrentDirectWorkspaceSnapshotHTML() {
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    const photoBox = document.getElementById("directWorkspaceAttachedPhotos");
-    const salinan = container ? container.cloneNode(true) : null;
-    if (salinan) salinan.querySelectorAll("." + KELAS_TOMBOL_HAPUS_BARIS).forEach((el) => el.remove());
-    let mainHTML = salinan ? salinan.innerHTML : "";
-    const photoHTML = photoBox && !photoBox.classList.contains("hidden") ? photoBox.innerHTML : "";
-    mainHTML = mainHTML.replace(/\u200B/g, "").replace(/\s+data-kosong="1"/g, "").replace(/\s+tabindex="-1"/g, "");
-    return mainHTML + photoHTML;
-  }
-  function getNilaiFieldWajibLaporan(sumber) {
-    if (!sumber) {
-      return {
-        nomor: document.getElementById("wadah_nomor")?.value ?? "",
-        pelapor: document.getElementById("wadah_pelapor")?.value ?? ""
-      };
-    }
-    return {
-      nomor: sumber.data?.nomor || sumber.nomor || "",
-      pelapor: sumber.data?.pelapor_nama || sumber.pelapor || ""
-    };
-  }
-  function daftarFieldWajibLaporanKosong(sumber) {
-    const nilai = getNilaiFieldWajibLaporan(sumber);
-    const bersihkan = (v2) => String(v2 ?? "").replace(/\s+/g, " ").trim();
-    const kosong = [];
-    if (!bersihkan(nilai.nomor) || bersihkan(nilai.nomor) === "-") {
-      kosong.push(LABEL_FIELD_WAJIB_LAPORAN.nomor);
-    }
-    if (!bersihkan(nilai.pelapor) || bersihkan(nilai.pelapor) === "-") {
-      kosong.push(LABEL_FIELD_WAJIB_LAPORAN.pelapor);
-    }
-    return kosong;
-  }
-  function validasiLaporanWajib(sumber, konteks, senyap) {
-    const kosong = daftarFieldWajibLaporanKosong(sumber);
-    if (kosong.length === 0) return true;
-    if (!senyap && typeof showToast === "function") {
-      const kata = konteks === "cetak" ? "dicetak" : "disimpan";
-      showToast(`${kosong.join(" dan ")} wajib diisi sebelum dokumen ${kata}.`);
-    }
-    if (!sumber) {
-      const id = kosong.includes(LABEL_FIELD_WAJIB_LAPORAN.pelapor) ? "wadah_pelapor" : "wadah_nomor";
-      document.getElementById(id)?.focus();
-    }
-    return false;
   }
   function downloadCurrentWorkspaceSheetAsPDF() {
     const edFrame = document.getElementById("psppEditorFrame");
@@ -3678,8 +4991,8 @@
     if (targetEl) {
       targetEl.classList.remove("hidden");
     }
-    if (menuName === "laporan" && typeof renderFormStepFlow === "function") {
-      renderFormStepFlow();
+    if (menuName === "laporan" && typeof renderFormStepFlow2 === "function") {
+      renderFormStepFlow2();
     }
     document.querySelectorAll(".nav-item").forEach((btn) => {
       btn.className = "nav-item w-full flex items-center justify-between px-3 py-2.5 rounded text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition";
@@ -3699,7 +5012,7 @@
     }
     if (menuName === "laporan") {
       populateLaporanFormDropdown(appState.activeLaporanCategory);
-      refreshPelaporStatus();
+      refreshPelaporStatus2();
     } else if (menuName === "cetak") {
       openPrintCategory(appState.activePrintCategory || "pelanggaran");
     } else if (menuName === "arsip") {
@@ -3713,1295 +5026,7 @@
       renderStaffSignersSettingsList();
     }
   }
-  function populateLaporanFormDropdown(category) {
-    const select = document.getElementById("modelBSelectDropdown");
-    const label = document.getElementById("labelDropdownFormSelect");
-    if (!select) return;
-    select.innerHTML = "";
-    if (label) {
-      label.innerText = category === "pelanggaran" ? "Pilih Format Formulir Penanganan Pelanggaran:" : "Pilih Format Formulir Penyelesaian Sengketa:";
-    }
-    const models = getAllModelsByCategory(category);
-    models.forEach((m) => {
-      const opt = document.createElement("option");
-      opt.value = m.code;
-      opt.textContent = m.label;
-      if (m.code === appState.activeFormModel) opt.selected = true;
-      select.appendChild(opt);
-    });
-  }
-  function openLaporanCategory(category) {
-    appState.activeLaporanCategory = category;
-    switchMenu("laporan");
-    const btnPel = document.getElementById("btnCatPelanggaran");
-    const btnSgk = document.getElementById("btnCatSengketa");
-    const iconPel = document.getElementById("iconCatPelanggaran");
-    const iconSgk = document.getElementById("iconCatSengketa");
-    if (category === "pelanggaran") {
-      if (btnPel) btnPel.className = "p-3.5 rounded border-2 border-sentra-red bg-red-50/40 text-left transition flex items-center justify-between";
-      if (btnSgk) btnSgk.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
-      if (iconPel) iconPel.className = "fa-solid fa-circle-check text-sentra-red text-base";
-      if (iconSgk) iconSgk.className = "fa-regular fa-circle text-slate-400 text-base";
-    } else {
-      if (btnSgk) btnSgk.className = "p-3.5 rounded border-2 border-sentra-gold bg-amber-50/40 text-left transition flex items-center justify-between";
-      if (btnPel) btnPel.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
-      if (iconSgk) iconSgk.className = "fa-solid fa-circle-check text-sentra-gold text-base";
-      if (iconPel) iconPel.className = "fa-regular fa-circle text-slate-400 text-base";
-    }
-    const models = getAllModelsByCategory(category);
-    const currentValid = models.some((m) => m.code === appState.activeFormModel);
-    const targetModel = currentValid ? appState.activeFormModel : models[0]?.code || "B1";
-    populateLaporanFormDropdown(category);
-    refreshPelaporStatus();
-    openSpecificForm(targetModel);
-  }
-  function openSpecificForm(modelCode) {
-    appState.activeFormModel = modelCode;
-    const dropdown = document.getElementById("modelBSelectDropdown");
-    if (dropdown) dropdown.value = modelCode;
-    const titleEl = document.getElementById("activeFormHeaderTitle");
-    if (titleEl) {
-      titleEl.innerText = getModelLabelByCode(modelCode);
-    }
-    const pdfLabel = document.getElementById("btnUnduhPdfLabel");
-    if (pdfLabel) {
-      pdfLabel.innerText = "Unduh PDF (F4)";
-    }
-    loadSheetIntoDirectWorkspace(modelCode);
-    renderFormStepFlow();
-    applyWadahMetadataToCurrentSheet();
-  }
-  var LAPORAN_FORM_SCHEMAS = {
-    B1: [
-      {
-        title: "Identitas Laporan",
-        fields: [
-          { key: "nomor", label: "Nomor Laporan", type: "text", span: 2, placeholder: "Contoh: 001/LP/PL/Kota-Pasuruan/\u2026" }
-        ]
-      },
-      {
-        title: "1. Identitas Pelapor",
-        fields: [
-          { key: "pelapor_nama", label: "Nama", type: "text", placeholder: "Nama lengkap pelapor" },
-          { key: "pelapor_ttl", label: "Tempat / Tanggal Lahir", type: "text", placeholder: "Contoh: Pasuruan, 1 Januari 1990" },
-          { key: "pelapor_jk", label: "Jenis Kelamin", type: "select", options: ["Laki-laki", "Perempuan"] },
-          { key: "pelapor_pekerjaan", label: "Pekerjaan", type: "text" },
-          { key: "pelapor_wni", label: "Kewarganegaraan", type: "text", placeholder: "WNI / WNA" },
-          { key: "pelapor_alamat", label: "Alamat", type: "textarea", span: 2 },
-          { key: "pelapor_hp", label: "No. Telp / HP", type: "text" },
-          { key: "pelapor_email", label: "E-Mail", type: "text" }
-        ]
-      },
-      {
-        title: "2. Identitas Terlapor",
-        fields: [
-          { key: "terlapor_nama", label: "Nama", type: "text" },
-          { key: "terlapor_hp", label: "No. Telp / HP", type: "text" },
-          { key: "terlapor_alamat", label: "Alamat", type: "textarea", span: 2 }
-        ]
-      },
-      {
-        title: "3. Peristiwa yang Dilaporkan",
-        fields: [
-          { key: "peristiwa_nama", label: "Peristiwa", type: "text", span: 2 },
-          { key: "peristiwa_tempat", label: "Tempat Kejadian", type: "text", span: 2 },
-          { key: "peristiwa_tgl_kejadian", label: "Hari & Tanggal Kejadian", type: "text" },
-          { key: "peristiwa_tgl_diketahui", label: "Hari & Tanggal Diketahui", type: "text" }
-        ]
-      },
-      {
-        title: "4. Saksi-saksi",
-        fields: [
-          { key: "saksi1_nama", label: "Saksi 1 \u2014 Nama", type: "text" },
-          { key: "saksi1_hp", label: "Saksi 1 \u2014 No. Telp / HP", type: "text" },
-          { key: "saksi1_alamat", label: "Saksi 1 \u2014 Alamat", type: "text", span: 2 },
-          { key: "saksi2_nama", label: "Saksi 2 \u2014 Nama", type: "text" },
-          { key: "saksi2_hp", label: "Saksi 2 \u2014 No. Telp / HP", type: "text" },
-          { key: "saksi2_alamat", label: "Saksi 2 \u2014 Alamat", type: "text", span: 2 },
-          { key: "saksi3_nama", label: "Saksi 3 \u2014 Nama", type: "text" },
-          { key: "saksi3_hp", label: "Saksi 3 \u2014 No. Telp / HP", type: "text" },
-          { key: "saksi3_alamat", label: "Saksi 3 \u2014 Alamat", type: "text", span: 2 }
-        ]
-      },
-      {
-        title: "5. Bukti-Bukti",
-        fields: [
-          { key: "bukti_a", label: "Bukti a", type: "text", span: 2 },
-          { key: "bukti_b", label: "Bukti b", type: "text", span: 2 }
-        ]
-      },
-      {
-        title: "6. Uraian Singkat Kejadian",
-        fields: [
-          { key: "uraian", label: "Uraian kronologis", type: "textarea", span: 2, rows: 6 }
-        ]
-      },
-      {
-        title: "7. Tempat, Tanggal & Tanda Tangan",
-        fields: [
-          { key: "dilaporkan_di", label: "Dilaporkan di", type: "text" },
-          { key: "dilaporkan_pukul", label: "Pukul", type: "text" },
-          { key: "tanggal", label: "Hari & Tanggal Laporan", type: "text", span: 2 },
-          { key: "penerima", label: "Nama Penerima Laporan", type: "text" }
-        ]
-      }
-    ],
-    B3: [
-      {
-        title: "Identitas Penerima Laporan",
-        fields: [
-          { key: "nomor", label: "Nomor Tanda Bukti", type: "text", span: 2 },
-          { key: "pelapor", label: "Nama", type: "text" },
-          { key: "ttl", label: "Tempat / Tanggal Lahir", type: "text" },
-          { key: "hp", label: "No. Telp / HP", type: "text" },
-          { key: "waktu", label: "Waktu", type: "text" },
-          { key: "alamat", label: "Alamat", type: "textarea", span: 2 },
-          { key: "tanggal", label: "Hari & Tanggal", type: "text" }
-        ]
-      },
-      {
-        title: "Dokumen yang Disampaikan",
-        fields: [
-          { key: "dok1", label: "Dokumen 1 \u2014 Bentuk", type: "text", span: 2 },
-          { key: "dok1_jml", label: "Dokumen 1 \u2014 Jumlah", type: "text" },
-          { key: "bukti_a", label: "Dokumen 2 \u2014 Bentuk", type: "text", span: 2 },
-          { key: "dok2_jml", label: "Dokumen 2 \u2014 Jumlah", type: "text" },
-          { key: "bukti_b", label: "Dokumen 3 \u2014 Bentuk", type: "text", span: 2 },
-          { key: "dok3_jml", label: "Dokumen 3 \u2014 Jumlah", type: "text" }
-        ]
-      },
-      {
-        title: "Tempat, Tanggal & Tanda Tangan",
-        fields: [
-          { key: "tempat_tgl_ttd", label: "Tempat & Tanggal", type: "text", span: 2 },
-          { key: "penerima", label: "Nama Penerima Laporan", type: "text" }
-        ]
-      }
-    ],
-    B4: [
-      {
-        title: "Tujuan Pencabutan",
-        fields: [
-          { key: "di_tempat", label: "Ditujukan ke (di)", type: "text", span: 2 }
-        ]
-      },
-      {
-        title: "Isi Pencabutan Laporan",
-        fields: [
-          { key: "hari_lapor", label: "Hari Laporan", type: "text" },
-          { key: "tanggal", label: "Tanggal Laporan", type: "text" },
-          { key: "nomor", label: "Nomor Tanda Bukti Penyampaian Laporan", type: "text", span: 2 },
-          { key: "alasan", label: "Alasan Pencabutan", type: "textarea", span: 2, rows: 4 }
-        ]
-      },
-      {
-        title: "Tanda Tangan",
-        fields: [
-          { key: "tempat_tgl_ttd", label: "Tempat & Tanggal", type: "text", span: 2 },
-          { key: "pelapor", label: "Nama Pelapor", type: "text" }
-        ]
-      }
-    ]
-  };
   LAPORAN_FORM_SCHEMAS.B3_1 = LAPORAN_FORM_SCHEMAS.B3;
-  function ambilNilaiFieldLembar(key) {
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    if (!container) return "";
-    const el = container.querySelector(`[data-field="${key}"]`);
-    return el ? (el.innerText || "").replace(/\s+/g, " ").trim() : "";
-  }
-  function renderLaporanFormField(field) {
-    const id = `laporanField_${field.key}`;
-    const full = field.span === 2 ? " sentra-form-field--full" : "";
-    const attr = `id="${escapeHtmlText(id)}" data-form-field="${escapeHtmlText(field.key)}" oninput="syncStructuredFieldToSheet(this)"`;
-    let control = "";
-    if (field.type === "textarea") {
-      control = `<textarea ${attr} rows="${Number(field.rows) || 3}" class="sentra-form-input" placeholder="${escapeHtmlText(field.placeholder || "")}"></textarea>`;
-    } else if (field.type === "select") {
-      control = `<select ${attr} class="sentra-form-input">
-                    <option value="">\u2014 Pilih \u2014</option>
-                    ${(field.options || []).map((opt) => `<option value="${escapeHtmlText(opt)}">${escapeHtmlText(opt)}</option>`).join("")}
-                </select>`;
-    } else {
-      control = `<input type="text" ${attr} class="sentra-form-input" placeholder="${escapeHtmlText(field.placeholder || "")}">`;
-    }
-    const numHtml = "";
-    const numbered = "";
-    return `<div class="sentra-form-field${full}${numbered}">
-                ${numHtml}
-                <label for="${escapeHtmlText(id)}" class="sentra-form-label">${escapeHtmlText(field.label)}</label>
-                ${control}
-            </div>`;
-  }
-  var SENTRA_UNIFIED_F4_FORMS = ["B1", "B3", "B3_1", "B4", "PSPP1", "PSPP2", "PSPP3", "PSPP4", "PSPP5", "PSPP6", "PSPP7", "PSPP10", "PSPP11", "PSPP12", "PSPP13", "PSPP14", "PSPP15", "PSPP16", "PSPP17", "PSPP18", "PSPP19", "PSPP20", "PSPP21", "PSPP22", "PSPP23", "PSPP24", "PSPP25", "PSPP26", "PSPP27"];
-  function renderLaporanStructuredForm(modelCode) {
-    const host = document.getElementById("laporanStructuredForm");
-    if (!host) return;
-    const wsGrid = document.getElementById("laporanWorkspaceGrid");
-    const badge = document.getElementById("laporanFormModelBadge");
-    if (badge) {
-      badge.innerText = modelCode === "B3_1" ? "B.3.1" : String(modelCode || "").replace("UPLOAD_", "UPLOAD");
-    }
-    const kustom = !!appState.replacedForms[modelCode] || appState.customTemplates.some((t) => t.code === modelCode);
-    if (kustom) {
-      if (wsGrid) wsGrid.classList.remove("pspp-full-mode");
-      host.innerHTML = `
-                    <div class="sentra-form-empty">
-                        <i class="fa-solid fa-circle-info"></i>
-                        <p>Template kustom ini tidak memiliki skema isian terstruktur. Silakan isi langsung pada pratinjau di sebelah kanan.</p>
-                    </div>`;
-      return;
-    }
-    const normCode = String(modelCode || "").trim().toUpperCase();
-    if (SENTRA_UNIFIED_F4_FORMS.includes(normCode)) {
-      pasangDengarPsppEditor();
-      if (wsGrid) wsGrid.classList.add("pspp-full-mode");
-      const formKey = normCode.toLowerCase();
-      const src = "/sentra/pspp-editor.html?form=" + encodeURIComponent(formKey);
-      const existing = host.querySelector("iframe#psppEditorFrame");
-      if (window.__SENTRA_PSPP_EDITOR_HTML__) {
-        if (!existing) {
-          const fr = document.createElement("iframe");
-          fr.id = "psppEditorFrame";
-          fr.title = "Editor Input Laporan SENTRA F4";
-          fr.style.cssText = "display:block;width:100%;height:82vh;min-height:760px;border:0;background:#fff;";
-          fr.srcdoc = window.__SENTRA_PSPP_EDITOR_HTML__;
-          fr.addEventListener("load", function() {
-            try {
-              fr.contentWindow.postMessage({ type: "SENTRA_EDITOR_SELECT_FORM", form: formKey }, "*");
-            } catch (e) {
-            }
-          });
-          host.innerHTML = "";
-          host.appendChild(fr);
-        } else {
-          try {
-            existing.contentWindow.postMessage({ type: "SENTRA_EDITOR_SELECT_FORM", form: formKey }, "*");
-          } catch (e) {
-          }
-        }
-      } else if (!existing) {
-        const fr = document.createElement("iframe");
-        fr.id = "psppEditorFrame";
-        fr.title = "Editor Input Laporan SENTRA F4";
-        fr.src = src;
-        fr.style.cssText = "display:block;width:100%;height:82vh;min-height:760px;border:0;background:#fff;";
-        fr.addEventListener("load", function() {
-          try {
-            fr.contentWindow.postMessage({ type: "SENTRA_EDITOR_SELECT_FORM", form: formKey }, "*");
-          } catch (e) {
-          }
-        });
-        host.innerHTML = "";
-        host.appendChild(fr);
-      } else {
-        try {
-          existing.contentWindow.postMessage({ type: "SENTRA_EDITOR_SELECT_FORM", form: formKey }, "*");
-        } catch (e) {
-        }
-      }
-      return;
-    }
-    if (wsGrid) wsGrid.classList.remove("pspp-full-mode");
-    const schema = LAPORAN_FORM_SCHEMAS[modelCode];
-    if (!schema) {
-      if (isPsppModel(modelCode)) {
-        renderLaporanStructuredFormPspp(host, modelCode);
-      } else {
-        host.innerHTML = `
-                        <div class="sentra-form-empty">
-                            <i class="fa-solid fa-circle-info"></i>
-                            <p>Formulir ini belum memiliki skema isian. Silakan isi langsung pada pratinjau di sebelah kanan.</p>
-                        </div>`;
-      }
-      return;
-    }
-    host.innerHTML = schema.map((section) => `
-                <section class="sentra-form-section">
-                    <h4 class="sentra-form-section-title">${escapeHtmlText(section.title)}</h4>
-                    <div class="sentra-form-grid">
-                        ${section.fields.map(renderLaporanFormField).join("")}
-                    </div>
-                </section>
-            `).join("");
-    host.querySelectorAll("[data-form-field]").forEach((input) => {
-      const key = input.getAttribute("data-form-field");
-      const value = ambilNilaiFieldLembar(key);
-      if (input.tagName === "SELECT") {
-        if (value && !Array.from(input.options).some((opt) => opt.value === value)) {
-          const opt = document.createElement("option");
-          opt.value = value;
-          opt.textContent = value;
-          input.appendChild(opt);
-        }
-      }
-      input.value = value;
-    });
-  }
-  function teksRingkasPspp(el) {
-    return (el?.textContent || "").replace(/\s+/g, " ").trim();
-  }
-  function cariJudulBagianPspp(field) {
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    let halaman = null;
-    let node = field;
-    while (node && node !== document.body) {
-      if (node.classList && node.classList.contains("page")) {
-        halaman = node;
-        break;
-      }
-      node = node.parentElement;
-    }
-    const scope = halaman || container || document;
-    const kandidat = Array.from(scope.querySelectorAll(
-      ".roman-title, .main-heading, .sub-heading, .section-title, .title-underline, h1, h2, h3, h4"
-    ));
-    let judul = "";
-    kandidat.forEach((el) => {
-      if (el.contains(field)) return;
-      if (el.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING) {
-        const teks = teksRingkasPspp(el);
-        if (teks && teks.length > 2) judul = teks;
-      }
-    });
-    if (judul) return judul.slice(0, 90);
-    if (halaman) {
-      let fieldTop = 0;
-      let penelusur = field;
-      while (penelusur && penelusur !== halaman && fieldTop === 0) {
-        const top = parseFloat((penelusur.style?.top || "").replace("pt", ""));
-        if (Number.isFinite(top) && top > 0) fieldTop = top;
-        penelusur = penelusur.parentElement;
-      }
-      const spans = Array.from(halaman.querySelectorAll("span")).map((el) => ({
-        teks: teksRingkasPspp(el),
-        top: parseFloat((el.style?.top || "").replace("pt", "")) || 0,
-        left: parseFloat((el.style?.left || "").replace("pt", "")) || 0
-      })).filter((s) => s.teks && s.top < fieldTop - 8 && !/^[\s\d.*/)\-]+$/i.test(s.teks) && !/^(no|dst)$/i.test(s.teks));
-      spans.sort((a, b) => a.top - b.top || a.left - b.left);
-      const topPertama = spans.length ? spans[0].top : 0;
-      const dariSpans = spans.filter((s) => s.top - topPertama <= 4).slice(0, 8).map((s) => s.teks).join(" ").replace(/\s+/g, " ").trim();
-      if (dariSpans.length > 3) return dariSpans.slice(0, 90);
-      const pages = Array.from((container || document).querySelectorAll(".page"));
-      const indeks = pages.indexOf(halaman);
-      if (indeks >= 0) return `Halaman ${indeks + 1}`;
-    }
-    return "Isian Blangko";
-  }
-  function judulTabelFallback(table) {
-    const teks = (table.querySelector("thead")?.textContent || "").replace(/\s+/g, " ").toLowerCase();
-    if (/jenis dokumen/.test(teks)) return "KELENGKAPAN DOKUMEN";
-    if (/alat bukti/.test(teks)) return "DAFTAR ALAT BUKTI";
-    if (/nama bukti/.test(teks)) return "DAFTAR BUKTI";
-    if (/hari\/tanggal|pimpinan mediasi/.test(teks)) return "JADWAL PERSIDANGAN";
-    return "Tabel Isian";
-  }
-  function teksSebelumFieldPspp(field) {
-    const dilewati = /* @__PURE__ */ new Set(["STYLE", "SCRIPT", "NOSCRIPT", "TEMPLATE"]);
-    let node = field;
-    for (let naik = 0; naik < 4 && node && node !== document.body; naik++) {
-      if (node.classList && (node.classList.contains("page") || node.classList.contains("pspp-doc"))) break;
-      let teks = "";
-      let prev = node.previousSibling;
-      while (prev) {
-        if (prev.nodeType === 3) {
-          teks = prev.textContent + teks;
-        } else if (prev.nodeType === 1 && !dilewati.has(prev.tagName)) {
-          if (prev.matches("[data-field]") || prev.querySelector("[data-field]")) break;
-          teks = (prev.textContent || "") + teks;
-        }
-        prev = prev.previousSibling;
-      }
-      teks = teks.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
-      if (teks && !/^[\s.,:;*)+/\-]*$/.test(teks)) return teks;
-      node = node.parentElement;
-    }
-    return "";
-  }
-  function ringkasLabelFieldPspp(teks) {
-    let t = String(teks || "").replace(/\u00a0/g, " ").replace(/\*+\)?/g, " ").replace(/[.,;:]+$/g, "").replace(/\s+/g, " ").trim();
-    if (!t) return "";
-    t = t.replace(/^[\s/)\-]+/, "").trim();
-    const bagian = t.split(/(?:[.;:]\s+|,\s+)/).filter(Boolean);
-    if (bagian.length > 1 && bagian[bagian.length - 1].length >= 3) {
-      t = bagian[bagian.length - 1].trim();
-    }
-    t = t.replace(/\s+(?:sesuai|berdasarkan)\s+dengan\s+.*$/i, "").trim();
-    let kata = t.split(" ").filter(Boolean);
-    const buang = /* @__PURE__ */ new Set([
-      "pada",
-      "di",
-      "ke",
-      "dari",
-      "untuk",
-      "bagi",
-      "dengan",
-      "dan",
-      "atau",
-      "serta",
-      "ini",
-      "itu",
-      "tersebut",
-      "wajib",
-      "bahwa",
-      "yaitu",
-      "yakni",
-      "a.",
-      "b.",
-      "c.",
-      "d.",
-      "e.",
-      "f.",
-      "g.",
-      "h.",
-      "1.",
-      "2.",
-      "3.",
-      "4.",
-      "5."
-    ]);
-    while (kata.length > 1 && buang.has(kata[0].toLowerCase())) kata.shift();
-    if (kata.length > 6) kata = kata.slice(-6);
-    t = kata.join(" ").trim();
-    if (t.length > 52) t = t.slice(0, 52).replace(/\s+\S*$/, "").trim();
-    return t;
-  }
-  function labelDariKunciFieldPspp(key) {
-    return String(key || "").replace(/^pspp\d+_/i, "").replace(/_sel_\d+$/i, "").replace(/_?\d+$/i, "").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).trim();
-  }
-  function cariLabelFieldPspp(field) {
-    const rawKey = field.getAttribute("data-field") || "";
-    const kunci = labelDariKunciFieldPspp(rawKey);
-    const labelBuruk = (teks) => !teks || /^\d+[.)]?$/i.test(teks) || /pratinjau|panel kiri|langsung tampil/i.test(teks);
-    const kunciBaik = kunci && kunci.split(" ").length >= 2 && !/^(?:Auto|Baris|Kolom)\s+\d+$/i.test(kunci) && !/^pspp\d+_/i.test(rawKey);
-    const eksplisit = field.getAttribute("data-label") || "";
-    if (/^Baris\s+\d+/i.test(eksplisit)) return eksplisit.trim();
-    if (eksplisit) {
-      const dariEksplisit = ringkasLabelFieldPspp(eksplisit);
-      if (dariEksplisit && !labelBuruk(dariEksplisit) && dariEksplisit.split(" ").length <= 6) return dariEksplisit;
-    }
-    const baris = field.closest(".meta-row, .id-row, .pemberi-row, .row, tr");
-    if (baris) {
-      const label2 = baris.querySelector(".meta-label, .id-label, .pemberi-label, .label, th");
-      if (label2 && !label2.contains(field)) {
-        const teks = teksRingkasPspp(label2);
-        if (teks) return teks;
-      }
-      if (baris.tagName === "TR") {
-        const sel = field.closest("td");
-        if (sel) {
-          const idx = Array.from(baris.children).indexOf(sel);
-          const tabel = baris.closest("table");
-          const header = tabel?.querySelector("thead tr");
-          if (header && header.children[idx]) {
-            const teks = teksRingkasPspp(header.children[idx]);
-            if (teks) return teks;
-          }
-          const pertama = baris.children[0];
-          if (pertama && pertama !== sel) {
-            const teks = teksRingkasPspp(pertama);
-            if (teks) return teks;
-          }
-        }
-      }
-    }
-    const label = ringkasLabelFieldPspp(teksSebelumFieldPspp(field));
-    const umum = /^(hari|hari ini|tanggal|bulan|tahun|pukul|berupa)$/i;
-    if (kunciBaik && !umum.test(kunci)) return kunci;
-    if (!labelBuruk(label) && !umum.test(label)) return label;
-    if (kunci) {
-      if (/^perbaikan$/i.test(kunci)) return "Dokumen Perbaikan";
-      if (/^nomor terima$/i.test(kunci)) return "Nomor Tanda Terima";
-      return kunci;
-    }
-    if (!labelBuruk(label)) return label;
-    const ph = field.getAttribute("data-placeholder") || "";
-    if (ph && !/^[.\s…]+$/.test(ph)) return ringkasLabelFieldPspp(ph);
-    return kunci;
-  }
-  function labelKolomTabel(table) {
-    const rows = Array.from(table.querySelectorAll("thead tr"));
-    if (!rows.length) return [];
-    const grid = [];
-    rows.forEach((tr, r) => {
-      if (!grid[r]) grid[r] = [];
-      let c = 0;
-      Array.from(tr.children).forEach((cell) => {
-        while (grid[r][c] !== void 0) c++;
-        const rowspan = Math.max(1, parseInt(cell.getAttribute("rowspan") || "1", 10));
-        const colspan = Math.max(1, parseInt(cell.getAttribute("colspan") || "1", 10));
-        const teks = (cell.innerHTML || "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").replace(/\*+/g, "").trim();
-        for (let dr = 0; dr < rowspan; dr++) {
-          if (!grid[r + dr]) grid[r + dr] = [];
-          for (let dc = 0; dc < colspan; dc++) grid[r + dr][c + dc] = teks;
-        }
-        c += colspan;
-      });
-    });
-    const lebar = Math.max(0, ...grid.map((row) => row.length));
-    const labels = [];
-    for (let c = 0; c < lebar; c++) {
-      let label = "";
-      for (let r = grid.length - 1; r >= 0; r--) {
-        const teks = grid[r] && grid[r][c] || "";
-        if (teks && !/^jumlah$/i.test(teks)) {
-          label = teks;
-          break;
-        }
-      }
-      labels.push(label);
-    }
-    return labels;
-  }
-  function ringkasLabelIsian(label, key) {
-    const teks = String(label || "").replace(/\s+/g, " ").trim();
-    if (/cetak/i.test(teks)) return "Cetak";
-    if (/digital/i.test(teks)) return "Digital";
-    if (/jenis dokumen/i.test(teks)) return "Dokumen";
-    if (/^no$/i.test(teks)) return "No";
-    return teks || String(key || "");
-  }
-  function selBarisTabel(tr) {
-    return Array.from(tr ? tr.children : []).filter((el) => el.tagName === "TD" || el.tagName === "TH");
-  }
-  function fieldDalamSel(sel) {
-    if (!sel) return null;
-    if (sel.matches && sel.matches("[data-field]")) return sel;
-    return sel.querySelector("[data-field]");
-  }
-  function renderTableKiriHtml(table) {
-    const tbody = table.tBodies && table.tBodies[0] ? table.tBodies[0] : table.querySelector("tbody");
-    if (!tbody) return "";
-    const bodyRows = Array.from(tbody.querySelectorAll("tr")).filter((tr) => selBarisTabel(tr).length >= 2);
-    if (!bodyRows.length) return "";
-    const lebar = Math.max(...bodyRows.map((tr) => selBarisTabel(tr).length));
-    if (lebar < 3) return "";
-    const labels = labelKolomTabel(table);
-    const kolomIsian = [];
-    for (let c = 0; c < lebar; c++) {
-      if (bodyRows.some((tr) => {
-        const sel = selBarisTabel(tr)[c];
-        return fieldDalamSel(sel);
-      })) {
-        kolomIsian.push(c);
-      }
-    }
-    if (!kolomIsian.length) return "";
-    const barisPertama = bodyRows[0];
-    const selPertama = selBarisTabel(barisPertama)[0];
-    let kolomNomor = -1;
-    if (selPertama && !fieldDalamSel(selPertama) && (/^no$/i.test(labels[0] || "") || /^\d+$/.test((selPertama.textContent || "").trim()) || selPertama.classList.contains("td-no"))) {
-      kolomNomor = 0;
-    }
-    let kolomLabel = -1;
-    const kandidatLabel = kolomNomor === 0 ? 1 : 0;
-    const selLabel = selBarisTabel(barisPertama)[kandidatLabel];
-    if (selLabel && !fieldDalamSel(selLabel) && (selLabel.classList.contains("td-jenis") || /jenis dokumen/i.test(labels[kandidatLabel] || ""))) {
-      kolomLabel = kandidatLabel;
-    }
-    let kolomStatus = -1;
-    for (let c = lebar - 1; c >= 0; c--) {
-      if (c === kolomNomor || c === kolomLabel || kolomIsian.includes(c)) continue;
-      const sel = selBarisTabel(barisPertama)[c];
-      if (!sel) break;
-      const teks = (sel.textContent || "").replace(/\s+/g, " ").trim();
-      if (/^(lengkap|tidak lengkap)(\s*\/\s*(lengkap|tidak lengkap))?\*?\)?$/i.test(teks) || sel.hasAttribute("data-sentra-status")) {
-        kolomStatus = c;
-      }
-      break;
-    }
-    let catatan = "";
-    if (kolomStatus < 0) {
-      for (let c = lebar - 1; c >= 0; c--) {
-        if (c === kolomNomor || c === kolomLabel || kolomIsian.includes(c)) continue;
-        const teks = (selBarisTabel(barisPertama)[c]?.textContent || "").replace(/\s+/g, " ").trim();
-        if (teks) catatan = teks;
-        break;
-      }
-    }
-    let tableId = table.getAttribute("data-sentra-table-id");
-    if (!tableId) {
-      tableId = "pspp-tbl-" + Math.random().toString(36).slice(2, 9);
-      table.setAttribute("data-sentra-table-id", tableId);
-    }
-    const kolomTampil = [];
-    if (kolomLabel >= 0) {
-      kolomTampil.push({ jenis: "dokumen", label: "Dokumen" });
-    } else if (kolomNomor >= 0) {
-      kolomTampil.push({ jenis: "nomor", label: "No" });
-    }
-    kolomIsian.forEach((c) => {
-      kolomTampil.push({ jenis: "isian", kolom: c, label: ringkasLabelIsian(labels[c], "") });
-    });
-    if (kolomStatus >= 0) {
-      kolomTampil.push({ jenis: "status", label: "Status" });
-    }
-    const headHtml = `<tr>${kolomTampil.map((k) => `<th>${escapeHtmlText(k.label)}</th>`).join("")}<th class="sentra-col-aksi" aria-label="Aksi"></th></tr>`;
-    const bodyHtml = bodyRows.map((tr) => {
-      const selBaris = selBarisTabel(tr);
-      const selHtml = kolomTampil.map((k) => {
-        if (k.jenis === "dokumen") {
-          const no = kolomNomor >= 0 ? (selBaris[kolomNomor]?.textContent || "").trim() : "";
-          const teks = (selBaris[kolomLabel]?.textContent || "").replace(/\s+/g, " ").trim();
-          return `<td class="sentra-td-dokumen">${escapeHtmlText((no ? no + ". " : "") + teks)}</td>`;
-        }
-        if (k.jenis === "nomor") {
-          return `<td class="sentra-td-nomor">${escapeHtmlText((selBaris[kolomNomor]?.textContent || "").trim())}</td>`;
-        }
-        if (k.jenis === "isian") {
-          const sel = selBaris[k.kolom];
-          const fieldEl = fieldDalamSel(sel);
-          if (!fieldEl) {
-            const teks = (sel?.textContent || "").replace(/\s+/g, " ").trim();
-            return teks ? `<td class="sentra-cell-static">${escapeHtmlText(teks)}</td>` : "<td></td>";
-          }
-          const key = fieldEl.getAttribute("data-field") || "";
-          const nilai = ambilNilaiFieldLembar(key);
-          const lebarInput = /uraian|keterangan|nama|alamat|agenda|tempat|pimpinan|dokumen|hari|tanggal/i.test(k.label);
-          return `<td class="sentra-cell-fill"><input type="text" class="sentra-form-input${lebarInput ? " sentra-form-input--wide" : ""}" data-form-field="${escapeHtmlText(key)}" oninput="syncStructuredFieldToSheet(this)" placeholder="isi" value="${escapeHtmlText(nilai)}" aria-label="${escapeHtmlText(k.label)}" title="${escapeHtmlText(k.label)}"></td>`;
-        }
-        if (k.jenis === "status") {
-          const sel = selBaris[kolomStatus];
-          if (sel && !sel.hasAttribute("data-sentra-ket-asli")) {
-            sel.setAttribute("data-sentra-ket-asli", (sel.textContent || "").replace(/\s+/g, " ").trim());
-          }
-          const teks = (sel?.textContent || "").replace(/\s+/g, " ").trim();
-          const attr = (sel?.getAttribute("data-sentra-status") || "").trim();
-          let status = "";
-          if (attr === "Lengkap" || attr === "Tidak Lengkap") {
-            status = attr;
-          } else if (/^tidak lengkap\*?\)?$/i.test(teks)) {
-            status = "Tidak Lengkap";
-          } else if (/^lengkap\*?\)?$/i.test(teks)) {
-            status = "Lengkap";
-          }
-          return `<td class="sentra-cell-status">
-                            <div class="sentra-status-pilih" role="group" aria-label="Status kelengkapan">
-                                <button type="button" class="sentra-status-btn is-lengkap${status === "Lengkap" ? " aktif" : ""}" data-status="Lengkap" onclick="pilihStatusBarisTabelKiri(this, 'Lengkap')" aria-pressed="${status === "Lengkap" ? "true" : "false"}">Lengkap</button>
-                                <button type="button" class="sentra-status-btn is-tidak${status === "Tidak Lengkap" ? " aktif" : ""}" data-status="Tidak Lengkap" onclick="pilihStatusBarisTabelKiri(this, 'Tidak Lengkap')" aria-pressed="${status === "Tidak Lengkap" ? "true" : "false"}">Tidak Lengkap</button>
-                            </div>
-                        </td>`;
-        }
-        return "<td></td>";
-      }).join("");
-      return `<tr>${selHtml}<td class="sentra-col-aksi"><button type="button" class="sentra-row-delete" onclick="hapusBarisTabelKiri(this)" title="Hapus baris ini" aria-label="Hapus baris"><i class="fa-solid fa-trash"></i></button></td></tr>`;
-    }).join("");
-    const minWidth = Math.max(360, kolomTampil.length * 96 + 44);
-    return `<div class="sentra-table-wrap" data-sentra-table-id="${escapeHtmlText(tableId)}">
-                <div class="sentra-table-scroll">
-                    <table class="sentra-table sentra-table--form" style="min-width:${minWidth}px">
-                        <thead>${headHtml}</thead>
-                        <tbody>${bodyHtml}</tbody>
-                    </table>
-                </div>
-                ${catatan ? `<p class="sentra-table-note">Keterangan: ${escapeHtmlText(catatan)}</p>` : ""}
-                <button type="button" class="sentra-add-row" onclick="tambahBarisTabelKiri(this)"><i class="fa-solid fa-plus"></i> Tambah Baris</button>
-            </div>`;
-  }
-  function tabelPratinjauDariTombol(tombol) {
-    const wrap = tombol ? tombol.closest(".sentra-table-wrap") : null;
-    const id = wrap ? wrap.getAttribute("data-sentra-table-id") : "";
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    if (!id || !container) return { wrap, table: null };
-    return { wrap, table: container.querySelector(`table[data-sentra-table-id="${id}"]`) };
-  }
-  function barisAdalahDst(baris) {
-    const selSel = baris.querySelectorAll("td");
-    for (let j = 0; j < selSel.length; j++) {
-      if (/dan seterusnya|^dst\b/i.test((selSel[j].textContent || "").trim())) return true;
-    }
-    return false;
-  }
-  function tambahBarisTabelKiri(tombol) {
-    const { wrap, table } = tabelPratinjauDariTombol(tombol);
-    if (!wrap || !table) return;
-    const tbody = table.tBodies && table.tBodies[0] ? table.tBodies[0] : table.querySelector("tbody");
-    if (!tbody) return;
-    const daftarBaris = Array.from(tbody.querySelectorAll("tr"));
-    let indeksDst = -1;
-    for (let i = daftarBaris.length - 1; i >= 0; i--) {
-      if (barisAdalahDst(daftarBaris[i])) {
-        indeksDst = i;
-        break;
-      }
-    }
-    let sumber = null;
-    if (indeksDst > 0) {
-      for (let i = indeksDst - 1; i >= 0; i--) {
-        if (!barisAdalahDst(daftarBaris[i])) {
-          sumber = daftarBaris[i];
-          break;
-        }
-      }
-      if (!sumber) sumber = daftarBaris[indeksDst - 1];
-    } else {
-      for (let i = daftarBaris.length - 1; i >= 0; i--) {
-        if (!barisAdalahDst(daftarBaris[i]) && daftarBaris[i].querySelector("[data-field]")) {
-          sumber = daftarBaris[i];
-          break;
-        }
-      }
-    }
-    if (!sumber) return;
-    let labelBaru = "";
-    if (sumber.querySelector("td.td-jenis")) {
-      const jawab = window.prompt("Nama dokumen untuk baris baru:", "");
-      if (jawab === null) return;
-      labelBaru = jawab.trim();
-      if (!labelBaru) {
-        if (typeof window.showToast === "function") window.showToast("Nama dokumen belum diisi.");
-        return;
-      }
-    }
-    const salinan = sumber.cloneNode(true);
-    const cap = Date.now().toString(36);
-    let urut = 1;
-    salinan.querySelectorAll("[data-field]").forEach((el) => {
-      const lama = el.getAttribute("data-field") || "tambahan";
-      let key = `${lama}_t${cap}_${urut++}`;
-      while (document.querySelector(`[data-field="${key}"]`)) key += "x";
-      el.setAttribute("data-field", key);
-      el.removeAttribute("contenteditable");
-      el.textContent = "";
-    });
-    salinan.querySelectorAll("td.td-ket").forEach((el) => {
-      el.removeAttribute("data-sentra-status");
-      const asli = el.getAttribute("data-sentra-ket-asli");
-      if (asli) el.textContent = asli;
-      el.classList.remove("sentra-ket-tidak-lengkap");
-    });
-    if (labelBaru) {
-      const selJenis = salinan.querySelector("td.td-jenis");
-      if (selJenis) selJenis.textContent = labelBaru;
-    }
-    const barisDst = indeksDst >= 0 ? daftarBaris[indeksDst] : null;
-    if (barisDst && barisDst.parentNode === tbody) {
-      barisDst.parentNode.insertBefore(salinan, barisDst);
-    } else {
-      tbody.appendChild(salinan);
-    }
-    Array.from(tbody.querySelectorAll("tr")).forEach((baris, i) => {
-      if (barisAdalahDst(baris)) return;
-      const no = baris.querySelector("td.td-no");
-      if (no) {
-        no.textContent = String(i + 1);
-        return;
-      }
-      const selPertamaBaris = selBarisTabel(baris)[0];
-      if (selPertamaBaris && !fieldDalamSel(selPertamaBaris) && /^\d+$/.test((selPertamaBaris.textContent || "").trim())) {
-        selPertamaBaris.textContent = String(i + 1);
-      }
-    });
-    wrap.outerHTML = renderTableKiriHtml(table);
-  }
-  function hapusBarisTabelKiri(tombol) {
-    const { wrap, table } = tabelPratinjauDariTombol(tombol);
-    const barisKiri = tombol ? tombol.closest("tr") : null;
-    if (!wrap || !table || !barisKiri) return;
-    const tbody = table.tBodies && table.tBodies[0] ? table.tBodies[0] : table.querySelector("tbody");
-    if (!tbody) return;
-    const kunci = barisKiri.querySelector("[data-form-field]")?.getAttribute("data-form-field") || "";
-    let barisPratinjau = null;
-    if (kunci) {
-      const sel = table.querySelector(`[data-field="${kunci}"]`);
-      barisPratinjau = sel ? sel.closest("tr") : null;
-    }
-    if (!barisPratinjau) {
-      const idx = Array.from(barisKiri.parentElement.children).indexOf(barisKiri);
-      barisPratinjau = tbody.querySelectorAll("tr")[idx] || null;
-    }
-    if (!barisPratinjau) return;
-    if (tbody.querySelectorAll("tr").length <= 1) {
-      if (typeof window.showToast === "function") window.showToast("Minimal satu baris harus ada.");
-      return;
-    }
-    if (!window.confirm("Hapus baris ini? Isian pada baris tersebut ikut hilang.")) return;
-    barisPratinjau.remove();
-    Array.from(tbody.querySelectorAll("tr")).forEach((baris, i) => {
-      const no = baris.querySelector("td.td-no");
-      if (no) {
-        no.textContent = String(i + 1);
-        return;
-      }
-      const selPertamaBaris = selBarisTabel(baris)[0];
-      if (selPertamaBaris && !fieldDalamSel(selPertamaBaris) && /^\d+$/.test((selPertamaBaris.textContent || "").trim())) {
-        selPertamaBaris.textContent = String(i + 1);
-      }
-    });
-    wrap.outerHTML = renderTableKiriHtml(table);
-  }
-  function setStatusBarisTabelKiri(el, nilai, bolehBatal) {
-    const { table } = tabelPratinjauDariTombol(el);
-    const barisKiri = el ? el.closest("tr") : null;
-    if (!table || !barisKiri) return;
-    const tbody = table.tBodies && table.tBodies[0] ? table.tBodies[0] : table.querySelector("tbody");
-    if (!tbody) return;
-    const kunci = barisKiri.querySelector("[data-form-field]")?.getAttribute("data-form-field") || "";
-    let baris = null;
-    if (kunci) {
-      const sel = table.querySelector(`[data-field="${kunci}"]`);
-      baris = sel ? sel.closest("tr") : null;
-    }
-    if (!baris) {
-      const idx = Array.from(barisKiri.parentElement.children).indexOf(barisKiri);
-      baris = tbody.querySelectorAll("tr")[idx] || null;
-    }
-    if (!baris) return;
-    let selKet = baris.querySelector("td.td-ket");
-    if (!selKet) {
-      const selBaris = selBarisTabel(baris);
-      selKet = selBaris[selBaris.length - 1];
-    }
-    if (!selKet) return;
-    const statusSekarang = (selKet.getAttribute("data-sentra-status") || "").trim();
-    const nilaiBaru = bolehBatal && nilai === statusSekarang ? "" : nilai;
-    const asli = (selKet.getAttribute("data-sentra-ket-asli") || "Lengkap/Tidak Lengkap*)").replace(/\s+/g, " ").trim();
-    const bisaPilih = /^(lengkap\s*\/\s*tidak lengkap|lengkap|tidak lengkap)\*?\)?$/i.test(asli);
-    if (bisaPilih) {
-      if (!nilaiBaru) {
-        selKet.removeAttribute("data-sentra-status");
-        selKet.textContent = asli;
-        selKet.classList.remove("sentra-ket-tidak-lengkap");
-      } else {
-        selKet.setAttribute("data-sentra-status", nilaiBaru);
-        const lengkapCoret = nilaiBaru === "Tidak Lengkap" ? " dicoret" : "";
-        const tidakCoret = nilaiBaru === "Lengkap" ? " dicoret" : "";
-        selKet.innerHTML = `<span class="sentra-status-opsi sentra-status-lengkap${lengkapCoret}">Lengkap</span><span class="sentra-status-pemisah"> / </span><span class="sentra-status-opsi sentra-status-tidak${tidakCoret}">Tidak Lengkap</span>*)`;
-        selKet.classList.toggle("sentra-ket-tidak-lengkap", nilaiBaru === "Tidak Lengkap");
-      }
-    } else if (nilaiBaru) {
-      selKet.setAttribute("data-sentra-status", nilaiBaru);
-    } else {
-      selKet.removeAttribute("data-sentra-status");
-    }
-    barisKiri.querySelectorAll(".sentra-status-btn").forEach((btn) => {
-      const aktif = btn.getAttribute("data-status") === nilaiBaru;
-      btn.classList.toggle("aktif", aktif);
-      btn.setAttribute("aria-pressed", aktif ? "true" : "false");
-    });
-    if (el.tagName === "SELECT") {
-      el.classList.toggle("is-lengkap", nilaiBaru === "Lengkap");
-      el.classList.toggle("is-tidak", nilaiBaru === "Tidak Lengkap");
-    }
-  }
-  function pilihStatusBarisTabelKiri(tombol, nilai) {
-    setStatusBarisTabelKiri(tombol, nilai, true);
-  }
-  function ubahStatusBarisTabelKiri(select) {
-    if (!select) return;
-    setStatusBarisTabelKiri(select, select.value, false);
-  }
-  function pasangNilaiSelectWadah(select, value) {
-    if (!select) return;
-    if (value && !Array.from(select.options).some((opt) => opt.value === value)) {
-      const opt = document.createElement("option");
-      opt.value = value;
-      opt.textContent = value;
-      select.appendChild(opt);
-    }
-    select.value = value;
-  }
-  function syncStructuredFieldToSheet(input) {
-    const key = input?.getAttribute("data-form-field");
-    if (!key) return;
-    const value = input.value;
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    if (!container) return;
-    container.querySelectorAll(`[data-field="${key}"]`).forEach((el) => tulisIsian(el, value));
-    const grup = GRUP_DARI_FIELD.get(key);
-    if (grup) {
-      tulisNamaKeGrup(grup, value);
-      const host = document.getElementById("laporanStructuredForm");
-      if (host) {
-        (GRUP_NAMA[grup] || []).forEach((fieldKey) => {
-          if (fieldKey === key) return;
-          host.querySelectorAll(`[data-form-field="${fieldKey}"]`).forEach((lain) => {
-            if (lain.value !== value) lain.value = value;
-          });
-        });
-      }
-      if (grup === "pelapor") {
-        const w = document.getElementById("wadah_pelapor");
-        if (w && w.value !== value) w.value = value;
-        if (typeof refreshPelaporStatus === "function") refreshPelaporStatus();
-        if (typeof renderFormStepFlow === "function") renderFormStepFlow();
-      } else if (grup === "penerima") {
-        pasangNilaiSelectWadah(document.getElementById("wadah_penerima"), value);
-      }
-    }
-    if (key === "nomor") {
-      const w = document.getElementById("wadah_nomor");
-      if (w && w.value !== value) w.value = value;
-    } else if (key === "tanggal") {
-      const w = document.getElementById("wadah_tanggal");
-      if (w && w.value !== value) w.value = value;
-    }
-    if (typeof window.autoSaveForm === "function" && appState.activeFormModel) {
-      window.autoSaveForm(appState.activeFormModel);
-    }
-    if (typeof window.scheduleSentraArchiveAutosave === "function") {
-      window.scheduleSentraArchiveAutosave();
-    }
-  }
-  function refreshStructuredFormValues() {
-    const host = document.getElementById("laporanStructuredForm");
-    if (!host) return;
-    host.querySelectorAll("[data-form-field]").forEach((input) => {
-      const key = input.getAttribute("data-form-field");
-      const value = ambilNilaiFieldLembar(key);
-      if (input.tagName === "SELECT") {
-        if (value && !Array.from(input.options).some((opt) => opt.value === value)) {
-          const opt = document.createElement("option");
-          opt.value = value;
-          opt.textContent = value;
-          input.appendChild(opt);
-        }
-      }
-      if (input.value !== value) input.value = value;
-    });
-  }
-  function toggleLaporanPreview(force) {
-    const body = document.getElementById("laporanPreviewBody");
-    const panel = document.getElementById("laporanPreviewPanel");
-    const form = document.getElementById("laporanFormPanel");
-    const label = document.getElementById("laporanPreviewToggleLabel");
-    const icon = document.querySelector("#laporanPreviewToggle i");
-    if (!body) return;
-    const buka = typeof force === "boolean" ? force : body.classList.contains("hidden");
-    body.classList.toggle("hidden", !buka);
-    if (panel) {
-      panel.classList.toggle("col-span-12", !buka);
-      panel.classList.toggle("col-span-7", buka);
-    }
-    if (form) {
-      form.classList.toggle("col-span-12", !buka);
-      form.classList.toggle("col-span-5", buka);
-    }
-    if (label) label.textContent = buka ? "Tutup" : "Lihat";
-    if (icon) icon.className = buka ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
-  }
-  function getLaporanPersonGroups() {
-    const category = appState.activeLaporanCategory || "pelanggaran";
-    return groupArchivesByPerson(
-      appState.archives.filter((item) => item.category === category)
-    );
-  }
-  function filterPersonGroups(keyword) {
-    const q = String(keyword || "").toLowerCase().replace(/\s+/g, " ").trim();
-    const groups = getLaporanPersonGroups();
-    if (!q) return groups.slice(0, 6);
-    return groups.filter((g) => g.nama.toLowerCase().indexOf(q) !== -1).slice(0, 6);
-  }
-  function showPelaporSuggestions(keyword) {
-    const box = document.getElementById("pelaporSuggestions");
-    if (!box) return;
-    const groups = filterPersonGroups(keyword);
-    if (groups.length === 0) {
-      hidePelaporSuggestions();
-      return;
-    }
-    appState.pelaporSuggestionIndex = -1;
-    box.innerHTML = groups.map((group, i) => {
-      const next = getNextModelForPerson(group.category, group.key);
-      const info = next ? `lanjut ${getModelShortLabel(next)}` : "formulir lengkap";
-      const tone = next ? "text-slate-500" : "text-emerald-700";
-      return `<button type="button" data-index="${i}"
-                    onmousedown="pickPelaporSuggestion(event, '${escapeJsAttr(group.key)}')"
-                    class="w-full text-left px-2.5 py-1.5 hover:bg-slate-50 border-b border-slate-100 last:border-0 transition">
-                    <div class="text-[11px] font-semibold text-slate-800 truncate">${escapeHtmlText(group.nama)}</div>
-                    <div class="text-[10px] ${tone}">${group.items.length} berkas \u2022 ${escapeHtmlText(group.modelCodes.map(getModelShortLabel).join(", "))} \u2022 ${escapeHtmlText(info)}</div>
-                </button>`;
-    }).join("");
-    box.classList.remove("hidden");
-  }
-  function hidePelaporSuggestions() {
-    const box = document.getElementById("pelaporSuggestions");
-    if (box) box.classList.add("hidden");
-  }
-  function pickPelaporSuggestion(event, personKey) {
-    if (event) event.preventDefault();
-    hidePelaporSuggestions();
-    const group = getPersonGroupByKey(appState.activeLaporanCategory || "pelanggaran", personKey);
-    if (!group) return;
-    const input = document.getElementById("wadah_pelapor");
-    if (input) input.value = group.nama;
-    const tanggal = document.getElementById("wadah_tanggal");
-    if (tanggal && group.latest.tanggal) tanggal.value = group.latest.tanggal;
-    syncWadahMetadataToSheet("pelapor", group.nama);
-    if (group.latest.tanggal) syncWadahMetadataToSheet("tanggal", group.latest.tanggal);
-    const nextModel = getNextModelForPerson(group.category, group.key);
-    if (nextModel) openSpecificForm(nextModel);
-    updatePelaporStatus(group.nama);
-    showToast(nextModel ? `Nama ${group.nama} terisi \u2014 formulir ${getModelShortLabel(nextModel)} siap diisi.` : `${group.nama} sudah memiliki semua formulir.`);
-  }
-  function handlePelaporKeydown(event) {
-    const box = document.getElementById("pelaporSuggestions");
-    const isOpen = box && !box.classList.contains("hidden");
-    if (event.key === "Escape") {
-      hidePelaporSuggestions();
-      return;
-    }
-    if (!isOpen) {
-      if (event.key === "ArrowDown") showPelaporSuggestions(event.target.value);
-      return;
-    }
-    const items = Array.from(box.querySelectorAll("button[data-index]"));
-    if (items.length === 0) return;
-    let index = typeof appState.pelaporSuggestionIndex === "number" ? appState.pelaporSuggestionIndex : -1;
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      index = (index + 1) % items.length;
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      index = index <= 0 ? items.length - 1 : index - 1;
-    } else if (event.key === "Enter") {
-      if (index >= 0 && items[index]) {
-        event.preventDefault();
-        items[index].dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
-      }
-      return;
-    } else {
-      return;
-    }
-    appState.pelaporSuggestionIndex = index;
-    items.forEach((el, i) => {
-      el.className = i === index ? "w-full text-left px-2.5 py-1.5 bg-slate-100 border-b border-slate-100 last:border-0 transition" : "w-full text-left px-2.5 py-1.5 hover:bg-slate-50 border-b border-slate-100 last:border-0 transition";
-    });
-  }
-  function handlePelaporInput(value) {
-    syncWadahMetadataToSheet("pelapor", value);
-    showPelaporSuggestions(value);
-    updatePelaporStatus(value);
-    if (typeof renderFormStepFlow === "function") renderFormStepFlow();
-  }
-  function updatePelaporStatus(nama) {
-    const el = document.getElementById("laporanPersonStatus");
-    if (!el) return;
-    const q = String(nama || "").toLowerCase().replace(/\s+/g, " ").trim();
-    if (!q) {
-      el.className = "text-[10px] font-semibold text-slate-400";
-      el.textContent = "";
-      return;
-    }
-    const groups = getLaporanPersonGroups();
-    const found = groups.find((g) => g.nama.toLowerCase().replace(/\s+/g, " ").trim() === q);
-    if (found) {
-      el.className = "text-[10px] font-semibold text-emerald-700";
-      el.textContent = `${found.items.length} formulir \u2022 1 berkas`;
-    } else {
-      el.className = "text-[10px] font-semibold text-amber-700";
-      el.textContent = "Nama baru";
-    }
-  }
-  function refreshPelaporStatus() {
-    const input = document.getElementById("wadah_pelapor");
-    updatePelaporStatus(input ? input.value : "");
-  }
-  function getFormFlowIndex(modelCode) {
-    return FORM_FLOW_ORDER.indexOf(modelCode);
-  }
-  function getOwnedFormsForActivePerson() {
-    const category = appState.activeLaporanCategory || "pelanggaran";
-    const nama = (document.getElementById("wadah_pelapor")?.value || "").trim();
-    if (!nama || nama === "-") return { nama: "", models: [], total: 0 };
-    const kunci = `${category}|${nama.toLowerCase().replace(/\s+/g, " ").trim()}`;
-    const models = [];
-    let total = 0;
-    appState.archives.forEach((item) => {
-      if (getPersonKey(item) !== kunci) return;
-      total++;
-      if (models.indexOf(item.model) === -1) models.push(item.model);
-    });
-    return { nama, models, total };
-  }
-  function renderContinueFormSelect(ownedModels) {
-    const select = document.getElementById("continueFormSelect");
-    if (!select) return;
-    const category = appState.activeLaporanCategory || "pelanggaran";
-    const models = getAllModelsByCategory(category);
-    const aktif = appState.activeFormModel;
-    const dipilihSebelumnya = select.value;
-    const bolehPertahankan = dipilihSebelumnya && dipilihSebelumnya !== aktif && models.some((m) => m.code === dipilihSebelumnya);
-    select.innerHTML = "";
-    models.forEach((m) => {
-      const sudah = ownedModels.indexOf(m.code) !== -1;
-      const tanda = m.code === aktif ? "\u25CF " : sudah ? "\u2713 " : "";
-      const judul = String(m.label || "").split("\u2014").slice(1).join("\u2014").trim() || m.label;
-      const opt = document.createElement("option");
-      opt.value = m.code;
-      opt.textContent = `${tanda}${getModelShortLabel(m.code)} \u2014 ${judul}`;
-      select.appendChild(opt);
-    });
-    select.value = bolehPertahankan ? dipilihSebelumnya : aktif;
-    if (!select.value) select.value = aktif;
-  }
-  function renderFormStepFlow() {
-    const panel = document.getElementById("nextFormStepPanel");
-    if (!panel) return;
-    const isPelanggaran = appState.activeLaporanCategory !== "sengketa";
-    const current = appState.activeFormModel;
-    const idx = getFormFlowIndex(current);
-    const isLast = idx === FORM_FLOW_ORDER.length - 1;
-    const owned = getOwnedFormsForActivePerson();
-    renderContinueFormSelect(owned.models);
-    const badge = document.getElementById("nextFormStepBadge");
-    if (badge) {
-      if (isPelanggaran && idx >= 0) {
-        badge.innerText = `Langkah ${idx + 1} dari ${FORM_FLOW_ORDER.length}`;
-      } else if (owned.total > 0) {
-        badge.innerText = `${owned.total} formulir tersimpan`;
-      } else {
-        badge.innerText = "Berkas baru";
-      }
-    }
-    const status = document.getElementById("personFormStatus");
-    if (status) {
-      if (!owned.nama) {
-        status.innerHTML = '<i class="fa-solid fa-circle-info text-slate-400 mr-1"></i> Ketik <strong>nama pelapor/pemohon</strong> lebih dulu \u2014 semua formulir dengan nama yang sama akan tersimpan dalam satu berkas.';
-      } else if (owned.total === 0) {
-        status.innerHTML = `<i class="fa-solid fa-folder-plus text-slate-400 mr-1"></i> Belum ada formulir tersimpan untuk <strong>${escapeHtmlText(owned.nama)}</strong>. Formulir pertama yang disimpan menjadi berkas nama ini.`;
-      } else {
-        const semua = owned.models.map((c) => getModelShortLabel(c));
-        const tampil = semua.slice(0, 6).join(", ");
-        const sisa = semua.length > 6 ? ` +${semua.length - 6} lainnya` : "";
-        status.innerHTML = `<i class="fa-solid fa-folder-open text-emerald-600 mr-1"></i> Berkas <strong>${escapeHtmlText(owned.nama)}</strong>: ${owned.total} formulir tersimpan (${escapeHtmlText(tampil)}${sisa}). Menyimpan formulir yang sama akan <strong>memperbarui</strong> berkas itu, bukan menambah baris baru.`;
-      }
-    }
-    const tools = document.getElementById("pelanggaranFlowTools");
-    if (tools) tools.classList.toggle("hidden", !isPelanggaran);
-    const btnNext = document.getElementById("btnNextFormStep");
-    const btnLabel = document.getElementById("btnNextFormStepLabel");
-    const btnPrev = document.getElementById("btnPrevFormStep");
-    const btnFinish = document.getElementById("btnFinishFormFlow");
-    const hint = document.getElementById("nextFormStepHint");
-    if (!isPelanggaran) {
-      if (btnNext) btnNext.classList.add("hidden");
-      if (btnPrev) btnPrev.classList.add("hidden");
-      if (btnFinish) btnFinish.classList.remove("hidden");
-      if (hint) {
-        hint.innerText = `Formulir aktif: ${getModelShortLabel(current)}. Pilih blangko lain yang diinginkan, atau tutup berkas dengan "Selesai & Buka Cetak".`;
-      }
-    } else if (isLast) {
-      if (btnNext) btnNext.classList.add("hidden");
-      if (btnFinish) btnFinish.classList.remove("hidden");
-      if (hint) hint.innerText = "Semua formulir pada alur ini sudah selesai. Buka pusat cetak untuk mengunduh atau mencetak.";
-    } else {
-      if (btnNext) btnNext.classList.remove("hidden");
-      if (btnFinish) btnFinish.classList.add("hidden");
-      const nextCode = FORM_FLOW_ORDER[idx + 1];
-      if (btnLabel) {
-        btnLabel.innerText = `Lanjut ke Formulir ${getModelShortLabel(nextCode)}`;
-      }
-      if (hint) {
-        hint.innerText = `Formulir aktif: ${getModelShortLabel(current)}. Simpan dulu, lalu lanjut ke ${getModelShortLabel(nextCode)} atau kembali untuk memperbaiki.`;
-      }
-    }
-    if (btnPrev) {
-      if (!isPelanggaran || idx <= 0) {
-        btnPrev.classList.add("hidden");
-      } else {
-        btnPrev.classList.remove("hidden");
-        const prevCode = FORM_FLOW_ORDER[idx - 1];
-        const prevLabel = document.getElementById("btnPrevFormStepLabel");
-        if (prevLabel) prevLabel.innerText = `Kembali ke Formulir ${getModelShortLabel(prevCode)}`;
-      }
-    }
-    panel.querySelectorAll("#formStepTrail [data-step-code]").forEach((el) => {
-      const code = el.getAttribute("data-step-code");
-      const pos = getFormFlowIndex(code);
-      if (pos < idx) {
-        el.className = "px-2.5 py-1 rounded border border-emerald-200 bg-emerald-50 text-emerald-700";
-      } else if (pos === idx) {
-        el.className = "px-2.5 py-1 rounded border-2 border-sentra-red bg-red-50/40 text-sentra-red";
-      } else {
-        el.className = "px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-400";
-      }
-    });
-  }
-  function lanjutkanKeFormulirTerpilih() {
-    const select = document.getElementById("continueFormSelect");
-    const target = select ? select.value : "";
-    if (!target) return;
-    if (target === appState.activeFormModel) {
-      showToast(`Formulir ${getModelShortLabel(target)} sudah terbuka.`);
-      return;
-    }
-    jumpToFormStep(target);
-  }
-  function getModelShortLabel(code) {
-    const label = {
-      B1: "B.1",
-      B3: "B.3",
-      B3_1: "B.3.1",
-      B4: "B.4",
-      PSPP1: "PSPP 1",
-      PSPP2: "PSPP 2",
-      PSPP3: "PSPP 3"
-    }[code];
-    if (label) return label;
-    const cocok = /^PSPP(\d+)$/.exec(String(code || ""));
-    if (cocok) return `PSPP ${cocok[1]}`;
-    return code;
-  }
-  async function jumpToFormStep(targetCode) {
-    if (!targetCode || targetCode === appState.activeFormModel) return;
-    const kategoriAktif = appState.activeLaporanCategory || "pelanggaran";
-    if (getCategoryForModel(targetCode) !== kategoriAktif) return;
-    const idx = getFormFlowIndex(appState.activeFormModel);
-    const targetIdx = getFormFlowIndex(targetCode);
-    const carriedNomor = document.getElementById("wadah_nomor")?.value || "";
-    const carriedPelapor = document.getElementById("wadah_pelapor")?.value || "";
-    const carriedTanggal = document.getElementById("wadah_tanggal")?.value || "";
-    const carriedPenerima = document.getElementById("wadah_penerima")?.value || "";
-    const sudahDiisi = !!(carriedPelapor.trim() && carriedPelapor.trim() !== "-");
-    if (sudahDiisi) {
-      const saved = await saveDirectWorkspaceSheetToArchive({ silent: true });
-      if (!saved) return;
-    }
-    openSpecificForm(targetCode);
-    const setValue = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.value = val;
-    };
-    setValue("wadah_nomor", carriedNomor);
-    setValue("wadah_pelapor", carriedPelapor);
-    setValue("wadah_tanggal", carriedTanggal);
-    setValue("wadah_penerima", carriedPenerima);
-    syncWadahMetadataToSheet("nomor", carriedNomor);
-    syncWadahMetadataToSheet("pelapor", carriedPelapor);
-    syncWadahMetadataToSheet("tanggal", carriedTanggal);
-    if (carriedPenerima) syncWadahMetadataToSheet("penerima", carriedPenerima);
-    refreshPelaporStatus();
-    renderFormStepFlow();
-    const arah = targetIdx > idx && targetIdx >= 0 ? "Lanjut ke" : "Pindah ke";
-    showToast(`${arah} ${getModelShortLabel(targetCode)}. Identitas pelapor ikut dibawa \u2014 periksa kembali sebelum menyimpan.`);
-    const workspace = document.getElementById("directDocumentWorkspaceContainer");
-    if (workspace && workspace.scrollIntoView) {
-      workspace.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-  function goToNextFormStep() {
-    const idx = getFormFlowIndex(appState.activeFormModel);
-    if (idx < 0 || idx >= FORM_FLOW_ORDER.length - 1) return;
-    jumpToFormStep(FORM_FLOW_ORDER[idx + 1]);
-  }
-  function goToPreviousFormStep() {
-    const idx = getFormFlowIndex(appState.activeFormModel);
-    if (idx <= 0) return;
-    jumpToFormStep(FORM_FLOW_ORDER[idx - 1]);
-  }
-  async function finishFormFlow() {
-    const kategori = appState.activeLaporanCategory || "pelanggaran";
-    const model = appState.activeFormModel;
-    const pelapor = (document.getElementById("wadah_pelapor")?.value || "").trim();
-    if (pelapor && pelapor !== "-") {
-      await saveDirectWorkspaceSheetToArchive({ silent: true });
-    }
-    showToast("Berkas selesai. Membuka pusat cetak...");
-    switchMenu("cetak");
-    openPrintCategory(kategori);
-    setPrintModelTab(model);
-  }
   function openPrintCategory(category) {
     appState.activePrintCategory = category;
     resetExternalFilePrint();
@@ -5656,7 +5681,7 @@
     syncWadahMetadataToSheet("pelapor", group.nama);
     if (group.latest.tanggal) syncWadahMetadataToSheet("tanggal", group.latest.tanggal);
     updatePelaporStatus(group.nama);
-    if (typeof renderFormStepFlow === "function") renderFormStepFlow();
+    if (typeof renderFormStepFlow2 === "function") renderFormStepFlow2();
     if (typeof showToast === "function") {
       if (nextModel) {
         showToast(`Melanjutkan berkas ${group.nama} \u2014 formulir ${getModelShortLabel(nextModel)} siap diisi.`);
@@ -6050,11 +6075,11 @@ Data yang dihapus tidak dapat dikembalikan.`;
     populateAllStaffSignerDropdowns();
     populateDashboardQuickSelects();
     populateLaporanFormDropdown("pelanggaran");
-    refreshPelaporStatus();
+    refreshPelaporStatus2();
     populateArchiveFilterDropdown();
     populateSettingsFormDropdown();
     loadSheetIntoDirectWorkspace("B1");
-    if (typeof renderFormStepFlow === "function") renderFormStepFlow();
+    if (typeof renderFormStepFlow2 === "function") renderFormStepFlow2();
     appState.archives[0].data = { nomor: appState.archives[0].nomor, pelapor_nama: appState.archives[0].pelapor, tanggal: appState.archives[0].tanggal, ttd_penerima: "", directSheetHTML: generateOfficialDocumentHTML("B1", { nomor: appState.archives[0].nomor, pelapor_nama: appState.archives[0].pelapor, dilaporkan_tgl: appState.archives[0].tanggal }) };
     appState.archives[1].data = { nomor: appState.archives[1].nomor, nama: appState.archives[1].pelapor, tanggal: appState.archives[1].tanggal, ttd_penerima: "", directSheetHTML: generateOfficialDocumentHTML("B3", { nomor: appState.archives[1].nomor, nama: appState.archives[1].pelapor, haritgl: appState.archives[1].tanggal }) };
     appState.archives[2].data = { nomor: appState.archives[2].nomor, nama: appState.archives[2].pelapor, tanggal: appState.archives[2].tanggal, ttd_penerima: "", directSheetHTML: generateOfficialDocumentHTML("B3_1", { nomor: appState.archives[2].nomor, nama: appState.archives[2].pelapor, haritgl: appState.archives[2].tanggal }) };
@@ -7607,6 +7632,11 @@ Data yang dihapus tidak dapat dikembalikan.`;
     ...forms_docx_upload_exports,
     ...pspp_render_exports,
     ...pspp_host_exports,
+    ...sheet_workspace_exports,
+    ...forms_input_exports,
+    ...forms_table_editor_exports,
+    ...pspp_labels_exports,
+    ...forms_flow_exports,
     ...legacy_monolith_exports,
     esc,
     v,

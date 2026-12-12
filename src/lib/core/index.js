@@ -23,6 +23,11 @@ import * as formsModelB from "./forms-model-b.js";
 import * as formsDocxUpload from "./forms-docx-upload.js";
 import * as psppRender from "./pspp-render.js";
 import * as psppHost from "./pspp-host.js";
+import * as sheetWorkspace from "./sheet-workspace.js";
+import * as formsInput from "./forms-input.js";
+import * as formsTableEditor from "./forms-table-editor.js";
+import * as psppLabels from "./pspp-labels.js";
+import * as formsFlow from "./forms-flow.js";
 import { esc, v, showToast } from "./utils.js";
 
 // Jangan menimpa properti bawaan window yang sensitif.
@@ -102,6 +107,11 @@ const globals = {
   ...formsDocxUpload,
   ...psppRender,
   ...psppHost,
+  ...sheetWorkspace,
+  ...formsInput,
+  ...formsTableEditor,
+  ...psppLabels,
+  ...formsFlow,
   ...legacy,
   esc,
   v,
