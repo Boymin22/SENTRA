@@ -1,0 +1,95 @@
+/**
+ * Entry bundle SENTRA core.
+ *
+ * Tahap ini masih memakai legacy-monolith.js sebagai sumber utama. Tugas
+ * index.js adalah menjalankan monolith tersebut lalu menempelkan seluruh
+ * simbolnya ke window, meniru perilaku skrip klasik lama. Dengan begitu
+ * inline handler (onclick/onchange) di sentra-markup.ts dan app-bridge.js
+ * tetap menemukan fungsi yang sama.
+ *
+ * Modul baru (mis. utils.js) diimpor di sini dan ikut diekspos. Saat fungsi
+ * dipindahkan dari monolith ke modul lain, hapus dari export monolith lalu
+ * tambahkan ke objek globals di bawah.
+ */
+
+import * as legacy from "./legacy-monolith.js";
+import { esc, v, showToast } from "./utils.js";
+
+// Jangan menimpa properti bawaan window yang sensitif.
+const RESERVED_WINDOW_KEYS = new Set([
+  "window",
+  "document",
+  "globalThis",
+  "self",
+  "top",
+  "parent",
+  "frames",
+  "location",
+  "history",
+  "navigator",
+  "screen",
+  "name",
+  "status",
+  "length",
+  "closed",
+  "opener",
+  "event",
+  "external",
+]);
+
+/**
+ * Nama yang sudah punya implementasi final lewat assignment eksplisit
+ * `window.X = ...` di legacy-monolith.js. Jangan ditimpa oleh export
+ * lexical, karena di skrip klasik assignment terakhir itulah yang menang.
+ */
+const LEGACY_WINDOW_ASSIGNMENTS = new Set([
+  "__SENTRA_SHARED_F4_CSS__",
+  "__hapusBarisPrintBound",
+  "__sentraActiveLoginBgId",
+  "__sentraCetakCategory",
+  "__sentraEditingArchiveId",
+  "__sentraLastEditorSnapshot",
+  "__sentraLoginBgPhotos",
+  "__sentraLoginBgTimer",
+  "__sentraOriginalOnload",
+  "__sentraResetActiveEditor",
+  "appState",
+  "applyStaticLoginBackground",
+  "buildSingleRecordF4Html",
+  "closeArchivePreview",
+  "deleteStaticLoginBg",
+  "downloadBulkDocumentsF4",
+  "editArchiveRecord",
+  "ensureArchiveBulkDownloadButton",
+  "ensureArchivePreviewModal",
+  "initCetakTwoStepSelector",
+  "initLoginBgEditorSection",
+  "loadCetakSelectedRecord",
+  "openArchivePreview",
+  "populateCetakStep1Names",
+  "populateCetakStep2Reports",
+  "renderStaticLoginBgList",
+  "saveDirectWorkspaceSheetToArchive",
+  "selectStaticLoginBg",
+  "setCetakCategoryTab",
+  "syncEvidencePhotosToEditorFrame",
+]);
+
+const globals = {
+  ...legacy,
+  esc,
+  v,
+  showToast,
+};
+
+for (const [name, value] of Object.entries(globals)) {
+  if (
+    !name ||
+    name === "default" ||
+    RESERVED_WINDOW_KEYS.has(name) ||
+    LEGACY_WINDOW_ASSIGNMENTS.has(name)
+  ) {
+    continue;
+  }
+  window[name] = value;
+}

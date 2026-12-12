@@ -3,7 +3,8 @@
  *
  *  - src/lib/sentra-bridge.ts  ->  public/sentra/app-bridge.js
  *
- * Skrip aplikasi inti (public/sentra/app-core.js) dipakai apa adanya.
+ * Skrip aplikasi inti dibangun terpisah oleh `scripts/build-core.mjs`
+ * dari `src/lib/core/index.js`.
  * Jalankan otomatis lewat `predev` / `prebuild` di package.json.
  */
 
