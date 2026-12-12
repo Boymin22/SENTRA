@@ -1,6 +1,7 @@
-/* Perilaku input/kursor lembar. Hanya bergantung pada state.js. */
+/* Perilaku input/kursor lembar. Bergantung pada state.js dan evidence-stamp.js. */
 
 import { appState, KELAS_TOMBOL_HAPUS_BARIS } from "./state.js";
+import { lepaskanStempelDariHTML } from "./evidence-stamp.js";
 
         /* Penanda kursor: zero-width space.
            Chrome TIDAK bisa menaruh kursor di dalam elemen yang benar-benar
@@ -452,7 +453,7 @@ import { appState, KELAS_TOMBOL_HAPUS_BARIS } from "./state.js";
                     // Simpan hasil ketikan ke record (di memori) supaya ikut
                     // tercetak/terunduh dan tidak hilang saat pratinjau
                     // digambar ulang. Stempel tidak ikut dibekukan.
-                    rec.data.directSheetHTML = window.lepaskanStempelDariHTML(
+                    rec.data.directSheetHTML = lepaskanStempelDariHTML(
                         snapshotHTMLDariLembar(container)
                     );
                 }, 250);
@@ -483,7 +484,7 @@ import { appState, KELAS_TOMBOL_HAPUS_BARIS } from "./state.js";
                 const rec = ambil();
                 if (!rec) return;
                 if (!rec.data) rec.data = {};
-                rec.data.directSheetHTML = window.lepaskanStempelDariHTML(
+                rec.data.directSheetHTML = lepaskanStempelDariHTML(
                     snapshotHTMLDariLembar(el)
                 );
             });

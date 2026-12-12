@@ -9,44 +9,25 @@
   // src/lib/core/legacy-monolith.js
   var legacy_monolith_exports = {};
   __export(legacy_monolith_exports, {
-    BATAS_TEKS_BARIS_DST: () => BATAS_TEKS_BARIS_DST,
     KERTAS_CETAK: () => KERTAS_CETAK,
     KOP_LOGO_LEBAR: () => KOP_LOGO_LEBAR,
     KOP_LOGO_SRC: () => KOP_LOGO_SRC,
     LAPORAN_FORM_SCHEMAS: () => LAPORAN_FORM_SCHEMAS,
-    POLA_BARIS_DST: () => POLA_BARIS_DST,
-    POLA_PENANDA_SEL: () => POLA_PENANDA_SEL,
-    POLA_SEL_FILLER: () => POLA_SEL_FILLER,
     PSPP_SHARED_CSS: () => PSPP_SHARED_CSS,
     PSPP_TEMPLATES: () => PSPP_TEMPLATES,
-    SEL_ISIAN_TABEL: () => SEL_ISIAN_TABEL,
     SENTRA_UNIFIED_F4_FORMS: () => SENTRA_UNIFIED_F4_FORMS,
-    STEMPEL_SVG_HTML: () => STEMPEL_SVG_HTML,
     __PSPP__: () => __PSPP__,
-    adalahBarisPenutup: () => adalahBarisPenutup,
     ambilNilaiFieldLembar: () => ambilNilaiFieldLembar,
     applyQuickPrintOverrides: () => applyQuickPrintOverrides,
     applyWadahMetadataToCurrentSheet: () => applyWadahMetadataToCurrentSheet,
-    attachDstAutoBehavior: () => attachDstAutoBehavior,
-    attachHapusBarisBehavior: () => attachHapusBarisBehavior,
     attachNamaTerkonek: () => attachNamaTerkonek,
-    attachTabelAutoBehavior: () => attachTabelAutoBehavior,
-    bacaBarisDst: () => bacaBarisDst,
-    bacaTabelDaftar: () => bacaTabelDaftar,
     barisAdalahDst: () => barisAdalahDst,
-    barisDstDiKursor: () => barisDstDiKursor,
-    barisDstKosong: () => barisDstKosong,
-    barisTabelKosong: () => barisTabelKosong,
-    batalkanBarisTabel: () => batalkanBarisTabel,
-    batalkanDstOtomatis: () => batalkanDstOtomatis,
     bersihkanGayaLama: () => bersihkanGayaLama,
-    bersihkanIsianBaris: () => bersihkanIsianBaris,
     bersihkanKataSimulasi: () => bersihkanKataSimulasi,
     buildPsppFieldValues: () => buildPsppFieldValues,
     cariJudulBagianPspp: () => cariJudulBagianPspp,
     cariLabelFieldPspp: () => cariLabelFieldPspp,
     cariSheetKeyDariLabelEditor: () => cariSheetKeyDariLabelEditor,
-    cariSlotStempel: () => cariSlotStempel,
     cetakPrinterTerpilih: () => cetakPrinterTerpilih,
     closeArchivePreview: () => closeArchivePreview,
     closeFilePickerModal: () => closeFilePickerModal,
@@ -68,8 +49,6 @@
     downloadPersonRecordsAsPDF: () => downloadPersonRecordsAsPDF,
     downloadPsppDocumentAsPDF: () => downloadPsppDocumentAsPDF,
     downloadSelectedDocumentAsPDF: () => downloadSelectedDocumentAsPDF,
-    dstAutoSeq: () => dstAutoSeq,
-    dstPristin: () => dstPristin,
     escapeHtmlText: () => escapeHtmlText,
     escapeJsAttr: () => escapeJsAttr,
     extractDocxMarginsFromBuffer: () => extractDocxMarginsFromBuffer,
@@ -84,7 +63,6 @@
     getCategoryPersonLabel: () => getCategoryPersonLabel,
     getCurrentDirectWorkspaceSnapshotHTML: () => getCurrentDirectWorkspaceSnapshotHTML,
     getFormFlowIndex: () => getFormFlowIndex,
-    getGambarStempelHTML: () => getGambarStempelHTML,
     getLaporanPersonGroups: () => getLaporanPersonGroups,
     getModelLabelByCode: () => getModelLabelByCode,
     getModelOrderIndex: () => getModelOrderIndex,
@@ -104,45 +82,29 @@
     goToPreviousFormStep: () => goToPreviousFormStep,
     groupArchivesByPerson: () => groupArchivesByPerson,
     handleAddStaffSigner: () => handleAddStaffSigner,
-    handleCustomStampUpload: () => handleCustomStampUpload,
     handleDirectDocxLoadInWorkspace: () => handleDirectDocxLoadInWorkspace,
-    handleEvidenceImageUpload: () => handleEvidenceImageUpload,
     handleExternalFilePrint: () => handleExternalFilePrint,
     handleLogin: () => handleLogin,
     handlePelaporInput: () => handlePelaporInput,
     handlePelaporKeydown: () => handlePelaporKeydown,
     handleReplaceSelectedFormFile: () => handleReplaceSelectedFormFile,
     handleSettingsFormSelectionChange: () => handleSettingsFormSelectionChange,
-    handleStampModeChange: () => handleStampModeChange,
-    hapusBarisTabel: () => hapusBarisTabel,
     hapusBarisTabelKiri: () => hapusBarisTabelKiri,
-    hapusTombolHapusDariHTML: () => hapusTombolHapusDariHTML,
     hidePelaporSuggestions: () => hidePelaporSuggestions,
-    insertDriveLinkIntoActiveSheet: () => insertDriveLinkIntoActiveSheet,
     isPsppModel: () => isPsppModel,
     isiFormIdentitasLogin: () => isiFormIdentitasLogin,
     jadikanNamaBerkasAman: () => jadikanNamaBerkasAman,
-    jagaKursorDiBaris: () => jagaKursorDiBaris,
     judulTabelFallback: () => judulTabelFallback,
     jumpToFormStep: () => jumpToFormStep,
-    kembalikanBarisPenutup: () => kembalikanBarisPenutup,
     kertasCetakPspp: () => kertasCetakPspp,
     kunciLebarFieldPspp: () => kunciLebarFieldPspp,
     labelDariKunciFieldPspp: () => labelDariKunciFieldPspp,
     labelKolomTabel: () => labelKolomTabel,
     labelTautan: () => labelTautan,
     lanjutkanKeFormulirTerpilih: () => lanjutkanKeFormulirTerpilih,
-    lepasDstDiSel: () => lepasDstDiSel,
-    lepasKataDst: () => lepasKataDst,
-    lepaskanStempelDariHTML: () => lepaskanStempelDariHTML,
     loadSheetIntoDirectWorkspace: () => loadSheetIntoDirectWorkspace,
-    materikanBarisTabel: () => materikanBarisTabel,
-    membungkusBarisDst: () => membungkusBarisDst,
     muatDaftarPegawai: () => muatDaftarPegawai,
     muatPengaturanStempel: () => muatPengaturanStempel,
-    naikkanLabel: () => naikkanLabel,
-    naikkanNomorBaris: () => naikkanNomorBaris,
-    nomorBarisBerikutnya: () => nomorBarisBerikutnya,
     normalkanTautan: () => normalkanTautan,
     openArchivePerson: () => openArchivePerson,
     openArchivePreview: () => openArchivePreview,
@@ -159,12 +121,10 @@
     parseUploadedFormFile: () => parseUploadedFormFile,
     pasangDengarPsppEditor: () => pasangDengarPsppEditor,
     pasangNilaiSelectWadah: () => pasangNilaiSelectWadah,
-    pasangTombolHapusBaris: () => pasangTombolHapusBaris,
     pathEditorDariInput: () => pathEditorDariInput,
     perbaruiPilihanBerkas: () => perbaruiPilihanBerkas,
     pickPelaporSuggestion: () => pickPelaporSuggestion,
     pilihStatusBarisTabelKiri: () => pilihStatusBarisTabelKiri,
-    pindahkanDstKeBarisBerikut: () => pindahkanDstKeBarisBerikut,
     populateAllStaffSignerDropdowns: () => populateAllStaffSignerDropdowns,
     populateArchiveFilterDropdown: () => populateArchiveFilterDropdown,
     populateDashboardQuickSelects: () => populateDashboardQuickSelects,
@@ -174,18 +134,15 @@
     psppEditorListenerPasang: () => psppEditorListenerPasang,
     psppEditorPaths: () => psppEditorPaths,
     psppEditorState: () => psppEditorState,
-    rapikanKetikanDiPenanda: () => rapikanKetikanDiPenanda,
     rapikanKopSnapshot: () => rapikanKopSnapshot,
     refreshPelaporStatus: () => refreshPelaporStatus,
     refreshStructuredFormValues: () => refreshStructuredFormValues,
-    removeEvidenceImage: () => removeEvidenceImage,
     removeStaffSigner: () => removeStaffSigner,
     renderArchiveActions: () => renderArchiveActions,
     renderArchivePreview: () => renderArchivePreview,
     renderArchiveTables: () => renderArchiveTables,
     renderContinueFormSelect: () => renderContinueFormSelect,
     renderDashboardData: () => renderDashboardData,
-    renderEvidenceImageThumbnails: () => renderEvidenceImageThumbnails,
     renderFilePickerList: () => renderFilePickerList,
     renderFormStepFlow: () => renderFormStepFlow,
     renderLanjutSimpanPanel: () => renderLanjutSimpanPanel,
@@ -204,7 +161,6 @@
     restoreDefaultFormTemplate: () => restoreDefaultFormTemplate,
     ringkasLabelFieldPspp: () => ringkasLabelFieldPspp,
     ringkasLabelIsian: () => ringkasLabelIsian,
-    salinBarisTabel: () => salinBarisTabel,
     saveCredentialsSettings: () => saveCredentialsSettings,
     saveDirectWorkspaceSheetToArchive: () => saveDirectWorkspaceSheetToArchive,
     saveLoginIdentitySettings: () => saveLoginIdentitySettings,
@@ -221,11 +177,7 @@
     sheetKeyUntukPath: () => sheetKeyUntukPath,
     showPelaporSuggestions: () => showPelaporSuggestions,
     simpanHalamanSebagaiPdf: () => simpanHalamanSebagaiPdf,
-    simpanPristinBarisDst: () => simpanPristinBarisDst,
-    simpanPristinBarisTabel: () => simpanPristinBarisTabel,
     simpanPsppEditorKeLembar: () => simpanPsppEditorKeLembar,
-    sinkronkanPilihanStempel: () => sinkronkanPilihanStempel,
-    sisaKetikanPenanda: () => sisaKetikanPenanda,
     submitNewUploadedFormFile: () => submitNewUploadedFormFile,
     susunHalamanPdf: () => susunHalamanPdf,
     susunHalamanPdfF4: () => susunHalamanPdfF4,
@@ -233,23 +185,15 @@
     switchArchivePreview: () => switchArchivePreview,
     switchMenu: () => switchMenu,
     switchSettingsFormCategory: () => switchSettingsFormCategory,
-    syncEvidenceImagesToFields: () => syncEvidenceImagesToFields,
     syncPsppFieldValue: () => syncPsppFieldValue,
     syncStructuredFieldToSheet: () => syncStructuredFieldToSheet,
-    syncVideoDriveLinkToForms: () => syncVideoDriveLinkToForms,
     syncWadahMetadataToSheet: () => syncWadahMetadataToSheet,
-    tabelAutoSeq: () => tabelAutoSeq,
     tabelPratinjauDariTombol: () => tabelPratinjauDariTombol,
     tambahBarisTabelKiri: () => tambahBarisTabelKiri,
-    tambahTombolHapusBaris: () => tambahTombolHapusBaris,
-    teksLuarIsian: () => teksLuarIsian,
     teksRingkasPspp: () => teksRingkasPspp,
     teksSebelumFieldPspp: () => teksSebelumFieldPspp,
-    teksSelTabel: () => teksSelTabel,
-    terapkanStempelPadaHTML: () => terapkanStempelPadaHTML,
     toggleAddFormBox: () => toggleAddFormBox,
     toggleArchivePerson: () => toggleArchivePerson,
-    toggleAttachedImagesOnSheet: () => toggleAttachedImagesOnSheet,
     toggleLaporanPreview: () => toggleLaporanPreview,
     togglePasswordVisibility: () => togglePasswordVisibility,
     togglePilihSemuaBerkas: () => togglePilihSemuaBerkas,
@@ -508,6 +452,285 @@
     sisipkanBarisBaruDiIsian: () => sisipkanBarisBaruDiIsian,
     snapshotHTMLDariLembar: () => snapshotHTMLDariLembar
   });
+
+  // src/lib/core/evidence-stamp.js
+  var evidence_stamp_exports = {};
+  __export(evidence_stamp_exports, {
+    STEMPEL_SVG_HTML: () => STEMPEL_SVG_HTML,
+    cariSlotStempel: () => cariSlotStempel,
+    getGambarStempelHTML: () => getGambarStempelHTML,
+    handleCustomStampUpload: () => handleCustomStampUpload,
+    handleEvidenceImageUpload: () => handleEvidenceImageUpload,
+    handleStampModeChange: () => handleStampModeChange,
+    insertDriveLinkIntoActiveSheet: () => insertDriveLinkIntoActiveSheet,
+    lepaskanStempelDariHTML: () => lepaskanStempelDariHTML,
+    removeEvidenceImage: () => removeEvidenceImage,
+    renderEvidenceImageThumbnails: () => renderEvidenceImageThumbnails,
+    setSyncEvidenceImagesToFields: () => setSyncEvidenceImagesToFields,
+    setToggleAttachedImagesOnSheet: () => setToggleAttachedImagesOnSheet,
+    sinkronkanPilihanStempel: () => sinkronkanPilihanStempel,
+    syncEvidenceImagesToFields: () => syncEvidenceImagesToFields,
+    syncVideoDriveLinkToForms: () => syncVideoDriveLinkToForms,
+    terapkanStempelPadaHTML: () => terapkanStempelPadaHTML,
+    toggleAttachedImagesOnSheet: () => toggleAttachedImagesOnSheet
+  });
+  var STEMPEL_SVG_HTML = `
+            <svg width="86" height="86" viewBox="0 0 120 120" style="opacity:0.88;" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="57" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#1d4ed8" stroke-width="1"/>
+                <text x="60" y="34" font-family="Arial, sans-serif" font-size="6.2" font-weight="bold" fill="#1d4ed8" text-anchor="middle" letter-spacing="0.3">BADAN PENGAWAS PEMILU</text>
+                <line x1="14" y1="45" x2="106" y2="45" stroke="#1d4ed8" stroke-width="1.2"/>
+                <text x="60" y="66" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8" text-anchor="middle" letter-spacing="1">BAWASLU</text>
+                <line x1="14" y1="75" x2="106" y2="75" stroke="#1d4ed8" stroke-width="1.2"/>
+                <text x="60" y="97" font-family="Arial, sans-serif" font-size="6.2" font-weight="bold" fill="#1d4ed8" text-anchor="middle" letter-spacing="0.3">KOTA PASURUAN</text>
+            </svg>
+        `;
+  function getGambarStempelHTML() {
+    const mode = appState.stampMode || "box";
+    if (mode === "official") return STEMPEL_SVG_HTML;
+    if (mode === "custom" && appState.customStampDataUrl) {
+      return `<img src="${appState.customStampDataUrl}" alt="Stempel" style="opacity:0.9;" />`;
+    }
+    return "";
+  }
+  function terapkanStempelPadaHTML(html) {
+    if (!html) return html;
+    if (!/data-stamp-slot|b1-cap-circle|>CAP<|height:48px/.test(html)) return html;
+    const wadah = document.createElement("div");
+    wadah.innerHTML = html;
+    const slot = cariSlotStempel(wadah);
+    if (slot.length === 0) return html;
+    const mode = appState.stampMode || "box";
+    const gambar = getGambarStempelHTML();
+    slot.forEach((el) => {
+      el.classList.remove("stamp-terisi", "stamp-disembunyikan");
+      el.innerHTML = "";
+      if (mode === "none") {
+        el.classList.add("stamp-disembunyikan");
+      } else if (gambar) {
+        el.innerHTML = gambar;
+        el.classList.add("stamp-terisi");
+      }
+    });
+    return wadah.innerHTML;
+  }
+  function cariSlotStempel(wadah) {
+    const slot = Array.from(wadah.querySelectorAll("[data-stamp-slot], .b1-cap-circle"));
+    wadah.querySelectorAll("div").forEach((el) => {
+      if (el.children.length === 0 && el.textContent.trim() === "CAP") {
+        el.classList.add("stamp-slot");
+        slot.push(el);
+      }
+    });
+    wadah.querySelectorAll('[data-field="penerima"]').forEach((nama) => {
+      const kakak = nama.previousElementSibling;
+      if (!kakak || slot.includes(kakak)) return;
+      const gaya = kakak.getAttribute("style") || "";
+      if (kakak.tagName === "DIV" && !kakak.textContent.trim() && /height:\s*48px/.test(gaya)) {
+        kakak.classList.add("stamp-slot");
+        slot.push(kakak);
+      }
+    });
+    return slot;
+  }
+  function lepaskanStempelDariHTML(html) {
+    if (!html) return html;
+    const bersih = window.bersihkanGayaLama(html);
+    if (!/stamp-terisi|stamp-disembunyikan|Stempel|>CAP<|height:48px/.test(bersih)) return bersih;
+    const wadah = document.createElement("div");
+    wadah.innerHTML = bersih;
+    cariSlotStempel(wadah).forEach((el) => {
+      el.classList.remove("stamp-terisi", "stamp-disembunyikan");
+      el.innerHTML = "";
+    });
+    return wadah.innerHTML;
+  }
+  function sinkronkanPilihanStempel() {
+    const mode = appState.stampMode || "box";
+    const sel = document.getElementById("printStampModeSelector");
+    if (sel && sel.value !== mode) sel.value = mode;
+    const uploadBtn = document.getElementById("customStampUploadBtn");
+    if (uploadBtn) {
+      if (mode === "custom") uploadBtn.classList.remove("hidden");
+      else uploadBtn.classList.add("hidden");
+    }
+  }
+  function handleStampModeChange(modeValue) {
+    appState.stampMode = modeValue;
+    sinkronkanPilihanStempel();
+    window.renderSelectedPrintDocument();
+    const api = window.sentraApi;
+    if (api && typeof api.saveSettings === "function") {
+      api.saveSettings({ stamp_mode: modeValue }).catch((err) => {
+        console.error("[SENTRA] gagal menyimpan pilihan stempel:", err);
+      });
+    }
+  }
+  function handleCustomStampUpload(event) {
+    const input = event.target;
+    const file = input && input.files ? input.files[0] : null;
+    if (!file) return;
+    const api = window.sentraApi;
+    if (!api || typeof api.uploadStamp !== "function") {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        appState.customStampDataUrl = e.target.result;
+        appState.stampMode = "custom";
+        sinkronkanPilihanStempel();
+        window.renderSelectedPrintDocument();
+        showToast("Gambar stempel berhasil dipasang pada dokumen.");
+        if (api && typeof api.saveSettings === "function") {
+          api.saveSettings({ stamp_mode: "custom", stamp_custom: appState.customStampDataUrl }).catch((err) => showToast("Gagal menyimpan stempel: " + err.message));
+        }
+        if (input) input.value = "";
+      };
+      reader.onerror = function() {
+        showToast("Gagal membaca berkas stempel.");
+        if (input) input.value = "";
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
+    showToast("Mengunggah stempel...");
+    api.uploadStamp(file).then(function(res) {
+      if (!res || !res.ok || !res.url) {
+        throw new Error(res && res.message || "Upload gagal.");
+      }
+      appState.customStampDataUrl = res.url;
+      appState.stampMode = "custom";
+      sinkronkanPilihanStempel();
+      window.renderSelectedPrintDocument();
+      showToast("Gambar stempel berhasil dipasang pada dokumen.");
+    }).catch(function(err) {
+      showToast("Gagal mengunggah stempel: " + (err && err.message ? err.message : err));
+    }).finally(function() {
+      if (input) input.value = "";
+    });
+  }
+  function toggleAttachedImagesOnSheet() {
+    let photoBox = document.getElementById("directWorkspaceAttachedPhotos");
+    if (!photoBox) {
+      const container = document.getElementById("directDocumentWorkspaceContainer");
+      photoBox = document.createElement("div");
+      photoBox.id = "directWorkspaceAttachedPhotos";
+      photoBox.className = "hidden";
+      if (container && container.parentNode) container.parentNode.insertBefore(photoBox, container.nextSibling);
+      else if (container) container.appendChild(photoBox);
+      else document.body.appendChild(photoBox);
+    }
+    const tampilkan = appState.evidenceImages.length > 0;
+    if (tampilkan) {
+      const chunks = [];
+      for (let i = 0; i < appState.evidenceImages.length; i += 2) {
+        chunks.push(appState.evidenceImages.slice(i, i + 2));
+      }
+      photoBox.classList.remove("hidden");
+      photoBox.innerHTML = chunks.map((pasangan, sheetIdx) => `
+                    <div class="f4-sheet mx-auto">
+                        <span class="f4-sheet-badge no-print">Lampiran Foto Bukti (F4)</span>
+                        <div style="font-weight:bold; font-size:12pt; margin-bottom:12px;">LAMPIRAN DOKUMENTASI GAMBAR BUKTI:</div>
+                        <div style="display:grid; grid-template-columns:1fr; gap:8px;">
+                            ${pasangan.map((img, i) => {
+        const nomor = sheetIdx * 2 + i + 1;
+        return `
+                                <div style="border:1px solid #000; padding:6px; text-align:center; break-inside:avoid;">
+                                    <img src="${img.dataUrl}" style="width:100%; height:130mm; max-height:130mm; object-fit:contain; margin:0 auto;" />
+                                    <div style="font-size:10.5pt; margin-top:4px;">Bukti Gambar ${nomor}: ${img.name}</div>
+                                </div>`;
+      }).join("")}
+                        </div>
+                    </div>
+                `).join("");
+    } else {
+      photoBox.classList.add("hidden");
+      photoBox.innerHTML = "";
+    }
+    window.renderLanjutSimpanPanel();
+  }
+  function insertDriveLinkIntoActiveSheet() {
+    const link = document.getElementById("evidence_video_drive_link")?.value.trim();
+    if (!link) {
+      showToast("Masukkan link Google Drive terlebih dahulu.");
+      return;
+    }
+    appState.evidenceVideoDriveLink = link;
+    const container = document.getElementById("directDocumentWorkspaceContainer");
+    if (container) {
+      const targetB = container.querySelector('[data-field="bukti_b"]');
+      if (targetB) {
+        targetB.innerText = `Video Dokumentasi (Link Google Drive: ${link})`;
+      } else {
+        const p = document.createElement("p");
+        p.style.fontSize = "12pt";
+        p.style.marginTop = "8px";
+        p.innerHTML = `<strong>Bukti Video (Google Drive):</strong> ${link}`;
+        const lastSheet = container.querySelector(".f4-sheet:last-child") || container;
+        lastSheet.appendChild(p);
+      }
+    }
+    showToast("Link Google Drive Video berhasil ditempelkan ke lembar formulir!");
+  }
+  function handleEvidenceImageUpload(event) {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        appState.evidenceImages.push({
+          name: file.name,
+          dataUrl: e.target.result
+        });
+        renderEvidenceImageThumbnails();
+        syncEvidenceImagesToFields();
+      };
+      reader.readAsDataURL(file);
+    });
+    showToast(`${files.length} gambar bukti berhasil diunggah!`);
+  }
+  function renderEvidenceImageThumbnails() {
+    const container = document.getElementById("evidenceImagesPreviewList");
+    if (!container) return;
+    container.innerHTML = "";
+    appState.evidenceImages.forEach((img, idx) => {
+      const badge = document.createElement("div");
+      badge.className = "relative group w-14 h-14 rounded border border-slate-300 overflow-hidden bg-slate-100";
+      badge.innerHTML = `
+                    <img src="${img.dataUrl}" alt="${img.name}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeEvidenceImage(${idx})" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-red-600 text-white text-[9px] flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                `;
+      container.appendChild(badge);
+    });
+  }
+  function removeEvidenceImage(index) {
+    appState.evidenceImages.splice(index, 1);
+    renderEvidenceImageThumbnails();
+    syncEvidenceImagesToFields();
+  }
+  function syncEvidenceImagesToFields() {
+    const count = appState.evidenceImages.length;
+    if (count > 0) {
+      const names = appState.evidenceImages.map((i) => i.name).join(", ");
+      const container = document.getElementById("directDocumentWorkspaceContainer");
+      if (container) {
+        const targetA = container.querySelector('[data-field="bukti_a"]');
+        if (targetA) targetA.innerText = `Foto Dokumentasi Bukti (${count} Lembar: ${names})`;
+      }
+      toggleAttachedImagesOnSheet();
+    }
+  }
+  function syncVideoDriveLinkToForms(linkValue) {
+    appState.evidenceVideoDriveLink = linkValue.trim();
+  }
+  function setToggleAttachedImagesOnSheet(fn) {
+    if (typeof fn === "function") toggleAttachedImagesOnSheet = fn;
+  }
+  function setSyncEvidenceImagesToFields(fn) {
+    if (typeof fn === "function") syncEvidenceImagesToFields = fn;
+  }
+
+  // src/lib/core/dom-input.js
   var PENANDA_KURSOR = "\u200B";
   function isianKosong(el) {
     if (!el) return true;
@@ -756,7 +979,7 @@
         const rec = container.id === "archivePreviewSheet" ? appState.archives.find((r) => r.id === appState.previewRecordId) : appState.archives.find((r) => r.id === appState.selectedPrintRecordId) || appState.archives.filter((r) => r.model === appState.activePrintModel)[0];
         if (!rec) return;
         if (!rec.data) rec.data = {};
-        rec.data.directSheetHTML = window.lepaskanStempelDariHTML(
+        rec.data.directSheetHTML = lepaskanStempelDariHTML(
           snapshotHTMLDariLembar(container)
         );
       }, 250);
@@ -779,10 +1002,806 @@
       const rec = ambil();
       if (!rec) return;
       if (!rec.data) rec.data = {};
-      rec.data.directSheetHTML = window.lepaskanStempelDariHTML(
+      rec.data.directSheetHTML = lepaskanStempelDariHTML(
         snapshotHTMLDariLembar(el)
       );
     });
+  }
+
+  // src/lib/core/dst-behaviors.js
+  var dst_behaviors_exports = {};
+  __export(dst_behaviors_exports, {
+    BATAS_TEKS_BARIS_DST: () => BATAS_TEKS_BARIS_DST,
+    POLA_BARIS_DST: () => POLA_BARIS_DST,
+    attachDstAutoBehavior: () => attachDstAutoBehavior,
+    bacaBarisDst: () => bacaBarisDst,
+    barisDstDiKursor: () => barisDstDiKursor,
+    barisDstKosong: () => barisDstKosong,
+    batalkanDstOtomatis: () => batalkanDstOtomatis,
+    bersihkanIsianBaris: () => bersihkanIsianBaris,
+    dstAutoSeq: () => dstAutoSeq,
+    dstPristin: () => dstPristin,
+    jagaKursorDiBaris: () => jagaKursorDiBaris,
+    lepasKataDst: () => lepasKataDst,
+    membungkusBarisDst: () => membungkusBarisDst,
+    naikkanNomorBaris: () => naikkanNomorBaris,
+    nomorBarisBerikutnya: () => nomorBarisBerikutnya,
+    pindahkanDstKeBarisBerikut: () => pindahkanDstKeBarisBerikut,
+    simpanPristinBarisDst: () => simpanPristinBarisDst
+  });
+  var dstPristin = /* @__PURE__ */ new WeakMap();
+  var dstAutoSeq = 0;
+  var POLA_BARIS_DST = /^(\d{1,3}|[A-Za-z])\.(\s*)([\s\S]*?)(dst)([\s*]*)([\s\S]*)$/i;
+  var BATAS_TEKS_BARIS_DST = 300;
+  function nomorBarisBerikutnya(tanda) {
+    if (/^\d+$/.test(tanda)) return String(parseInt(tanda, 10) + 1);
+    return String.fromCharCode(tanda.charCodeAt(0) + 1);
+  }
+  function membungkusBarisDst(el) {
+    if (el.children.length < 2) return false;
+    const anak = el.querySelectorAll("div, p, li, tr, td");
+    for (let i = 0; i < anak.length; i++) {
+      const t = (anak[i].textContent || "").replace(/[\u200B\u00A0]/g, " ").trim();
+      if (!t || t.length > BATAS_TEKS_BARIS_DST) continue;
+      const c = POLA_BARIS_DST.exec(t);
+      if (c && !/dst/i.test(c[3]) && !/dst/i.test(c[6])) return true;
+    }
+    return false;
+  }
+  function bacaBarisDst(el) {
+    if (!el || el.nodeType !== 1 || !el.textContent) return null;
+    const teks = el.textContent.replace(/[\u200B\u00A0]/g, " ").trim();
+    if (!teks || teks.length > BATAS_TEKS_BARIS_DST) return null;
+    const cocok = POLA_BARIS_DST.exec(teks);
+    if (!cocok) return null;
+    if (/dst/i.test(cocok[3]) || /dst/i.test(cocok[6])) return null;
+    if (membungkusBarisDst(el)) return null;
+    const sisaKetik = (cocok[6] || "").trim();
+    return {
+      tanda: cocok[1],
+      ekor: cocok[5] || "",
+      // Isi baris = bagian antara nomor dan "dst", ditambah ketikan
+      // yang jatuh setelah "dst" (bila petugas mengklik ujung baris).
+      isi: (cocok[3] + " " + sisaKetik).replace(/[.\s]/g, "")
+    };
+  }
+  function simpanPristinBarisDst(container) {
+    if (!container) return;
+    container.querySelectorAll("div, p, li, tr").forEach((el) => {
+      if (dstPristin.has(el)) return;
+      if (!bacaBarisDst(el)) return;
+      dstPristin.set(el, el.outerHTML);
+    });
+  }
+  function barisDstDiKursor(container) {
+    const sel = window.getSelection();
+    const simpul = sel && sel.anchorNode ? sel.anchorNode : null;
+    if (!simpul || !container.contains(simpul)) return null;
+    let el = simpul.nodeType === 3 ? simpul.parentElement : simpul;
+    let naik = 0;
+    while (el && el !== container && container.contains(el) && naik < 8) {
+      const info = bacaBarisDst(el);
+      if (info) return { baris: el, info };
+      el = el.parentElement;
+      naik++;
+    }
+    return null;
+  }
+  function barisDstKosong(el) {
+    const teks = (el.textContent || "").replace(/[\u200B\u00A0]/g, " ").trim();
+    return teks.replace(/^(\d{1,3}|[A-Za-z])\./, "").replace(/[.\s*]/g, "") === "";
+  }
+  function bersihkanIsianBaris(el) {
+    el.querySelectorAll("[contenteditable], .pspp-field, .pspp-blank, .b1-dot-field").forEach((k) => {
+      k.innerHTML = "";
+      k.removeAttribute("data-kosong");
+      k.removeAttribute("data-pspp-bound");
+      k.removeAttribute("data-field");
+      k.removeAttribute("tabindex");
+    });
+  }
+  function naikkanNomorBaris(el, tanda) {
+    const berikut = nomorBarisBerikutnya(tanda);
+    const penelusur = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while (n = penelusur.nextNode()) {
+      if (!/^\s*(\d{1,3}|[A-Za-z])\./.test(n.nodeValue)) continue;
+      n.nodeValue = n.nodeValue.replace(/^(\s*)(\d{1,3}|[A-Za-z])\./, `$1${berikut}.`);
+      return true;
+    }
+    return false;
+  }
+  function lepasKataDst(el) {
+    const simpulTeks = [];
+    const penelusur = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while (n = penelusur.nextNode()) simpulTeks.push(n);
+    for (let i = simpulTeks.length - 1; i >= 0; i--) {
+      const simpul = simpulTeks[i];
+      const asli = simpul.nodeValue;
+      let terakhir = null;
+      const pencari = /dst/gi;
+      let m;
+      while (m = pencari.exec(asli)) terakhir = m;
+      if (!terakhir) continue;
+      const teksSesudah = simpulTeks.slice(i + 1).map((t) => t.nodeValue).join("");
+      if (/dst/i.test(teksSesudah)) continue;
+      const sebelum = asli.slice(0, terakhir.index);
+      const sesudah = asli.slice(terakhir.index + 3);
+      const adaTeksSebelumnya = simpulTeks.slice(0, i).some((t) => t.nodeValue.trim());
+      let bersih;
+      if (/^[.\s]*$/.test(sebelum)) {
+        bersih = "";
+      } else {
+        bersih = sebelum.replace(/[.\s]+$/, " ");
+        if (!adaTeksSebelumnya) {
+          const penanda = /^\s*(\d{1,3}|[A-Za-z])\.\s*$/.exec(bersih);
+          if (penanda) bersih = penanda[1] + ". ";
+        }
+      }
+      const baru = bersih + sesudah;
+      simpul.nodeValue = baru;
+      const sel = window.getSelection();
+      if (sel && sel.anchorNode === simpul) {
+        try {
+          const rentang = document.createRange();
+          rentang.setStart(simpul, baru.length);
+          rentang.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(rentang);
+        } catch (_e) {
+        }
+      }
+      return {
+        simpul,
+        // Posisi kata "dst" di dalam simpul ini sesudah dilepas.
+        // Dipakai saat pembatalan untuk menaruh "dst" kembali di
+        // tempat semula.
+        posisi: bersih.length
+      };
+    }
+    return null;
+  }
+  function pindahkanDstKeBarisBerikut(baris, info) {
+    if (!baris || !baris.parentNode) return null;
+    if (dstAutoState.has(baris)) return null;
+    const pristin = dstPristin.get(baris);
+    let salinan = null;
+    if (pristin) {
+      const tampung = document.createElement("div");
+      tampung.innerHTML = pristin;
+      salinan = tampung.firstElementChild;
+    }
+    if (!salinan) {
+      salinan = baris.cloneNode(true);
+      bersihkanIsianBaris(salinan);
+    } else {
+      salinan.querySelectorAll("[data-field]").forEach((k) => k.removeAttribute("data-field"));
+      salinan.querySelectorAll("[data-kosong]").forEach((k) => k.removeAttribute("data-kosong"));
+    }
+    naikkanNomorBaris(salinan, info.tanda);
+    const ekor = lepasKataDst(baris);
+    if (!ekor) return null;
+    baris.parentNode.insertBefore(salinan, baris.nextSibling);
+    salinan.setAttribute("data-dst-auto-id", "dst-" + ++dstAutoSeq);
+    if (!dstPristin.has(salinan)) dstPristin.set(salinan, salinan.outerHTML);
+    dstAutoState.set(baris, { salinan, ekor });
+    return ekor;
+  }
+  function jagaKursorDiBaris(baris, ekor) {
+    const sel = window.getSelection();
+    if (!sel) return;
+    const simpulKursor = sel.anchorNode;
+    const masihDiBaris = simpulKursor && (baris.contains(simpulKursor) || simpulKursor === baris);
+    if (masihDiBaris && simpulKursor.nodeType === 3) return;
+    const sasaran = baris.querySelector && baris.querySelector(".pspp-field, .pspp-blank, .b1-dot-field") || (ekor && ekor.simpul && ekor.simpul.isConnected ? ekor.simpul : null) || baris;
+    const rentang = document.createRange();
+    if (sasaran.nodeType === 3) {
+      rentang.setStart(sasaran, Math.min(1, sasaran.nodeValue.length));
+    } else {
+      rentang.selectNodeContents(sasaran);
+      rentang.collapse(false);
+    }
+    rentang.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(rentang);
+  }
+  function batalkanDstOtomatis(baris) {
+    const state = dstAutoState.get(baris);
+    if (!state) return false;
+    if (!barisDstKosong(baris)) return false;
+    const info = bacaBarisDst(state.salinan);
+    if (!info || info.isi) return false;
+    if (state.salinan.parentNode) state.salinan.parentNode.removeChild(state.salinan);
+    if (state.ekor && state.ekor.simpul && state.ekor.simpul.isConnected) {
+      try {
+        const simpul = state.ekor.simpul;
+        const isi = simpul.nodeValue || "";
+        if (!/dst/i.test(isi)) {
+          const posisi = Math.max(0, Math.min(state.ekor.posisi, isi.length));
+          simpul.nodeValue = isi.slice(0, posisi) + "dst" + isi.slice(posisi);
+          const sel = window.getSelection();
+          if (sel) {
+            const isian = baris.querySelector && baris.querySelector(".pspp-field, .pspp-blank, .b1-dot-field");
+            const rentang = document.createRange();
+            if (isian) {
+              rentang.selectNodeContents(isian);
+              rentang.collapse(false);
+            } else {
+              rentang.setStart(simpul, posisi);
+              rentang.collapse(true);
+            }
+            sel.removeAllRanges();
+            sel.addRange(rentang);
+          }
+        }
+      } catch (_e) {
+      }
+    }
+    dstAutoState.delete(baris);
+    return true;
+  }
+  function attachDstAutoBehavior(container) {
+    if (!container || container.dataset.dstAutoBound === "1") return;
+    container.dataset.dstAutoBound = "1";
+    container.addEventListener("keydown", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const kunci = event.key;
+      if (typeof kunci !== "string" || kunci.length !== 1) return;
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount || !sel.isCollapsed) return;
+      const simpul = sel.anchorNode;
+      if (!simpul || simpul.nodeType !== 3) return;
+      if (!barisDstDiKursor(container)) return;
+      const teks = simpul.nodeValue;
+      const cocok = /dst/i.exec(teks);
+      if (!cocok) return;
+      const penanda = /^\s*(\d{1,3}|[A-Za-z])\.\s*/.exec(teks);
+      const awalIsian = penanda ? penanda[0].length : 0;
+      let tujuan = null;
+      if (sel.anchorOffset > cocok.index) {
+        tujuan = cocok.index;
+      } else if (sel.anchorOffset < awalIsian) {
+        tujuan = Math.min(awalIsian, cocok.index);
+      }
+      if (tujuan === null) return;
+      const rentang = document.createRange();
+      rentang.setStart(simpul, tujuan);
+      rentang.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(rentang);
+    });
+    container.addEventListener("input", () => {
+      const kena = barisDstDiKursor(container);
+      if (kena) {
+        if (kena.info.isi) {
+          const ekor = pindahkanDstKeBarisBerikut(kena.baris, kena.info);
+          if (ekor) jagaKursorDiBaris(kena.baris, ekor);
+        }
+        return;
+      }
+      const sel = window.getSelection();
+      let el = sel && sel.anchorNode ? sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode : null;
+      let naik = 0;
+      while (el && el !== container && container.contains(el) && naik < 8) {
+        if (dstAutoState.has(el)) {
+          batalkanDstOtomatis(el);
+          return;
+        }
+        el = el.parentElement;
+        naik++;
+      }
+    });
+  }
+
+  // src/lib/core/table-behaviors.js
+  var table_behaviors_exports = {};
+  __export(table_behaviors_exports, {
+    POLA_PENANDA_SEL: () => POLA_PENANDA_SEL,
+    POLA_SEL_FILLER: () => POLA_SEL_FILLER,
+    SEL_ISIAN_TABEL: () => SEL_ISIAN_TABEL,
+    adalahBarisPenutup: () => adalahBarisPenutup,
+    attachHapusBarisBehavior: () => attachHapusBarisBehavior,
+    attachTabelAutoBehavior: () => attachTabelAutoBehavior,
+    bacaTabelDaftar: () => bacaTabelDaftar,
+    barisTabelKosong: () => barisTabelKosong,
+    batalkanBarisTabel: () => batalkanBarisTabel,
+    hapusBarisTabel: () => hapusBarisTabel,
+    hapusTombolHapusDariHTML: () => hapusTombolHapusDariHTML,
+    kembalikanBarisPenutup: () => kembalikanBarisPenutup,
+    lepasDstDiSel: () => lepasDstDiSel,
+    materikanBarisTabel: () => materikanBarisTabel,
+    naikkanLabel: () => naikkanLabel,
+    pasangTombolHapusBaris: () => pasangTombolHapusBaris,
+    rapikanKetikanDiPenanda: () => rapikanKetikanDiPenanda,
+    salinBarisTabel: () => salinBarisTabel,
+    simpanPristinBarisTabel: () => simpanPristinBarisTabel,
+    sisaKetikanPenanda: () => sisaKetikanPenanda,
+    tabelAutoSeq: () => tabelAutoSeq,
+    tambahTombolHapusBaris: () => tambahTombolHapusBaris,
+    teksLuarIsian: () => teksLuarIsian,
+    teksSelTabel: () => teksSelTabel
+  });
+  var SEL_ISIAN_TABEL = ".pspp-field, .pspp-blank, .b1-dot-field, [data-field]";
+  var POLA_PENANDA_SEL = /^(dst|\d{1,3}|\d{1,3}\.|[A-Za-z]{1,3}[-.]?\d{1,3})$/i;
+  var POLA_SEL_FILLER = /^dan seterusnya/i;
+  var tabelAutoSeq = 0;
+  function teksSelTabel(td) {
+    if (!td) return "";
+    return (td.textContent || "").replace(/[\u200B\u00A0]/g, " ").trim();
+  }
+  function naikkanLabel(teks) {
+    const cocok = /^(\s*[^\d]{0,6}?)(\d{1,4})(\D{0,3})$/.exec(teks || "");
+    if (!cocok) return null;
+    const basis = parseInt(cocok[2], 10);
+    if (isNaN(basis)) return null;
+    const angka = String(basis + 1).padStart(cocok[2].length, "0");
+    return cocok[1] + angka + cocok[3];
+  }
+  function bacaTabelDaftar(table) {
+    if (!table || table.tagName !== "TABLE") return null;
+    if (!table.tHead || !table.tHead.querySelector("th")) return null;
+    const tbody = table.tBodies && table.tBodies[0];
+    if (!tbody || tbody.rows.length < 2) return null;
+    const baris = tbody.rows[tbody.rows.length - 1];
+    const sel = Array.prototype.slice.call(baris.cells);
+    if (sel.length < 3) return null;
+    const tetap = [];
+    for (let i = 0; i < sel.length; i++) {
+      let sama = null;
+      let konsisten = true;
+      for (let r = 0; r < tbody.rows.length; r++) {
+        const td = tbody.rows[r].cells[i];
+        if (!td || td.matches(SEL_ISIAN_TABEL) || td.querySelector(SEL_ISIAN_TABEL)) {
+          konsisten = false;
+          break;
+        }
+        const teks = teksSelTabel(td);
+        if (!teks) {
+          konsisten = false;
+          break;
+        }
+        if (sama === null) sama = teks;
+        else if (sama !== teks) {
+          konsisten = false;
+          break;
+        }
+      }
+      tetap[i] = konsisten && sama ? sama : null;
+    }
+    let adaIsian = false;
+    for (let i = 0; i < sel.length; i++) {
+      const td = sel[i];
+      if (td.matches(SEL_ISIAN_TABEL) || td.querySelector(SEL_ISIAN_TABEL)) {
+        adaIsian = true;
+        continue;
+      }
+      const teks = teksSelTabel(td);
+      if (teks && !POLA_PENANDA_SEL.test(teks) && !POLA_SEL_FILLER.test(teks) && tetap[i] !== teks) {
+        return null;
+      }
+    }
+    if (!adaIsian) return null;
+    let dstDi = -1;
+    for (let i = 0; i < sel.length; i++) {
+      if (/^dst$/i.test(teksSelTabel(sel[i]))) {
+        dstDi = i;
+        break;
+      }
+    }
+    return { baris, dstDi, pristin: baris.outerHTML, tetap };
+  }
+  function simpanPristinBarisTabel(container) {
+    if (!container) return;
+    container.querySelectorAll("table").forEach((table) => {
+      if (tabelAutoState.has(table)) return;
+      const info = bacaTabelDaftar(table);
+      if (!info) return;
+      tabelAutoState.set(table, {
+        pristin: info.pristin,
+        dstDi: info.dstDi,
+        tetap: info.tetap || [],
+        induk: /* @__PURE__ */ new Map()
+      });
+    });
+  }
+  function teksLuarIsian(td) {
+    if (!td) return "";
+    let hasil = "";
+    const penelusur = document.createTreeWalker(td, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while (n = penelusur.nextNode()) {
+      const induk = n.parentElement;
+      if (induk && induk.closest && induk.closest(SEL_ISIAN_TABEL)) continue;
+      hasil += n.nodeValue || "";
+    }
+    return hasil.replace(/[\u200B\u00A0]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function barisTabelKosong(baris, state) {
+    if (!baris || !baris.querySelectorAll) return true;
+    const isian = baris.querySelectorAll(SEL_ISIAN_TABEL);
+    for (let i = 0; i < isian.length; i++) {
+      if (teksSelTabel(isian[i])) return false;
+    }
+    const tetap = state && state.tetap || [];
+    if (baris.cells) {
+      for (let i = 0; i < baris.cells.length; i++) {
+        const teks = teksLuarIsian(baris.cells[i]);
+        if (!teks) continue;
+        if (POLA_PENANDA_SEL.test(teks)) continue;
+        if (POLA_SEL_FILLER.test(teks)) continue;
+        if (tetap[i] && tetap[i] === teksSelTabel(baris.cells[i])) continue;
+        return false;
+      }
+    }
+    return true;
+  }
+  function lepasDstDiSel(td) {
+    if (!td) return;
+    const penelusur = document.createTreeWalker(td, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while (n = penelusur.nextNode()) {
+      if (!/dst/i.test(n.nodeValue)) continue;
+      const induk = n.parentElement;
+      if (induk && induk.closest && induk.closest(SEL_ISIAN_TABEL)) continue;
+      const sel = window.getSelection();
+      const diSimpulIni = sel && sel.anchorNode === n;
+      n.nodeValue = n.nodeValue.replace(/\s*dst\s*/i, "");
+      if (diSimpulIni) {
+        const isian = td.querySelector(SEL_ISIAN_TABEL);
+        try {
+          const rentang = document.createRange();
+          if (isian) {
+            rentang.selectNodeContents(isian);
+            rentang.collapse(false);
+          } else {
+            rentang.setStart(n, 0);
+            rentang.collapse(true);
+          }
+          sel.removeAllRanges();
+          sel.addRange(rentang);
+        } catch (_e) {
+        }
+      }
+      return;
+    }
+  }
+  function sisaKetikanPenanda(teks, penanda) {
+    const asli = (teks || "").trim();
+    if (!asli) return "";
+    const langsung = new RegExp("\\s*" + penanda + "\\s*", "gi");
+    if (langsung.test(asli)) {
+      return asli.replace(langsung, " ").replace(/\s+/g, " ").trim();
+    }
+    const tengah = new RegExp("^" + penanda[0] + "([\\s\\S]*)" + penanda.slice(1) + "$", "i");
+    const cocok = tengah.exec(asli);
+    if (!cocok) return "";
+    return cocok[1].replace(/\s+/g, " ").trim();
+  }
+  function rapikanKetikanDiPenanda(baris, state) {
+    if (!baris || !state || !(state.dstDi >= 0) || !baris.cells) return false;
+    const td = baris.cells[state.dstDi];
+    if (!td) return false;
+    const penelusur = document.createTreeWalker(td, NodeFilter.SHOW_TEXT, null);
+    let n;
+    let simpul = null;
+    let sisa = "";
+    while (n = penelusur.nextNode()) {
+      const induk = n.parentElement;
+      if (induk && induk.closest && induk.closest(SEL_ISIAN_TABEL)) continue;
+      const isi = (n.nodeValue || "").trim();
+      if (!isi || /^dst$/i.test(isi)) continue;
+      const buangan = sisaKetikanPenanda(isi, "dst");
+      if (!buangan) continue;
+      simpul = n;
+      sisa = buangan;
+      break;
+    }
+    if (!simpul) return false;
+    const isian = state.dstDi > 0 ? td.querySelector(SEL_ISIAN_TABEL) : baris.querySelector(SEL_ISIAN_TABEL);
+    if (!isian) return false;
+    const sel = window.getSelection();
+    const kursorDiSel = !!(sel && sel.anchorNode && td.contains(sel.anchorNode));
+    const isiLama = (isian.textContent || "").replace(/\s+/g, " ").trim();
+    isian.textContent = isiLama ? isiLama + " " + sisa : sisa;
+    simpul.nodeValue = "dst";
+    if (kursorDiSel) {
+      try {
+        const rentang = document.createRange();
+        rentang.selectNodeContents(isian);
+        rentang.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(rentang);
+      } catch (_e) {
+      }
+    }
+    return true;
+  }
+  function materikanBarisTabel(baris, state) {
+    if (!baris || !baris.cells || !baris.cells.length) return [];
+    if (state.dstDi === 0) {
+      let nomor = 1;
+      const rows = baris.parentNode.rows;
+      for (let i = 0; i < rows.length; i++) {
+        if (rows[i] === baris) break;
+        if (/^\d+$/.test(teksSelTabel(rows[i].cells[0]))) nomor++;
+      }
+      baris.cells[0].textContent = String(nomor);
+      return [];
+    }
+    if (state.dstDi > 0) lepasDstDiSel(baris.cells[state.dstDi]);
+    const dilepas = [];
+    const tetap = state.tetap || [];
+    for (let i = 0; i < baris.cells.length; i++) {
+      const td = baris.cells[i];
+      if (td.matches(SEL_ISIAN_TABEL) || td.querySelector(SEL_ISIAN_TABEL)) continue;
+      const teks = teksSelTabel(td);
+      if (!teks || !POLA_SEL_FILLER.test(teks)) continue;
+      if (tetap[i] === teks) continue;
+      dilepas.push({ index: i, teks });
+      td.textContent = "";
+    }
+    return dilepas;
+  }
+  function salinBarisTabel(table, state, barisTerakhir) {
+    const tampung = document.createElement("tbody");
+    tampung.innerHTML = state.pristin;
+    const salinan = tampung.firstElementChild;
+    if (!salinan || !salinan.cells) return null;
+    salinan.querySelectorAll(SEL_ISIAN_TABEL).forEach((k) => {
+      k.innerHTML = "";
+      k.removeAttribute("data-field");
+      k.removeAttribute("data-kosong");
+      k.removeAttribute("data-pspp-bound");
+      k.removeAttribute("tabindex");
+    });
+    if (state.dstDi !== 0) {
+      const berikut = naikkanLabel(teksSelTabel(barisTerakhir.cells[0]));
+      if (berikut !== null) salinan.cells[0].textContent = berikut;
+    }
+    const tetap = state.tetap || [];
+    if (salinan.cells) {
+      for (let i = 0; i < salinan.cells.length; i++) {
+        const td = salinan.cells[i];
+        if (td.matches(SEL_ISIAN_TABEL) || td.querySelector(SEL_ISIAN_TABEL)) continue;
+        const teks = teksSelTabel(td);
+        if (!teks || !POLA_SEL_FILLER.test(teks)) continue;
+        if (tetap[i] === teks) continue;
+        td.textContent = "";
+      }
+    }
+    const tbody = table.tBodies[0];
+    if (!tbody) return null;
+    tbody.appendChild(salinan);
+    salinan.setAttribute("data-tabel-auto", "tabel-" + ++tabelAutoSeq);
+    tambahTombolHapusBaris(salinan);
+    return salinan;
+  }
+  function batalkanBarisTabel(table, state, baris) {
+    const entri = state.induk.get(baris);
+    if (!entri) return false;
+    if (!barisTabelKosong(baris, state)) return false;
+    const tbody = table.tBodies[0];
+    const salinan = entri.salinan;
+    if (!tbody || !salinan || !salinan.parentNode) return false;
+    if (tbody.rows[tbody.rows.length - 1] !== salinan) return false;
+    if (!barisTabelKosong(salinan, state)) return false;
+    tbody.removeChild(salinan);
+    if (state.dstDi === 0 && entri.dstAsli) {
+      baris.cells[0].textContent = entri.dstAsli;
+    } else if (state.dstDi > 0) {
+      const td = baris.cells[state.dstDi];
+      if (td && !/dst/i.test(td.textContent || "")) {
+        td.insertBefore(document.createTextNode("dst"), td.firstChild);
+      }
+    }
+    (entri.fillerAsli || []).forEach(({ index, teks }) => {
+      const td = baris.cells[index];
+      if (td && !teksSelTabel(td)) td.textContent = teks;
+    });
+    state.induk.delete(baris);
+    return true;
+  }
+  function attachTabelAutoBehavior(container) {
+    if (!container || container.dataset.tabelAutoBound === "1") return;
+    container.dataset.tabelAutoBound = "1";
+    container.addEventListener("mousedown", (event) => {
+      if (event.button !== 0) return;
+      if (event.target.closest && event.target.closest(SEL_ISIAN_TABEL)) return;
+      const td = event.target.closest ? event.target.closest("td, th") : null;
+      if (!td) return;
+      const table = td.closest("table");
+      if (!table || !container.contains(table)) return;
+      if (!tabelAutoState.has(table)) return;
+      const baris = td.parentElement;
+      if (!baris || baris.tagName !== "TR") return;
+      const tbody = table.tBodies[0];
+      if (!tbody || tbody.rows[tbody.rows.length - 1] !== baris) return;
+      const kolomNomor = td.cellIndex === 0;
+      const adaDst = /dst/i.test(td.textContent || "");
+      if (!kolomNomor && !adaDst) return;
+      const isian = td.querySelector(SEL_ISIAN_TABEL) || baris.querySelector(SEL_ISIAN_TABEL);
+      if (!isian) return;
+      event.preventDefault();
+      pasangKursorDiIsian(isian, { x: event.clientX, diAkhir: false });
+    });
+    container.addEventListener("keydown", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const kunci = event.key;
+      if (typeof kunci !== "string" || kunci.length !== 1) return;
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount || !sel.isCollapsed) return;
+      const simpul = sel.anchorNode;
+      if (!simpul || simpul.nodeType !== 3) return;
+      if (!/dst/i.test(simpul.nodeValue)) return;
+      const td = simpul.parentElement && simpul.parentElement.closest ? simpul.parentElement.closest("td, th") : null;
+      if (!td) return;
+      const table = td.closest("table");
+      if (!table || !container.contains(table)) return;
+      if (!tabelAutoState.has(table)) return;
+      const cocok = /dst/i.exec(simpul.nodeValue);
+      if (!cocok) return;
+      if (sel.anchorOffset <= cocok.index) return;
+      if (sel.anchorOffset >= cocok.index + 3) return;
+      const isian = td.querySelector(SEL_ISIAN_TABEL);
+      const rentang = document.createRange();
+      if (isian) {
+        rentang.selectNodeContents(isian);
+        rentang.collapse(true);
+      } else {
+        rentang.setStart(simpul, cocok.index);
+        rentang.collapse(true);
+      }
+      sel.removeAllRanges();
+      sel.addRange(rentang);
+    });
+    container.addEventListener("input", () => {
+      const sel = window.getSelection();
+      if (!sel || !sel.anchorNode) return;
+      let simpul = sel.anchorNode;
+      if (simpul.nodeType === 3) simpul = simpul.parentElement;
+      if (!simpul || !simpul.closest) return;
+      const td = simpul.closest("td, th");
+      if (!td) return;
+      const table = td.closest("table");
+      if (!table || !container.contains(table)) return;
+      const state = tabelAutoState.get(table);
+      if (!state) return;
+      const tbody = table.tBodies[0];
+      if (!tbody || !tbody.rows.length) return;
+      const baris = td.parentElement;
+      if (!baris || baris.tagName !== "TR") return;
+      if (state.dstDi >= 0 && baris.cells && baris.cells[state.dstDi] === td) {
+        rapikanKetikanDiPenanda(baris, state);
+      }
+      if (state.induk.has(baris)) {
+        batalkanBarisTabel(table, state, baris);
+        return;
+      }
+      if (baris !== tbody.rows[tbody.rows.length - 1]) return;
+      if (barisTabelKosong(baris, state)) return;
+      const dstAsli = state.dstDi === 0 ? teksSelTabel(baris.cells[0]) : "";
+      const fillerAsli = materikanBarisTabel(baris, state);
+      const salinan = salinBarisTabel(table, state, baris);
+      if (!salinan) return;
+      state.induk.set(baris, {
+        salinan,
+        dstAsli,
+        fillerAsli
+      });
+    });
+  }
+  function tambahTombolHapusBaris(baris) {
+    if (!baris || baris.tagName !== "TR" || !baris.cells || !baris.cells.length) return;
+    const td = baris.cells[baris.cells.length - 1];
+    if (!td || td.querySelector("." + KELAS_TOMBOL_HAPUS_BARIS)) return;
+    const tombol = document.createElement("button");
+    tombol.type = "button";
+    tombol.className = KELAS_TOMBOL_HAPUS_BARIS + " no-print";
+    tombol.contentEditable = "false";
+    tombol.setAttribute("title", "Hapus baris ini");
+    tombol.setAttribute("aria-label", "Hapus baris ini");
+    tombol.dataset.hapusBaris = "1";
+    let sedangHapus = false;
+    tombol.addEventListener("mousedown", function(ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (sedangHapus) return;
+      sedangHapus = true;
+      setTimeout(function() {
+        sedangHapus = false;
+      }, 0);
+      const b = tombol.closest("tr");
+      const t = tombol.closest("table");
+      if (b && t) hapusBarisTabel(t, b);
+    });
+    tombol.addEventListener("click", function(ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (sedangHapus) return;
+      const b = tombol.closest("tr");
+      const t = tombol.closest("table");
+      if (b && t) hapusBarisTabel(t, b);
+    });
+    td.appendChild(tombol);
+    td.style.position = "relative";
+  }
+  function adalahBarisPenutup(baris, state) {
+    if (!baris) return false;
+    if (state && state.dstDi >= 0) {
+      const td = baris.cells[state.dstDi];
+      return !!td && /dst/i.test(td.textContent || "");
+    }
+    return /dan seterusnya/i.test(baris.textContent || "");
+  }
+  function kembalikanBarisPenutup(table, state) {
+    const tbody = table.tBodies && table.tBodies[0];
+    if (!tbody || !state || !state.pristin) return;
+    const tampung = document.createElement("tbody");
+    tampung.innerHTML = state.pristin;
+    const penutup = tampung.firstElementChild;
+    if (!penutup) return;
+    penutup.querySelectorAll(SEL_ISIAN_TABEL).forEach((k) => {
+      k.innerHTML = "";
+      k.removeAttribute("data-field");
+      k.removeAttribute("data-kosong");
+      k.removeAttribute("data-pspp-bound");
+      k.removeAttribute("tabindex");
+    });
+    tbody.appendChild(penutup);
+    tambahTombolHapusBaris(penutup);
+  }
+  function hapusBarisTabel(table, baris) {
+    const tbody = table.tBodies && table.tBodies[0];
+    if (!tbody || !baris || baris.parentNode !== tbody) return;
+    if (tbody.rows.length <= 1) {
+      showToast("Minimal satu baris harus tetap ada.");
+      return;
+    }
+    const state = tabelAutoState.get(table);
+    const autoDihapus = baris.hasAttribute("data-tabel-auto");
+    tbody.removeChild(baris);
+    if (state) {
+      Array.from(state.induk.keys()).forEach((induk) => {
+        const entri = state.induk.get(induk);
+        if (!induk.isConnected || !entri || !entri.salinan || !entri.salinan.isConnected) {
+          state.induk.delete(induk);
+        }
+      });
+      if (autoDihapus && !adalahBarisPenutup(tbody.rows[tbody.rows.length - 1], state)) {
+        kembalikanBarisPenutup(table, state);
+      }
+    }
+    showToast("Baris tabel dihapus.");
+  }
+  function pasangTombolHapusBaris(container) {
+    if (!container) return;
+    container.querySelectorAll("table").forEach((table) => {
+      if (!table.tHead || !table.tHead.querySelector("th")) return;
+      const tbody = table.tBodies && table.tBodies[0];
+      if (!tbody || !tbody.rows.length) return;
+      Array.from(tbody.rows).forEach(tambahTombolHapusBaris);
+    });
+  }
+  function attachHapusBarisBehavior(container) {
+    if (!container || container.dataset.hapusBarisBound === "1") return;
+    container.dataset.hapusBarisBound = "1";
+    container.addEventListener("click", (event) => {
+      const tombol = event.target.closest ? event.target.closest("." + KELAS_TOMBOL_HAPUS_BARIS) : null;
+      if (!tombol || !container.contains(tombol)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const baris = tombol.closest("tr");
+      const table = tombol.closest("table");
+      if (baris && table) hapusBarisTabel(table, baris);
+    });
+  }
+  function hapusTombolHapusDariHTML(html) {
+    if (!html || html.indexOf(KELAS_TOMBOL_HAPUS_BARIS) === -1) return html;
+    const wadah = document.createElement("div");
+    wadah.innerHTML = html;
+    wadah.querySelectorAll("." + KELAS_TOMBOL_HAPUS_BARIS).forEach((el) => el.remove());
+    return wadah.innerHTML;
   }
 
   // src/lib/core/legacy-monolith.js
@@ -1203,139 +2222,6 @@
     openLaporanCategory(category);
     if (modelCode) openSpecificForm(modelCode);
   }
-  var STEMPEL_SVG_HTML = `
-            <svg width="86" height="86" viewBox="0 0 120 120" style="opacity:0.88;" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="60" cy="60" r="57" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
-                <circle cx="60" cy="60" r="52" fill="none" stroke="#1d4ed8" stroke-width="1"/>
-                <text x="60" y="34" font-family="Arial, sans-serif" font-size="6.2" font-weight="bold" fill="#1d4ed8" text-anchor="middle" letter-spacing="0.3">BADAN PENGAWAS PEMILU</text>
-                <line x1="14" y1="45" x2="106" y2="45" stroke="#1d4ed8" stroke-width="1.2"/>
-                <text x="60" y="66" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8" text-anchor="middle" letter-spacing="1">BAWASLU</text>
-                <line x1="14" y1="75" x2="106" y2="75" stroke="#1d4ed8" stroke-width="1.2"/>
-                <text x="60" y="97" font-family="Arial, sans-serif" font-size="6.2" font-weight="bold" fill="#1d4ed8" text-anchor="middle" letter-spacing="0.3">KOTA PASURUAN</text>
-            </svg>
-        `;
-  function getGambarStempelHTML() {
-    const mode = appState.stampMode || "box";
-    if (mode === "official") return STEMPEL_SVG_HTML;
-    if (mode === "custom" && appState.customStampDataUrl) {
-      return `<img src="${appState.customStampDataUrl}" alt="Stempel" style="opacity:0.9;" />`;
-    }
-    return "";
-  }
-  function terapkanStempelPadaHTML(html) {
-    if (!html) return html;
-    if (!/data-stamp-slot|b1-cap-circle|>CAP<|height:48px/.test(html)) return html;
-    const wadah = document.createElement("div");
-    wadah.innerHTML = html;
-    const slot = cariSlotStempel(wadah);
-    if (slot.length === 0) return html;
-    const mode = appState.stampMode || "box";
-    const gambar = getGambarStempelHTML();
-    slot.forEach((el) => {
-      el.classList.remove("stamp-terisi", "stamp-disembunyikan");
-      el.innerHTML = "";
-      if (mode === "none") {
-        el.classList.add("stamp-disembunyikan");
-      } else if (gambar) {
-        el.innerHTML = gambar;
-        el.classList.add("stamp-terisi");
-      }
-    });
-    return wadah.innerHTML;
-  }
-  function cariSlotStempel(wadah) {
-    const slot = Array.from(wadah.querySelectorAll("[data-stamp-slot], .b1-cap-circle"));
-    wadah.querySelectorAll("div").forEach((el) => {
-      if (el.children.length === 0 && el.textContent.trim() === "CAP") {
-        el.classList.add("stamp-slot");
-        slot.push(el);
-      }
-    });
-    wadah.querySelectorAll('[data-field="penerima"]').forEach((nama) => {
-      const kakak = nama.previousElementSibling;
-      if (!kakak || slot.includes(kakak)) return;
-      const gaya = kakak.getAttribute("style") || "";
-      if (kakak.tagName === "DIV" && !kakak.textContent.trim() && /height:\s*48px/.test(gaya)) {
-        kakak.classList.add("stamp-slot");
-        slot.push(kakak);
-      }
-    });
-    return slot;
-  }
-  function lepaskanStempelDariHTML(html) {
-    if (!html) return html;
-    const bersih = bersihkanGayaLama(html);
-    if (!/stamp-terisi|stamp-disembunyikan|Stempel|>CAP<|height:48px/.test(bersih)) return bersih;
-    const wadah = document.createElement("div");
-    wadah.innerHTML = bersih;
-    cariSlotStempel(wadah).forEach((el) => {
-      el.classList.remove("stamp-terisi", "stamp-disembunyikan");
-      el.innerHTML = "";
-    });
-    return wadah.innerHTML;
-  }
-  function sinkronkanPilihanStempel() {
-    const mode = appState.stampMode || "box";
-    const sel = document.getElementById("printStampModeSelector");
-    if (sel && sel.value !== mode) sel.value = mode;
-    const uploadBtn = document.getElementById("customStampUploadBtn");
-    if (uploadBtn) {
-      if (mode === "custom") uploadBtn.classList.remove("hidden");
-      else uploadBtn.classList.add("hidden");
-    }
-  }
-  function handleStampModeChange(modeValue) {
-    appState.stampMode = modeValue;
-    sinkronkanPilihanStempel();
-    renderSelectedPrintDocument();
-    const api = window.sentraApi;
-    if (api && typeof api.saveSettings === "function") {
-      api.saveSettings({ stamp_mode: modeValue }).catch((err) => {
-        console.error("[SENTRA] gagal menyimpan pilihan stempel:", err);
-      });
-    }
-  }
-  function handleCustomStampUpload(event) {
-    const input = event.target;
-    const file = input && input.files ? input.files[0] : null;
-    if (!file) return;
-    const api = window.sentraApi;
-    if (!api || typeof api.uploadStamp !== "function") {
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        appState.customStampDataUrl = e.target.result;
-        appState.stampMode = "custom";
-        sinkronkanPilihanStempel();
-        renderSelectedPrintDocument();
-        showToast("Gambar stempel berhasil dipasang pada dokumen.");
-        if (api && typeof api.saveSettings === "function") {
-          api.saveSettings({ stamp_mode: "custom", stamp_custom: appState.customStampDataUrl }).catch((err) => showToast("Gagal menyimpan stempel: " + err.message));
-        }
-        if (input) input.value = "";
-      };
-      reader.onerror = function() {
-        showToast("Gagal membaca berkas stempel.");
-        if (input) input.value = "";
-      };
-      reader.readAsDataURL(file);
-      return;
-    }
-    showToast("Mengunggah stempel...");
-    api.uploadStamp(file).then(function(res) {
-      if (!res || !res.ok || !res.url) {
-        throw new Error(res && res.message || "Upload gagal.");
-      }
-      appState.customStampDataUrl = res.url;
-      appState.stampMode = "custom";
-      sinkronkanPilihanStempel();
-      renderSelectedPrintDocument();
-      showToast("Gambar stempel berhasil dipasang pada dokumen.");
-    }).catch(function(err) {
-      showToast("Gagal mengunggah stempel: " + (err && err.message ? err.message : err));
-    }).finally(function() {
-      if (input) input.value = "";
-    });
-  }
   async function muatPengaturanStempel() {
     const api = window.sentraApi;
     if (!api || typeof api.getSettings !== "function") return;
@@ -1573,752 +2459,6 @@
         el.dataset.lebarTerkunci = "1";
       }
     });
-  }
-  var dstPristin = /* @__PURE__ */ new WeakMap();
-  var dstAutoSeq = 0;
-  var POLA_BARIS_DST = /^(\d{1,3}|[A-Za-z])\.(\s*)([\s\S]*?)(dst)([\s*]*)([\s\S]*)$/i;
-  var BATAS_TEKS_BARIS_DST = 300;
-  function nomorBarisBerikutnya(tanda) {
-    if (/^\d+$/.test(tanda)) return String(parseInt(tanda, 10) + 1);
-    return String.fromCharCode(tanda.charCodeAt(0) + 1);
-  }
-  function membungkusBarisDst(el) {
-    if (el.children.length < 2) return false;
-    const anak = el.querySelectorAll("div, p, li, tr, td");
-    for (let i = 0; i < anak.length; i++) {
-      const t = (anak[i].textContent || "").replace(/[\u200B\u00A0]/g, " ").trim();
-      if (!t || t.length > BATAS_TEKS_BARIS_DST) continue;
-      const c = POLA_BARIS_DST.exec(t);
-      if (c && !/dst/i.test(c[3]) && !/dst/i.test(c[6])) return true;
-    }
-    return false;
-  }
-  function bacaBarisDst(el) {
-    if (!el || el.nodeType !== 1 || !el.textContent) return null;
-    const teks = el.textContent.replace(/[\u200B\u00A0]/g, " ").trim();
-    if (!teks || teks.length > BATAS_TEKS_BARIS_DST) return null;
-    const cocok = POLA_BARIS_DST.exec(teks);
-    if (!cocok) return null;
-    if (/dst/i.test(cocok[3]) || /dst/i.test(cocok[6])) return null;
-    if (membungkusBarisDst(el)) return null;
-    const sisaKetik = (cocok[6] || "").trim();
-    return {
-      tanda: cocok[1],
-      ekor: cocok[5] || "",
-      // Isi baris = bagian antara nomor dan "dst", ditambah ketikan
-      // yang jatuh setelah "dst" (bila petugas mengklik ujung baris).
-      isi: (cocok[3] + " " + sisaKetik).replace(/[.\s]/g, "")
-    };
-  }
-  function simpanPristinBarisDst(container) {
-    if (!container) return;
-    container.querySelectorAll("div, p, li, tr").forEach((el) => {
-      if (dstPristin.has(el)) return;
-      if (!bacaBarisDst(el)) return;
-      dstPristin.set(el, el.outerHTML);
-    });
-  }
-  function barisDstDiKursor(container) {
-    const sel = window.getSelection();
-    const simpul = sel && sel.anchorNode ? sel.anchorNode : null;
-    if (!simpul || !container.contains(simpul)) return null;
-    let el = simpul.nodeType === 3 ? simpul.parentElement : simpul;
-    let naik = 0;
-    while (el && el !== container && container.contains(el) && naik < 8) {
-      const info = bacaBarisDst(el);
-      if (info) return { baris: el, info };
-      el = el.parentElement;
-      naik++;
-    }
-    return null;
-  }
-  function barisDstKosong(el) {
-    const teks = (el.textContent || "").replace(/[\u200B\u00A0]/g, " ").trim();
-    return teks.replace(/^(\d{1,3}|[A-Za-z])\./, "").replace(/[.\s*]/g, "") === "";
-  }
-  function bersihkanIsianBaris(el) {
-    el.querySelectorAll("[contenteditable], .pspp-field, .pspp-blank, .b1-dot-field").forEach((k) => {
-      k.innerHTML = "";
-      k.removeAttribute("data-kosong");
-      k.removeAttribute("data-pspp-bound");
-      k.removeAttribute("data-field");
-      k.removeAttribute("tabindex");
-    });
-  }
-  function naikkanNomorBaris(el, tanda) {
-    const berikut = nomorBarisBerikutnya(tanda);
-    const penelusur = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-    let n;
-    while (n = penelusur.nextNode()) {
-      if (!/^\s*(\d{1,3}|[A-Za-z])\./.test(n.nodeValue)) continue;
-      n.nodeValue = n.nodeValue.replace(/^(\s*)(\d{1,3}|[A-Za-z])\./, `$1${berikut}.`);
-      return true;
-    }
-    return false;
-  }
-  function lepasKataDst(el) {
-    const simpulTeks = [];
-    const penelusur = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-    let n;
-    while (n = penelusur.nextNode()) simpulTeks.push(n);
-    for (let i = simpulTeks.length - 1; i >= 0; i--) {
-      const simpul = simpulTeks[i];
-      const asli = simpul.nodeValue;
-      let terakhir = null;
-      const pencari = /dst/gi;
-      let m;
-      while (m = pencari.exec(asli)) terakhir = m;
-      if (!terakhir) continue;
-      const teksSesudah = simpulTeks.slice(i + 1).map((t) => t.nodeValue).join("");
-      if (/dst/i.test(teksSesudah)) continue;
-      const sebelum = asli.slice(0, terakhir.index);
-      const sesudah = asli.slice(terakhir.index + 3);
-      const adaTeksSebelumnya = simpulTeks.slice(0, i).some((t) => t.nodeValue.trim());
-      let bersih;
-      if (/^[.\s]*$/.test(sebelum)) {
-        bersih = "";
-      } else {
-        bersih = sebelum.replace(/[.\s]+$/, " ");
-        if (!adaTeksSebelumnya) {
-          const penanda = /^\s*(\d{1,3}|[A-Za-z])\.\s*$/.exec(bersih);
-          if (penanda) bersih = penanda[1] + ". ";
-        }
-      }
-      const baru = bersih + sesudah;
-      simpul.nodeValue = baru;
-      const sel = window.getSelection();
-      if (sel && sel.anchorNode === simpul) {
-        try {
-          const rentang = document.createRange();
-          rentang.setStart(simpul, baru.length);
-          rentang.collapse(true);
-          sel.removeAllRanges();
-          sel.addRange(rentang);
-        } catch (_e) {
-        }
-      }
-      return {
-        simpul,
-        // Posisi kata "dst" di dalam simpul ini sesudah dilepas.
-        // Dipakai saat pembatalan untuk menaruh "dst" kembali di
-        // tempat semula.
-        posisi: bersih.length
-      };
-    }
-    return null;
-  }
-  function pindahkanDstKeBarisBerikut(baris, info) {
-    if (!baris || !baris.parentNode) return null;
-    if (dstAutoState.has(baris)) return null;
-    const pristin = dstPristin.get(baris);
-    let salinan = null;
-    if (pristin) {
-      const tampung = document.createElement("div");
-      tampung.innerHTML = pristin;
-      salinan = tampung.firstElementChild;
-    }
-    if (!salinan) {
-      salinan = baris.cloneNode(true);
-      bersihkanIsianBaris(salinan);
-    } else {
-      salinan.querySelectorAll("[data-field]").forEach((k) => k.removeAttribute("data-field"));
-      salinan.querySelectorAll("[data-kosong]").forEach((k) => k.removeAttribute("data-kosong"));
-    }
-    naikkanNomorBaris(salinan, info.tanda);
-    const ekor = lepasKataDst(baris);
-    if (!ekor) return null;
-    baris.parentNode.insertBefore(salinan, baris.nextSibling);
-    salinan.setAttribute("data-dst-auto-id", "dst-" + ++dstAutoSeq);
-    if (!dstPristin.has(salinan)) dstPristin.set(salinan, salinan.outerHTML);
-    dstAutoState.set(baris, { salinan, ekor });
-    return ekor;
-  }
-  function jagaKursorDiBaris(baris, ekor) {
-    const sel = window.getSelection();
-    if (!sel) return;
-    const simpulKursor = sel.anchorNode;
-    const masihDiBaris = simpulKursor && (baris.contains(simpulKursor) || simpulKursor === baris);
-    if (masihDiBaris && simpulKursor.nodeType === 3) return;
-    const sasaran = baris.querySelector && baris.querySelector(".pspp-field, .pspp-blank, .b1-dot-field") || (ekor && ekor.simpul && ekor.simpul.isConnected ? ekor.simpul : null) || baris;
-    const rentang = document.createRange();
-    if (sasaran.nodeType === 3) {
-      rentang.setStart(sasaran, Math.min(1, sasaran.nodeValue.length));
-    } else {
-      rentang.selectNodeContents(sasaran);
-      rentang.collapse(false);
-    }
-    rentang.collapse(true);
-    sel.removeAllRanges();
-    sel.addRange(rentang);
-  }
-  function batalkanDstOtomatis(baris) {
-    const state = dstAutoState.get(baris);
-    if (!state) return false;
-    if (!barisDstKosong(baris)) return false;
-    const info = bacaBarisDst(state.salinan);
-    if (!info || info.isi) return false;
-    if (state.salinan.parentNode) state.salinan.parentNode.removeChild(state.salinan);
-    if (state.ekor && state.ekor.simpul && state.ekor.simpul.isConnected) {
-      try {
-        const simpul = state.ekor.simpul;
-        const isi = simpul.nodeValue || "";
-        if (!/dst/i.test(isi)) {
-          const posisi = Math.max(0, Math.min(state.ekor.posisi, isi.length));
-          simpul.nodeValue = isi.slice(0, posisi) + "dst" + isi.slice(posisi);
-          const sel = window.getSelection();
-          if (sel) {
-            const isian = baris.querySelector && baris.querySelector(".pspp-field, .pspp-blank, .b1-dot-field");
-            const rentang = document.createRange();
-            if (isian) {
-              rentang.selectNodeContents(isian);
-              rentang.collapse(false);
-            } else {
-              rentang.setStart(simpul, posisi);
-              rentang.collapse(true);
-            }
-            sel.removeAllRanges();
-            sel.addRange(rentang);
-          }
-        }
-      } catch (_e) {
-      }
-    }
-    dstAutoState.delete(baris);
-    return true;
-  }
-  function attachDstAutoBehavior(container) {
-    if (!container || container.dataset.dstAutoBound === "1") return;
-    container.dataset.dstAutoBound = "1";
-    container.addEventListener("keydown", (event) => {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      const kunci = event.key;
-      if (typeof kunci !== "string" || kunci.length !== 1) return;
-      const sel = window.getSelection();
-      if (!sel || !sel.rangeCount || !sel.isCollapsed) return;
-      const simpul = sel.anchorNode;
-      if (!simpul || simpul.nodeType !== 3) return;
-      if (!barisDstDiKursor(container)) return;
-      const teks = simpul.nodeValue;
-      const cocok = /dst/i.exec(teks);
-      if (!cocok) return;
-      const penanda = /^\s*(\d{1,3}|[A-Za-z])\.\s*/.exec(teks);
-      const awalIsian = penanda ? penanda[0].length : 0;
-      let tujuan = null;
-      if (sel.anchorOffset > cocok.index) {
-        tujuan = cocok.index;
-      } else if (sel.anchorOffset < awalIsian) {
-        tujuan = Math.min(awalIsian, cocok.index);
-      }
-      if (tujuan === null) return;
-      const rentang = document.createRange();
-      rentang.setStart(simpul, tujuan);
-      rentang.collapse(true);
-      sel.removeAllRanges();
-      sel.addRange(rentang);
-    });
-    container.addEventListener("input", () => {
-      const kena = barisDstDiKursor(container);
-      if (kena) {
-        if (kena.info.isi) {
-          const ekor = pindahkanDstKeBarisBerikut(kena.baris, kena.info);
-          if (ekor) jagaKursorDiBaris(kena.baris, ekor);
-        }
-        return;
-      }
-      const sel = window.getSelection();
-      let el = sel && sel.anchorNode ? sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode : null;
-      let naik = 0;
-      while (el && el !== container && container.contains(el) && naik < 8) {
-        if (dstAutoState.has(el)) {
-          batalkanDstOtomatis(el);
-          return;
-        }
-        el = el.parentElement;
-        naik++;
-      }
-    });
-  }
-  var SEL_ISIAN_TABEL = ".pspp-field, .pspp-blank, .b1-dot-field, [data-field]";
-  var POLA_PENANDA_SEL = /^(dst|\d{1,3}|\d{1,3}\.|[A-Za-z]{1,3}[-.]?\d{1,3})$/i;
-  var POLA_SEL_FILLER = /^dan seterusnya/i;
-  var tabelAutoSeq = 0;
-  function teksSelTabel(td) {
-    if (!td) return "";
-    return (td.textContent || "").replace(/[\u200B\u00A0]/g, " ").trim();
-  }
-  function naikkanLabel(teks) {
-    const cocok = /^(\s*[^\d]{0,6}?)(\d{1,4})(\D{0,3})$/.exec(teks || "");
-    if (!cocok) return null;
-    const basis = parseInt(cocok[2], 10);
-    if (isNaN(basis)) return null;
-    const angka = String(basis + 1).padStart(cocok[2].length, "0");
-    return cocok[1] + angka + cocok[3];
-  }
-  function bacaTabelDaftar(table) {
-    if (!table || table.tagName !== "TABLE") return null;
-    if (!table.tHead || !table.tHead.querySelector("th")) return null;
-    const tbody = table.tBodies && table.tBodies[0];
-    if (!tbody || tbody.rows.length < 2) return null;
-    const baris = tbody.rows[tbody.rows.length - 1];
-    const sel = Array.prototype.slice.call(baris.cells);
-    if (sel.length < 3) return null;
-    const tetap = [];
-    for (let i = 0; i < sel.length; i++) {
-      let sama = null;
-      let konsisten = true;
-      for (let r = 0; r < tbody.rows.length; r++) {
-        const td = tbody.rows[r].cells[i];
-        if (!td || td.matches(SEL_ISIAN_TABEL) || td.querySelector(SEL_ISIAN_TABEL)) {
-          konsisten = false;
-          break;
-        }
-        const teks = teksSelTabel(td);
-        if (!teks) {
-          konsisten = false;
-          break;
-        }
-        if (sama === null) sama = teks;
-        else if (sama !== teks) {
-          konsisten = false;
-          break;
-        }
-      }
-      tetap[i] = konsisten && sama ? sama : null;
-    }
-    let adaIsian = false;
-    for (let i = 0; i < sel.length; i++) {
-      const td = sel[i];
-      if (td.matches(SEL_ISIAN_TABEL) || td.querySelector(SEL_ISIAN_TABEL)) {
-        adaIsian = true;
-        continue;
-      }
-      const teks = teksSelTabel(td);
-      if (teks && !POLA_PENANDA_SEL.test(teks) && !POLA_SEL_FILLER.test(teks) && tetap[i] !== teks) {
-        return null;
-      }
-    }
-    if (!adaIsian) return null;
-    let dstDi = -1;
-    for (let i = 0; i < sel.length; i++) {
-      if (/^dst$/i.test(teksSelTabel(sel[i]))) {
-        dstDi = i;
-        break;
-      }
-    }
-    return { baris, dstDi, pristin: baris.outerHTML, tetap };
-  }
-  function simpanPristinBarisTabel(container) {
-    if (!container) return;
-    container.querySelectorAll("table").forEach((table) => {
-      if (tabelAutoState.has(table)) return;
-      const info = bacaTabelDaftar(table);
-      if (!info) return;
-      tabelAutoState.set(table, {
-        pristin: info.pristin,
-        dstDi: info.dstDi,
-        tetap: info.tetap || [],
-        induk: /* @__PURE__ */ new Map()
-        // baris terisi -> { salinan, dstAsli, filler }
-      });
-    });
-  }
-  function teksLuarIsian(td) {
-    if (!td) return "";
-    let hasil = "";
-    const penelusur = document.createTreeWalker(td, NodeFilter.SHOW_TEXT, null);
-    let n;
-    while (n = penelusur.nextNode()) {
-      const induk = n.parentElement;
-      if (induk && induk.closest && induk.closest(SEL_ISIAN_TABEL)) continue;
-      hasil += n.nodeValue || "";
-    }
-    return hasil.replace(/[\u200B\u00A0]/g, " ").replace(/\s+/g, " ").trim();
-  }
-  function barisTabelKosong(baris, state) {
-    if (!baris || !baris.querySelectorAll) return true;
-    const isian = baris.querySelectorAll(SEL_ISIAN_TABEL);
-    for (let i = 0; i < isian.length; i++) {
-      if (teksSelTabel(isian[i])) return false;
-    }
-    const tetap = state && state.tetap || [];
-    if (baris.cells) {
-      for (let i = 0; i < baris.cells.length; i++) {
-        const teks = teksLuarIsian(baris.cells[i]);
-        if (!teks) continue;
-        if (POLA_PENANDA_SEL.test(teks)) continue;
-        if (POLA_SEL_FILLER.test(teks)) continue;
-        if (tetap[i] && tetap[i] === teksSelTabel(baris.cells[i])) continue;
-        return false;
-      }
-    }
-    return true;
-  }
-  function lepasDstDiSel(td) {
-    if (!td) return;
-    const penelusur = document.createTreeWalker(td, NodeFilter.SHOW_TEXT, null);
-    let n;
-    while (n = penelusur.nextNode()) {
-      if (!/dst/i.test(n.nodeValue)) continue;
-      const induk = n.parentElement;
-      if (induk && induk.closest && induk.closest(SEL_ISIAN_TABEL)) continue;
-      const sel = window.getSelection();
-      const diSimpulIni = sel && sel.anchorNode === n;
-      n.nodeValue = n.nodeValue.replace(/\s*dst\s*/i, "");
-      if (diSimpulIni) {
-        const isian = td.querySelector(SEL_ISIAN_TABEL);
-        try {
-          const rentang = document.createRange();
-          if (isian) {
-            rentang.selectNodeContents(isian);
-            rentang.collapse(false);
-          } else {
-            rentang.setStart(n, 0);
-            rentang.collapse(true);
-          }
-          sel.removeAllRanges();
-          sel.addRange(rentang);
-        } catch (_e) {
-        }
-      }
-      return;
-    }
-  }
-  function sisaKetikanPenanda(teks, penanda) {
-    const asli = (teks || "").trim();
-    if (!asli) return "";
-    const langsung = new RegExp("\\s*" + penanda + "\\s*", "gi");
-    if (langsung.test(asli)) {
-      return asli.replace(langsung, " ").replace(/\s+/g, " ").trim();
-    }
-    const tengah = new RegExp("^" + penanda[0] + "([\\s\\S]*)" + penanda.slice(1) + "$", "i");
-    const cocok = tengah.exec(asli);
-    if (!cocok) return "";
-    return cocok[1].replace(/\s+/g, " ").trim();
-  }
-  function rapikanKetikanDiPenanda(baris, state) {
-    if (!baris || !state || !(state.dstDi >= 0) || !baris.cells) return false;
-    const td = baris.cells[state.dstDi];
-    if (!td) return false;
-    const penelusur = document.createTreeWalker(td, NodeFilter.SHOW_TEXT, null);
-    let n;
-    let simpul = null;
-    let sisa = "";
-    while (n = penelusur.nextNode()) {
-      const induk = n.parentElement;
-      if (induk && induk.closest && induk.closest(SEL_ISIAN_TABEL)) continue;
-      const isi = (n.nodeValue || "").trim();
-      if (!isi || /^dst$/i.test(isi)) continue;
-      const buangan = sisaKetikanPenanda(isi, "dst");
-      if (!buangan) continue;
-      simpul = n;
-      sisa = buangan;
-      break;
-    }
-    if (!simpul) return false;
-    const isian = state.dstDi > 0 ? td.querySelector(SEL_ISIAN_TABEL) : baris.querySelector(SEL_ISIAN_TABEL);
-    if (!isian) return false;
-    const sel = window.getSelection();
-    const kursorDiSel = !!(sel && sel.anchorNode && td.contains(sel.anchorNode));
-    const isiLama = (isian.textContent || "").replace(/\s+/g, " ").trim();
-    isian.textContent = isiLama ? isiLama + " " + sisa : sisa;
-    simpul.nodeValue = "dst";
-    if (kursorDiSel) {
-      try {
-        const rentang = document.createRange();
-        rentang.selectNodeContents(isian);
-        rentang.collapse(false);
-        sel.removeAllRanges();
-        sel.addRange(rentang);
-      } catch (_e) {
-      }
-    }
-    return true;
-  }
-  function materikanBarisTabel(baris, state) {
-    if (!baris || !baris.cells || !baris.cells.length) return [];
-    if (state.dstDi === 0) {
-      let nomor = 1;
-      const rows = baris.parentNode.rows;
-      for (let i = 0; i < rows.length; i++) {
-        if (rows[i] === baris) break;
-        if (/^\d+$/.test(teksSelTabel(rows[i].cells[0]))) nomor++;
-      }
-      baris.cells[0].textContent = String(nomor);
-      return [];
-    }
-    if (state.dstDi > 0) lepasDstDiSel(baris.cells[state.dstDi]);
-    const dilepas = [];
-    const tetap = state.tetap || [];
-    for (let i = 0; i < baris.cells.length; i++) {
-      const td = baris.cells[i];
-      if (td.matches(SEL_ISIAN_TABEL) || td.querySelector(SEL_ISIAN_TABEL)) continue;
-      const teks = teksSelTabel(td);
-      if (!teks || !POLA_SEL_FILLER.test(teks)) continue;
-      if (tetap[i] === teks) continue;
-      dilepas.push({ index: i, teks });
-      td.textContent = "";
-    }
-    return dilepas;
-  }
-  function salinBarisTabel(table, state, barisTerakhir) {
-    const tampung = document.createElement("tbody");
-    tampung.innerHTML = state.pristin;
-    const salinan = tampung.firstElementChild;
-    if (!salinan || !salinan.cells) return null;
-    salinan.querySelectorAll(SEL_ISIAN_TABEL).forEach((k) => {
-      k.innerHTML = "";
-      k.removeAttribute("data-field");
-      k.removeAttribute("data-kosong");
-      k.removeAttribute("data-pspp-bound");
-      k.removeAttribute("tabindex");
-    });
-    if (state.dstDi !== 0) {
-      const berikut = naikkanLabel(teksSelTabel(barisTerakhir.cells[0]));
-      if (berikut !== null) salinan.cells[0].textContent = berikut;
-    }
-    const tetap = state.tetap || [];
-    if (salinan.cells) {
-      for (let i = 0; i < salinan.cells.length; i++) {
-        const td = salinan.cells[i];
-        if (td.matches(SEL_ISIAN_TABEL) || td.querySelector(SEL_ISIAN_TABEL)) continue;
-        const teks = teksSelTabel(td);
-        if (!teks || !POLA_SEL_FILLER.test(teks)) continue;
-        if (tetap[i] === teks) continue;
-        td.textContent = "";
-      }
-    }
-    const tbody = table.tBodies[0];
-    if (!tbody) return null;
-    tbody.appendChild(salinan);
-    salinan.setAttribute("data-tabel-auto", "tabel-" + ++tabelAutoSeq);
-    tambahTombolHapusBaris(salinan);
-    return salinan;
-  }
-  function batalkanBarisTabel(table, state, baris) {
-    const entri = state.induk.get(baris);
-    if (!entri) return false;
-    if (!barisTabelKosong(baris, state)) return false;
-    const tbody = table.tBodies[0];
-    const salinan = entri.salinan;
-    if (!tbody || !salinan || !salinan.parentNode) return false;
-    if (tbody.rows[tbody.rows.length - 1] !== salinan) return false;
-    if (!barisTabelKosong(salinan, state)) return false;
-    tbody.removeChild(salinan);
-    if (state.dstDi === 0 && entri.dstAsli) {
-      baris.cells[0].textContent = entri.dstAsli;
-    } else if (state.dstDi > 0) {
-      const td = baris.cells[state.dstDi];
-      if (td && !/dst/i.test(td.textContent || "")) {
-        td.insertBefore(document.createTextNode("dst"), td.firstChild);
-      }
-    }
-    (entri.fillerAsli || []).forEach(({ index, teks }) => {
-      const td = baris.cells[index];
-      if (td && !teksSelTabel(td)) td.textContent = teks;
-    });
-    state.induk.delete(baris);
-    return true;
-  }
-  function attachTabelAutoBehavior(container) {
-    if (!container || container.dataset.tabelAutoBound === "1") return;
-    container.dataset.tabelAutoBound = "1";
-    container.addEventListener("mousedown", (event) => {
-      if (event.button !== 0) return;
-      if (event.target.closest && event.target.closest(SEL_ISIAN_TABEL)) return;
-      const td = event.target.closest ? event.target.closest("td, th") : null;
-      if (!td) return;
-      const table = td.closest("table");
-      if (!table || !container.contains(table)) return;
-      if (!tabelAutoState.has(table)) return;
-      const baris = td.parentElement;
-      if (!baris || baris.tagName !== "TR") return;
-      const tbody = table.tBodies[0];
-      if (!tbody || tbody.rows[tbody.rows.length - 1] !== baris) return;
-      const kolomNomor = td.cellIndex === 0;
-      const adaDst = /dst/i.test(td.textContent || "");
-      if (!kolomNomor && !adaDst) return;
-      const isian = td.querySelector(SEL_ISIAN_TABEL) || baris.querySelector(SEL_ISIAN_TABEL);
-      if (!isian) return;
-      event.preventDefault();
-      pasangKursorDiIsian(isian, { x: event.clientX, diAkhir: false });
-    });
-    container.addEventListener("keydown", (event) => {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      const kunci = event.key;
-      if (typeof kunci !== "string" || kunci.length !== 1) return;
-      const sel = window.getSelection();
-      if (!sel || !sel.rangeCount || !sel.isCollapsed) return;
-      const simpul = sel.anchorNode;
-      if (!simpul || simpul.nodeType !== 3) return;
-      if (!/dst/i.test(simpul.nodeValue)) return;
-      const td = simpul.parentElement && simpul.parentElement.closest ? simpul.parentElement.closest("td, th") : null;
-      if (!td) return;
-      const table = td.closest("table");
-      if (!table || !container.contains(table)) return;
-      if (!tabelAutoState.has(table)) return;
-      const cocok = /dst/i.exec(simpul.nodeValue);
-      if (!cocok) return;
-      if (sel.anchorOffset <= cocok.index) return;
-      if (sel.anchorOffset >= cocok.index + 3) return;
-      const isian = td.querySelector(SEL_ISIAN_TABEL);
-      const rentang = document.createRange();
-      if (isian) {
-        rentang.selectNodeContents(isian);
-        rentang.collapse(true);
-      } else {
-        rentang.setStart(simpul, cocok.index);
-        rentang.collapse(true);
-      }
-      sel.removeAllRanges();
-      sel.addRange(rentang);
-    });
-    container.addEventListener("input", () => {
-      const sel = window.getSelection();
-      if (!sel || !sel.anchorNode) return;
-      let simpul = sel.anchorNode;
-      if (simpul.nodeType === 3) simpul = simpul.parentElement;
-      if (!simpul || !simpul.closest) return;
-      const td = simpul.closest("td, th");
-      if (!td) return;
-      const table = td.closest("table");
-      if (!table || !container.contains(table)) return;
-      const state = tabelAutoState.get(table);
-      if (!state) return;
-      const tbody = table.tBodies[0];
-      if (!tbody || !tbody.rows.length) return;
-      const baris = td.parentElement;
-      if (!baris || baris.tagName !== "TR") return;
-      if (state.dstDi >= 0 && baris.cells && baris.cells[state.dstDi] === td) {
-        rapikanKetikanDiPenanda(baris, state);
-      }
-      if (state.induk.has(baris)) {
-        batalkanBarisTabel(table, state, baris);
-        return;
-      }
-      if (baris !== tbody.rows[tbody.rows.length - 1]) return;
-      if (barisTabelKosong(baris, state)) return;
-      const dstAsli = state.dstDi === 0 ? teksSelTabel(baris.cells[0]) : "";
-      const fillerAsli = materikanBarisTabel(baris, state);
-      const salinan = salinBarisTabel(table, state, baris);
-      if (!salinan) return;
-      state.induk.set(baris, {
-        salinan,
-        dstAsli,
-        fillerAsli
-      });
-    });
-  }
-  function tambahTombolHapusBaris(baris) {
-    if (!baris || baris.tagName !== "TR" || !baris.cells || !baris.cells.length) return;
-    const td = baris.cells[baris.cells.length - 1];
-    if (!td || td.querySelector("." + KELAS_TOMBOL_HAPUS_BARIS)) return;
-    const tombol = document.createElement("button");
-    tombol.type = "button";
-    tombol.className = KELAS_TOMBOL_HAPUS_BARIS + " no-print";
-    tombol.contentEditable = "false";
-    tombol.setAttribute("title", "Hapus baris ini");
-    tombol.setAttribute("aria-label", "Hapus baris ini");
-    tombol.dataset.hapusBaris = "1";
-    let sedangHapus = false;
-    tombol.addEventListener("mousedown", function(ev) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      if (sedangHapus) return;
-      sedangHapus = true;
-      setTimeout(function() {
-        sedangHapus = false;
-      }, 0);
-      const b = tombol.closest("tr");
-      const t = tombol.closest("table");
-      if (b && t) hapusBarisTabel(t, b);
-    });
-    tombol.addEventListener("click", function(ev) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      if (sedangHapus) return;
-      const b = tombol.closest("tr");
-      const t = tombol.closest("table");
-      if (b && t) hapusBarisTabel(t, b);
-    });
-    td.appendChild(tombol);
-    td.style.position = "relative";
-  }
-  function adalahBarisPenutup(baris, state) {
-    if (!baris) return false;
-    if (state && state.dstDi >= 0) {
-      const td = baris.cells[state.dstDi];
-      return !!td && /dst/i.test(td.textContent || "");
-    }
-    return /dan seterusnya/i.test(baris.textContent || "");
-  }
-  function kembalikanBarisPenutup(table, state) {
-    const tbody = table.tBodies && table.tBodies[0];
-    if (!tbody || !state || !state.pristin) return;
-    const tampung = document.createElement("tbody");
-    tampung.innerHTML = state.pristin;
-    const penutup = tampung.firstElementChild;
-    if (!penutup) return;
-    penutup.querySelectorAll(SEL_ISIAN_TABEL).forEach((k) => {
-      k.innerHTML = "";
-      k.removeAttribute("data-field");
-      k.removeAttribute("data-kosong");
-      k.removeAttribute("data-pspp-bound");
-      k.removeAttribute("tabindex");
-    });
-    tbody.appendChild(penutup);
-    tambahTombolHapusBaris(penutup);
-  }
-  function hapusBarisTabel(table, baris) {
-    const tbody = table.tBodies && table.tBodies[0];
-    if (!tbody || !baris || baris.parentNode !== tbody) return;
-    if (tbody.rows.length <= 1) {
-      showToast("Minimal satu baris harus tetap ada.");
-      return;
-    }
-    const state = tabelAutoState.get(table);
-    const autoDihapus = baris.hasAttribute("data-tabel-auto");
-    tbody.removeChild(baris);
-    if (state) {
-      Array.from(state.induk.keys()).forEach((induk) => {
-        const entri = state.induk.get(induk);
-        if (!induk.isConnected || !entri || !entri.salinan || !entri.salinan.isConnected) {
-          state.induk.delete(induk);
-        }
-      });
-      if (autoDihapus && !adalahBarisPenutup(tbody.rows[tbody.rows.length - 1], state)) {
-        kembalikanBarisPenutup(table, state);
-      }
-    }
-    showToast("Baris tabel dihapus.");
-  }
-  function pasangTombolHapusBaris(container) {
-    if (!container) return;
-    container.querySelectorAll("table").forEach((table) => {
-      if (!table.tHead || !table.tHead.querySelector("th")) return;
-      const tbody = table.tBodies && table.tBodies[0];
-      if (!tbody || !tbody.rows.length) return;
-      Array.from(tbody.rows).forEach(tambahTombolHapusBaris);
-    });
-  }
-  function attachHapusBarisBehavior(container) {
-    if (!container || container.dataset.hapusBarisBound === "1") return;
-    container.dataset.hapusBarisBound = "1";
-    container.addEventListener("click", (event) => {
-      const tombol = event.target.closest ? event.target.closest("." + KELAS_TOMBOL_HAPUS_BARIS) : null;
-      if (!tombol || !container.contains(tombol)) return;
-      event.preventDefault();
-      event.stopPropagation();
-      const baris = tombol.closest("tr");
-      const table = tombol.closest("table");
-      if (baris && table) hapusBarisTabel(table, baris);
-    });
-  }
-  function hapusTombolHapusDariHTML(html) {
-    if (!html || html.indexOf(KELAS_TOMBOL_HAPUS_BARIS) === -1) return html;
-    const wadah = document.createElement("div");
-    wadah.innerHTML = html;
-    wadah.querySelectorAll("." + KELAS_TOMBOL_HAPUS_BARIS).forEach((el) => el.remove());
-    return wadah.innerHTML;
   }
   if (!window.__hapusBarisPrintBound) {
     window.__hapusBarisPrintBound = true;
@@ -2901,46 +3041,6 @@
     syncWadahMetadataToSheet("tanggal", tanggal);
     if (penerima) syncWadahMetadataToSheet("penerima", penerima);
   }
-  function toggleAttachedImagesOnSheet() {
-    let photoBox = document.getElementById("directWorkspaceAttachedPhotos");
-    if (!photoBox) {
-      const container = document.getElementById("directDocumentWorkspaceContainer");
-      photoBox = document.createElement("div");
-      photoBox.id = "directWorkspaceAttachedPhotos";
-      photoBox.className = "hidden";
-      if (container && container.parentNode) container.parentNode.insertBefore(photoBox, container.nextSibling);
-      else if (container) container.appendChild(photoBox);
-      else document.body.appendChild(photoBox);
-    }
-    const tampilkan = appState.evidenceImages.length > 0;
-    if (tampilkan) {
-      const chunks = [];
-      for (let i = 0; i < appState.evidenceImages.length; i += 2) {
-        chunks.push(appState.evidenceImages.slice(i, i + 2));
-      }
-      photoBox.classList.remove("hidden");
-      photoBox.innerHTML = chunks.map((pasangan, sheetIdx) => `
-                    <div class="f4-sheet mx-auto">
-                        <span class="f4-sheet-badge no-print">Lampiran Foto Bukti (F4)</span>
-                        <div style="font-weight:bold; font-size:12pt; margin-bottom:12px;">LAMPIRAN DOKUMENTASI GAMBAR BUKTI:</div>
-                        <div style="display:grid; grid-template-columns:1fr; gap:8px;">
-                            ${pasangan.map((img, i) => {
-        const nomor = sheetIdx * 2 + i + 1;
-        return `
-                                <div style="border:1px solid #000; padding:6px; text-align:center; break-inside:avoid;">
-                                    <img src="${img.dataUrl}" style="width:100%; height:130mm; max-height:130mm; object-fit:contain; margin:0 auto;" />
-                                    <div style="font-size:10.5pt; margin-top:4px;">Bukti Gambar ${nomor}: ${img.name}</div>
-                                </div>`;
-      }).join("")}
-                        </div>
-                    </div>
-                `).join("");
-    } else {
-      photoBox.classList.add("hidden");
-      photoBox.innerHTML = "";
-    }
-    renderLanjutSimpanPanel();
-  }
   function renderLanjutSimpanPanel() {
     const container = document.getElementById("directDocumentWorkspaceContainer");
     if (!container) return;
@@ -2983,29 +3083,6 @@
                     Simpan &amp; Lanjut
                 </button>
             `;
-  }
-  function insertDriveLinkIntoActiveSheet() {
-    const link = document.getElementById("evidence_video_drive_link")?.value.trim();
-    if (!link) {
-      showToast("Masukkan link Google Drive terlebih dahulu.");
-      return;
-    }
-    appState.evidenceVideoDriveLink = link;
-    const container = document.getElementById("directDocumentWorkspaceContainer");
-    if (container) {
-      const targetB = container.querySelector('[data-field="bukti_b"]');
-      if (targetB) {
-        targetB.innerText = `Video Dokumentasi (Link Google Drive: ${link})`;
-      } else {
-        const p = document.createElement("p");
-        p.style.fontSize = "12pt";
-        p.style.marginTop = "8px";
-        p.innerHTML = `<strong>Bukti Video (Google Drive):</strong> ${link}`;
-        const lastSheet = container.querySelector(".f4-sheet:last-child") || container;
-        lastSheet.appendChild(p);
-      }
-    }
-    showToast("Link Google Drive Video berhasil ditempelkan ke lembar formulir!");
   }
   function getCurrentDirectWorkspaceSnapshotHTML() {
     const container = document.getElementById("directDocumentWorkspaceContainer");
@@ -3448,59 +3525,6 @@
       if (!btn.dataset.labelAsli) btn.dataset.labelAsli = label.textContent;
       label.textContent = sibuk ? `Menyiapkan ${selesai + 1}/${total}...` : btn.dataset.labelAsli;
     });
-  }
-  function handleEvidenceImageUpload(event) {
-    const files = Array.from(event.target.files || []);
-    if (!files.length) return;
-    files.forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        appState.evidenceImages.push({
-          name: file.name,
-          dataUrl: e.target.result
-        });
-        renderEvidenceImageThumbnails();
-        syncEvidenceImagesToFields();
-      };
-      reader.readAsDataURL(file);
-    });
-    showToast(`${files.length} gambar bukti berhasil diunggah!`);
-  }
-  function renderEvidenceImageThumbnails() {
-    const container = document.getElementById("evidenceImagesPreviewList");
-    if (!container) return;
-    container.innerHTML = "";
-    appState.evidenceImages.forEach((img, idx) => {
-      const badge = document.createElement("div");
-      badge.className = "relative group w-14 h-14 rounded border border-slate-300 overflow-hidden bg-slate-100";
-      badge.innerHTML = `
-                    <img src="${img.dataUrl}" alt="${img.name}" class="w-full h-full object-cover">
-                    <button type="button" onclick="removeEvidenceImage(${idx})" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-red-600 text-white text-[9px] flex items-center justify-center">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                `;
-      container.appendChild(badge);
-    });
-  }
-  function removeEvidenceImage(index) {
-    appState.evidenceImages.splice(index, 1);
-    renderEvidenceImageThumbnails();
-    syncEvidenceImagesToFields();
-  }
-  function syncEvidenceImagesToFields() {
-    const count = appState.evidenceImages.length;
-    if (count > 0) {
-      const names = appState.evidenceImages.map((i) => i.name).join(", ");
-      const container = document.getElementById("directDocumentWorkspaceContainer");
-      if (container) {
-        const targetA = container.querySelector('[data-field="bukti_a"]');
-        if (targetA) targetA.innerText = `Foto Dokumentasi Bukti (${count} Lembar: ${names})`;
-      }
-      toggleAttachedImagesOnSheet();
-    }
-  }
-  function syncVideoDriveLinkToForms(linkValue) {
-    appState.evidenceVideoDriveLink = linkValue.trim();
   }
   function switchMenu(menuName) {
     appState.currentMenu = menuName;
@@ -6609,7 +6633,7 @@ Data yang dihapus tidak dapat dikembalikan.`;
   (function() {
     if (typeof toggleAttachedImagesOnSheet === "function") {
       const _origToggle = toggleAttachedImagesOnSheet;
-      toggleAttachedImagesOnSheet = function() {
+      setToggleAttachedImagesOnSheet(function() {
         const cb = document.getElementById("b1_attach_images_pdf");
         if (cb && !cb.checked && appState.evidenceImages.length > 0) {
           cb.dataset.userUnchecked = "1";
@@ -6618,18 +6642,18 @@ Data yang dihapus tidak dapat dikembalikan.`;
         }
         _origToggle();
         window.syncEvidencePhotosToEditorFrame();
-      };
+      });
     }
     if (typeof syncEvidenceImagesToFields === "function") {
       const _origSync = syncEvidenceImagesToFields;
-      syncEvidenceImagesToFields = function() {
+      setSyncEvidenceImagesToFields(function() {
         const cb = document.getElementById("b1_attach_images_pdf");
         if (cb && appState.evidenceImages.length > 0 && cb.dataset.userUnchecked !== "1") {
           cb.checked = true;
         }
         _origSync();
         window.syncEvidencePhotosToEditorFrame();
-      };
+      });
     }
     const _origResetEd = window.__sentraResetActiveEditor;
     window.__sentraResetActiveEditor = function() {
@@ -7545,17 +7569,25 @@ Data yang dihapus tidak dapat dikembalikan.`;
     "setCetakCategoryTab",
     "syncEvidencePhotosToEditorFrame"
   ]);
+  var INTERNAL_EXPORTS = /* @__PURE__ */ new Set([
+    "setUnduhanMassalAktif",
+    "setToggleAttachedImagesOnSheet",
+    "setSyncEvidenceImagesToFields"
+  ]);
   var globals = {
     ...state_exports,
     ...pspp_data_exports,
     ...dom_input_exports,
+    ...dst_behaviors_exports,
+    ...table_behaviors_exports,
+    ...evidence_stamp_exports,
     ...legacy_monolith_exports,
     esc,
     v,
     showToast
   };
   for (const [name, value] of Object.entries(globals)) {
-    if (!name || name === "default" || RESERVED_WINDOW_KEYS.has(name) || LEGACY_WINDOW_ASSIGNMENTS.has(name)) {
+    if (!name || name === "default" || RESERVED_WINDOW_KEYS.has(name) || LEGACY_WINDOW_ASSIGNMENTS.has(name) || INTERNAL_EXPORTS.has(name)) {
       continue;
     }
     window[name] = value;

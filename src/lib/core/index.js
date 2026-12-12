@@ -16,6 +16,9 @@ import * as legacy from "./legacy-monolith.js";
 import * as state from "./state.js";
 import * as psppData from "./pspp-data.js";
 import * as domInput from "./dom-input.js";
+import * as dstBehaviors from "./dst-behaviors.js";
+import * as tableBehaviors from "./table-behaviors.js";
+import * as evidenceStamp from "./evidence-stamp.js";
 import { esc, v, showToast } from "./utils.js";
 
 // Jangan menimpa properti bawaan window yang sensitif.
@@ -78,10 +81,19 @@ const LEGACY_WINDOW_ASSIGNMENTS = new Set([
   "syncEvidencePhotosToEditorFrame",
 ]);
 
+const INTERNAL_EXPORTS = new Set([
+  "setUnduhanMassalAktif",
+  "setToggleAttachedImagesOnSheet",
+  "setSyncEvidenceImagesToFields",
+]);
+
 const globals = {
   ...state,
   ...psppData,
   ...domInput,
+  ...dstBehaviors,
+  ...tableBehaviors,
+  ...evidenceStamp,
   ...legacy,
   esc,
   v,
@@ -93,7 +105,8 @@ for (const [name, value] of Object.entries(globals)) {
     !name ||
     name === "default" ||
     RESERVED_WINDOW_KEYS.has(name) ||
-    LEGACY_WINDOW_ASSIGNMENTS.has(name)
+    LEGACY_WINDOW_ASSIGNMENTS.has(name) ||
+    INTERNAL_EXPORTS.has(name)
   ) {
     continue;
   }
