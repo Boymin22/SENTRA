@@ -32,6 +32,11 @@ import * as archive from "./archive.js";
 import * as archivePreview from "./archive-preview.js";
 import * as archiveFilePicker from "./archive-file-picker.js";
 import * as dashboard from "./dashboard.js";
+import * as printPreview from "./print-preview.js";
+import * as printPersonTable from "./print-person-table.js";
+import * as printCetakSelector from "./print-cetak-selector.js";
+import * as pdfExport from "./pdf-export.js";
+import * as pdfBulk from "./pdf-bulk.js";
 import { esc, v, showToast } from "./utils.js";
 
 // Jangan menimpa properti bawaan window yang sensitif.
@@ -62,10 +67,8 @@ const RESERVED_WINDOW_KEYS = new Set([
  * lexical, karena di skrip klasik assignment terakhir itulah yang menang.
  */
 const LEGACY_WINDOW_ASSIGNMENTS = new Set([
-  "__SENTRA_SHARED_F4_CSS__",
   "__hapusBarisPrintBound",
   "__sentraActiveLoginBgId",
-  "__sentraCetakCategory",
   "__sentraEditingArchiveId",
   "__sentraLastEditorSnapshot",
   "__sentraLoginBgPhotos",
@@ -74,18 +77,11 @@ const LEGACY_WINDOW_ASSIGNMENTS = new Set([
   "__sentraResetActiveEditor",
   "appState",
   "applyStaticLoginBackground",
-  "buildSingleRecordF4Html",
   "deleteStaticLoginBg",
-  "downloadBulkDocumentsF4",
-  "initCetakTwoStepSelector",
   "initLoginBgEditorSection",
-  "loadCetakSelectedRecord",
-  "populateCetakStep1Names",
-  "populateCetakStep2Reports",
   "renderStaticLoginBgList",
   "saveDirectWorkspaceSheetToArchive",
   "selectStaticLoginBg",
-  "setCetakCategoryTab",
   "syncEvidencePhotosToEditorFrame",
 ]);
 
@@ -115,6 +111,11 @@ const globals = {
   ...archivePreview,
   ...archiveFilePicker,
   ...dashboard,
+  ...printPreview,
+  ...printPersonTable,
+  ...printCetakSelector,
+  ...pdfExport,
+  ...pdfBulk,
   ...legacy,
   esc,
   v,

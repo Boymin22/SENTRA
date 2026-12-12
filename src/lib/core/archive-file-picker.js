@@ -8,6 +8,7 @@ import {
   groupArchivesByPerson,
   renderModelChips,
 } from "./archive.js";
+import { resetExternalFilePrint } from "./print-preview.js";
 
         function openFilePickerModal() {
             document.getElementById('filePickerModal').classList.remove('hidden');
@@ -76,46 +77,7 @@ import {
             showToast('File berhasil dimuat ke lembar cetak.');
         }
 
-        function handleExternalFilePrint(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const url = URL.createObjectURL(file);
-            const extArea = document.getElementById('externalFilePreviewArea');
-            const extBox = document.getElementById('externalFileContentBox');
-            const extTitle = document.getElementById('externalFileTitle');
-            const printableArea = document.getElementById('printableArea');
-            const btnReset = document.getElementById('btnResetExternalFile');
-
-            document.getElementById('activePrintFileNameLabel').innerText = file.name;
-            extTitle.innerText = `File Terpilih: ${file.name}`;
-            extArea.classList.remove('hidden');
-            printableArea.classList.add('hidden');
-            btnReset.classList.remove('hidden');
-
-            if (file.type === 'application/pdf') {
-                extBox.innerHTML = `<iframe src="${url}" class="w-full h-[750px] border-0 rounded"></iframe>`;
-            } else if (file.type.startsWith('image/')) {
-                extBox.innerHTML = `<img src="${url}" class="max-w-full max-h-[750px] mx-auto object-contain" />`;
-            } else {
-                extBox.innerHTML = `<div class="p-6 text-center text-xs text-slate-600">File <strong>${file.name}</strong> siap dicetak.</div>`;
-            }
-            showToast(`File "${file.name}" berhasil dipilih.`);
-        }
-
-        function resetExternalFilePrint() {
-            const extArea = document.getElementById('externalFilePreviewArea');
-            const printableArea = document.getElementById('printableArea');
-            const btnReset = document.getElementById('btnResetExternalFile');
-            const fileInput = document.getElementById('externalPrintFileInput');
-            if (extArea) extArea.classList.add('hidden');
-            if (printableArea) printableArea.classList.remove('hidden');
-            if (btnReset) btnReset.classList.add('hidden');
-            if (fileInput) fileInput.value = '';
-        }
-
 export {
   openFilePickerModal, closeFilePickerModal, renderFilePickerList,
-  selectArchiveFileFromModal, handleExternalFilePrint,
-  resetExternalFilePrint,
+  selectArchiveFileFromModal,
 };

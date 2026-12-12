@@ -12,65 +12,36 @@
     PSPP_SHARED_CSS: () => PSPP_SHARED_CSS,
     PSPP_TEMPLATES: () => PSPP_TEMPLATES,
     __PSPP__: () => __PSPP__,
-    applyQuickPrintOverrides: () => applyQuickPrintOverrides,
-    cetakPrinterTerpilih: () => cetakPrinterTerpilih,
     closeLogoutModal: () => closeLogoutModal,
     confirmLogout: () => confirmLogout,
-    downloadAllPrintRecordsAsPDF: () => downloadAllPrintRecordsAsPDF,
-    downloadArchiveRecordAsPDF: () => downloadArchiveRecordAsPDF,
-    downloadArchiveRecordsAsPDF: () => downloadArchiveRecordsAsPDF,
-    downloadCheckedPrintRecordsAsPDF: () => downloadCheckedPrintRecordsAsPDF,
-    downloadCurrentWorkspaceSheetAsPDF: () => downloadCurrentWorkspaceSheetAsPDF,
-    downloadFilteredPrintRecordsAsPDF: () => downloadFilteredPrintRecordsAsPDF,
-    downloadPersonRecordsAsPDF: () => downloadPersonRecordsAsPDF,
-    downloadPsppDocumentAsPDF: () => downloadPsppDocumentAsPDF,
-    downloadSelectedDocumentAsPDF: () => downloadSelectedDocumentAsPDF,
     escapeHtmlText: () => escapeHtmlText,
     getAllModelsByCategory: () => getAllModelsByCategory,
     getCategoryForModel: () => getCategoryForModel,
     getModelLabelByCode: () => getModelLabelByCode,
-    getPrintCategoryRecords: () => getPrintCategoryRecords,
-    getPrintRecordsSesuaiPencarian: () => getPrintRecordsSesuaiPencarian,
     getPsppTemplate: () => getPsppTemplate,
     handleAddStaffSigner: () => handleAddStaffSigner,
     handleLogin: () => handleLogin,
     handleSettingsFormSelectionChange: () => handleSettingsFormSelectionChange,
     isPsppModel: () => isPsppModel,
     isiFormIdentitasLogin: () => isiFormIdentitasLogin,
-    jadikanNamaBerkasAman: () => jadikanNamaBerkasAman,
     labelTautan: () => labelTautan,
     muatDaftarPegawai: () => muatDaftarPegawai,
     muatPengaturanStempel: () => muatPengaturanStempel,
     normalkanTautan: () => normalkanTautan,
     openLogoutModal: () => openLogoutModal,
-    openPrintCategory: () => openPrintCategory,
-    openPrintForRecord: () => openPrintForRecord,
-    perbaruiPilihanBerkas: () => perbaruiPilihanBerkas,
     populateAllStaffSignerDropdowns: () => populateAllStaffSignerDropdowns,
     populateSettingsFormDropdown: () => populateSettingsFormDropdown,
     removeStaffSigner: () => removeStaffSigner,
     renderLoginIdentity: () => renderLoginIdentity,
-    renderPrintPersonTable: () => renderPrintPersonTable,
-    renderSelectedPrintDocument: () => renderSelectedPrintDocument,
     renderStaffSignersSettingsList: () => renderStaffSignersSettingsList,
     saveCredentialsSettings: () => saveCredentialsSettings,
     saveDirectWorkspaceSheetToArchive: () => saveDirectWorkspaceSheetToArchive,
     saveLoginIdentitySettings: () => saveLoginIdentitySettings,
     saveLoginTextSettings: () => saveLoginTextSettings,
-    selectPrintRecordForPerson: () => selectPrintRecordForPerson,
     setColorTheme: () => setColorTheme,
-    setPrintModelTab: () => setPrintModelTab,
-    setTombolUnduhMassalSibuk: () => setTombolUnduhMassalSibuk,
-    simpanHalamanSebagaiPdf: () => simpanHalamanSebagaiPdf,
-    susunHalamanPdf: () => susunHalamanPdf,
-    susunHalamanPdfF4: () => susunHalamanPdfF4,
-    susunHalamanPdfPspp: () => susunHalamanPdfPspp,
     switchMenu: () => switchMenu,
     switchSettingsFormCategory: () => switchSettingsFormCategory,
-    togglePasswordVisibility: () => togglePasswordVisibility,
-    togglePilihSemuaBerkas: () => togglePilihSemuaBerkas,
-    togglePrintPerson: () => togglePrintPerson,
-    triggerHtml2PdfDownload: () => triggerHtml2PdfDownload
+    togglePasswordVisibility: () => togglePasswordVisibility
   });
 
   // src/lib/core/utils.js
@@ -4598,103 +4569,6 @@ Data yang dihapus tidak dapat dikembalikan.`;
     });
   }
 
-  // src/lib/core/archive-file-picker.js
-  var archive_file_picker_exports = {};
-  __export(archive_file_picker_exports, {
-    closeFilePickerModal: () => closeFilePickerModal,
-    handleExternalFilePrint: () => handleExternalFilePrint,
-    openFilePickerModal: () => openFilePickerModal,
-    renderFilePickerList: () => renderFilePickerList,
-    resetExternalFilePrint: () => resetExternalFilePrint,
-    selectArchiveFileFromModal: () => selectArchiveFileFromModal
-  });
-  function openFilePickerModal() {
-    document.getElementById("filePickerModal").classList.remove("hidden");
-    renderFilePickerList();
-  }
-  function closeFilePickerModal() {
-    document.getElementById("filePickerModal").classList.add("hidden");
-  }
-  function renderFilePickerList() {
-    const q = (document.getElementById("modalFileSearch")?.value || "").toLowerCase();
-    const tbody = document.getElementById("modalFilePickerTableBody");
-    if (!tbody) return;
-    tbody.innerHTML = "";
-    const list = appState.archives.filter((item) => {
-      if (!q) return true;
-      return `${item.nomor} ${item.pelapor} ${item.modelLabel}`.toLowerCase().includes(q);
-    });
-    const groups = groupArchivesByPerson(list);
-    if (groups.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-400">Tidak ada berkas yang cocok.</td></tr>';
-      return;
-    }
-    groups.forEach((group) => {
-      const modelCount = {};
-      group.items.forEach((item) => {
-        modelCount[item.model] = (modelCount[item.model] || 0) + 1;
-      });
-      const buttons = group.items.map((item) => {
-        let label = getModelShortLabel(item.model);
-        if (modelCount[item.model] > 1) {
-          const nomorShort = String(item.nomor || "").split("/")[0];
-          if (nomorShort) label += ` \xB7 ${nomorShort}`;
-        }
-        return `
-                    <button onclick="selectArchiveFileFromModal('${escapeJsAttr(item.id)}', '${escapeJsAttr(item.model)}', '${escapeJsAttr(item.category)}')" title="${window.escapeHtmlText(item.nomor)}" class="px-2 py-0.5 rounded bg-sentra-red text-white font-semibold text-[11px] hover:bg-sentra-redDark">${window.escapeHtmlText(label)}</button>
-                `;
-      }).join(" ");
-      const tr = document.createElement("tr");
-      tr.className = "hover:bg-slate-50";
-      tr.innerHTML = `
-                    <td class="py-2.5 px-3 font-medium text-slate-900">${window.escapeHtmlText(group.nama)}</td>
-                    <td class="py-2.5 px-3"><div class="flex flex-wrap items-center gap-1">${renderModelChips(group)}</div></td>
-                    <td class="py-2.5 px-3 text-slate-500">${window.escapeHtmlText(group.latest.tanggal || "-")}</td>
-                    <td class="py-2.5 px-3 text-right space-x-1">${buttons}</td>
-                `;
-      tbody.appendChild(tr);
-    });
-  }
-  function selectArchiveFileFromModal(recordId, modelCode, category) {
-    closeFilePickerModal();
-    resetExternalFilePrint();
-    window.openPrintForRecord(recordId, modelCode, category);
-    showToast("File berhasil dimuat ke lembar cetak.");
-  }
-  function handleExternalFilePrint(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    const extArea = document.getElementById("externalFilePreviewArea");
-    const extBox = document.getElementById("externalFileContentBox");
-    const extTitle = document.getElementById("externalFileTitle");
-    const printableArea = document.getElementById("printableArea");
-    const btnReset = document.getElementById("btnResetExternalFile");
-    document.getElementById("activePrintFileNameLabel").innerText = file.name;
-    extTitle.innerText = `File Terpilih: ${file.name}`;
-    extArea.classList.remove("hidden");
-    printableArea.classList.add("hidden");
-    btnReset.classList.remove("hidden");
-    if (file.type === "application/pdf") {
-      extBox.innerHTML = `<iframe src="${url}" class="w-full h-[750px] border-0 rounded"></iframe>`;
-    } else if (file.type.startsWith("image/")) {
-      extBox.innerHTML = `<img src="${url}" class="max-w-full max-h-[750px] mx-auto object-contain" />`;
-    } else {
-      extBox.innerHTML = `<div class="p-6 text-center text-xs text-slate-600">File <strong>${file.name}</strong> siap dicetak.</div>`;
-    }
-    showToast(`File "${file.name}" berhasil dipilih.`);
-  }
-  function resetExternalFilePrint() {
-    const extArea = document.getElementById("externalFilePreviewArea");
-    const printableArea = document.getElementById("printableArea");
-    const btnReset = document.getElementById("btnResetExternalFile");
-    const fileInput = document.getElementById("externalPrintFileInput");
-    if (extArea) extArea.classList.add("hidden");
-    if (printableArea) printableArea.classList.remove("hidden");
-    if (btnReset) btnReset.classList.add("hidden");
-    if (fileInput) fileInput.value = "";
-  }
-
   // src/lib/core/dashboard.js
   var dashboard_exports = {};
   __export(dashboard_exports, {
@@ -4776,6 +4650,428 @@ Data yang dihapus tidak dapat dikembalikan.`;
                 `;
       tbody.appendChild(tr);
     });
+  }
+
+  // src/lib/core/print-preview.js
+  var print_preview_exports = {};
+  __export(print_preview_exports, {
+    applyQuickPrintOverrides: () => applyQuickPrintOverrides,
+    cetakPrinterTerpilih: () => cetakPrinterTerpilih,
+    downloadCheckedPrintRecordsAsPDF: () => downloadCheckedPrintRecordsAsPDF,
+    getPrintCategoryRecords: () => getPrintCategoryRecords,
+    getPrintRecordsSesuaiPencarian: () => getPrintRecordsSesuaiPencarian,
+    handleExternalFilePrint: () => handleExternalFilePrint,
+    openPrintCategory: () => openPrintCategory,
+    openPrintForRecord: () => openPrintForRecord,
+    perbaruiPilihanBerkas: () => perbaruiPilihanBerkas,
+    renderSelectedPrintDocument: () => renderSelectedPrintDocument,
+    resetExternalFilePrint: () => resetExternalFilePrint,
+    selectPrintRecordForPerson: () => selectPrintRecordForPerson,
+    setPrintModelTab: () => setPrintModelTab,
+    togglePilihSemuaBerkas: () => togglePilihSemuaBerkas,
+    togglePrintPerson: () => togglePrintPerson
+  });
+
+  // src/lib/core/print-person-table.js
+  var print_person_table_exports = {};
+  __export(print_person_table_exports, {
+    renderPrintPersonTable: () => renderPrintPersonTable
+  });
+  function renderPrintPersonTable() {
+    const tbody = document.getElementById("printPersonTableBody");
+    if (!tbody) return;
+    const groups = groupArchivesByPerson(window.getPrintRecordsSesuaiPencarian());
+    const q = String(
+      (document.getElementById("printPersonSearchInput") || {}).value || ""
+    ).trim();
+    const totalTampil = groups.reduce((n, g) => n + g.items.length, 0);
+    const ringkas = document.getElementById("printPersonCountLabel");
+    if (ringkas) {
+      ringkas.textContent = groups.length ? `${groups.length} nama \u2022 ${totalTampil} berkas` : "Belum ada berkas";
+    }
+    const btnSemua = document.getElementById("btnDownloadAllPrint");
+    if (btnSemua) {
+      btnSemua.disabled = totalTampil === 0;
+      btnSemua.classList.toggle("opacity-50", totalTampil === 0);
+      btnSemua.classList.toggle("cursor-not-allowed", totalTampil === 0);
+    }
+    const btnCari = document.getElementById("btnDownloadFilteredPrint");
+    if (btnCari) {
+      const adaPencarian = q.length > 0;
+      btnCari.style.display = adaPencarian ? "inline-flex" : "none";
+      btnCari.disabled = !adaPencarian || totalTampil === 0;
+      btnCari.classList.toggle("opacity-50", !adaPencarian || totalTampil === 0);
+      btnCari.classList.toggle("cursor-not-allowed", !adaPencarian || totalTampil === 0);
+    }
+    if (groups.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400 text-[11px]">${q ? "Tidak ada berkas yang cocok dengan pencarian." : "Belum ada berkas pada kategori ini."}</td></tr>`;
+      return;
+    }
+    const selected = appState.archives.find((r) => r.id === appState.selectedPrintRecordId);
+    const selectedKey = selected ? getPersonKey(selected) : "";
+    if (!appState.expandedPrintPersons) appState.expandedPrintPersons = {};
+    if (!appState.checkedPrintRecords) appState.checkedPrintRecords = {};
+    const kotakGulir = document.getElementById("printPersonScrollBox");
+    if (kotakGulir) {
+      const adaYangTerbuka = groups.some((g) => appState.expandedPrintPersons[g.key]);
+      kotakGulir.classList.toggle("max-h-56", !adaYangTerbuka);
+      kotakGulir.classList.toggle("overflow-y-auto", !adaYangTerbuka);
+      kotakGulir.classList.toggle("max-h-none", adaYangTerbuka);
+      kotakGulir.classList.toggle("overflow-visible", adaYangTerbuka);
+    }
+    tbody.innerHTML = groups.map((group) => {
+      const isCurrent = group.key === selectedKey;
+      const isOpen = !!appState.expandedPrintPersons[group.key];
+      const multi = group.items.length > 1;
+      const chips = group.items.map((item) => {
+        const active = item.id === appState.selectedPrintRecordId;
+        return `<button type="button" onclick="selectPrintRecordForPerson('${escapeJsAttr(item.id)}')" title="${window.escapeHtmlText(item.nomor || "")} \u2014 klik untuk memuat ke lembar cetak"
+                        class="px-2 py-0.5 rounded border text-[11px] font-semibold transition ${active ? "bg-sentra-red text-white border-sentra-red" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}">
+                        ${window.escapeHtmlText(getModelShortLabel(item.model))}
+                    </button>`;
+      }).join(" ");
+      const tombolRinci = multi ? `<button type="button" data-person-key="${window.escapeHtmlText(group.key)}" onclick="togglePrintPerson(this.getAttribute('data-person-key'))"
+                            title="${isOpen ? "Tutup daftar berkas" : "Pilih berkas yang akan diunduh"}"
+                            class="px-2 py-0.5 rounded border text-[11px] font-semibold transition ${isOpen ? "border-slate-800 bg-slate-800 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}">
+                            <i class="fa-solid ${isOpen ? "fa-chevron-up" : "fa-list"} text-[10px] mr-1"></i>${isOpen ? "Tutup" : group.items.length + " Berkas"}
+                       </button>` : "";
+      const tombolUnduhOrang = `<button type="button" data-unduh-massal onclick="downloadPersonRecordsAsPDF('${escapeJsAttr(group.key)}')"
+                        title="Unduh semua berkas milik ${window.escapeHtmlText(group.nama)}"
+                        class="px-2 py-0.5 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-[11px] font-semibold transition inline-flex items-center gap-1">
+                        <i class="fa-solid fa-download text-[10px]"></i><span data-unduh-label>Unduh ${multi ? "Semua" : "PDF"}</span>
+                    </button>`;
+      const baris = `<tr class="${isCurrent ? "bg-red-50/50" : "hover:bg-slate-50"}">
+                    <td class="py-2 px-3 font-medium text-slate-900">
+                        ${window.escapeHtmlText(group.nama)}
+                        <div class="text-[10px] text-slate-500 font-normal">${group.items.length} berkas</div>
+                    </td>
+                    <td class="py-2 px-3"><div class="flex flex-wrap items-center gap-1">${chips}</div></td>
+                    <td class="py-2 px-3 text-slate-600">${window.escapeHtmlText(group.latest.tanggal || "-")}</td>
+                    <td class="py-2 px-3">
+                        <div class="flex flex-wrap items-center justify-end gap-1">
+                            ${tombolUnduhOrang}
+                            ${tombolRinci}
+                            <button type="button" onclick="openArchivePreview('${escapeJsAttr(group.latest.id)}')" title="Lihat isi dokumen"
+                                class="px-2 py-0.5 rounded border border-slate-300 hover:bg-slate-100 text-slate-700 text-[11px] font-semibold transition">
+                                <i class="fa-solid fa-eye text-[10px] mr-1"></i>Lihat
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+      if (!isOpen) return baris;
+      const rincian = group.items.map((item) => {
+        const aktif = item.id === appState.selectedPrintRecordId;
+        const dicentang = !!appState.checkedPrintRecords[item.id];
+        return `<tr class="${aktif ? "bg-red-50/40" : ""}">
+                        <td class="py-1.5 px-3">
+                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" data-pilih-berkas="${window.escapeHtmlText(item.id)}"
+                                    ${dicentang ? "checked" : ""}
+                                    onchange="perbaruiPilihanBerkas(this)"
+                                    class="w-3 h-3 accent-red-600 cursor-pointer">
+                                <span class="font-semibold text-slate-800">${window.escapeHtmlText(getModelShortLabel(item.model))}</span>
+                            </label>
+                        </td>
+                        <td class="py-1.5 px-3 font-mono text-[10px] text-slate-600">${window.escapeHtmlText(item.nomor || "-")}</td>
+                        <td class="py-1.5 px-3 text-slate-600">${window.escapeHtmlText(item.tanggal || "-")}</td>
+                        <td class="py-1.5 px-3">
+                            <div class="flex flex-wrap items-center justify-end gap-1">
+                                <button type="button" onclick="selectPrintRecordForPerson('${escapeJsAttr(item.id)}')"
+                                    title="Muat berkas ini ke lembar cetak"
+                                    class="px-2 py-0.5 rounded border border-slate-300 hover:bg-slate-100 text-slate-700 text-[10px] font-semibold transition">
+                                    Muat
+                                </button>
+                                <button type="button" onclick="downloadArchiveRecordAsPDF('${escapeJsAttr(item.id)}')"
+                                    title="Unduh berkas ini saja"
+                                    class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-900 text-white text-[10px] font-semibold transition">
+                                    <i class="fa-solid fa-download text-[9px] mr-1"></i>Unduh
+                                </button>
+                            </div>
+                        </td>
+                    </tr>`;
+      }).join("");
+      const rinci = `<tr class="bg-slate-50" data-rincian-orang="${window.escapeHtmlText(group.key)}">
+                    <td colspan="4" class="px-3 pb-2.5 pt-0">
+                        <div class="rounded border border-slate-200 bg-white overflow-hidden">
+                            <table class="w-full text-left border-collapse text-[11px]">
+                                <thead>
+                                    <tr class="bg-slate-100 text-[10px] font-semibold text-slate-600 uppercase border-b border-slate-200">
+                                        <th class="py-1.5 px-3">
+                                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                                <input type="checkbox" data-pilih-semua="${window.escapeHtmlText(group.key)}"
+                                                    onchange="togglePilihSemuaBerkas(this)"
+                                                    title="Centang / lepas semua berkas orang ini"
+                                                    class="w-3 h-3 accent-red-600 cursor-pointer">
+                                                <span>Formulir</span>
+                                            </label>
+                                        </th>
+                                        <th class="py-1.5 px-3">Nomor Dokumen</th>
+                                        <th class="py-1.5 px-3">Tanggal</th>
+                                        <th class="py-1.5 px-3 text-right">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">${rincian}</tbody>
+                            </table>
+                            <div class="px-3 py-1.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[10px] text-slate-500">Centang berkas yang ingin diunduh, lalu klik tombol di kanan.</span>
+                                <div class="flex flex-wrap items-center gap-1">
+                                    <button type="button" data-unduh-massal onclick="downloadCheckedPrintRecordsAsPDF('${escapeJsAttr(group.key)}')"
+                                        class="px-2 py-0.5 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-[10px] font-semibold transition inline-flex items-center gap-1">
+                                        <i class="fa-solid fa-download text-[9px]"></i><span data-unduh-label>Unduh yang Dicentang</span>
+                                    </button>
+                                    <button type="button" data-unduh-massal onclick="downloadPersonRecordsAsPDF('${escapeJsAttr(group.key)}')"
+                                        title="Unduh seluruh berkas orang ini dalam satu PDF"
+                                        class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-900 text-white text-[10px] font-semibold transition inline-flex items-center gap-1">
+                                        <i class="fa-solid fa-file-pdf text-[9px]"></i><span data-unduh-label>Unduh Semua Berkas</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>`;
+      return baris + rinci;
+    }).join("");
+    tbody.querySelectorAll("[data-rincian-orang]").forEach((wadah) => {
+      const semua = Array.from(wadah.querySelectorAll("[data-pilih-berkas]"));
+      const tercentang = semua.filter((el) => el.checked).length;
+      const induk = wadah.querySelector("[data-pilih-semua]");
+      if (!induk) return;
+      induk.checked = semua.length > 0 && tercentang === semua.length;
+      induk.indeterminate = tercentang > 0 && tercentang < semua.length;
+    });
+  }
+
+  // src/lib/core/print-preview.js
+  function cetakPrinterTerpilih() {
+    simpanKetikkanPratinjauSekarang();
+    const rec = appState.archives.find((r) => r.id === appState.selectedPrintRecordId) || appState.archives.filter((r) => r.model === appState.activePrintModel)[0] || appState.archives[0];
+    if (!rec) {
+      showToast("Belum ada berkas untuk dicetak. Isi laporan terlebih dahulu.");
+      return;
+    }
+    if (!validasiLaporanWajib(rec, "cetak")) return;
+    window.print();
+  }
+  function openPrintCategory(category) {
+    appState.activePrintCategory = category;
+    resetExternalFilePrint();
+    const btnPel = document.getElementById("btnPrintCatPelanggaran");
+    const btnSgk = document.getElementById("btnPrintCatSengketa");
+    const iconPel = document.getElementById("iconPrintCatPelanggaran");
+    const iconSgk = document.getElementById("iconPrintCatSengketa");
+    const modelBSelect = document.getElementById("printModelBSelectDropdown");
+    if (category === "pelanggaran") {
+      if (btnPel) btnPel.className = "p-3.5 rounded border-2 border-sentra-red bg-red-50/40 text-left transition flex items-center justify-between";
+      if (btnSgk) btnSgk.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
+      if (iconPel) iconPel.className = "fa-solid fa-circle-check text-sentra-red text-base";
+      if (iconSgk) iconSgk.className = "fa-regular fa-circle text-slate-400 text-base";
+    } else {
+      if (btnSgk) btnSgk.className = "p-3.5 rounded border-2 border-sentra-gold bg-amber-50/40 text-left transition flex items-center justify-between";
+      if (btnPel) btnPel.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
+      if (iconSgk) iconSgk.className = "fa-solid fa-circle-check text-sentra-gold text-base";
+      if (iconPel) iconPel.className = "fa-regular fa-circle text-slate-400 text-base";
+    }
+    const models = window.getAllModelsByCategory(category);
+    if (modelBSelect) {
+      modelBSelect.innerHTML = "";
+      models.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.code;
+        opt.textContent = m.label;
+        modelBSelect.appendChild(opt);
+      });
+    }
+    const validModel = models.some((m) => m.code === appState.activePrintModel) ? appState.activePrintModel : models[0]?.code || "B1";
+    setPrintModelTab(validModel);
+  }
+  function setPrintModelTab(modelCode) {
+    appState.activePrintModel = modelCode;
+    resetExternalFilePrint();
+    const modelBSelect = document.getElementById("printModelBSelectDropdown");
+    if (modelBSelect) modelBSelect.value = modelCode;
+    const matching = getPrintCategoryRecords().filter((item) => item.model === modelCode);
+    const current = appState.archives.find((r) => r.id === appState.selectedPrintRecordId);
+    const samePerson = current ? matching.find((r) => getPersonKey(r) === getPersonKey(current)) : null;
+    if (samePerson) {
+      appState.selectedPrintRecordId = samePerson.id;
+    } else if (matching.length > 0 && !matching.some((r) => r.id === appState.selectedPrintRecordId)) {
+      appState.selectedPrintRecordId = matching[0].id;
+    }
+    renderPrintPersonTable();
+    renderSelectedPrintDocument();
+  }
+  function getPrintCategoryRecords() {
+    const category = appState.activePrintCategory || "pelanggaran";
+    return appState.archives.filter((item) => item.category === category);
+  }
+  function getPrintRecordsSesuaiPencarian() {
+    const q = String(
+      (document.getElementById("printPersonSearchInput") || {}).value || ""
+    ).toLowerCase().replace(/\s+/g, " ").trim();
+    const records = getPrintCategoryRecords();
+    if (!q) return records;
+    return records.filter((item) => {
+      const haystack = [
+        getPersonDisplayName(item),
+        item.nomor || "",
+        getModelShortLabel(item.model),
+        window.getModelLabelByCode(item.model)
+      ].join(" ").toLowerCase();
+      return haystack.indexOf(q) !== -1;
+    });
+  }
+  function togglePrintPerson(personKey) {
+    if (!appState.expandedPrintPersons) appState.expandedPrintPersons = {};
+    appState.expandedPrintPersons[personKey] = !appState.expandedPrintPersons[personKey];
+    renderPrintPersonTable();
+  }
+  function downloadCheckedPrintRecordsAsPDF(personKey) {
+    const kelompok = groupArchivesByPerson(appState.archives).find((g) => g.key === personKey);
+    const daftar = kelompok ? kelompok.items.filter((item) => appState.checkedPrintRecords?.[item.id]) : [];
+    if (daftar.length === 0) {
+      showToast("Centang dulu berkas yang ingin diunduh.");
+      return;
+    }
+    return window.downloadArchiveRecordsAsPDF(daftar, kelompok.nama);
+  }
+  function togglePilihSemuaBerkas(kotak) {
+    const key = kotak.getAttribute("data-pilih-semua");
+    const wadah = key ? document.querySelector(`[data-rincian-orang="${CSS.escape(key)}"]`) : kotak.closest("[data-rincian-orang]");
+    if (!wadah) return;
+    if (!appState.checkedPrintRecords) appState.checkedPrintRecords = {};
+    wadah.querySelectorAll("[data-pilih-berkas]").forEach((el) => {
+      el.checked = kotak.checked;
+      const id = el.getAttribute("data-pilih-berkas");
+      if (!id) return;
+      if (kotak.checked) appState.checkedPrintRecords[id] = true;
+      else delete appState.checkedPrintRecords[id];
+    });
+  }
+  function perbaruiPilihanBerkas(kotak) {
+    if (!appState.checkedPrintRecords) appState.checkedPrintRecords = {};
+    const id = kotak.getAttribute("data-pilih-berkas");
+    if (id) {
+      if (kotak.checked) appState.checkedPrintRecords[id] = true;
+      else delete appState.checkedPrintRecords[id];
+    }
+    const wadah = kotak.closest("[data-rincian-orang]");
+    if (!wadah) return;
+    const semua = Array.from(wadah.querySelectorAll("[data-pilih-berkas]"));
+    const tercentang = semua.filter((el) => el.checked).length;
+    const induk = wadah.querySelector("[data-pilih-semua]");
+    if (!induk) return;
+    induk.checked = tercentang === semua.length && semua.length > 0;
+    induk.indeterminate = tercentang > 0 && tercentang < semua.length;
+  }
+  function selectPrintRecordForPerson(recordId) {
+    const rec = appState.archives.find((r) => r.id === recordId);
+    if (!rec) return;
+    appState.selectedPrintRecordId = recordId;
+    appState.activePrintCategory = rec.category;
+    appState.activePrintModel = rec.model;
+    const modelSelect = document.getElementById("printModelBSelectDropdown");
+    if (modelSelect) modelSelect.value = rec.model;
+    renderPrintPersonTable();
+    renderSelectedPrintDocument();
+    showToast(`Menampilkan ${getModelShortLabel(rec.model)} \u2014 ${getPersonDisplayName(rec)}`);
+  }
+  function renderSelectedPrintDocument() {
+    sinkronkanPilihanStempel();
+    const matching = getPrintCategoryRecords().filter((r) => r.model === appState.activePrintModel);
+    let rec = matching.find((r) => r.id === appState.selectedPrintRecordId) || matching[0];
+    if (!rec) {
+      document.getElementById("a4DocumentCanvas").innerHTML = '<div class="p-8 bg-white rounded border border-slate-300 text-center text-slate-500 text-xs">Belum ada dokumen yang diinput untuk format ini. Silakan isi terlebih dahulu di menu Input Laporan.</div>';
+      document.getElementById("quickPrintNomor").value = "";
+      const emptyLabel = document.getElementById("printActiveRecordLabel");
+      if (emptyLabel) emptyLabel.textContent = "Belum ada berkas pada kategori ini";
+      return;
+    }
+    appState.selectedPrintRecordId = rec.id;
+    const currentNomor = (rec.model === "B4" ? rec.data?.nomor_tbpl : rec.data?.nomor) || rec.nomor || "";
+    document.getElementById("quickPrintNomor").value = currentNomor;
+    const signerSelect = document.getElementById("quickPrintSignerPenerima");
+    if (signerSelect && rec.data && rec.data.ttd_penerima) {
+      signerSelect.value = rec.data.ttd_penerima;
+    }
+    const printCanvas = document.getElementById("a4DocumentCanvas");
+    printCanvas.innerHTML = generateOfficialPrintHTML(rec.model, rec.data);
+    if (printCanvas) {
+      printCanvas.contentEditable = "false";
+      printCanvas.querySelectorAll('[contenteditable="true"]').forEach((el) => {
+        el.setAttribute("contenteditable", "false");
+      });
+    }
+    const activeLabel = document.getElementById("printActiveRecordLabel");
+    if (activeLabel) {
+      activeLabel.textContent = `${getPersonDisplayName(rec)} \u2014 ${getModelShortLabel(rec.model)} \u2022 ${currentNomor || "tanpa nomor"}`;
+    }
+    const fileNameLabel = document.getElementById("activePrintFileNameLabel");
+    if (fileNameLabel) fileNameLabel.innerText = `SENTRA_${rec.model}_${currentNomor.replace(/[^a-zA-Z0-9]/g, "_")}.pdf`;
+  }
+  function applyQuickPrintOverrides() {
+    const rec = appState.archives.find((r) => r.id === appState.selectedPrintRecordId);
+    if (!rec) return;
+    const newNomor = document.getElementById("quickPrintNomor").value;
+    const newPenerima = document.getElementById("quickPrintSignerPenerima").value;
+    rec.nomor = newNomor;
+    if (!rec.data) rec.data = {};
+    if (rec.model === "B4") rec.data.nomor_tbpl = newNomor;
+    else rec.data.nomor = newNomor;
+    if (rec.model !== "B4") {
+      rec.data.ttd_penerima = newPenerima;
+      rec.penerima = newPenerima || "-";
+    }
+    const canvas = document.getElementById("a4DocumentCanvas");
+    if (canvas && rec.data.directSheetHTML) {
+      canvas.querySelectorAll('[data-field="nomor"]').forEach((el) => el.innerText = newNomor);
+      canvas.querySelectorAll('[data-field="penerima"]').forEach((el) => el.innerText = newPenerima || "");
+      rec.data.directSheetHTML = lepaskanStempelDariHTML(canvas.innerHTML);
+    } else if (canvas) {
+      canvas.innerHTML = generateOfficialPrintHTML(rec.model, rec.data);
+      canvas.contentEditable = "false";
+      canvas.querySelectorAll('[contenteditable="true"]').forEach((el) => el.setAttribute("contenteditable", "false"));
+    }
+  }
+  function openPrintForRecord(recordId, modelCode, category) {
+    appState.selectedPrintRecordId = recordId;
+    appState.activePrintCategory = category || window.getCategoryForModel(modelCode);
+    appState.activePrintModel = modelCode || "B1";
+    window.switchMenu("cetak");
+    openPrintCategory(appState.activePrintCategory);
+    setPrintModelTab(appState.activePrintModel);
+  }
+  function handleExternalFilePrint(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const extArea = document.getElementById("externalFilePreviewArea");
+    const extBox = document.getElementById("externalFileContentBox");
+    const extTitle = document.getElementById("externalFileTitle");
+    const printableArea = document.getElementById("printableArea");
+    const btnReset = document.getElementById("btnResetExternalFile");
+    document.getElementById("activePrintFileNameLabel").innerText = file.name;
+    extTitle.innerText = `File Terpilih: ${file.name}`;
+    extArea.classList.remove("hidden");
+    printableArea.classList.add("hidden");
+    btnReset.classList.remove("hidden");
+    if (file.type === "application/pdf") {
+      extBox.innerHTML = `<iframe src="${url}" class="w-full h-[750px] border-0 rounded"></iframe>`;
+    } else if (file.type.startsWith("image/")) {
+      extBox.innerHTML = `<img src="${url}" class="max-w-full max-h-[750px] mx-auto object-contain" />`;
+    } else {
+      extBox.innerHTML = `<div class="p-6 text-center text-xs text-slate-600">File <strong>${file.name}</strong> siap dicetak.</div>`;
+    }
+    showToast(`File "${file.name}" berhasil dipilih.`);
+  }
+  function resetExternalFilePrint() {
+    const extArea = document.getElementById("externalFilePreviewArea");
+    const printableArea = document.getElementById("printableArea");
+    const btnReset = document.getElementById("btnResetExternalFile");
+    const fileInput = document.getElementById("externalPrintFileInput");
+    if (extArea) extArea.classList.add("hidden");
+    if (printableArea) printableArea.classList.remove("hidden");
+    if (btnReset) btnReset.classList.add("hidden");
+    if (fileInput) fileInput.value = "";
   }
 
   // src/lib/core/legacy-monolith.js
@@ -5014,24 +5310,6 @@ Data yang dihapus tidak dapat dikembalikan.`;
       });
     });
   }
-  function downloadCurrentWorkspaceSheetAsPDF() {
-    const edFrame = document.getElementById("psppEditorFrame");
-    const wsGrid = document.getElementById("laporanWorkspaceGrid");
-    if (edFrame && wsGrid && wsGrid.classList.contains("pspp-full-mode")) {
-      try {
-        edFrame.contentWindow.postMessage({ type: "SENTRA_EDITOR_PRINT" }, "*");
-      } catch (e) {
-      }
-      return;
-    }
-    if (!validasiLaporanWajib(null, "cetak")) return;
-    const model = appState.activeFormModel;
-    const nomorRaw = (document.getElementById("wadah_nomor")?.value || "").trim();
-    const nomor = nomorRaw && nomorRaw !== "-" ? nomorRaw : model;
-    const safeNomor = String(nomor).replace(/[^a-zA-Z0-9-_]/g, "_");
-    const html = getCurrentDirectWorkspaceSnapshotHTML();
-    triggerHtml2PdfDownload(html, `SENTRA_${model}_${safeNomor}.pdf`);
-  }
   function saveDirectWorkspaceSheetToArchive(options) {
     const bridgeSave = window.saveDirectWorkspaceSheetToArchive;
     if (typeof bridgeSave === "function" && bridgeSave !== saveDirectWorkspaceSheetToArchive) {
@@ -5040,374 +5318,6 @@ Data yang dihapus tidak dapat dikembalikan.`;
     if (!validasiLaporanWajib(null, "simpan", options?.silent)) return;
     showToast("Fungsi simpan belum siap. Muat ulang halaman lalu coba lagi.");
     return void 0;
-  }
-  function downloadPsppDocumentAsPDF(psppDoc, filename) {
-    const namaKertas = (() => {
-      const mendatar = psppDoc.dataset.orientasi === "landscape" || psppDoc.classList.contains("pspp-landscape");
-      const w = parseFloat(psppDoc.dataset.kertasLebarMm) || (mendatar ? 330 : 215);
-      const h = parseFloat(psppDoc.dataset.kertasTinggiMm) || (mendatar ? 215 : 330);
-      return `F4 ${w.toFixed(0)}x${h.toFixed(0)}mm${mendatar ? " mendatar" : ""}`;
-    })();
-    showToast(`Membuat PDF ${namaKertas}: ${filename}...`);
-    return (async () => {
-      try {
-        const halaman = await susunHalamanPdfPspp(psppDoc);
-        if (halaman.length === 0) {
-          showToast("Blangko PSPP tidak memiliki halaman untuk dicetak.");
-          return;
-        }
-        await simpanHalamanSebagaiPdf(halaman, filename);
-        showToast(`File ${filename} berhasil diunduh!`);
-      } catch (error) {
-        console.error("[SENTRA] Gagal membuat PDF PSPP:", error);
-        showToast("Gagal membuat PDF. Silakan gunakan tombol Cetak.");
-      }
-    })();
-  }
-  async function susunHalamanPdfPspp(psppDoc) {
-    const mendatar = psppDoc.dataset.orientasi === "landscape" || psppDoc.classList.contains("pspp-landscape");
-    const MM_W = parseFloat(psppDoc.dataset.kertasLebarMm) || (mendatar ? 330 : 215);
-    const MM_H = parseFloat(psppDoc.dataset.kertasTinggiMm) || (mendatar ? 215 : 330);
-    const isiW = parseFloat(psppDoc.dataset.lebarMm) || (mendatar ? 297 : 210);
-    const isiH = parseFloat(psppDoc.dataset.tinggiMm) || (mendatar ? 210 : 297);
-    const pages = Array.from(psppDoc.querySelectorAll(".page"));
-    if (pages.length === 0) return [];
-    const stage = document.createElement("div");
-    stage.style.cssText = `position:fixed;left:-100000px;top:0;width:${MM_W}mm;background:#ffffff;z-index:-1;`;
-    document.body.appendChild(stage);
-    const sumberGaya = psppDoc.parentElement || document;
-    Array.from(sumberGaya.querySelectorAll("style")).filter((el) => /\.pspp-doc/.test(el.textContent || "")).forEach((el) => stage.appendChild(el.cloneNode(true)));
-    const renderPage = (pageEl) => {
-      stage.querySelectorAll(":scope > div.pspp-render").forEach((el) => el.remove());
-      const induk = document.createElement("div");
-      induk.className = "pspp-render pspp-doc" + (mendatar ? " pspp-landscape" : "");
-      induk.style.cssText = `--pspp-w:${isiW}mm;--pspp-h:${isiH}mm;--pspp-lbh:${(isiH / isiW).toFixed(4)};width:${isiW}mm;max-width:none;margin:0;padding:0;background:#ffffff;box-sizing:border-box;`;
-      const clone = pageEl.cloneNode(true);
-      clone.style.width = `${isiW}mm`;
-      clone.style.maxWidth = `${isiW}mm`;
-      clone.style.height = "auto";
-      clone.style.minHeight = `${isiH}mm`;
-      clone.style.aspectRatio = "auto";
-      clone.style.margin = "0";
-      clone.style.boxShadow = "none";
-      induk.appendChild(clone);
-      stage.appendChild(induk);
-      const pxIsiW = Math.round(isiW * (96 / 25.4));
-      return html2pdf().set({
-        // PENTING: html2pdf membungkus sumber dalam wadah
-        // selebar halaman jsPDF sebelum menangkapnya. Tanpa
-        // ukuran di sini, bawaannya A4 potret (210 mm) —
-        // halaman mendatar (294 mm) akan terpotong di sisi
-        // kanan. Jadi ukuran halaman disetel ke ukuran ISI
-        // blangko, sama seperti elemen yang dirender.
-        jsPDF: {
-          unit: "mm",
-          format: [isiW, isiH],
-          orientation: mendatar ? "landscape" : "portrait"
-        },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: "#ffffff",
-          scrollY: 0,
-          x: 0,
-          y: 0,
-          windowWidth: pxIsiW
-        }
-      }).from(induk).toCanvas().get("canvas");
-    };
-    return (async () => {
-      try {
-        const rendered = [];
-        for (const pageEl of pages) {
-          rendered.push(await renderPage(pageEl));
-        }
-        const skala = Math.min(MM_W / isiW, MM_H / isiH);
-        const drawW = isiW * skala;
-        const halaman = [];
-        rendered.forEach((canvas) => {
-          const drawH = drawW * (canvas.height / canvas.width);
-          const pxPerPage = Math.max(
-            1,
-            Math.floor(canvas.width * (MM_H / drawW))
-          );
-          const jumlahHalaman = Math.max(1, Math.ceil(canvas.height / pxPerPage));
-          for (let h = 0; h < jumlahHalaman; h++) {
-            const yAwal = h * pxPerPage;
-            const tinggiPotong = Math.min(pxPerPage, canvas.height - yAwal);
-            let sumber = canvas;
-            if (jumlahHalaman > 1) {
-              const potong = document.createElement("canvas");
-              potong.width = canvas.width;
-              potong.height = tinggiPotong;
-              potong.getContext("2d").drawImage(
-                canvas,
-                0,
-                yAwal,
-                canvas.width,
-                tinggiPotong,
-                0,
-                0,
-                canvas.width,
-                tinggiPotong
-              );
-              sumber = potong;
-            }
-            const posY = jumlahHalaman === 1 ? Math.max(0, (MM_H - drawH) / 2) : 0;
-            const tinggiGambar = jumlahHalaman === 1 ? drawH : drawW * (tinggiPotong / canvas.width);
-            halaman.push({
-              imgData: sumber.toDataURL("image/jpeg", 0.98),
-              pageW: MM_W,
-              pageH: MM_H,
-              x: (MM_W - drawW) / 2,
-              y: posY,
-              w: drawW,
-              h: tinggiGambar,
-              orientasi: mendatar ? "landscape" : "portrait"
-            });
-          }
-        });
-        return halaman;
-      } finally {
-        stage.remove();
-      }
-    })();
-  }
-  async function susunHalamanPdfF4(htmlContent) {
-    const source = document.createElement("div");
-    source.innerHTML = htmlContent;
-    source.querySelectorAll(".no-print").forEach((el) => el.remove());
-    const sheets = Array.from(source.querySelectorAll(".f4-sheet"));
-    const MM_W = 215;
-    const MM_H = 330;
-    const stage = document.createElement("div");
-    stage.style.cssText = "position:fixed;left:-100000px;top:0;width:215mm;background:#ffffff;z-index:-1;";
-    document.body.appendChild(stage);
-    const renderSheet = (sheetEl) => {
-      stage.innerHTML = "";
-      const clone = sheetEl.cloneNode(true);
-      clone.querySelectorAll(".no-print").forEach((el) => el.remove());
-      clone.style.boxShadow = "none";
-      clone.style.margin = "0";
-      stage.appendChild(clone);
-      const pxW = Math.round(MM_W * (96 / 25.4));
-      const pxH = Math.round(MM_H * (96 / 25.4));
-      return html2pdf().set({
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: "#ffffff",
-          scrollY: 0,
-          x: 0,
-          y: 0,
-          width: pxW,
-          height: pxH,
-          windowWidth: pxW,
-          windowHeight: pxH
-        }
-      }).from(clone).toCanvas().get("canvas");
-    };
-    try {
-      const halaman = [];
-      for (const sheetEl of sheets) {
-        const canvas = await renderSheet(sheetEl);
-        let drawW = MM_W;
-        let drawH = drawW * canvas.height / canvas.width;
-        if (drawH > MM_H) {
-          drawH = MM_H;
-          drawW = drawH * canvas.width / canvas.height;
-        }
-        halaman.push({
-          imgData: canvas.toDataURL("image/jpeg", 0.98),
-          pageW: MM_W,
-          pageH: MM_H,
-          x: (MM_W - drawW) / 2,
-          y: 0,
-          w: drawW,
-          h: drawH,
-          orientasi: "portrait"
-        });
-      }
-      return halaman;
-    } finally {
-      stage.remove();
-    }
-  }
-  function susunHalamanPdf(htmlContent) {
-    const source = document.createElement("div");
-    source.innerHTML = htmlContent;
-    const psppDoc = source.querySelector(".pspp-doc");
-    if (psppDoc) return susunHalamanPdfPspp(psppDoc);
-    return susunHalamanPdfF4(htmlContent);
-  }
-  function triggerHtml2PdfDownload(htmlContent, filename) {
-    if (typeof html2pdf === "undefined") {
-      window.print();
-      return Promise.resolve();
-    }
-    showToast(`Membuat PDF F4: ${filename}...`);
-    return (async () => {
-      try {
-        const halaman = await susunHalamanPdf(htmlContent);
-        await simpanHalamanSebagaiPdf(halaman, filename);
-        showToast(`File ${filename} berhasil diunduh!`);
-      } catch (error) {
-        console.error("[SENTRA] Gagal membuat PDF:", error);
-        showToast("Gagal membuat PDF. Silakan gunakan tombol Cetak.");
-      }
-    })();
-  }
-  async function simpanHalamanSebagaiPdf(halaman, filename) {
-    const blank = document.createElement("div");
-    const pdf = await html2pdf().set({ jsPDF: { unit: "mm", format: [215, 330], orientation: "portrait" } }).from(blank).toPdf().get("pdf");
-    for (let i = pdf.internal.getNumberOfPages(); i >= 1; i--) {
-      pdf.deletePage(i);
-    }
-    halaman.forEach((h) => {
-      pdf.addPage([h.pageW, h.pageH], h.orientasi || "portrait");
-      pdf.addImage(
-        h.imgData,
-        "JPEG",
-        h.x,
-        h.y,
-        h.w,
-        h.h,
-        void 0,
-        "FAST"
-      );
-    });
-    pdf.save(filename);
-  }
-  function downloadSelectedDocumentAsPDF() {
-    simpanKetikkanPratinjauSekarang();
-    const rec = appState.archives.find((r) => r.id === appState.selectedPrintRecordId) || appState.archives.filter((r) => r.model === appState.activePrintModel)[0] || appState.archives[0];
-    if (!rec) return;
-    if (!validasiLaporanWajib(rec, "cetak")) return;
-    const html = generateOfficialPrintHTML(rec.model, rec.data);
-    const safeNomor = String((rec.nomor && rec.nomor !== "-" ? rec.nomor : rec.model) || rec.model).replace(/[^a-zA-Z0-9-_]/g, "_");
-    triggerHtml2PdfDownload(html, `SENTRA_${rec.model}_${safeNomor}.pdf`);
-  }
-  function cetakPrinterTerpilih() {
-    simpanKetikkanPratinjauSekarang();
-    const rec = appState.archives.find((r) => r.id === appState.selectedPrintRecordId) || appState.archives.filter((r) => r.model === appState.activePrintModel)[0] || appState.archives[0];
-    if (!rec) {
-      showToast("Belum ada berkas untuk dicetak. Isi laporan terlebih dahulu.");
-      return;
-    }
-    if (!validasiLaporanWajib(rec, "cetak")) return;
-    window.print();
-  }
-  function downloadArchiveRecordAsPDF(recordId) {
-    simpanKetikkanPratinjauSekarang();
-    const rec = appState.archives.find((r) => r.id === recordId);
-    if (!rec) return Promise.resolve();
-    if (!validasiLaporanWajib(rec, "cetak")) return Promise.resolve();
-    const html = generateOfficialPrintHTML(rec.model, rec.data);
-    const safeNomor = String((rec.nomor && rec.nomor !== "-" ? rec.nomor : rec.model) || rec.model).replace(/[^a-zA-Z0-9-_]/g, "_");
-    return triggerHtml2PdfDownload(html, `SENTRA_${rec.model}_${safeNomor}.pdf`);
-  }
-  function jadikanNamaBerkasAman(teks) {
-    return String(teks || "").replace(/[\\/:*?"<>|]+/g, " ").replace(/[,]+/g, " ").replace(/\.(?=\s|$)/g, " ").replace(/\s+/g, "_").replace(/^[._-]+|[._-]+$/g, "").slice(0, 80).replace(/[._-]+$/g, "") || "SENTRA";
-  }
-  async function downloadArchiveRecordsAsPDF(daftar, label) {
-    simpanKetikkanPratinjauSekarang();
-    const semuaBerkas = (daftar || []).filter(Boolean);
-    const berkas = semuaBerkas.filter((rec) => daftarFieldWajibLaporanKosong(rec).length === 0);
-    const dilewati = semuaBerkas.length - berkas.length;
-    if (berkas.length === 0) {
-      showToast(dilewati > 0 ? "Tidak ada berkas yang bisa diunduh. Nomor Formulir dan Nama Pelapor wajib diisi." : "Tidak ada berkas untuk diunduh.");
-      return;
-    }
-    if (dilewati > 0) {
-      showToast(`${dilewati} berkas dilewati karena field wajib belum diisi.`);
-    }
-    if (unduhanMassalAktif) {
-      showToast("Unduhan sebelumnya masih diproses. Mohon tunggu sebentar.");
-      return;
-    }
-    if (typeof html2pdf === "undefined") {
-      showToast("Pembuat PDF belum siap. Silakan gunakan tombol Cetak.");
-      return;
-    }
-    setUnduhanMassalAktif(true);
-    setTombolUnduhMassalSibuk(true, 0, berkas.length);
-    try {
-      const semuaHalaman = [];
-      for (let i = 0; i < berkas.length; i++) {
-        const rec = berkas[i];
-        setTombolUnduhMassalSibuk(true, i, berkas.length);
-        showToast(
-          `Menyiapkan halaman ${i + 1}/${berkas.length} \u2014 ${getModelShortLabel(rec.model)} ${getPersonDisplayName(rec)}...`
-        );
-        try {
-          const html = generateOfficialPrintHTML(rec.model, rec.data);
-          const halaman = await susunHalamanPdf(html);
-          if (halaman && halaman.length) {
-            semuaHalaman.push(...halaman);
-          }
-        } catch (err) {
-          console.error("[SENTRA] Gagal menyusun halaman berkas", rec.id, err);
-        }
-      }
-      if (semuaHalaman.length === 0) {
-        showToast("Gagal menyiapkan halaman PDF. Silakan gunakan tombol Cetak.");
-        return;
-      }
-      const namaBerkas = `SENTRA_GABUNGAN_${jadikanNamaBerkasAman(label)}.pdf`;
-      showToast(`Menggabungkan ${semuaHalaman.length} halaman menjadi satu PDF...`);
-      await simpanHalamanSebagaiPdf(semuaHalaman, namaBerkas);
-      showToast(
-        `${berkas.length} berkas (${semuaHalaman.length} halaman) berhasil diunduh sebagai satu PDF.`
-      );
-    } catch (error) {
-      console.error("[SENTRA] Gagal membuat PDF gabungan:", error);
-      showToast("Gagal membuat PDF gabungan. Silakan gunakan tombol Cetak.");
-    } finally {
-      setUnduhanMassalAktif(false);
-      setTombolUnduhMassalSibuk(false, 0, 0);
-    }
-  }
-  function downloadPersonRecordsAsPDF(personKey) {
-    const kelompok = groupArchivesByPerson(appState.archives).find((g) => g.key === personKey);
-    if (!kelompok) {
-      showToast("Berkas orang tersebut tidak ditemukan.");
-      return;
-    }
-    return downloadArchiveRecordsAsPDF(kelompok.items, kelompok.nama);
-  }
-  function downloadAllPrintRecordsAsPDF() {
-    const daftar = getPrintCategoryRecords();
-    if (daftar.length === 0) {
-      showToast("Belum ada berkas pada kategori ini.");
-      return;
-    }
-    const namaKategori = appState.activePrintCategory === "sengketa" ? "Penyelesaian Sengketa" : "Penanganan Pelanggaran";
-    return downloadArchiveRecordsAsPDF(daftar, namaKategori);
-  }
-  function downloadFilteredPrintRecordsAsPDF() {
-    const daftar = getPrintRecordsSesuaiPencarian();
-    if (daftar.length === 0) {
-      showToast("Tidak ada berkas yang cocok dengan pencarian.");
-      return;
-    }
-    const q = String(
-      (document.getElementById("printPersonSearchInput") || {}).value || ""
-    ).trim();
-    return downloadArchiveRecordsAsPDF(
-      daftar,
-      q ? `Pencarian ${q}` : "Hasil Pencarian"
-    );
-  }
-  function setTombolUnduhMassalSibuk(sibuk, selesai, total) {
-    document.querySelectorAll("[data-unduh-massal]").forEach((btn) => {
-      btn.disabled = sibuk;
-      btn.classList.toggle("opacity-50", sibuk);
-      btn.classList.toggle("cursor-not-allowed", sibuk);
-      const label = btn.querySelector("[data-unduh-label]");
-      if (!label) return;
-      if (!btn.dataset.labelAsli) btn.dataset.labelAsli = label.textContent;
-      label.textContent = sibuk ? `Menyiapkan ${selesai + 1}/${total}...` : btn.dataset.labelAsli;
-    });
   }
   function switchMenu(menuName) {
     appState.currentMenu = menuName;
@@ -5464,357 +5374,6 @@ Data yang dihapus tidak dapat dikembalikan.`;
     }
   }
   LAPORAN_FORM_SCHEMAS.B3_1 = LAPORAN_FORM_SCHEMAS.B3;
-  function openPrintCategory(category) {
-    appState.activePrintCategory = category;
-    resetExternalFilePrint();
-    const btnPel = document.getElementById("btnPrintCatPelanggaran");
-    const btnSgk = document.getElementById("btnPrintCatSengketa");
-    const iconPel = document.getElementById("iconPrintCatPelanggaran");
-    const iconSgk = document.getElementById("iconPrintCatSengketa");
-    const modelBSelect = document.getElementById("printModelBSelectDropdown");
-    if (category === "pelanggaran") {
-      if (btnPel) btnPel.className = "p-3.5 rounded border-2 border-sentra-red bg-red-50/40 text-left transition flex items-center justify-between";
-      if (btnSgk) btnSgk.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
-      if (iconPel) iconPel.className = "fa-solid fa-circle-check text-sentra-red text-base";
-      if (iconSgk) iconSgk.className = "fa-regular fa-circle text-slate-400 text-base";
-    } else {
-      if (btnSgk) btnSgk.className = "p-3.5 rounded border-2 border-sentra-gold bg-amber-50/40 text-left transition flex items-center justify-between";
-      if (btnPel) btnPel.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
-      if (iconSgk) iconSgk.className = "fa-solid fa-circle-check text-sentra-gold text-base";
-      if (iconPel) iconPel.className = "fa-regular fa-circle text-slate-400 text-base";
-    }
-    const models = getAllModelsByCategory(category);
-    if (modelBSelect) {
-      modelBSelect.innerHTML = "";
-      models.forEach((m) => {
-        const opt = document.createElement("option");
-        opt.value = m.code;
-        opt.textContent = m.label;
-        modelBSelect.appendChild(opt);
-      });
-    }
-    const validModel = models.some((m) => m.code === appState.activePrintModel) ? appState.activePrintModel : models[0]?.code || "B1";
-    setPrintModelTab(validModel);
-  }
-  function setPrintModelTab(modelCode) {
-    appState.activePrintModel = modelCode;
-    resetExternalFilePrint();
-    const modelBSelect = document.getElementById("printModelBSelectDropdown");
-    if (modelBSelect) modelBSelect.value = modelCode;
-    const matching = getPrintCategoryRecords().filter((item) => item.model === modelCode);
-    const current = appState.archives.find((r) => r.id === appState.selectedPrintRecordId);
-    const samePerson = current ? matching.find((r) => getPersonKey(r) === getPersonKey(current)) : null;
-    if (samePerson) {
-      appState.selectedPrintRecordId = samePerson.id;
-    } else if (matching.length > 0 && !matching.some((r) => r.id === appState.selectedPrintRecordId)) {
-      appState.selectedPrintRecordId = matching[0].id;
-    }
-    renderPrintPersonTable();
-    renderSelectedPrintDocument();
-  }
-  function getPrintCategoryRecords() {
-    const category = appState.activePrintCategory || "pelanggaran";
-    return appState.archives.filter((item) => item.category === category);
-  }
-  function renderPrintPersonTable() {
-    const tbody = document.getElementById("printPersonTableBody");
-    if (!tbody) return;
-    const groups = groupArchivesByPerson(getPrintRecordsSesuaiPencarian());
-    const q = String(
-      (document.getElementById("printPersonSearchInput") || {}).value || ""
-    ).trim();
-    const totalTampil = groups.reduce((n, g) => n + g.items.length, 0);
-    const ringkas = document.getElementById("printPersonCountLabel");
-    if (ringkas) {
-      ringkas.textContent = groups.length ? `${groups.length} nama \u2022 ${totalTampil} berkas` : "Belum ada berkas";
-    }
-    const btnSemua = document.getElementById("btnDownloadAllPrint");
-    if (btnSemua) {
-      btnSemua.disabled = totalTampil === 0;
-      btnSemua.classList.toggle("opacity-50", totalTampil === 0);
-      btnSemua.classList.toggle("cursor-not-allowed", totalTampil === 0);
-    }
-    const btnCari = document.getElementById("btnDownloadFilteredPrint");
-    if (btnCari) {
-      const adaPencarian = q.length > 0;
-      btnCari.style.display = adaPencarian ? "inline-flex" : "none";
-      btnCari.disabled = !adaPencarian || totalTampil === 0;
-      btnCari.classList.toggle("opacity-50", !adaPencarian || totalTampil === 0);
-      btnCari.classList.toggle("cursor-not-allowed", !adaPencarian || totalTampil === 0);
-    }
-    if (groups.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400 text-[11px]">${q ? "Tidak ada berkas yang cocok dengan pencarian." : "Belum ada berkas pada kategori ini."}</td></tr>`;
-      return;
-    }
-    const selected = appState.archives.find((r) => r.id === appState.selectedPrintRecordId);
-    const selectedKey = selected ? getPersonKey(selected) : "";
-    if (!appState.expandedPrintPersons) appState.expandedPrintPersons = {};
-    if (!appState.checkedPrintRecords) appState.checkedPrintRecords = {};
-    const kotakGulir = document.getElementById("printPersonScrollBox");
-    if (kotakGulir) {
-      const adaYangTerbuka = groups.some((g) => appState.expandedPrintPersons[g.key]);
-      kotakGulir.classList.toggle("max-h-56", !adaYangTerbuka);
-      kotakGulir.classList.toggle("overflow-y-auto", !adaYangTerbuka);
-      kotakGulir.classList.toggle("max-h-none", adaYangTerbuka);
-      kotakGulir.classList.toggle("overflow-visible", adaYangTerbuka);
-    }
-    tbody.innerHTML = groups.map((group) => {
-      const isCurrent = group.key === selectedKey;
-      const isOpen = !!appState.expandedPrintPersons[group.key];
-      const multi = group.items.length > 1;
-      const chips = group.items.map((item) => {
-        const active = item.id === appState.selectedPrintRecordId;
-        return `<button type="button" onclick="selectPrintRecordForPerson('${escapeJsAttr(item.id)}')" title="${escapeHtmlText(item.nomor || "")} \u2014 klik untuk memuat ke lembar cetak"
-                        class="px-2 py-0.5 rounded border text-[11px] font-semibold transition ${active ? "bg-sentra-red text-white border-sentra-red" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}">
-                        ${escapeHtmlText(getModelShortLabel(item.model))}
-                    </button>`;
-      }).join(" ");
-      const tombolRinci = multi ? `<button type="button" data-person-key="${escapeHtmlText(group.key)}" onclick="togglePrintPerson(this.getAttribute('data-person-key'))"
-                            title="${isOpen ? "Tutup daftar berkas" : "Pilih berkas yang akan diunduh"}"
-                            class="px-2 py-0.5 rounded border text-[11px] font-semibold transition ${isOpen ? "border-slate-800 bg-slate-800 text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}">
-                            <i class="fa-solid ${isOpen ? "fa-chevron-up" : "fa-list"} text-[10px] mr-1"></i>${isOpen ? "Tutup" : group.items.length + " Berkas"}
-                       </button>` : "";
-      const tombolUnduhOrang = `<button type="button" data-unduh-massal onclick="downloadPersonRecordsAsPDF('${escapeJsAttr(group.key)}')"
-                        title="Unduh semua berkas milik ${escapeHtmlText(group.nama)}"
-                        class="px-2 py-0.5 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-[11px] font-semibold transition inline-flex items-center gap-1">
-                        <i class="fa-solid fa-download text-[10px]"></i><span data-unduh-label>Unduh ${multi ? "Semua" : "PDF"}</span>
-                    </button>`;
-      const baris = `<tr class="${isCurrent ? "bg-red-50/50" : "hover:bg-slate-50"}">
-                    <td class="py-2 px-3 font-medium text-slate-900">
-                        ${escapeHtmlText(group.nama)}
-                        <div class="text-[10px] text-slate-500 font-normal">${group.items.length} berkas</div>
-                    </td>
-                    <td class="py-2 px-3"><div class="flex flex-wrap items-center gap-1">${chips}</div></td>
-                    <td class="py-2 px-3 text-slate-600">${escapeHtmlText(group.latest.tanggal || "-")}</td>
-                    <td class="py-2 px-3">
-                        <div class="flex flex-wrap items-center justify-end gap-1">
-                            ${tombolUnduhOrang}
-                            ${tombolRinci}
-                            <button type="button" onclick="openArchivePreview('${escapeJsAttr(group.latest.id)}')" title="Lihat isi dokumen"
-                                class="px-2 py-0.5 rounded border border-slate-300 hover:bg-slate-100 text-slate-700 text-[11px] font-semibold transition">
-                                <i class="fa-solid fa-eye text-[10px] mr-1"></i>Lihat
-                            </button>
-                        </div>
-                    </td>
-                </tr>`;
-      if (!isOpen) return baris;
-      const rincian = group.items.map((item) => {
-        const aktif = item.id === appState.selectedPrintRecordId;
-        const dicentang = !!appState.checkedPrintRecords[item.id];
-        return `<tr class="${aktif ? "bg-red-50/40" : ""}">
-                        <td class="py-1.5 px-3">
-                            <label class="inline-flex items-center gap-2 cursor-pointer">
-                                <input type="checkbox" data-pilih-berkas="${escapeHtmlText(item.id)}"
-                                    ${dicentang ? "checked" : ""}
-                                    onchange="perbaruiPilihanBerkas(this)"
-                                    class="w-3 h-3 accent-red-600 cursor-pointer">
-                                <span class="font-semibold text-slate-800">${escapeHtmlText(getModelShortLabel(item.model))}</span>
-                            </label>
-                        </td>
-                        <td class="py-1.5 px-3 font-mono text-[10px] text-slate-600">${escapeHtmlText(item.nomor || "-")}</td>
-                        <td class="py-1.5 px-3 text-slate-600">${escapeHtmlText(item.tanggal || "-")}</td>
-                        <td class="py-1.5 px-3">
-                            <div class="flex flex-wrap items-center justify-end gap-1">
-                                <button type="button" onclick="selectPrintRecordForPerson('${escapeJsAttr(item.id)}')"
-                                    title="Muat berkas ini ke lembar cetak"
-                                    class="px-2 py-0.5 rounded border border-slate-300 hover:bg-slate-100 text-slate-700 text-[10px] font-semibold transition">
-                                    Muat
-                                </button>
-                                <button type="button" onclick="downloadArchiveRecordAsPDF('${escapeJsAttr(item.id)}')"
-                                    title="Unduh berkas ini saja"
-                                    class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-900 text-white text-[10px] font-semibold transition">
-                                    <i class="fa-solid fa-download text-[9px] mr-1"></i>Unduh
-                                </button>
-                            </div>
-                        </td>
-                    </tr>`;
-      }).join("");
-      const rinci = `<tr class="bg-slate-50" data-rincian-orang="${escapeHtmlText(group.key)}">
-                    <td colspan="4" class="px-3 pb-2.5 pt-0">
-                        <div class="rounded border border-slate-200 bg-white overflow-hidden">
-                            <table class="w-full text-left border-collapse text-[11px]">
-                                <thead>
-                                    <tr class="bg-slate-100 text-[10px] font-semibold text-slate-600 uppercase border-b border-slate-200">
-                                        <th class="py-1.5 px-3">
-                                            <label class="inline-flex items-center gap-2 cursor-pointer">
-                                                <input type="checkbox" data-pilih-semua="${escapeHtmlText(group.key)}"
-                                                    onchange="togglePilihSemuaBerkas(this)"
-                                                    title="Centang / lepas semua berkas orang ini"
-                                                    class="w-3 h-3 accent-red-600 cursor-pointer">
-                                                <span>Formulir</span>
-                                            </label>
-                                        </th>
-                                        <th class="py-1.5 px-3">Nomor Dokumen</th>
-                                        <th class="py-1.5 px-3">Tanggal</th>
-                                        <th class="py-1.5 px-3 text-right">Tindakan</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100">${rincian}</tbody>
-                            </table>
-                            <div class="px-3 py-1.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-[10px] text-slate-500">Centang berkas yang ingin diunduh, lalu klik tombol di kanan.</span>
-                                <div class="flex flex-wrap items-center gap-1">
-                                    <button type="button" data-unduh-massal onclick="downloadCheckedPrintRecordsAsPDF('${escapeJsAttr(group.key)}')"
-                                        class="px-2 py-0.5 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-[10px] font-semibold transition inline-flex items-center gap-1">
-                                        <i class="fa-solid fa-download text-[9px]"></i><span data-unduh-label>Unduh yang Dicentang</span>
-                                    </button>
-                                    <button type="button" data-unduh-massal onclick="downloadPersonRecordsAsPDF('${escapeJsAttr(group.key)}')"
-                                        title="Unduh seluruh berkas orang ini dalam satu PDF"
-                                        class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-900 text-white text-[10px] font-semibold transition inline-flex items-center gap-1">
-                                        <i class="fa-solid fa-file-pdf text-[9px]"></i><span data-unduh-label>Unduh Semua Berkas</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </td>
-                </tr>`;
-      return baris + rinci;
-    }).join("");
-    tbody.querySelectorAll("[data-rincian-orang]").forEach((wadah) => {
-      const semua = Array.from(wadah.querySelectorAll("[data-pilih-berkas]"));
-      const tercentang = semua.filter((el) => el.checked).length;
-      const induk = wadah.querySelector("[data-pilih-semua]");
-      if (!induk) return;
-      induk.checked = semua.length > 0 && tercentang === semua.length;
-      induk.indeterminate = tercentang > 0 && tercentang < semua.length;
-    });
-  }
-  function getPrintRecordsSesuaiPencarian() {
-    const q = String(
-      (document.getElementById("printPersonSearchInput") || {}).value || ""
-    ).toLowerCase().replace(/\s+/g, " ").trim();
-    const records = getPrintCategoryRecords();
-    if (!q) return records;
-    return records.filter((item) => {
-      const haystack = [
-        getPersonDisplayName(item),
-        item.nomor || "",
-        getModelShortLabel(item.model),
-        getModelLabelByCode(item.model)
-      ].join(" ").toLowerCase();
-      return haystack.indexOf(q) !== -1;
-    });
-  }
-  function togglePrintPerson(personKey) {
-    if (!appState.expandedPrintPersons) appState.expandedPrintPersons = {};
-    appState.expandedPrintPersons[personKey] = !appState.expandedPrintPersons[personKey];
-    renderPrintPersonTable();
-  }
-  function downloadCheckedPrintRecordsAsPDF(personKey) {
-    const kelompok = groupArchivesByPerson(appState.archives).find((g) => g.key === personKey);
-    const daftar = kelompok ? kelompok.items.filter((item) => appState.checkedPrintRecords?.[item.id]) : [];
-    if (daftar.length === 0) {
-      showToast("Centang dulu berkas yang ingin diunduh.");
-      return;
-    }
-    return downloadArchiveRecordsAsPDF(daftar, kelompok.nama);
-  }
-  function togglePilihSemuaBerkas(kotak) {
-    const key = kotak.getAttribute("data-pilih-semua");
-    const wadah = key ? document.querySelector(`[data-rincian-orang="${CSS.escape(key)}"]`) : kotak.closest("[data-rincian-orang]");
-    if (!wadah) return;
-    if (!appState.checkedPrintRecords) appState.checkedPrintRecords = {};
-    wadah.querySelectorAll("[data-pilih-berkas]").forEach((el) => {
-      el.checked = kotak.checked;
-      const id = el.getAttribute("data-pilih-berkas");
-      if (!id) return;
-      if (kotak.checked) appState.checkedPrintRecords[id] = true;
-      else delete appState.checkedPrintRecords[id];
-    });
-  }
-  function perbaruiPilihanBerkas(kotak) {
-    if (!appState.checkedPrintRecords) appState.checkedPrintRecords = {};
-    const id = kotak.getAttribute("data-pilih-berkas");
-    if (id) {
-      if (kotak.checked) appState.checkedPrintRecords[id] = true;
-      else delete appState.checkedPrintRecords[id];
-    }
-    const wadah = kotak.closest("[data-rincian-orang]");
-    if (!wadah) return;
-    const semua = Array.from(wadah.querySelectorAll("[data-pilih-berkas]"));
-    const tercentang = semua.filter((el) => el.checked).length;
-    const induk = wadah.querySelector("[data-pilih-semua]");
-    if (!induk) return;
-    induk.checked = tercentang === semua.length && semua.length > 0;
-    induk.indeterminate = tercentang > 0 && tercentang < semua.length;
-  }
-  function selectPrintRecordForPerson(recordId) {
-    const rec = appState.archives.find((r) => r.id === recordId);
-    if (!rec) return;
-    appState.selectedPrintRecordId = recordId;
-    appState.activePrintCategory = rec.category;
-    appState.activePrintModel = rec.model;
-    const modelSelect = document.getElementById("printModelBSelectDropdown");
-    if (modelSelect) modelSelect.value = rec.model;
-    renderPrintPersonTable();
-    renderSelectedPrintDocument();
-    showToast(`Menampilkan ${getModelShortLabel(rec.model)} \u2014 ${getPersonDisplayName(rec)}`);
-  }
-  function renderSelectedPrintDocument() {
-    sinkronkanPilihanStempel();
-    const matching = getPrintCategoryRecords().filter((r) => r.model === appState.activePrintModel);
-    let rec = matching.find((r) => r.id === appState.selectedPrintRecordId) || matching[0];
-    if (!rec) {
-      document.getElementById("a4DocumentCanvas").innerHTML = '<div class="p-8 bg-white rounded border border-slate-300 text-center text-slate-500 text-xs">Belum ada dokumen yang diinput untuk format ini. Silakan isi terlebih dahulu di menu Input Laporan.</div>';
-      document.getElementById("quickPrintNomor").value = "";
-      const emptyLabel = document.getElementById("printActiveRecordLabel");
-      if (emptyLabel) emptyLabel.textContent = "Belum ada berkas pada kategori ini";
-      return;
-    }
-    appState.selectedPrintRecordId = rec.id;
-    const currentNomor = (rec.model === "B4" ? rec.data?.nomor_tbpl : rec.data?.nomor) || rec.nomor || "";
-    document.getElementById("quickPrintNomor").value = currentNomor;
-    const signerSelect = document.getElementById("quickPrintSignerPenerima");
-    if (signerSelect && rec.data && rec.data.ttd_penerima) {
-      signerSelect.value = rec.data.ttd_penerima;
-    }
-    const printCanvas = document.getElementById("a4DocumentCanvas");
-    printCanvas.innerHTML = generateOfficialPrintHTML(rec.model, rec.data);
-    if (printCanvas) {
-      printCanvas.contentEditable = "false";
-      printCanvas.querySelectorAll('[contenteditable="true"]').forEach((el) => {
-        el.setAttribute("contenteditable", "false");
-      });
-    }
-    const activeLabel = document.getElementById("printActiveRecordLabel");
-    if (activeLabel) {
-      activeLabel.textContent = `${getPersonDisplayName(rec)} \u2014 ${getModelShortLabel(rec.model)} \u2022 ${currentNomor || "tanpa nomor"}`;
-    }
-    const fileNameLabel = document.getElementById("activePrintFileNameLabel");
-    if (fileNameLabel) fileNameLabel.innerText = `SENTRA_${rec.model}_${currentNomor.replace(/[^a-zA-Z0-9]/g, "_")}.pdf`;
-  }
-  function applyQuickPrintOverrides() {
-    const rec = appState.archives.find((r) => r.id === appState.selectedPrintRecordId);
-    if (!rec) return;
-    const newNomor = document.getElementById("quickPrintNomor").value;
-    const newPenerima = document.getElementById("quickPrintSignerPenerima").value;
-    rec.nomor = newNomor;
-    if (!rec.data) rec.data = {};
-    if (rec.model === "B4") rec.data.nomor_tbpl = newNomor;
-    else rec.data.nomor = newNomor;
-    if (rec.model !== "B4") {
-      rec.data.ttd_penerima = newPenerima;
-      rec.penerima = newPenerima || "-";
-    }
-    const canvas = document.getElementById("a4DocumentCanvas");
-    if (canvas && rec.data.directSheetHTML) {
-      canvas.querySelectorAll('[data-field="nomor"]').forEach((el) => el.innerText = newNomor);
-      canvas.querySelectorAll('[data-field="penerima"]').forEach((el) => el.innerText = newPenerima || "");
-      rec.data.directSheetHTML = lepaskanStempelDariHTML(canvas.innerHTML);
-    } else if (canvas) {
-      canvas.innerHTML = generateOfficialPrintHTML(rec.model, rec.data);
-      canvas.contentEditable = "false";
-      canvas.querySelectorAll('[contenteditable="true"]').forEach((el) => el.setAttribute("contenteditable", "false"));
-    }
-  }
-  function openPrintForRecord(recordId, modelCode, category) {
-    appState.selectedPrintRecordId = recordId;
-    appState.activePrintCategory = category || getCategoryForModel(modelCode);
-    appState.activePrintModel = modelCode || "B1";
-    switchMenu("cetak");
-    openPrintCategory(appState.activePrintCategory);
-    setPrintModelTab(appState.activePrintModel);
-  }
   async function saveCredentialsSettings(event) {
     event.preventDefault();
     const usernameInput = document.getElementById("settingUsername");
@@ -6113,118 +5672,6 @@ Data yang dihapus tidak dapat dikembalikan.`;
       }
     }
   });
-  window.initCetakTwoStepSelector = function(preselectName, preselectDocId) {
-    const viewCetak = document.getElementById("view-cetak");
-    if (!viewCetak) return;
-    let card = document.getElementById("cetakTwoStepCard");
-    if (!card) {
-      card = document.createElement("div");
-      card.id = "cetakTwoStepCard";
-      card.className = "no-print bg-white p-4 rounded-md border border-slate-300 space-y-3";
-      card.innerHTML = `
-                    <div class="border-b border-slate-200 pb-2.5">
-                        <h3 class="text-sm font-bold text-slate-900">Pilih Nama &amp; Laporan yang Akan Dicetak</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Tentukan nama pelapor atau pemohon terlebih dahulu, lalu pilih laporan yang ingin dicetak.</p>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div>
-                            <label for="cetakStep1Nama" class="block text-xs font-bold text-slate-700 mb-1">1. Pilih Nama Pelapor / Pemohon</label>
-                            <select id="cetakStep1Nama" class="w-full px-3 py-2 text-xs font-semibold rounded border border-slate-300 bg-white outline-none focus:border-sentra-red"></select>
-                        </div>
-                        <div>
-                            <label for="cetakStep2Laporan" class="block text-xs font-bold text-slate-700 mb-1">2. Pilih Laporan yang Akan Dicetak</label>
-                            <select id="cetakStep2Laporan" class="w-full px-3 py-2 text-xs font-semibold rounded border border-slate-300 bg-white outline-none focus:border-sentra-red"></select>
-                        </div>
-                    </div>
-                `;
-      viewCetak.insertBefore(card, viewCetak.firstChild);
-      const selNama = card.querySelector("#cetakStep1Nama");
-      const selLap = card.querySelector("#cetakStep2Laporan");
-      selNama.addEventListener("change", function() {
-        window.populateCetakStep2Reports(this.value, null);
-      });
-      selLap.addEventListener("change", function() {
-        window.loadCetakSelectedRecord(this.value);
-      });
-    }
-    window.populateCetakStep1Names(preselectName, preselectDocId);
-  };
-  window.populateCetakStep1Names = function(preselectName, preselectDocId) {
-    const selNama = document.getElementById("cetakStep1Nama");
-    if (!selNama || typeof appState === "undefined" || !Array.isArray(appState.archives)) return;
-    const prevNama = preselectName || selNama.value || "";
-    const nameMap = /* @__PURE__ */ new Map();
-    appState.archives.forEach((r) => {
-      const nm = String(r.pelapor || "Tanpa Nama").trim() || "Tanpa Nama";
-      nameMap.set(nm, (nameMap.get(nm) || 0) + 1);
-    });
-    const names = Array.from(nameMap.entries()).sort((a, b) => a[0].localeCompare(b[0], "id"));
-    if (names.length === 0) {
-      selNama.innerHTML = '<option value="">-- Belum ada data pelapor/pemohon --</option>';
-      window.populateCetakStep2Reports("", null);
-      return;
-    }
-    selNama.innerHTML = names.map(
-      ([nm, cnt]) => `<option value="${escapeHtmlText(nm)}">${escapeHtmlText(nm)} (${cnt} laporan)</option>`
-    ).join("");
-    if (prevNama && nameMap.has(prevNama)) {
-      selNama.value = prevNama;
-    } else {
-      selNama.value = names[0][0];
-    }
-    window.populateCetakStep2Reports(selNama.value, preselectDocId);
-  };
-  window.populateCetakStep2Reports = function(nama, preselectDocId) {
-    const selLap = document.getElementById("cetakStep2Laporan");
-    if (!selLap || typeof appState === "undefined" || !Array.isArray(appState.archives)) return;
-    const docs = appState.archives.filter(
-      (r) => (String(r.pelapor || "Tanpa Nama").trim() || "Tanpa Nama") === nama
-    );
-    if (docs.length === 0) {
-      selLap.innerHTML = '<option value="">-- Tidak ada laporan --</option>';
-      return;
-    }
-    selLap.innerHTML = docs.map((item) => {
-      const code = item.model === "B3_1" ? "Model B.3.1" : item.model.startsWith("B") ? "Model " + item.model : item.model;
-      const kat = item.category === "sengketa" ? "Sengketa" : "Pelanggaran";
-      return `<option value="${escapeHtmlText(item.id)}">${escapeHtmlText(code)} (${kat}) \u2014 ${escapeHtmlText(item.nomor || "-")}</option>`;
-    }).join("");
-    if (preselectDocId && docs.some((d) => d.id === preselectDocId)) {
-      selLap.value = preselectDocId;
-    } else {
-      selLap.value = docs[0].id;
-    }
-    window.loadCetakSelectedRecord(selLap.value);
-  };
-  window.loadCetakSelectedRecord = function(recordId) {
-    if (!recordId || typeof appState === "undefined") return;
-    const rec = appState.archives.find((r) => r.id === recordId);
-    if (!rec) return;
-    appState.selectedPrintRecordId = rec.id;
-    appState.activePrintCategory = rec.category || "pelanggaran";
-    appState.activePrintModel = rec.model || "B1";
-    const docSel = document.getElementById("printDocSelector");
-    if (docSel) {
-      if (!Array.from(docSel.options).some((o) => o.value === rec.id)) {
-        const opt = document.createElement("option");
-        opt.value = rec.id;
-        opt.textContent = `${rec.nomor || rec.model} \u2014 ${rec.pelapor || ""}`;
-        docSel.appendChild(opt);
-      }
-      docSel.value = rec.id;
-    }
-    const fileLbl = document.getElementById("activePrintFileNameLabel");
-    if (fileLbl) {
-      const safeNama = String(rec.pelapor || "Dokumen").replace(/[^a-zA-Z0-9_-]+/g, "_");
-      fileLbl.textContent = `SENTRA_${rec.model}_${safeNama}.pdf`;
-    }
-    const canvas = document.getElementById("a4DocumentCanvas");
-    if (canvas && rec.data && rec.data.directSheetHTML) {
-      canvas.innerHTML = rec.data.directSheetHTML;
-    } else if (typeof renderSelectedPrintDocument === "function") {
-      renderSelectedPrintDocument();
-    }
-  };
   (function() {
     if (typeof switchMenu === "function") {
       const _origSwitch = switchMenu;
@@ -6674,175 +6121,6 @@ Data yang dihapus tidak dapat dikembalikan.`;
       }, 150);
     });
   })();
-  window.buildSingleRecordF4Html = function(rec) {
-    if (!rec) return "";
-    if (rec.data && rec.data.directSheetHTML) {
-      return `<div class="bulk-doc-block">${rec.data.directSheetHTML}</div>`;
-    }
-    if (typeof generateOfficialDocumentHTML === "function") {
-      return `<div class="bulk-doc-block">${generateOfficialDocumentHTML(rec.model, rec.data || {})}</div>`;
-    }
-    return `<div class="bulk-doc-block" style="padding:20mm;"><h3>${escapeHtmlText(rec.model || "Dokumen")}</h3><p>Pelapor/Pemohon: ${escapeHtmlText(rec.pelapor || "-")}</p><p>Nomor: ${escapeHtmlText(rec.nomor || "-")}</p></div>`;
-  };
-  window.downloadBulkDocumentsF4 = function(records, judul) {
-    const list = Array.isArray(records) ? records.filter(Boolean) : [];
-    if (list.length === 0) {
-      if (typeof showToast === "function") showToast("Belum ada dokumen untuk diunduh.");
-      return;
-    }
-    const combinedBody = list.map(function(rec) {
-      return window.buildSingleRecordF4Html(rec);
-    }).join("\n");
-    const printWin = window.open("", "_blank");
-    const docHtml = `<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <title>${escapeHtmlText(judul || "Semua Dokumen SENTRA (F4)")}</title>
-  <style>
-    @page { size: 215mm 330mm; margin: 0; }
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 12px; background: #e2e8f0; font-family: Arial, Helvetica, sans-serif; color: #000; }
-    .bulk-toolbar {
-      position: sticky; top: 0; z-index: 20;
-      background: #0f172a; color: #fff; padding: 10px 16px; margin: -12px -12px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      font-size: 13px;
-    }
-    .bulk-toolbar button {
-      background: #9c1c22; color: #fff; border: 0; border-radius: 5px;
-      padding: 7px 14px; font-weight: 700; cursor: pointer; font-size: 12px;
-    }
-    .bulk-doc-block {
-      margin: 0 auto 18px;
-      max-width: 215mm;
-      background: #ffffff;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
-      page-break-after: always;
-      break-after: page;
-    }
-    .bulk-doc-block:last-child { page-break-after: auto; break-after: auto; }
-    .f4-sheet, .a4-page {
-      width: 215mm !important;
-      max-width: 215mm !important;
-      min-height: 330mm !important;
-      height: auto !important;
-      margin: 0 auto !important;
-      background: #fff !important;
-      box-shadow: none !important;
-      border: none !important;
-    }
-    .a4-inner { padding: 15mm 18mm 15mm 20mm !important; }
-    .hl { background: transparent !important; color: #000 !important; padding: 0 !important; }
-    .no-print, .f4-sheet-badge { display: none !important; }
-    @media print {
-      body { background: #fff; padding: 0; }
-      .bulk-toolbar { display: none !important; }
-      .bulk-doc-block { margin: 0; box-shadow: none; }
-    }
-  </style>
-</head>
-<body>
-  <div class="bulk-toolbar">
-    <span><strong>${escapeHtmlText(judul || "Unduh Seluruh Arsip")}</strong> \u2014 ${list.length} berkas siap cetak / simpan PDF (F4)</span>
-    <button type="button" onclick="window.print()">Cetak / Simpan Semua ke PDF (F4)</button>
-  </div>
-  ${combinedBody}
-  <script>setTimeout(function () { window.print(); }, 350);<\/script>
-</body>
-</html>`;
-    if (printWin) {
-      printWin.document.open();
-      printWin.document.write(docHtml);
-      printWin.document.close();
-      if (typeof showToast === "function") {
-        showToast(`Menyiapkan ${list.length} dokumen untuk diunduh/dicetak sekaligus (F4).`);
-      }
-    } else {
-      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = (judul || "Semua_Dokumen_SENTRA_F4").replace(/[^a-zA-Z0-9_-]+/g, "_") + ".html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1e3);
-      if (typeof showToast === "function") {
-        showToast(`${list.length} dokumen digabung & diunduh siap cetak F4.`);
-      }
-    }
-  };
-  window.initCetakTwoStepSelector = function(preselectName, preselectDocId) {
-    const viewCetak = document.getElementById("view-cetak");
-    if (!viewCetak) return;
-    let card = document.getElementById("cetakTwoStepCard");
-    if (!card) {
-      card = document.createElement("div");
-      card.id = "cetakTwoStepCard";
-      card.className = "no-print bg-white p-5 rounded-md border border-slate-300 space-y-4";
-      viewCetak.insertBefore(card, viewCetak.firstChild);
-    }
-    if (!card.dataset.upgradedClean) {
-      card.dataset.upgradedClean = "1";
-      card.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-900">Cetak &amp; Unduh Laporan (F4)</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">Pilih nama pelapor/pemohon lalu pilih laporan, atau langsung unduh semua dokumen sekaligus.</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" id="btnCetakUnduhNamaIni" class="px-3.5 py-2 rounded bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-layer-group"></i> Unduh Berkas Pelapor
-                            </button>
-                            <button type="button" id="btnCetakUnduhSemuaArsip" class="px-3.5 py-2 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-download"></i> Unduh Seluruh Arsip
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                        <div class="md:col-span-5">
-                            <label for="cetakStep1Nama" class="block text-xs font-bold text-slate-700 mb-1">1. Pilih Nama Pelapor / Pemohon</label>
-                            <select id="cetakStep1Nama" class="w-full px-3 py-2 text-xs font-semibold rounded border border-slate-300 bg-white outline-none focus:border-sentra-red"></select>
-                        </div>
-                        <div class="md:col-span-5">
-                            <label for="cetakStep2Laporan" class="block text-xs font-bold text-slate-700 mb-1">2. Pilih Laporan yang Akan Dicetak</label>
-                            <select id="cetakStep2Laporan" class="w-full px-3 py-2 text-xs font-semibold rounded border border-slate-300 bg-white outline-none focus:border-sentra-red"></select>
-                        </div>
-                        <div class="md:col-span-2">
-                            <button type="button" id="btnCetakSatuIni" class="w-full py-2 px-3 rounded border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-900 text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-print"></i> Cetak Dokumen
-                            </button>
-                        </div>
-                    </div>
-                `;
-      const selNama = card.querySelector("#cetakStep1Nama");
-      const selLap = card.querySelector("#cetakStep2Laporan");
-      selNama.addEventListener("change", function() {
-        window.populateCetakStep2Reports(this.value, null);
-      });
-      selLap.addEventListener("change", function() {
-        window.loadCetakSelectedRecord(this.value);
-      });
-      card.querySelector("#btnCetakSatuIni").addEventListener("click", function() {
-        const id = selLap.value;
-        const rec = (appState.archives || []).find((r) => r.id === id);
-        if (rec) window.downloadBulkDocumentsF4([rec], `${rec.pelapor || "Dokumen"} - ${rec.model}`);
-      });
-      card.querySelector("#btnCetakUnduhNamaIni").addEventListener("click", function() {
-        const nama = selNama.value;
-        const docs = (appState.archives || []).filter(
-          (r) => (String(r.pelapor || "Tanpa Nama").trim() || "Tanpa Nama") === nama
-        );
-        window.downloadBulkDocumentsF4(docs, `Semua Dokumen - ${nama}`);
-      });
-      card.querySelector("#btnCetakUnduhSemuaArsip").addEventListener("click", function() {
-        window.downloadBulkDocumentsF4(appState.archives || [], "Semua Dokumen Arsip SENTRA");
-      });
-    }
-    window.populateCetakStep1Names(preselectName, preselectDocId);
-  };
   (function() {
     if (typeof switchMenu === "function") {
       const _origSwBulk = switchMenu;
@@ -6891,251 +6169,6 @@ Data yang dihapus tidak dapat dikembalikan.`;
       };
     }
   })();
-  window.__SENTRA_SHARED_F4_CSS__ = '\n/* === GAYA DOKUMEN F4 TERPADU (CETAK LAPORAN, ARSIP LIHAT, & UNDUH MASSAL) === */\n#a4DocumentCanvas .a4-page,\n#archivePreviewSheet .a4-page,\n.bulk-doc-block .a4-page {\n  width: 215mm !important;\n  max-width: 100% !important;\n  min-height: 330mm !important;\n  height: auto !important;\n  background: #ffffff !important;\n  color: #000000 !important;\n  border: 1px solid #cbd5e1;\n  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);\n  margin: 0 auto 18px !important;\n  position: relative;\n  box-sizing: border-box !important;\n  overflow-x: hidden !important;\n  font-family: "Bookman Old Style", "URW Bookman", Georgia, "Times New Roman", serif;\n  page-break-after: always;\n  break-after: page;\n}\n#a4DocumentCanvas .a4-page.model-b-page,\n#archivePreviewSheet .a4-page.model-b-page,\n.bulk-doc-block .a4-page.model-b-page {\n  font-family: Arial, Helvetica, sans-serif !important;\n}\n#a4DocumentCanvas .a4-page.landscape,\n#archivePreviewSheet .a4-page.landscape,\n.bulk-doc-block .a4-page.landscape {\n  width: 330mm !important;\n  max-width: 100% !important;\n  min-height: 215mm !important;\n}\n#a4DocumentCanvas .a4-inner,\n#archivePreviewSheet .a4-inner,\n.bulk-doc-block .a4-inner {\n  width: 100% !important;\n  height: auto !important;\n  min-height: 100% !important;\n  padding: 15mm 18mm 15mm 20mm !important;\n  font-size: 11.5pt !important;\n  line-height: 1.38 !important;\n  color: #000000 !important;\n  box-sizing: border-box !important;\n  word-break: break-word;\n  overflow-wrap: anywhere;\n}\n#a4DocumentCanvas .a4-page.landscape .a4-inner,\n#archivePreviewSheet .a4-page.landscape .a4-inner,\n.bulk-doc-block .a4-page.landscape .a4-inner {\n  padding: 12mm 14mm 12mm 14mm !important;\n  font-size: 10pt !important;\n}\n\n/* Kop & judul Model B dan PSPP */\n.b-top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }\n.b-kop-img, .doc-kop img { width: 58mm !important; max-width: 210px !important; min-width: 130px !important; height: auto !important; object-fit: contain !important; display: block !important; }\n.doc-kop { margin-bottom: 10px; }\n.b-model-box { border: 2px solid #000000; padding: 4px 14px; font-weight: 700; font-size: 11pt; white-space: nowrap; flex-shrink: 0; }\n.b-title { text-align: center; font-weight: 700; text-decoration: underline; margin-bottom: 3px; font-size: 12pt; }\n.b-nomor { text-align: center; margin-bottom: 14px; }\n.b-sec-row { display: flex; gap: 10px; margin-top: 8px; margin-bottom: 3px; }\n.b-sec-num { width: 24px; flex-shrink: 0; }\n.b-kv-list { padding-left: 26px; margin-bottom: 5px; }\n.b-kv { display: flex; align-items: flex-start; margin-bottom: 2px; line-height: 1.35; }\n.b-kv-sub { width: 20px; flex-shrink: 0; }\n.b-kv-label { width: 32%; flex-shrink: 0; }\n.b-kv-colon { width: 12px; flex-shrink: 0; }\n.b-kv-val { flex: 1; min-width: 0; word-break: break-word; overflow-wrap: anywhere; }\n.b-uraian-box { min-height: 110px; padding: 4px 0; text-align: justify; line-height: 1.55; white-space: pre-line; word-break: break-word; overflow-wrap: anywhere; }\n.b-materai-box { width: 78px; height: 40px; border: 1.2px solid #000; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 9.5pt; margin: 10px auto; line-height: 1.15; }\n.b-ket { margin-top: 14px; font-size: 10.5pt; line-height: 1.35; }\n.b-ket-row { display: flex; gap: 10px; }\n.b-ket-star { width: 24px; flex-shrink: 0; }\n\n/* Komponen PSPP */\n.doc-center { text-align: center; }\n.doc-justify { text-align: justify; }\n.doc-underline { text-decoration: underline; }\n.doc-kv-row { display: flex; align-items: flex-start; margin-bottom: 2px; line-height: 1.35; }\n.doc-kv-label { width: 32%; flex-shrink: 0; }\n.doc-kv-colon { width: 12px; flex-shrink: 0; }\n.doc-kv-val { flex: 1; min-width: 0; word-break: break-word; overflow-wrap: anywhere; }\n.doc-table, .box-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 8px 0 10px; font-size: 10pt; line-height: 1.28; }\n.doc-table th, .doc-table td, .box-table th, .box-table td { border: 0.85px solid #000000; padding: 4px 6px; vertical-align: top; word-break: break-word; overflow-wrap: anywhere; }\n.doc-table thead th { background-color: #b6dde8; text-align: center; font-weight: 700; }\n.doc-table td.c { text-align: center; }\n.doc-table td.l { text-align: left; }\n.doc-sig-grid { display: flex !important; justify-content: space-around !important; align-items: flex-start !important; gap: 24px; width: 100%; margin-top: 20px; }\n.doc-sig-box { flex: 1; max-width: 46%; display: flex; flex-direction: column; align-items: center; text-align: center; }\n.doc-sig-box > div { text-align: center; width: 100%; }\n.doc-meterai { width: 72px; height: 42px; border: 1px solid #000; margin: 10px auto; }\n.pspp1-roman-row { display: flex; gap: 12px; margin-bottom: 2px; line-height: 1.4; }\n.pspp1-roman-num { width: 34px; flex-shrink: 0; }\n.hl { background: transparent !important; color: #000000 !important; padding: 0 !important; margin: 0 !important; white-space: pre-line; }\n\n/* Lembaran Lampiran Foto Bukti F4 (maks 2 foto atas-bawah, judul rata tengah) */\n.evidence-f4-page .a4-inner { display: flex !important; flex-direction: column !important; }\n.evidence-sheet-title { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 11.5pt; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1.5px solid #000; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }\n.evidence-sheet-sub { font-weight: 400; font-size: 9.5pt; text-transform: none; color: #334155; }\n.evidence-stack { display: flex; flex-direction: column; gap: 14px; flex: 1; }\n.evidence-slot { border: 1px solid #1e293b; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #fff; break-inside: avoid; }\n.evidence-img-wrap { width: 100%; height: 122mm; display: flex; align-items: center; justify-content: center; overflow: hidden; }\n.evidence-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }\n.evidence-caption { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-weight: 600; color: #000; text-align: center; margin-top: 6px; }\n';
-  window.__sentraCetakCategory = window.__sentraCetakCategory || "pelanggaran";
-  window.downloadBulkDocumentsF4 = function(records, judul) {
-    const list = Array.isArray(records) ? records.filter(Boolean) : [];
-    if (list.length === 0) {
-      if (typeof showToast === "function") showToast("Belum ada dokumen pada pilihan ini.");
-      return;
-    }
-    const combinedBody = list.map(function(rec) {
-      return window.buildSingleRecordF4Html(rec);
-    }).join("\n");
-    const printWin = window.open("", "_blank");
-    const docHtml = `<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <title>${escapeHtmlText(judul || "Dokumen SENTRA (F4)")}</title>
-  <style>
-    @page { size: 215mm 330mm; margin: 0; }
-    @page f4-landscape { size: 330mm 215mm; margin: 0; }
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 12px; background: #e2e8f0; font-family: Arial, Helvetica, sans-serif; color: #000; }
-    .bulk-toolbar {
-      position: sticky; top: 0; z-index: 20;
-      background: #0f172a; color: #fff; padding: 10px 16px; margin: -12px -12px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      font-size: 13px;
-    }
-    .bulk-toolbar button {
-      background: #9c1c22; color: #fff; border: 0; border-radius: 5px;
-      padding: 7px 14px; font-weight: 700; cursor: pointer; font-size: 12px;
-    }
-    .bulk-doc-block { margin: 0 auto 18px; page-break-after: always; break-after: page; }
-    .bulk-doc-block:last-child { page-break-after: auto; break-after: auto; }
-    .f4-sheet {
-      width: 215mm !important; min-height: 330mm !important; height: auto !important;
-      margin: 0 auto !important; padding: 15mm 18mm 15mm 20mm !important;
-      background: #fff !important; color: #000 !important;
-    }
-    .no-print, .f4-sheet-badge { display: none !important; }
-    ${window.__SENTRA_SHARED_F4_CSS__}
-    @media print {
-      body { background: #fff; padding: 0; }
-      .bulk-toolbar { display: none !important; }
-      .bulk-doc-block { margin: 0; }
-      .bulk-doc-block .a4-page { border: none !important; box-shadow: none !important; margin: 0 !important; }
-      .bulk-doc-block .a4-page.landscape { page: f4-landscape; }
-    }
-  </style>
-</head>
-<body>
-  <div class="bulk-toolbar">
-    <span><strong>${escapeHtmlText(judul || "Dokumen SENTRA")}</strong> \u2014 ${list.length} berkas (Format Kertas F4)</span>
-    <button type="button" onclick="window.print()">Cetak / Simpan PDF (F4)</button>
-  </div>
-  ${combinedBody}
-  <script>setTimeout(function () { window.print(); }, 350);<\/script>
-</body>
-</html>`;
-    if (printWin) {
-      printWin.document.open();
-      printWin.document.write(docHtml);
-      printWin.document.close();
-    } else {
-      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = (judul || "Dokumen_SENTRA_F4").replace(/[^a-zA-Z0-9_-]+/g, "_") + ".html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1e3);
-    }
-  };
-  window.setCetakCategoryTab = function(cat, preselectName, preselectDocId) {
-    window.__sentraCetakCategory = cat === "sengketa" ? "sengketa" : "pelanggaran";
-    appState.activePrintCategory = window.__sentraCetakCategory;
-    const btnP = document.getElementById("cetakTabPelanggaran");
-    const btnS = document.getElementById("cetakTabSengketa");
-    if (btnP && btnS) {
-      if (window.__sentraCetakCategory === "pelanggaran") {
-        btnP.className = "p-3 rounded border-2 border-sentra-red bg-red-50/50 text-left transition flex items-center justify-between";
-        btnS.className = "p-3 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
-      } else {
-        btnS.className = "p-3 rounded border-2 border-sentra-gold bg-amber-50/50 text-left transition flex items-center justify-between";
-        btnP.className = "p-3 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
-      }
-    }
-    window.populateCetakStep1Names(preselectName, preselectDocId);
-  };
-  window.populateCetakStep1Names = function(preselectName, preselectDocId) {
-    const selNama = document.getElementById("cetakStep1Nama");
-    if (!selNama || typeof appState === "undefined" || !Array.isArray(appState.archives)) return;
-    const cat = window.__sentraCetakCategory || "pelanggaran";
-    const inCat = appState.archives.filter((r) => r.category === cat);
-    const prevNama = preselectName || selNama.value || "";
-    const nameMap = /* @__PURE__ */ new Map();
-    inCat.forEach((r) => {
-      const nm = String(r.pelapor || "Tanpa Nama").trim() || "Tanpa Nama";
-      nameMap.set(nm, (nameMap.get(nm) || 0) + 1);
-    });
-    const names = Array.from(nameMap.entries()).sort((a, b) => a[0].localeCompare(b[0], "id"));
-    if (names.length === 0) {
-      selNama.innerHTML = '<option value="">-- Belum ada berkas pada kategori ini --</option>';
-      window.populateCetakStep2Reports("", null);
-      const canvas = document.getElementById("a4DocumentCanvas");
-      if (canvas) {
-        canvas.innerHTML = '<div class="bg-white border border-slate-300 rounded p-8 text-center text-sm text-slate-500 max-w-xl w-full">Belum ada dokumen tersimpan pada kategori ini.</div>';
-      }
-      return;
-    }
-    selNama.innerHTML = names.map(
-      ([nm, cnt]) => `<option value="${escapeHtmlText(nm)}">${escapeHtmlText(nm)} (${cnt} laporan)</option>`
-    ).join("");
-    if (prevNama && nameMap.has(prevNama)) {
-      selNama.value = prevNama;
-    } else {
-      selNama.value = names[0][0];
-    }
-    window.populateCetakStep2Reports(selNama.value, preselectDocId);
-  };
-  window.populateCetakStep2Reports = function(nama, preselectDocId) {
-    const selLap = document.getElementById("cetakStep2Laporan");
-    if (!selLap || typeof appState === "undefined" || !Array.isArray(appState.archives)) return;
-    const cat = window.__sentraCetakCategory || "pelanggaran";
-    const docs = appState.archives.filter(
-      (r) => r.category === cat && (String(r.pelapor || "Tanpa Nama").trim() || "Tanpa Nama") === nama
-    );
-    if (docs.length === 0) {
-      selLap.innerHTML = '<option value="">-- Tidak ada laporan --</option>';
-      return;
-    }
-    selLap.innerHTML = docs.map((item) => {
-      const code = item.model === "B3_1" ? "Model B.3.1" : item.model.startsWith("B") ? "Model " + item.model : item.model;
-      return `<option value="${escapeHtmlText(item.id)}">${escapeHtmlText(code)} \u2014 ${escapeHtmlText(item.nomor || "-")}</option>`;
-    }).join("");
-    if (preselectDocId && docs.some((d) => d.id === preselectDocId)) {
-      selLap.value = preselectDocId;
-    } else {
-      selLap.value = docs[0].id;
-    }
-    window.loadCetakSelectedRecord(selLap.value);
-  };
-  window.initCetakTwoStepSelector = function(preselectName, preselectDocId) {
-    const viewCetak = document.getElementById("view-cetak");
-    if (!viewCetak) return;
-    if (preselectDocId && typeof appState !== "undefined" && Array.isArray(appState.archives)) {
-      const found = appState.archives.find((r) => r.id === preselectDocId);
-      if (found && found.category) window.__sentraCetakCategory = found.category;
-    }
-    let card = document.getElementById("cetakTwoStepCard");
-    if (!card) {
-      card = document.createElement("div");
-      card.id = "cetakTwoStepCard";
-      card.className = "no-print bg-white p-5 rounded-md border border-slate-300 space-y-4";
-      viewCetak.insertBefore(card, viewCetak.firstChild);
-    }
-    if (!card.dataset.upgradedWithCategory) {
-      card.dataset.upgradedWithCategory = "1";
-      card.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-900">Cetak &amp; Unduh Laporan (Format F4)</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">Pilih kategori layanan, tentukan nama pelapor/pemohon, lalu pilih laporan yang akan dicetak.</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" id="btnCetakUnduhNamaIni" class="px-3.5 py-2 rounded bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-layer-group"></i> Unduh Berkas Pelapor
-                            </button>
-                            <button type="button" id="btnCetakUnduhSemuaArsip" class="px-3.5 py-2 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-download"></i> Unduh per Kategori
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <button type="button" id="cetakTabPelanggaran" class="p-3 rounded border-2 border-sentra-red bg-red-50/50 text-left transition flex items-center justify-between">
-                            <div>
-                                <div class="text-xs font-bold text-slate-900">1. Penanganan Pelanggaran</div>
-                                <div class="text-[11px] text-slate-600 mt-0.5">Formulir Model B.1, B.3, B.3.1, B.4</div>
-                            </div>
-                            <i class="fa-solid fa-file-lines text-sentra-red text-sm"></i>
-                        </button>
-                        <button type="button" id="cetakTabSengketa" class="p-3 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between">
-                            <div>
-                                <div class="text-xs font-bold text-slate-900">2. Penyelesaian Sengketa</div>
-                                <div class="text-[11px] text-slate-600 mt-0.5">Formulir PSPP 1\u20137 &amp; 10\u201327</div>
-                            </div>
-                            <i class="fa-solid fa-scale-balanced text-amber-700 text-sm"></i>
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                        <div class="md:col-span-5">
-                            <label for="cetakStep1Nama" class="block text-xs font-bold text-slate-700 mb-1">1. Pilih Nama Pelapor / Pemohon</label>
-                            <select id="cetakStep1Nama" class="w-full px-3 py-2 text-xs font-semibold rounded border border-slate-300 bg-white outline-none focus:border-sentra-red"></select>
-                        </div>
-                        <div class="md:col-span-5">
-                            <label for="cetakStep2Laporan" class="block text-xs font-bold text-slate-700 mb-1">2. Pilih Laporan yang Akan Dicetak</label>
-                            <select id="cetakStep2Laporan" class="w-full px-3 py-2 text-xs font-semibold rounded border border-slate-300 bg-white outline-none focus:border-sentra-red"></select>
-                        </div>
-                        <div class="md:col-span-2">
-                            <button type="button" id="btnCetakSatuIni" class="w-full py-2 px-3 rounded border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-900 text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-print"></i> Cetak Dokumen
-                            </button>
-                        </div>
-                    </div>
-                `;
-      card.querySelector("#cetakTabPelanggaran").addEventListener("click", function() {
-        window.setCetakCategoryTab("pelanggaran");
-      });
-      card.querySelector("#cetakTabSengketa").addEventListener("click", function() {
-        window.setCetakCategoryTab("sengketa");
-      });
-      const selNama = card.querySelector("#cetakStep1Nama");
-      const selLap = card.querySelector("#cetakStep2Laporan");
-      selNama.addEventListener("change", function() {
-        window.populateCetakStep2Reports(this.value, null);
-      });
-      selLap.addEventListener("change", function() {
-        window.loadCetakSelectedRecord(this.value);
-      });
-      card.querySelector("#btnCetakSatuIni").addEventListener("click", function() {
-        const id = selLap.value;
-        const rec = (appState.archives || []).find((r) => r.id === id);
-        if (rec) window.downloadBulkDocumentsF4([rec], `${rec.pelapor || "Dokumen"} - ${rec.model}`);
-      });
-      card.querySelector("#btnCetakUnduhNamaIni").addEventListener("click", function() {
-        const cat = window.__sentraCetakCategory || "pelanggaran";
-        const nama = selNama.value;
-        const docs = (appState.archives || []).filter(
-          (r) => r.category === cat && (String(r.pelapor || "Tanpa Nama").trim() || "Tanpa Nama") === nama
-        );
-        window.downloadBulkDocumentsF4(docs, `Berkas_${nama}`);
-      });
-      card.querySelector("#btnCetakUnduhSemuaArsip").addEventListener("click", function() {
-        const cat = window.__sentraCetakCategory || "pelanggaran";
-        const docs = (appState.archives || []).filter((r) => r.category === cat);
-        const lbl = cat === "sengketa" ? "Penyelesaian_Sengketa" : "Penanganan_Pelanggaran";
-        window.downloadBulkDocumentsF4(docs, `Dokumen_${lbl}`);
-      });
-    }
-    window.setCetakCategoryTab(window.__sentraCetakCategory || "pelanggaran", preselectName, preselectDocId);
-  };
   window.addEventListener("message", function(ev) {
     const d = ev && ev.data;
     if (d && d.type === "SENTRA_EDITOR_MANUAL_RESET") {
@@ -7580,6 +6613,766 @@ Data yang dihapus tidak dapat dikembalikan.`;
     }
   }
 
+  // src/lib/core/archive-file-picker.js
+  var archive_file_picker_exports = {};
+  __export(archive_file_picker_exports, {
+    closeFilePickerModal: () => closeFilePickerModal,
+    openFilePickerModal: () => openFilePickerModal,
+    renderFilePickerList: () => renderFilePickerList,
+    selectArchiveFileFromModal: () => selectArchiveFileFromModal
+  });
+  function openFilePickerModal() {
+    document.getElementById("filePickerModal").classList.remove("hidden");
+    renderFilePickerList();
+  }
+  function closeFilePickerModal() {
+    document.getElementById("filePickerModal").classList.add("hidden");
+  }
+  function renderFilePickerList() {
+    const q = (document.getElementById("modalFileSearch")?.value || "").toLowerCase();
+    const tbody = document.getElementById("modalFilePickerTableBody");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    const list = appState.archives.filter((item) => {
+      if (!q) return true;
+      return `${item.nomor} ${item.pelapor} ${item.modelLabel}`.toLowerCase().includes(q);
+    });
+    const groups = groupArchivesByPerson(list);
+    if (groups.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-400">Tidak ada berkas yang cocok.</td></tr>';
+      return;
+    }
+    groups.forEach((group) => {
+      const modelCount = {};
+      group.items.forEach((item) => {
+        modelCount[item.model] = (modelCount[item.model] || 0) + 1;
+      });
+      const buttons = group.items.map((item) => {
+        let label = getModelShortLabel(item.model);
+        if (modelCount[item.model] > 1) {
+          const nomorShort = String(item.nomor || "").split("/")[0];
+          if (nomorShort) label += ` \xB7 ${nomorShort}`;
+        }
+        return `
+                    <button onclick="selectArchiveFileFromModal('${escapeJsAttr(item.id)}', '${escapeJsAttr(item.model)}', '${escapeJsAttr(item.category)}')" title="${window.escapeHtmlText(item.nomor)}" class="px-2 py-0.5 rounded bg-sentra-red text-white font-semibold text-[11px] hover:bg-sentra-redDark">${window.escapeHtmlText(label)}</button>
+                `;
+      }).join(" ");
+      const tr = document.createElement("tr");
+      tr.className = "hover:bg-slate-50";
+      tr.innerHTML = `
+                    <td class="py-2.5 px-3 font-medium text-slate-900">${window.escapeHtmlText(group.nama)}</td>
+                    <td class="py-2.5 px-3"><div class="flex flex-wrap items-center gap-1">${renderModelChips(group)}</div></td>
+                    <td class="py-2.5 px-3 text-slate-500">${window.escapeHtmlText(group.latest.tanggal || "-")}</td>
+                    <td class="py-2.5 px-3 text-right space-x-1">${buttons}</td>
+                `;
+      tbody.appendChild(tr);
+    });
+  }
+  function selectArchiveFileFromModal(recordId, modelCode, category) {
+    closeFilePickerModal();
+    resetExternalFilePrint();
+    window.openPrintForRecord(recordId, modelCode, category);
+    showToast("File berhasil dimuat ke lembar cetak.");
+  }
+
+  // src/lib/core/print-cetak-selector.js
+  var print_cetak_selector_exports = {};
+  __export(print_cetak_selector_exports, {
+    initCetakTwoStepSelector: () => initCetakTwoStepSelector,
+    loadCetakSelectedRecord: () => loadCetakSelectedRecord,
+    populateCetakStep1Names: () => populateCetakStep1Names,
+    populateCetakStep2Reports: () => populateCetakStep2Reports,
+    setCetakCategoryTab: () => setCetakCategoryTab
+  });
+  window.__sentraCetakCategory = window.__sentraCetakCategory || "pelanggaran";
+  function loadCetakSelectedRecord(recordId) {
+    if (!recordId || typeof appState === "undefined") return;
+    const rec = appState.archives.find((r) => r.id === recordId);
+    if (!rec) return;
+    appState.selectedPrintRecordId = rec.id;
+    appState.activePrintCategory = rec.category || "pelanggaran";
+    appState.activePrintModel = rec.model || "B1";
+    const docSel = document.getElementById("printDocSelector");
+    if (docSel) {
+      if (!Array.from(docSel.options).some((o) => o.value === rec.id)) {
+        const opt = document.createElement("option");
+        opt.value = rec.id;
+        opt.textContent = `${rec.nomor || rec.model} \u2014 ${rec.pelapor || ""}`;
+        docSel.appendChild(opt);
+      }
+      docSel.value = rec.id;
+    }
+    const fileLbl = document.getElementById("activePrintFileNameLabel");
+    if (fileLbl) {
+      const safeNama = String(rec.pelapor || "Dokumen").replace(/[^a-zA-Z0-9_-]+/g, "_");
+      fileLbl.textContent = `SENTRA_${rec.model}_${safeNama}.pdf`;
+    }
+    const canvas = document.getElementById("a4DocumentCanvas");
+    if (canvas && rec.data && rec.data.directSheetHTML) {
+      canvas.innerHTML = rec.data.directSheetHTML;
+    } else if (typeof renderSelectedPrintDocument === "function") {
+      renderSelectedPrintDocument();
+    }
+  }
+  function setCetakCategoryTab(cat, preselectName, preselectDocId) {
+    window.__sentraCetakCategory = cat === "sengketa" ? "sengketa" : "pelanggaran";
+    appState.activePrintCategory = window.__sentraCetakCategory;
+    const btnP = document.getElementById("cetakTabPelanggaran");
+    const btnS = document.getElementById("cetakTabSengketa");
+    if (btnP && btnS) {
+      if (window.__sentraCetakCategory === "pelanggaran") {
+        btnP.className = "p-3 rounded border-2 border-sentra-red bg-red-50/50 text-left transition flex items-center justify-between";
+        btnS.className = "p-3 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
+      } else {
+        btnS.className = "p-3 rounded border-2 border-sentra-gold bg-amber-50/50 text-left transition flex items-center justify-between";
+        btnP.className = "p-3 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
+      }
+    }
+    window.populateCetakStep1Names(preselectName, preselectDocId);
+  }
+  function populateCetakStep1Names(preselectName, preselectDocId) {
+    const selNama = document.getElementById("cetakStep1Nama");
+    if (!selNama || typeof appState === "undefined" || !Array.isArray(appState.archives)) return;
+    const cat = window.__sentraCetakCategory || "pelanggaran";
+    const inCat = appState.archives.filter((r) => r.category === cat);
+    const prevNama = preselectName || selNama.value || "";
+    const nameMap = /* @__PURE__ */ new Map();
+    inCat.forEach((r) => {
+      const nm = String(r.pelapor || "Tanpa Nama").trim() || "Tanpa Nama";
+      nameMap.set(nm, (nameMap.get(nm) || 0) + 1);
+    });
+    const names = Array.from(nameMap.entries()).sort((a, b) => a[0].localeCompare(b[0], "id"));
+    if (names.length === 0) {
+      selNama.innerHTML = '<option value="">-- Belum ada berkas pada kategori ini --</option>';
+      window.populateCetakStep2Reports("", null);
+      const canvas = document.getElementById("a4DocumentCanvas");
+      if (canvas) {
+        canvas.innerHTML = '<div class="bg-white border border-slate-300 rounded p-8 text-center text-sm text-slate-500 max-w-xl w-full">Belum ada dokumen tersimpan pada kategori ini.</div>';
+      }
+      return;
+    }
+    selNama.innerHTML = names.map(
+      ([nm, cnt]) => `<option value="${window.escapeHtmlText(nm)}">${window.escapeHtmlText(nm)} (${cnt} laporan)</option>`
+    ).join("");
+    if (prevNama && nameMap.has(prevNama)) {
+      selNama.value = prevNama;
+    } else {
+      selNama.value = names[0][0];
+    }
+    window.populateCetakStep2Reports(selNama.value, preselectDocId);
+  }
+  function populateCetakStep2Reports(nama, preselectDocId) {
+    const selLap = document.getElementById("cetakStep2Laporan");
+    if (!selLap || typeof appState === "undefined" || !Array.isArray(appState.archives)) return;
+    const cat = window.__sentraCetakCategory || "pelanggaran";
+    const docs = appState.archives.filter(
+      (r) => r.category === cat && (String(r.pelapor || "Tanpa Nama").trim() || "Tanpa Nama") === nama
+    );
+    if (docs.length === 0) {
+      selLap.innerHTML = '<option value="">-- Tidak ada laporan --</option>';
+      return;
+    }
+    selLap.innerHTML = docs.map((item) => {
+      const code = item.model === "B3_1" ? "Model B.3.1" : item.model.startsWith("B") ? "Model " + item.model : item.model;
+      return `<option value="${window.escapeHtmlText(item.id)}">${window.escapeHtmlText(code)} \u2014 ${window.escapeHtmlText(item.nomor || "-")}</option>`;
+    }).join("");
+    if (preselectDocId && docs.some((d) => d.id === preselectDocId)) {
+      selLap.value = preselectDocId;
+    } else {
+      selLap.value = docs[0].id;
+    }
+    window.loadCetakSelectedRecord(selLap.value);
+  }
+  function initCetakTwoStepSelector(preselectName, preselectDocId) {
+    const viewCetak = document.getElementById("view-cetak");
+    if (!viewCetak) return;
+    if (preselectDocId && typeof appState !== "undefined" && Array.isArray(appState.archives)) {
+      const found = appState.archives.find((r) => r.id === preselectDocId);
+      if (found && found.category) window.__sentraCetakCategory = found.category;
+    }
+    let card = document.getElementById("cetakTwoStepCard");
+    if (!card) {
+      card = document.createElement("div");
+      card.id = "cetakTwoStepCard";
+      card.className = "no-print bg-white p-5 rounded-md border border-slate-300 space-y-4";
+      viewCetak.insertBefore(card, viewCetak.firstChild);
+    }
+    if (!card.dataset.upgradedWithCategory) {
+      card.dataset.upgradedWithCategory = "1";
+      card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Cetak &amp; Unduh Laporan (Format F4)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Pilih kategori layanan, tentukan nama pelapor/pemohon, lalu pilih laporan yang akan dicetak.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="btnCetakUnduhNamaIni" class="px-3.5 py-2 rounded bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-layer-group"></i> Unduh Berkas Pelapor
+                            </button>
+                            <button type="button" id="btnCetakUnduhSemuaArsip" class="px-3.5 py-2 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-download"></i> Unduh per Kategori
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button type="button" id="cetakTabPelanggaran" class="p-3 rounded border-2 border-sentra-red bg-red-50/50 text-left transition flex items-center justify-between">
+                            <div>
+                                <div class="text-xs font-bold text-slate-900">1. Penanganan Pelanggaran</div>
+                                <div class="text-[11px] text-slate-600 mt-0.5">Formulir Model B.1, B.3, B.3.1, B.4</div>
+                            </div>
+                            <i class="fa-solid fa-file-lines text-sentra-red text-sm"></i>
+                        </button>
+                        <button type="button" id="cetakTabSengketa" class="p-3 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between">
+                            <div>
+                                <div class="text-xs font-bold text-slate-900">2. Penyelesaian Sengketa</div>
+                                <div class="text-[11px] text-slate-600 mt-0.5">Formulir PSPP 1\u20137 &amp; 10\u201327</div>
+                            </div>
+                            <i class="fa-solid fa-scale-balanced text-amber-700 text-sm"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                        <div class="md:col-span-5">
+                            <label for="cetakStep1Nama" class="block text-xs font-bold text-slate-700 mb-1">1. Pilih Nama Pelapor / Pemohon</label>
+                            <select id="cetakStep1Nama" class="w-full px-3 py-2 text-xs font-semibold rounded border border-slate-300 bg-white outline-none focus:border-sentra-red"></select>
+                        </div>
+                        <div class="md:col-span-5">
+                            <label for="cetakStep2Laporan" class="block text-xs font-bold text-slate-700 mb-1">2. Pilih Laporan yang Akan Dicetak</label>
+                            <select id="cetakStep2Laporan" class="w-full px-3 py-2 text-xs font-semibold rounded border border-slate-300 bg-white outline-none focus:border-sentra-red"></select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <button type="button" id="btnCetakSatuIni" class="w-full py-2 px-3 rounded border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-900 text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-print"></i> Cetak Dokumen
+                            </button>
+                        </div>
+                    </div>
+                `;
+      card.querySelector("#cetakTabPelanggaran").addEventListener("click", function() {
+        window.setCetakCategoryTab("pelanggaran");
+      });
+      card.querySelector("#cetakTabSengketa").addEventListener("click", function() {
+        window.setCetakCategoryTab("sengketa");
+      });
+      const selNama = card.querySelector("#cetakStep1Nama");
+      const selLap = card.querySelector("#cetakStep2Laporan");
+      selNama.addEventListener("change", function() {
+        window.populateCetakStep2Reports(this.value, null);
+      });
+      selLap.addEventListener("change", function() {
+        window.loadCetakSelectedRecord(this.value);
+      });
+      card.querySelector("#btnCetakSatuIni").addEventListener("click", function() {
+        const id = selLap.value;
+        const rec = (appState.archives || []).find((r) => r.id === id);
+        if (rec) window.downloadBulkDocumentsF4([rec], `${rec.pelapor || "Dokumen"} - ${rec.model}`);
+      });
+      card.querySelector("#btnCetakUnduhNamaIni").addEventListener("click", function() {
+        const cat = window.__sentraCetakCategory || "pelanggaran";
+        const nama = selNama.value;
+        const docs = (appState.archives || []).filter(
+          (r) => r.category === cat && (String(r.pelapor || "Tanpa Nama").trim() || "Tanpa Nama") === nama
+        );
+        window.downloadBulkDocumentsF4(docs, `Berkas_${nama}`);
+      });
+      card.querySelector("#btnCetakUnduhSemuaArsip").addEventListener("click", function() {
+        const cat = window.__sentraCetakCategory || "pelanggaran";
+        const docs = (appState.archives || []).filter((r) => r.category === cat);
+        const lbl = cat === "sengketa" ? "Penyelesaian_Sengketa" : "Penanganan_Pelanggaran";
+        window.downloadBulkDocumentsF4(docs, `Dokumen_${lbl}`);
+      });
+    }
+    window.setCetakCategoryTab(window.__sentraCetakCategory || "pelanggaran", preselectName, preselectDocId);
+  }
+
+  // src/lib/core/pdf-export.js
+  var pdf_export_exports = {};
+  __export(pdf_export_exports, {
+    downloadArchiveRecordAsPDF: () => downloadArchiveRecordAsPDF,
+    downloadCurrentWorkspaceSheetAsPDF: () => downloadCurrentWorkspaceSheetAsPDF,
+    downloadPsppDocumentAsPDF: () => downloadPsppDocumentAsPDF,
+    downloadSelectedDocumentAsPDF: () => downloadSelectedDocumentAsPDF,
+    simpanHalamanSebagaiPdf: () => simpanHalamanSebagaiPdf,
+    susunHalamanPdf: () => susunHalamanPdf,
+    susunHalamanPdfF4: () => susunHalamanPdfF4,
+    susunHalamanPdfPspp: () => susunHalamanPdfPspp,
+    triggerHtml2PdfDownload: () => triggerHtml2PdfDownload
+  });
+  function downloadCurrentWorkspaceSheetAsPDF() {
+    const edFrame = document.getElementById("psppEditorFrame");
+    const wsGrid = document.getElementById("laporanWorkspaceGrid");
+    if (edFrame && wsGrid && wsGrid.classList.contains("pspp-full-mode")) {
+      try {
+        edFrame.contentWindow.postMessage({ type: "SENTRA_EDITOR_PRINT" }, "*");
+      } catch (e) {
+      }
+      return;
+    }
+    if (!validasiLaporanWajib(null, "cetak")) return;
+    const model = appState.activeFormModel;
+    const nomorRaw = (document.getElementById("wadah_nomor")?.value || "").trim();
+    const nomor = nomorRaw && nomorRaw !== "-" ? nomorRaw : model;
+    const safeNomor = String(nomor).replace(/[^a-zA-Z0-9-_]/g, "_");
+    const html = getCurrentDirectWorkspaceSnapshotHTML();
+    triggerHtml2PdfDownload(html, `SENTRA_${model}_${safeNomor}.pdf`);
+  }
+  function downloadPsppDocumentAsPDF(psppDoc, filename) {
+    const namaKertas = (() => {
+      const mendatar = psppDoc.dataset.orientasi === "landscape" || psppDoc.classList.contains("pspp-landscape");
+      const w = parseFloat(psppDoc.dataset.kertasLebarMm) || (mendatar ? 330 : 215);
+      const h = parseFloat(psppDoc.dataset.kertasTinggiMm) || (mendatar ? 215 : 330);
+      return `F4 ${w.toFixed(0)}x${h.toFixed(0)}mm${mendatar ? " mendatar" : ""}`;
+    })();
+    showToast(`Membuat PDF ${namaKertas}: ${filename}...`);
+    return (async () => {
+      try {
+        const halaman = await susunHalamanPdfPspp(psppDoc);
+        if (halaman.length === 0) {
+          showToast("Blangko PSPP tidak memiliki halaman untuk dicetak.");
+          return;
+        }
+        await simpanHalamanSebagaiPdf(halaman, filename);
+        showToast(`File ${filename} berhasil diunduh!`);
+      } catch (error) {
+        console.error("[SENTRA] Gagal membuat PDF PSPP:", error);
+        showToast("Gagal membuat PDF. Silakan gunakan tombol Cetak.");
+      }
+    })();
+  }
+  async function susunHalamanPdfPspp(psppDoc) {
+    const mendatar = psppDoc.dataset.orientasi === "landscape" || psppDoc.classList.contains("pspp-landscape");
+    const MM_W = parseFloat(psppDoc.dataset.kertasLebarMm) || (mendatar ? 330 : 215);
+    const MM_H = parseFloat(psppDoc.dataset.kertasTinggiMm) || (mendatar ? 215 : 330);
+    const isiW = parseFloat(psppDoc.dataset.lebarMm) || (mendatar ? 297 : 210);
+    const isiH = parseFloat(psppDoc.dataset.tinggiMm) || (mendatar ? 210 : 297);
+    const pages = Array.from(psppDoc.querySelectorAll(".page"));
+    if (pages.length === 0) return [];
+    const stage = document.createElement("div");
+    stage.style.cssText = `position:fixed;left:-100000px;top:0;width:${MM_W}mm;background:#ffffff;z-index:-1;`;
+    document.body.appendChild(stage);
+    const sumberGaya = psppDoc.parentElement || document;
+    Array.from(sumberGaya.querySelectorAll("style")).filter((el) => /\.pspp-doc/.test(el.textContent || "")).forEach((el) => stage.appendChild(el.cloneNode(true)));
+    const renderPage = (pageEl) => {
+      stage.querySelectorAll(":scope > div.pspp-render").forEach((el) => el.remove());
+      const induk = document.createElement("div");
+      induk.className = "pspp-render pspp-doc" + (mendatar ? " pspp-landscape" : "");
+      induk.style.cssText = `--pspp-w:${isiW}mm;--pspp-h:${isiH}mm;--pspp-lbh:${(isiH / isiW).toFixed(4)};width:${isiW}mm;max-width:none;margin:0;padding:0;background:#ffffff;box-sizing:border-box;`;
+      const clone = pageEl.cloneNode(true);
+      clone.style.width = `${isiW}mm`;
+      clone.style.maxWidth = `${isiW}mm`;
+      clone.style.height = "auto";
+      clone.style.minHeight = `${isiH}mm`;
+      clone.style.aspectRatio = "auto";
+      clone.style.margin = "0";
+      clone.style.boxShadow = "none";
+      induk.appendChild(clone);
+      stage.appendChild(induk);
+      const pxIsiW = Math.round(isiW * (96 / 25.4));
+      return html2pdf().set({
+        // PENTING: html2pdf membungkus sumber dalam wadah
+        // selebar halaman jsPDF sebelum menangkapnya. Tanpa
+        // ukuran di sini, bawaannya A4 potret (210 mm) —
+        // halaman mendatar (294 mm) akan terpotong di sisi
+        // kanan. Jadi ukuran halaman disetel ke ukuran ISI
+        // blangko, sama seperti elemen yang dirender.
+        jsPDF: {
+          unit: "mm",
+          format: [isiW, isiH],
+          orientation: mendatar ? "landscape" : "portrait"
+        },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          scrollY: 0,
+          x: 0,
+          y: 0,
+          windowWidth: pxIsiW
+        }
+      }).from(induk).toCanvas().get("canvas");
+    };
+    return (async () => {
+      try {
+        const rendered = [];
+        for (const pageEl of pages) {
+          rendered.push(await renderPage(pageEl));
+        }
+        const skala = Math.min(MM_W / isiW, MM_H / isiH);
+        const drawW = isiW * skala;
+        const halaman = [];
+        rendered.forEach((canvas) => {
+          const drawH = drawW * (canvas.height / canvas.width);
+          const pxPerPage = Math.max(
+            1,
+            Math.floor(canvas.width * (MM_H / drawW))
+          );
+          const jumlahHalaman = Math.max(1, Math.ceil(canvas.height / pxPerPage));
+          for (let h = 0; h < jumlahHalaman; h++) {
+            const yAwal = h * pxPerPage;
+            const tinggiPotong = Math.min(pxPerPage, canvas.height - yAwal);
+            let sumber = canvas;
+            if (jumlahHalaman > 1) {
+              const potong = document.createElement("canvas");
+              potong.width = canvas.width;
+              potong.height = tinggiPotong;
+              potong.getContext("2d").drawImage(
+                canvas,
+                0,
+                yAwal,
+                canvas.width,
+                tinggiPotong,
+                0,
+                0,
+                canvas.width,
+                tinggiPotong
+              );
+              sumber = potong;
+            }
+            const posY = jumlahHalaman === 1 ? Math.max(0, (MM_H - drawH) / 2) : 0;
+            const tinggiGambar = jumlahHalaman === 1 ? drawH : drawW * (tinggiPotong / canvas.width);
+            halaman.push({
+              imgData: sumber.toDataURL("image/jpeg", 0.98),
+              pageW: MM_W,
+              pageH: MM_H,
+              x: (MM_W - drawW) / 2,
+              y: posY,
+              w: drawW,
+              h: tinggiGambar,
+              orientasi: mendatar ? "landscape" : "portrait"
+            });
+          }
+        });
+        return halaman;
+      } finally {
+        stage.remove();
+      }
+    })();
+  }
+  async function susunHalamanPdfF4(htmlContent) {
+    const source = document.createElement("div");
+    source.innerHTML = htmlContent;
+    source.querySelectorAll(".no-print").forEach((el) => el.remove());
+    const sheets = Array.from(source.querySelectorAll(".f4-sheet"));
+    const MM_W = 215;
+    const MM_H = 330;
+    const stage = document.createElement("div");
+    stage.style.cssText = "position:fixed;left:-100000px;top:0;width:215mm;background:#ffffff;z-index:-1;";
+    document.body.appendChild(stage);
+    const renderSheet = (sheetEl) => {
+      stage.innerHTML = "";
+      const clone = sheetEl.cloneNode(true);
+      clone.querySelectorAll(".no-print").forEach((el) => el.remove());
+      clone.style.boxShadow = "none";
+      clone.style.margin = "0";
+      stage.appendChild(clone);
+      const pxW = Math.round(MM_W * (96 / 25.4));
+      const pxH = Math.round(MM_H * (96 / 25.4));
+      return html2pdf().set({
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          scrollY: 0,
+          x: 0,
+          y: 0,
+          width: pxW,
+          height: pxH,
+          windowWidth: pxW,
+          windowHeight: pxH
+        }
+      }).from(clone).toCanvas().get("canvas");
+    };
+    try {
+      const halaman = [];
+      for (const sheetEl of sheets) {
+        const canvas = await renderSheet(sheetEl);
+        let drawW = MM_W;
+        let drawH = drawW * canvas.height / canvas.width;
+        if (drawH > MM_H) {
+          drawH = MM_H;
+          drawW = drawH * canvas.width / canvas.height;
+        }
+        halaman.push({
+          imgData: canvas.toDataURL("image/jpeg", 0.98),
+          pageW: MM_W,
+          pageH: MM_H,
+          x: (MM_W - drawW) / 2,
+          y: 0,
+          w: drawW,
+          h: drawH,
+          orientasi: "portrait"
+        });
+      }
+      return halaman;
+    } finally {
+      stage.remove();
+    }
+  }
+  function susunHalamanPdf(htmlContent) {
+    const source = document.createElement("div");
+    source.innerHTML = htmlContent;
+    const psppDoc = source.querySelector(".pspp-doc");
+    if (psppDoc) return susunHalamanPdfPspp(psppDoc);
+    return susunHalamanPdfF4(htmlContent);
+  }
+  function triggerHtml2PdfDownload(htmlContent, filename) {
+    if (typeof html2pdf === "undefined") {
+      window.print();
+      return Promise.resolve();
+    }
+    showToast(`Membuat PDF F4: ${filename}...`);
+    return (async () => {
+      try {
+        const halaman = await susunHalamanPdf(htmlContent);
+        await simpanHalamanSebagaiPdf(halaman, filename);
+        showToast(`File ${filename} berhasil diunduh!`);
+      } catch (error) {
+        console.error("[SENTRA] Gagal membuat PDF:", error);
+        showToast("Gagal membuat PDF. Silakan gunakan tombol Cetak.");
+      }
+    })();
+  }
+  async function simpanHalamanSebagaiPdf(halaman, filename) {
+    const blank = document.createElement("div");
+    const pdf = await html2pdf().set({ jsPDF: { unit: "mm", format: [215, 330], orientation: "portrait" } }).from(blank).toPdf().get("pdf");
+    for (let i = pdf.internal.getNumberOfPages(); i >= 1; i--) {
+      pdf.deletePage(i);
+    }
+    halaman.forEach((h) => {
+      pdf.addPage([h.pageW, h.pageH], h.orientasi || "portrait");
+      pdf.addImage(
+        h.imgData,
+        "JPEG",
+        h.x,
+        h.y,
+        h.w,
+        h.h,
+        void 0,
+        "FAST"
+      );
+    });
+    pdf.save(filename);
+  }
+  function downloadSelectedDocumentAsPDF() {
+    simpanKetikkanPratinjauSekarang();
+    const rec = appState.archives.find((r) => r.id === appState.selectedPrintRecordId) || appState.archives.filter((r) => r.model === appState.activePrintModel)[0] || appState.archives[0];
+    if (!rec) return;
+    if (!validasiLaporanWajib(rec, "cetak")) return;
+    const html = generateOfficialPrintHTML(rec.model, rec.data);
+    const safeNomor = String((rec.nomor && rec.nomor !== "-" ? rec.nomor : rec.model) || rec.model).replace(/[^a-zA-Z0-9-_]/g, "_");
+    triggerHtml2PdfDownload(html, `SENTRA_${rec.model}_${safeNomor}.pdf`);
+  }
+  function downloadArchiveRecordAsPDF(recordId) {
+    simpanKetikkanPratinjauSekarang();
+    const rec = appState.archives.find((r) => r.id === recordId);
+    if (!rec) return Promise.resolve();
+    if (!validasiLaporanWajib(rec, "cetak")) return Promise.resolve();
+    const html = generateOfficialPrintHTML(rec.model, rec.data);
+    const safeNomor = String((rec.nomor && rec.nomor !== "-" ? rec.nomor : rec.model) || rec.model).replace(/[^a-zA-Z0-9-_]/g, "_");
+    return triggerHtml2PdfDownload(html, `SENTRA_${rec.model}_${safeNomor}.pdf`);
+  }
+
+  // src/lib/core/pdf-bulk.js
+  var pdf_bulk_exports = {};
+  __export(pdf_bulk_exports, {
+    __SENTRA_SHARED_F4_CSS__: () => __SENTRA_SHARED_F4_CSS__,
+    buildSingleRecordF4Html: () => buildSingleRecordF4Html,
+    downloadAllPrintRecordsAsPDF: () => downloadAllPrintRecordsAsPDF,
+    downloadArchiveRecordsAsPDF: () => downloadArchiveRecordsAsPDF,
+    downloadBulkDocumentsF4: () => downloadBulkDocumentsF4,
+    downloadFilteredPrintRecordsAsPDF: () => downloadFilteredPrintRecordsAsPDF,
+    downloadPersonRecordsAsPDF: () => downloadPersonRecordsAsPDF,
+    jadikanNamaBerkasAman: () => jadikanNamaBerkasAman,
+    setTombolUnduhMassalSibuk: () => setTombolUnduhMassalSibuk
+  });
+  var __SENTRA_SHARED_F4_CSS__ = '\n/* === GAYA DOKUMEN F4 TERPADU (CETAK LAPORAN, ARSIP LIHAT, & UNDUH MASSAL) === */\n#a4DocumentCanvas .a4-page,\n#archivePreviewSheet .a4-page,\n.bulk-doc-block .a4-page {\n  width: 215mm !important;\n  max-width: 100% !important;\n  min-height: 330mm !important;\n  height: auto !important;\n  background: #ffffff !important;\n  color: #000000 !important;\n  border: 1px solid #cbd5e1;\n  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);\n  margin: 0 auto 18px !important;\n  position: relative;\n  box-sizing: border-box !important;\n  overflow-x: hidden !important;\n  font-family: "Bookman Old Style", "URW Bookman", Georgia, "Times New Roman", serif;\n  page-break-after: always;\n  break-after: page;\n}\n#a4DocumentCanvas .a4-page.model-b-page,\n#archivePreviewSheet .a4-page.model-b-page,\n.bulk-doc-block .a4-page.model-b-page {\n  font-family: Arial, Helvetica, sans-serif !important;\n}\n#a4DocumentCanvas .a4-page.landscape,\n#archivePreviewSheet .a4-page.landscape,\n.bulk-doc-block .a4-page.landscape {\n  width: 330mm !important;\n  max-width: 100% !important;\n  min-height: 215mm !important;\n}\n#a4DocumentCanvas .a4-inner,\n#archivePreviewSheet .a4-inner,\n.bulk-doc-block .a4-inner {\n  width: 100% !important;\n  height: auto !important;\n  min-height: 100% !important;\n  padding: 15mm 18mm 15mm 20mm !important;\n  font-size: 11.5pt !important;\n  line-height: 1.38 !important;\n  color: #000000 !important;\n  box-sizing: border-box !important;\n  word-break: break-word;\n  overflow-wrap: anywhere;\n}\n#a4DocumentCanvas .a4-page.landscape .a4-inner,\n#archivePreviewSheet .a4-page.landscape .a4-inner,\n.bulk-doc-block .a4-page.landscape .a4-inner {\n  padding: 12mm 14mm 12mm 14mm !important;\n  font-size: 10pt !important;\n}\n\n/* Kop & judul Model B dan PSPP */\n.b-top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }\n.b-kop-img, .doc-kop img { width: 58mm !important; max-width: 210px !important; min-width: 130px !important; height: auto !important; object-fit: contain !important; display: block !important; }\n.doc-kop { margin-bottom: 10px; }\n.b-model-box { border: 2px solid #000000; padding: 4px 14px; font-weight: 700; font-size: 11pt; white-space: nowrap; flex-shrink: 0; }\n.b-title { text-align: center; font-weight: 700; text-decoration: underline; margin-bottom: 3px; font-size: 12pt; }\n.b-nomor { text-align: center; margin-bottom: 14px; }\n.b-sec-row { display: flex; gap: 10px; margin-top: 8px; margin-bottom: 3px; }\n.b-sec-num { width: 24px; flex-shrink: 0; }\n.b-kv-list { padding-left: 26px; margin-bottom: 5px; }\n.b-kv { display: flex; align-items: flex-start; margin-bottom: 2px; line-height: 1.35; }\n.b-kv-sub { width: 20px; flex-shrink: 0; }\n.b-kv-label { width: 32%; flex-shrink: 0; }\n.b-kv-colon { width: 12px; flex-shrink: 0; }\n.b-kv-val { flex: 1; min-width: 0; word-break: break-word; overflow-wrap: anywhere; }\n.b-uraian-box { min-height: 110px; padding: 4px 0; text-align: justify; line-height: 1.55; white-space: pre-line; word-break: break-word; overflow-wrap: anywhere; }\n.b-materai-box { width: 78px; height: 40px; border: 1.2px solid #000; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 9.5pt; margin: 10px auto; line-height: 1.15; }\n.b-ket { margin-top: 14px; font-size: 10.5pt; line-height: 1.35; }\n.b-ket-row { display: flex; gap: 10px; }\n.b-ket-star { width: 24px; flex-shrink: 0; }\n\n/* Komponen PSPP */\n.doc-center { text-align: center; }\n.doc-justify { text-align: justify; }\n.doc-underline { text-decoration: underline; }\n.doc-kv-row { display: flex; align-items: flex-start; margin-bottom: 2px; line-height: 1.35; }\n.doc-kv-label { width: 32%; flex-shrink: 0; }\n.doc-kv-colon { width: 12px; flex-shrink: 0; }\n.doc-kv-val { flex: 1; min-width: 0; word-break: break-word; overflow-wrap: anywhere; }\n.doc-table, .box-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 8px 0 10px; font-size: 10pt; line-height: 1.28; }\n.doc-table th, .doc-table td, .box-table th, .box-table td { border: 0.85px solid #000000; padding: 4px 6px; vertical-align: top; word-break: break-word; overflow-wrap: anywhere; }\n.doc-table thead th { background-color: #b6dde8; text-align: center; font-weight: 700; }\n.doc-table td.c { text-align: center; }\n.doc-table td.l { text-align: left; }\n.doc-sig-grid { display: flex !important; justify-content: space-around !important; align-items: flex-start !important; gap: 24px; width: 100%; margin-top: 20px; }\n.doc-sig-box { flex: 1; max-width: 46%; display: flex; flex-direction: column; align-items: center; text-align: center; }\n.doc-sig-box > div { text-align: center; width: 100%; }\n.doc-meterai { width: 72px; height: 42px; border: 1px solid #000; margin: 10px auto; }\n.pspp1-roman-row { display: flex; gap: 12px; margin-bottom: 2px; line-height: 1.4; }\n.pspp1-roman-num { width: 34px; flex-shrink: 0; }\n.hl { background: transparent !important; color: #000000 !important; padding: 0 !important; margin: 0 !important; white-space: pre-line; }\n\n/* Lembaran Lampiran Foto Bukti F4 (maks 2 foto atas-bawah, judul rata tengah) */\n.evidence-f4-page .a4-inner { display: flex !important; flex-direction: column !important; }\n.evidence-sheet-title { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 11.5pt; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1.5px solid #000; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }\n.evidence-sheet-sub { font-weight: 400; font-size: 9.5pt; text-transform: none; color: #334155; }\n.evidence-stack { display: flex; flex-direction: column; gap: 14px; flex: 1; }\n.evidence-slot { border: 1px solid #1e293b; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: #fff; break-inside: avoid; }\n.evidence-img-wrap { width: 100%; height: 122mm; display: flex; align-items: center; justify-content: center; overflow: hidden; }\n.evidence-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }\n.evidence-caption { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; font-weight: 600; color: #000; text-align: center; margin-top: 6px; }\n';
+  function jadikanNamaBerkasAman(teks) {
+    return String(teks || "").replace(/[\\/:*?"<>|]+/g, " ").replace(/[,]+/g, " ").replace(/\.(?=\s|$)/g, " ").replace(/\s+/g, "_").replace(/^[._-]+|[._-]+$/g, "").slice(0, 80).replace(/[._-]+$/g, "") || "SENTRA";
+  }
+  async function downloadArchiveRecordsAsPDF(daftar, label) {
+    simpanKetikkanPratinjauSekarang();
+    const semuaBerkas = (daftar || []).filter(Boolean);
+    const berkas = semuaBerkas.filter((rec) => daftarFieldWajibLaporanKosong(rec).length === 0);
+    const dilewati = semuaBerkas.length - berkas.length;
+    if (berkas.length === 0) {
+      showToast(dilewati > 0 ? "Tidak ada berkas yang bisa diunduh. Nomor Formulir dan Nama Pelapor wajib diisi." : "Tidak ada berkas untuk diunduh.");
+      return;
+    }
+    if (dilewati > 0) {
+      showToast(`${dilewati} berkas dilewati karena field wajib belum diisi.`);
+    }
+    if (unduhanMassalAktif) {
+      showToast("Unduhan sebelumnya masih diproses. Mohon tunggu sebentar.");
+      return;
+    }
+    if (typeof html2pdf === "undefined") {
+      showToast("Pembuat PDF belum siap. Silakan gunakan tombol Cetak.");
+      return;
+    }
+    setUnduhanMassalAktif(true);
+    setTombolUnduhMassalSibuk(true, 0, berkas.length);
+    try {
+      const semuaHalaman = [];
+      for (let i = 0; i < berkas.length; i++) {
+        const rec = berkas[i];
+        setTombolUnduhMassalSibuk(true, i, berkas.length);
+        showToast(
+          `Menyiapkan halaman ${i + 1}/${berkas.length} \u2014 ${getModelShortLabel(rec.model)} ${getPersonDisplayName(rec)}...`
+        );
+        try {
+          const html = generateOfficialPrintHTML(rec.model, rec.data);
+          const halaman = await susunHalamanPdf(html);
+          if (halaman && halaman.length) {
+            semuaHalaman.push(...halaman);
+          }
+        } catch (err) {
+          console.error("[SENTRA] Gagal menyusun halaman berkas", rec.id, err);
+        }
+      }
+      if (semuaHalaman.length === 0) {
+        showToast("Gagal menyiapkan halaman PDF. Silakan gunakan tombol Cetak.");
+        return;
+      }
+      const namaBerkas = `SENTRA_GABUNGAN_${jadikanNamaBerkasAman(label)}.pdf`;
+      showToast(`Menggabungkan ${semuaHalaman.length} halaman menjadi satu PDF...`);
+      await simpanHalamanSebagaiPdf(semuaHalaman, namaBerkas);
+      showToast(
+        `${berkas.length} berkas (${semuaHalaman.length} halaman) berhasil diunduh sebagai satu PDF.`
+      );
+    } catch (error) {
+      console.error("[SENTRA] Gagal membuat PDF gabungan:", error);
+      showToast("Gagal membuat PDF gabungan. Silakan gunakan tombol Cetak.");
+    } finally {
+      setUnduhanMassalAktif(false);
+      setTombolUnduhMassalSibuk(false, 0, 0);
+    }
+  }
+  function downloadPersonRecordsAsPDF(personKey) {
+    const kelompok = groupArchivesByPerson(appState.archives).find((g) => g.key === personKey);
+    if (!kelompok) {
+      showToast("Berkas orang tersebut tidak ditemukan.");
+      return;
+    }
+    return downloadArchiveRecordsAsPDF(kelompok.items, kelompok.nama);
+  }
+  function downloadAllPrintRecordsAsPDF() {
+    const daftar = getPrintCategoryRecords();
+    if (daftar.length === 0) {
+      showToast("Belum ada berkas pada kategori ini.");
+      return;
+    }
+    const namaKategori = appState.activePrintCategory === "sengketa" ? "Penyelesaian Sengketa" : "Penanganan Pelanggaran";
+    return downloadArchiveRecordsAsPDF(daftar, namaKategori);
+  }
+  function downloadFilteredPrintRecordsAsPDF() {
+    const daftar = getPrintRecordsSesuaiPencarian();
+    if (daftar.length === 0) {
+      showToast("Tidak ada berkas yang cocok dengan pencarian.");
+      return;
+    }
+    const q = String(
+      (document.getElementById("printPersonSearchInput") || {}).value || ""
+    ).trim();
+    return downloadArchiveRecordsAsPDF(
+      daftar,
+      q ? `Pencarian ${q}` : "Hasil Pencarian"
+    );
+  }
+  function setTombolUnduhMassalSibuk(sibuk, selesai, total) {
+    document.querySelectorAll("[data-unduh-massal]").forEach((btn) => {
+      btn.disabled = sibuk;
+      btn.classList.toggle("opacity-50", sibuk);
+      btn.classList.toggle("cursor-not-allowed", sibuk);
+      const label = btn.querySelector("[data-unduh-label]");
+      if (!label) return;
+      if (!btn.dataset.labelAsli) btn.dataset.labelAsli = label.textContent;
+      label.textContent = sibuk ? `Menyiapkan ${selesai + 1}/${total}...` : btn.dataset.labelAsli;
+    });
+  }
+  function buildSingleRecordF4Html(rec) {
+    if (!rec) return "";
+    if (rec.data && rec.data.directSheetHTML) {
+      return `<div class="bulk-doc-block">${rec.data.directSheetHTML}</div>`;
+    }
+    if (typeof generateOfficialDocumentHTML === "function") {
+      return `<div class="bulk-doc-block">${generateOfficialDocumentHTML(rec.model, rec.data || {})}</div>`;
+    }
+    return `<div class="bulk-doc-block" style="padding:20mm;"><h3>${window.escapeHtmlText(rec.model || "Dokumen")}</h3><p>Pelapor/Pemohon: ${window.escapeHtmlText(rec.pelapor || "-")}</p><p>Nomor: ${window.escapeHtmlText(rec.nomor || "-")}</p></div>`;
+  }
+  function downloadBulkDocumentsF4(records, judul) {
+    const list = Array.isArray(records) ? records.filter(Boolean) : [];
+    if (list.length === 0) {
+      if (typeof showToast === "function") showToast("Belum ada dokumen pada pilihan ini.");
+      return;
+    }
+    const combinedBody = list.map(function(rec) {
+      return window.buildSingleRecordF4Html(rec);
+    }).join("\n");
+    const printWin = window.open("", "_blank");
+    const docHtml = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>${window.escapeHtmlText(judul || "Dokumen SENTRA (F4)")}</title>
+  <style>
+    @page { size: 215mm 330mm; margin: 0; }
+    @page f4-landscape { size: 330mm 215mm; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; background: #e2e8f0; font-family: Arial, Helvetica, sans-serif; color: #000; }
+    .bulk-toolbar {
+      position: sticky; top: 0; z-index: 20;
+      background: #0f172a; color: #fff; padding: 10px 16px; margin: -12px -12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 13px;
+    }
+    .bulk-toolbar button {
+      background: #9c1c22; color: #fff; border: 0; border-radius: 5px;
+      padding: 7px 14px; font-weight: 700; cursor: pointer; font-size: 12px;
+    }
+    .bulk-doc-block { margin: 0 auto 18px; page-break-after: always; break-after: page; }
+    .bulk-doc-block:last-child { page-break-after: auto; break-after: auto; }
+    .f4-sheet {
+      width: 215mm !important; min-height: 330mm !important; height: auto !important;
+      margin: 0 auto !important; padding: 15mm 18mm 15mm 20mm !important;
+      background: #fff !important; color: #000 !important;
+    }
+    .no-print, .f4-sheet-badge { display: none !important; }
+    ${window.__SENTRA_SHARED_F4_CSS__}
+    @media print {
+      body { background: #fff; padding: 0; }
+      .bulk-toolbar { display: none !important; }
+      .bulk-doc-block { margin: 0; }
+      .bulk-doc-block .a4-page { border: none !important; box-shadow: none !important; margin: 0 !important; }
+      .bulk-doc-block .a4-page.landscape { page: f4-landscape; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bulk-toolbar">
+    <span><strong>${window.escapeHtmlText(judul || "Dokumen SENTRA")}</strong> \u2014 ${list.length} berkas (Format Kertas F4)</span>
+    <button type="button" onclick="window.print()">Cetak / Simpan PDF (F4)</button>
+  </div>
+  ${combinedBody}
+  <script>setTimeout(function () { window.print(); }, 350);<\/script>
+</body>
+</html>`;
+    if (printWin) {
+      printWin.document.open();
+      printWin.document.write(docHtml);
+      printWin.document.close();
+    } else {
+      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = (judul || "Dokumen_SENTRA_F4").replace(/[^a-zA-Z0-9_-]+/g, "_") + ".html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1e3);
+    }
+  }
+
   // src/lib/core/index.js
   var RESERVED_WINDOW_KEYS = /* @__PURE__ */ new Set([
     "window",
@@ -7602,10 +7395,8 @@ Data yang dihapus tidak dapat dikembalikan.`;
     "external"
   ]);
   var LEGACY_WINDOW_ASSIGNMENTS = /* @__PURE__ */ new Set([
-    "__SENTRA_SHARED_F4_CSS__",
     "__hapusBarisPrintBound",
     "__sentraActiveLoginBgId",
-    "__sentraCetakCategory",
     "__sentraEditingArchiveId",
     "__sentraLastEditorSnapshot",
     "__sentraLoginBgPhotos",
@@ -7614,18 +7405,11 @@ Data yang dihapus tidak dapat dikembalikan.`;
     "__sentraResetActiveEditor",
     "appState",
     "applyStaticLoginBackground",
-    "buildSingleRecordF4Html",
     "deleteStaticLoginBg",
-    "downloadBulkDocumentsF4",
-    "initCetakTwoStepSelector",
     "initLoginBgEditorSection",
-    "loadCetakSelectedRecord",
-    "populateCetakStep1Names",
-    "populateCetakStep2Reports",
     "renderStaticLoginBgList",
     "saveDirectWorkspaceSheetToArchive",
     "selectStaticLoginBg",
-    "setCetakCategoryTab",
     "syncEvidencePhotosToEditorFrame"
   ]);
   var INTERNAL_EXPORTS = /* @__PURE__ */ new Set([
@@ -7653,6 +7437,11 @@ Data yang dihapus tidak dapat dikembalikan.`;
     ...archive_preview_exports,
     ...archive_file_picker_exports,
     ...dashboard_exports,
+    ...print_preview_exports,
+    ...print_person_table_exports,
+    ...print_cetak_selector_exports,
+    ...pdf_export_exports,
+    ...pdf_bulk_exports,
     ...legacy_monolith_exports,
     esc,
     v,
