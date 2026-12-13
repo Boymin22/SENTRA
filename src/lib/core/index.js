@@ -1,18 +1,13 @@
 /**
  * Entry bundle SENTRA core.
  *
- * Tahap ini masih memakai legacy-monolith.js sebagai sumber utama. Tugas
- * index.js adalah menjalankan monolith tersebut lalu menempelkan seluruh
- * simbolnya ke window, meniru perilaku skrip klasik lama. Dengan begitu
- * inline handler (onclick/onchange) di sentra-markup.ts dan app-bridge.js
- * tetap menemukan fungsi yang sama.
- *
- * Modul baru (mis. utils.js) diimpor di sini dan ikut diekspos. Saat fungsi
- * dipindahkan dari monolith ke modul lain, hapus dari export monolith lalu
- * tambahkan ke objek globals di bawah.
+ * Seluruh logika aplikasi kini hidup di modul-modul kecil di folder ini.
+ * index.js hanya mengimpor modul tersebut lalu menempelkan simbol publiknya
+ * ke window, meniru perilaku skrip klasik lama. Dengan begitu inline handler
+ * (onclick/onchange) di sentra-markup.ts dan app-bridge.js tetap menemukan
+ * fungsi yang sama.
  */
 
-import * as legacy from "./legacy-monolith.js";
 import * as state from "./state.js";
 import * as psppData from "./pspp-data.js";
 import * as domInput from "./dom-input.js";
@@ -37,6 +32,11 @@ import * as printPersonTable from "./print-person-table.js";
 import * as printCetakSelector from "./print-cetak-selector.js";
 import * as pdfExport from "./pdf-export.js";
 import * as pdfBulk from "./pdf-bulk.js";
+import * as modelsNav from "./models-nav.js";
+import * as settingsStaff from "./settings-staff.js";
+import * as settingsLogin from "./settings-login.js";
+import * as loginBackground from "./login-background.js";
+import * as bootstrap from "./bootstrap.js";
 import { esc, v, showToast } from "./utils.js";
 
 // Jangan menimpa properti bawaan window yang sensitif.
@@ -62,27 +62,19 @@ const RESERVED_WINDOW_KEYS = new Set([
 ]);
 
 /**
- * Nama yang sudah punya implementasi final lewat assignment eksplisit
- * `window.X = ...` di legacy-monolith.js. Jangan ditimpa oleh export
- * lexical, karena di skrip klasik assignment terakhir itulah yang menang.
+ * Nama yang sengaja di-assign langsung ke window oleh modul (state global
+ * yang bisa diganti saat runtime). Export lexical dengan nama yang sama
+ * tidak boleh menimpanya.
  */
-const LEGACY_WINDOW_ASSIGNMENTS = new Set([
+const DIRECT_WINDOW_ASSIGNMENTS = new Set([
   "__hapusBarisPrintBound",
   "__sentraActiveLoginBgId",
   "__sentraEditingArchiveId",
   "__sentraLastEditorSnapshot",
   "__sentraLoginBgPhotos",
   "__sentraLoginBgTimer",
-  "__sentraOriginalOnload",
-  "__sentraResetActiveEditor",
   "appState",
-  "applyStaticLoginBackground",
-  "deleteStaticLoginBg",
-  "initLoginBgEditorSection",
-  "renderStaticLoginBgList",
   "saveDirectWorkspaceSheetToArchive",
-  "selectStaticLoginBg",
-  "syncEvidencePhotosToEditorFrame",
 ]);
 
 const INTERNAL_EXPORTS = new Set([
@@ -116,7 +108,11 @@ const globals = {
   ...printCetakSelector,
   ...pdfExport,
   ...pdfBulk,
-  ...legacy,
+  ...modelsNav,
+  ...settingsStaff,
+  ...settingsLogin,
+  ...loginBackground,
+  ...bootstrap,
   esc,
   v,
   showToast,
@@ -127,7 +123,7 @@ for (const [name, value] of Object.entries(globals)) {
     !name ||
     name === "default" ||
     RESERVED_WINDOW_KEYS.has(name) ||
-    LEGACY_WINDOW_ASSIGNMENTS.has(name) ||
+    DIRECT_WINDOW_ASSIGNMENTS.has(name) ||
     INTERNAL_EXPORTS.has(name)
   ) {
     continue;

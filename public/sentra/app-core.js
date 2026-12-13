@@ -6,61 +6,6 @@
       __defProp(target, name, { get: all[name], enumerable: true });
   };
 
-  // src/lib/core/legacy-monolith.js
-  var legacy_monolith_exports = {};
-  __export(legacy_monolith_exports, {
-    PSPP_SHARED_CSS: () => PSPP_SHARED_CSS,
-    PSPP_TEMPLATES: () => PSPP_TEMPLATES,
-    __PSPP__: () => __PSPP__,
-    closeLogoutModal: () => closeLogoutModal,
-    confirmLogout: () => confirmLogout,
-    escapeHtmlText: () => escapeHtmlText,
-    getAllModelsByCategory: () => getAllModelsByCategory,
-    getCategoryForModel: () => getCategoryForModel,
-    getModelLabelByCode: () => getModelLabelByCode,
-    getPsppTemplate: () => getPsppTemplate,
-    handleAddStaffSigner: () => handleAddStaffSigner,
-    handleLogin: () => handleLogin,
-    handleSettingsFormSelectionChange: () => handleSettingsFormSelectionChange,
-    isPsppModel: () => isPsppModel,
-    isiFormIdentitasLogin: () => isiFormIdentitasLogin,
-    labelTautan: () => labelTautan,
-    muatDaftarPegawai: () => muatDaftarPegawai,
-    muatPengaturanStempel: () => muatPengaturanStempel,
-    normalkanTautan: () => normalkanTautan,
-    openLogoutModal: () => openLogoutModal,
-    populateAllStaffSignerDropdowns: () => populateAllStaffSignerDropdowns,
-    populateSettingsFormDropdown: () => populateSettingsFormDropdown,
-    removeStaffSigner: () => removeStaffSigner,
-    renderLoginIdentity: () => renderLoginIdentity,
-    renderStaffSignersSettingsList: () => renderStaffSignersSettingsList,
-    saveCredentialsSettings: () => saveCredentialsSettings,
-    saveDirectWorkspaceSheetToArchive: () => saveDirectWorkspaceSheetToArchive,
-    saveLoginIdentitySettings: () => saveLoginIdentitySettings,
-    saveLoginTextSettings: () => saveLoginTextSettings,
-    setColorTheme: () => setColorTheme,
-    switchMenu: () => switchMenu,
-    switchSettingsFormCategory: () => switchSettingsFormCategory,
-    togglePasswordVisibility: () => togglePasswordVisibility
-  });
-
-  // src/lib/core/utils.js
-  function esc(str) {
-    return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function v(val, fallback) {
-    const s = (val == null ? "" : String(val)).trim();
-    if (!s) return esc(fallback);
-    return `<span class="hl">${esc(s)}</span>`;
-  }
-  function showToast(msg) {
-    const toast = document.getElementById("toastNotification");
-    document.getElementById("toastMessageText").innerText = msg;
-    toast.classList.remove("hidden");
-    clearTimeout(window._t);
-    window._t = setTimeout(() => toast.classList.add("hidden"), 3500);
-  }
-
   // src/lib/core/state.js
   var state_exports = {};
   __export(state_exports, {
@@ -311,6 +256,25 @@
     terapkanStempelPadaHTML: () => terapkanStempelPadaHTML,
     toggleAttachedImagesOnSheet: () => toggleAttachedImagesOnSheet
   });
+
+  // src/lib/core/utils.js
+  function esc(str) {
+    return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function v(val, fallback) {
+    const s = (val == null ? "" : String(val)).trim();
+    if (!s) return esc(fallback);
+    return `<span class="hl">${esc(s)}</span>`;
+  }
+  function showToast(msg) {
+    const toast = document.getElementById("toastNotification");
+    document.getElementById("toastMessageText").innerText = msg;
+    toast.classList.remove("hidden");
+    clearTimeout(window._t);
+    window._t = setTimeout(() => toast.classList.add("hidden"), 3500);
+  }
+
+  // src/lib/core/evidence-stamp.js
   var STEMPEL_SVG_HTML = `
             <svg width="86" height="86" viewBox="0 0 120 120" style="opacity:0.88;" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="60" cy="60" r="57" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
@@ -2228,6 +2192,196 @@
     );
   }
 
+  // src/lib/core/forms-docx-upload.js
+  var forms_docx_upload_exports = {};
+  __export(forms_docx_upload_exports, {
+    extractDocxMarginsFromBuffer: () => extractDocxMarginsFromBuffer,
+    handleDirectDocxLoadInWorkspace: () => handleDirectDocxLoadInWorkspace,
+    handleReplaceSelectedFormFile: () => handleReplaceSelectedFormFile,
+    openSelectedFormFromSettings: () => openSelectedFormFromSettings,
+    parseUploadedFormFile: () => parseUploadedFormFile,
+    restoreDefaultFormTemplate: () => restoreDefaultFormTemplate,
+    submitNewUploadedFormFile: () => submitNewUploadedFormFile,
+    toggleAddFormBox: () => toggleAddFormBox
+  });
+  async function extractDocxMarginsFromBuffer(arrayBuffer) {
+    const defaultMargins = { top: "18mm", right: "20mm", bottom: "18mm", left: "22mm" };
+    if (typeof JSZip === "undefined") return defaultMargins;
+    try {
+      const zip = await JSZip.loadAsync(arrayBuffer);
+      const docXmlFile = zip.file("word/document.xml");
+      if (!docXmlFile) return defaultMargins;
+      const xmlText = await docXmlFile.async("string");
+      const pgMarMatch = xmlText.match(/<w:pgMar[^>]*>/i);
+      if (!pgMarMatch) return defaultMargins;
+      const tag = pgMarMatch[0];
+      const twipsToMm = (twips) => {
+        const val = parseInt(twips, 10);
+        if (isNaN(val) || val <= 0) return null;
+        return (val * 25.4 / 1440).toFixed(1) + "mm";
+      };
+      const topMatch = tag.match(/w:top="(\d+)"/i);
+      const rightMatch = tag.match(/w:right="(\d+)"/i);
+      const bottomMatch = tag.match(/w:bottom="(\d+)"/i);
+      const leftMatch = tag.match(/w:left="(\d+)"/i);
+      return {
+        top: topMatch && twipsToMm(topMatch[1]) || defaultMargins.top,
+        right: rightMatch && twipsToMm(rightMatch[1]) || defaultMargins.right,
+        bottom: bottomMatch && twipsToMm(bottomMatch[1]) || defaultMargins.bottom,
+        left: leftMatch && twipsToMm(leftMatch[1]) || defaultMargins.left
+      };
+    } catch (e) {
+      return defaultMargins;
+    }
+  }
+  async function parseUploadedFormFile(file, callback) {
+    const ext = file.name.split(".").pop().toLowerCase();
+    if (ext === "docx") {
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const arrayBuffer = e.target.result;
+        const extractedMargins = await extractDocxMarginsFromBuffer(arrayBuffer);
+        if (typeof docx !== "undefined" && docx.renderAsync) {
+          const tempContainer = document.createElement("div");
+          try {
+            await docx.renderAsync(arrayBuffer, tempContainer, null, {
+              className: "docx",
+              inWrapper: false,
+              ignoreWidth: false,
+              ignoreHeight: false,
+              ignoreFonts: false,
+              breakPages: true,
+              useBase64URL: true
+            });
+            callback(tempContainer.innerHTML, extractedMargins, true);
+            return;
+          } catch (err) {
+            console.warn("Fallback ke mammoth:", err);
+          }
+        }
+        if (typeof mammoth !== "undefined") {
+          mammoth.convertToHtml({ arrayBuffer }).then(function(result) {
+            callback(result.value || `<p>${file.name}</p>`, extractedMargins, false);
+          }).catch(function() {
+            callback(`<p><strong>${file.name}</strong></p>`, extractedMargins, false);
+          });
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    } else {
+      const defaultMargins = { top: "18mm", right: "20mm", bottom: "18mm", left: "22mm" };
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        callback(`<div style="white-space:pre-wrap;">${e.target.result}</div>`, defaultMargins, false);
+      };
+      reader.readAsText(file);
+    }
+  }
+  function handleReplaceSelectedFormFile(event) {
+    const file = event.target.files[0];
+    const selectedCode = document.getElementById("settingsFormSelectDropdown")?.value;
+    if (!file || !selectedCode) return;
+    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
+      if (selectedCode.startsWith("UPLOAD_")) {
+        const custom = appState.customTemplates.find((t) => t.code === selectedCode);
+        if (custom) {
+          custom.fileName = file.name;
+          custom.htmlContent = extractedHtml;
+          custom.margins = extractedMargins;
+          custom.isExactDocx = isExactDocx;
+        }
+      } else {
+        appState.replacedForms[selectedCode] = {
+          fileName: file.name,
+          htmlContent: extractedHtml,
+          margins: extractedMargins,
+          isExactDocx
+        };
+      }
+      event.target.value = "";
+      window.populateSettingsFormDropdown();
+      window.populateDashboardQuickSelects();
+      if (appState.activeFormModel === selectedCode) {
+        window.loadSheetIntoDirectWorkspace(selectedCode);
+      }
+      showToast(`File "${file.name}" berhasil dipasang 100% sesuai template asli!`);
+    });
+  }
+  function handleDirectDocxLoadInWorkspace(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const currentModel = appState.activeFormModel;
+    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
+      appState.replacedForms[currentModel] = {
+        fileName: file.name,
+        htmlContent: extractedHtml,
+        margins: extractedMargins,
+        isExactDocx
+      };
+      event.target.value = "";
+      window.loadSheetIntoDirectWorkspace(currentModel);
+      window.populateSettingsFormDropdown();
+      showToast(`File "${file.name}" dimuat langsung ke wadah F4 (100% sesuai file asli)!`);
+    });
+  }
+  function restoreDefaultFormTemplate() {
+    const selectedCode = document.getElementById("settingsFormSelectDropdown")?.value;
+    if (!selectedCode) return;
+    delete appState.replacedForms[selectedCode];
+    window.populateSettingsFormDropdown();
+    if (appState.activeFormModel === selectedCode) {
+      window.loadSheetIntoDirectWorkspace(selectedCode);
+    }
+    showToast("Formulir dikembalikan ke format bawaan Bawaslu.");
+  }
+  function toggleAddFormBox() {
+    const box = document.getElementById("addFormInlineBox");
+    if (box) box.classList.toggle("hidden");
+  }
+  function submitNewUploadedFormFile() {
+    const nameInput = document.getElementById("newUploadedFormName");
+    const fileInput = document.getElementById("newUploadedFormFile");
+    if (!nameInput || !fileInput) return;
+    const label = nameInput.value.trim();
+    const file = fileInput.files[0];
+    if (!label || !file) {
+      showToast("Masukkan nama formulir dan pilih file terlebih dahulu.");
+      return;
+    }
+    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
+      const newCode = "UPLOAD_" + Date.now();
+      appState.customTemplates.push({
+        code: newCode,
+        category: appState.settingsActiveCategory,
+        label,
+        fileName: file.name,
+        htmlContent: extractedHtml,
+        margins: extractedMargins,
+        isExactDocx
+      });
+      nameInput.value = "";
+      fileInput.value = "";
+      {
+        const kotakTambah = document.getElementById("addFormInlineBox");
+        if (kotakTambah) kotakTambah.classList.add("hidden");
+      }
+      window.populateSettingsFormDropdown();
+      {
+        const selBaru = document.getElementById("settingsFormSelectDropdown");
+        if (selBaru) selBaru.value = newCode;
+      }
+      window.handleSettingsFormSelectionChange();
+      window.populateDashboardQuickSelects();
+      showToast(`Formulir baru "${label}" berhasil ditambahkan ke wadah!`);
+    });
+  }
+  function openSelectedFormFromSettings() {
+    const code = document.getElementById("settingsFormSelectDropdown")?.value;
+    if (!code) return;
+    window.openLaporanCategory(appState.settingsActiveCategory);
+    window.openSpecificForm(code);
+  }
+
   // src/lib/core/pspp-host.js
   var pspp_host_exports = {};
   __export(pspp_host_exports, {
@@ -3110,6 +3264,7 @@
                 ${control}
             </div>`;
   }
+  LAPORAN_FORM_SCHEMAS.B3_1 = LAPORAN_FORM_SCHEMAS.B3;
   var SENTRA_UNIFIED_F4_FORMS = ["B1", "B3", "B3_1", "B4", "PSPP1", "PSPP2", "PSPP3", "PSPP4", "PSPP5", "PSPP6", "PSPP7", "PSPP10", "PSPP11", "PSPP12", "PSPP13", "PSPP14", "PSPP15", "PSPP16", "PSPP17", "PSPP18", "PSPP19", "PSPP20", "PSPP21", "PSPP22", "PSPP23", "PSPP24", "PSPP25", "PSPP26", "PSPP27"];
   function renderLaporanStructuredForm(modelCode) {
     const host = document.getElementById("laporanStructuredForm");
@@ -4569,88 +4724,251 @@ Data yang dihapus tidak dapat dikembalikan.`;
     });
   }
 
-  // src/lib/core/dashboard.js
-  var dashboard_exports = {};
-  __export(dashboard_exports, {
-    openFormFromDashboard: () => openFormFromDashboard,
-    populateDashboardQuickSelects: () => populateDashboardQuickSelects,
-    renderDashboardData: () => renderDashboardData,
-    updateLiveClock: () => updateLiveClock
+  // src/lib/core/archive-preview.js
+  var archive_preview_exports = {};
+  __export(archive_preview_exports, {
+    closeArchivePreview: () => closeArchivePreview,
+    continueFormFromPreview: () => continueFormFromPreview,
+    downloadFromPreview: () => downloadFromPreview,
+    editArchiveRecord: () => editArchiveRecord,
+    ensureArchivePreviewModal: () => ensureArchivePreviewModal,
+    openArchivePerson: () => openArchivePerson,
+    openArchivePreview: () => openArchivePreview,
+    printFromPreview: () => printFromPreview,
+    renderArchivePreview: () => renderArchivePreview,
+    switchArchivePreview: () => switchArchivePreview
   });
-  function updateLiveClock() {
-    const now = /* @__PURE__ */ new Date();
-    const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-    const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-    const dateStr = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
-    const pad = (n) => String(n).padStart(2, "0");
-    const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} WIB`;
-    const dateEl = document.getElementById("headerLiveDate");
-    const clockEl = document.getElementById("headerLiveClock");
-    if (dateEl) dateEl.innerText = dateStr;
-    if (clockEl) clockEl.innerText = timeStr;
-  }
-  setInterval(updateLiveClock, 1e3);
-  function populateDashboardQuickSelects() {
-    const pelSelect = document.getElementById("dashQuickPelanggaranSelect");
-    const sgkSelect = document.getElementById("dashQuickSengketaSelect");
-    if (pelSelect) {
-      pelSelect.innerHTML = "";
-      window.getAllModelsByCategory("pelanggaran").forEach((m) => {
-        const opt = document.createElement("option");
-        opt.value = m.code;
-        opt.textContent = m.label;
-        pelSelect.appendChild(opt);
-      });
-    }
-    if (sgkSelect) {
-      sgkSelect.innerHTML = "";
-      window.getAllModelsByCategory("sengketa").forEach((m) => {
-        const opt = document.createElement("option");
-        opt.value = m.code;
-        opt.textContent = m.label;
-        sgkSelect.appendChild(opt);
-      });
-    }
-  }
-  function openFormFromDashboard(category) {
-    const selectId = category === "pelanggaran" ? "dashQuickPelanggaranSelect" : "dashQuickSengketaSelect";
-    const modelCode = document.getElementById(selectId)?.value;
-    openLaporanCategory(category);
-    if (modelCode) openSpecificForm(modelCode);
-  }
-  function renderDashboardData() {
-    const elPel = document.getElementById("statPelanggaranCount");
-    const elSgk = document.getElementById("statSengketaCount");
-    const elReady = document.getElementById("statReadyPrint");
-    if (elPel) elPel.innerText = groupArchivesByPerson(appState.archives.filter((a) => a.category === "pelanggaran")).length;
-    if (elSgk) elSgk.innerText = groupArchivesByPerson(appState.archives.filter((a) => a.category === "sengketa")).length;
-    if (elReady) elReady.innerText = appState.archives.length;
-    const tbody = document.getElementById("dashboardRecentTableBody");
-    if (!tbody) return;
-    tbody.innerHTML = "";
-    const groups = groupArchivesByPerson(appState.archives).slice(0, 5);
-    if (groups.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Belum ada dokumen yang diinput.</td></tr>`;
+  function openArchivePreviewLama(recordId) {
+    const rec = appState.archives.find((r) => r.id === recordId);
+    if (!rec) {
+      showToast("Berkas tidak ditemukan.");
       return;
     }
-    groups.forEach((group) => {
-      const tr = document.createElement("tr");
-      tr.className = "hover:bg-slate-50 transition";
-      tr.innerHTML = `
-                    <td class="py-3 px-4 font-semibold text-slate-800">${window.escapeHtmlText(group.nama)}</td>
-                    <td class="py-3 px-4">
-                        <span class="font-bold text-[10px] uppercase px-1.5 py-0.5 rounded ${group.category === "sengketa" ? "bg-amber-50 text-sentra-gold border border-amber-200" : "bg-red-50 text-sentra-red border border-red-200"}">${window.escapeHtmlText(group.category)}</span>
-                    </td>
-                    <td class="py-3 px-4"><div class="flex flex-wrap items-center gap-1">${renderModelChips(group)}</div></td>
-                    <td class="py-3 px-4 text-slate-600">${window.escapeHtmlText(group.latest.tanggal || "-")}</td>
-                    <td class="py-3 px-4 text-right space-x-1">
-                        <button onclick="openArchivePreview('${escapeJsAttr(group.latest.id)}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white font-semibold text-[11px] transition"><i class="fa-solid fa-eye text-[10px] mr-1"></i>Lihat Berkas</button>
-                        <button onclick="openPrintForRecord('${escapeJsAttr(group.latest.id)}', '${escapeJsAttr(group.latest.model)}', '${escapeJsAttr(group.latest.category)}')" class="px-2.5 py-1 rounded bg-sentra-red text-white font-bold text-[11px]">Cetak</button>
-                    </td>
-                `;
-      tbody.appendChild(tr);
-    });
+    appState.previewRecordId = recordId;
+    const modal = document.getElementById("archivePreviewModal");
+    if (modal) modal.classList.remove("hidden");
+    renderArchivePreview();
   }
+  function renderArchivePreview() {
+    const rec = appState.archives.find((r) => r.id === appState.previewRecordId);
+    const sheet = document.getElementById("archivePreviewSheet");
+    if (!rec || !sheet) return;
+    const title = document.getElementById("archivePreviewTitle");
+    const meta = document.getElementById("archivePreviewMeta");
+    if (title) title.textContent = rec.pelapor && rec.pelapor !== "-" ? rec.pelapor : "Tanpa Nama Pelapor";
+    if (meta) {
+      meta.textContent = `${getModelShortLabel(rec.model)} \u2022 ${rec.nomor || "-"} \u2022 ${rec.tanggal || "-"}`;
+    }
+    const tabs = document.getElementById("archivePreviewTabs");
+    if (tabs) {
+      const group = getPersonGroupByKey(rec.category, getPersonKey(rec));
+      if (group && group.items.length > 1) {
+        tabs.classList.remove("hidden");
+        tabs.innerHTML = `
+                        <span class="text-[11px] text-slate-500 mr-1">Formulir:</span>
+                        ${group.items.map((item) => {
+          const active = item.id === rec.id;
+          return `<button type="button" onclick="switchArchivePreview('${escapeJsAttr(item.id)}')" title="${window.escapeHtmlText(item.nomor)}"
+                                class="px-2.5 py-1 rounded border text-[11px] font-semibold transition ${active ? "bg-sentra-red text-white border-sentra-red" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}">
+                                ${window.escapeHtmlText(getModelShortLabel(item.model))}
+                            </button>`;
+        }).join(" ")}
+                    `;
+      } else {
+        tabs.classList.add("hidden");
+        tabs.innerHTML = "";
+      }
+    }
+    const html = bersihkanKataSimulasi(rec.data && rec.data.directSheetHTML ? rec.data.directSheetHTML : generateOfficialDocumentHTML(rec.model, rec.data || {}));
+    sheet.innerHTML = terapkanStempelPadaHTML(html);
+    aktifkanLembarEditable(sheet);
+  }
+  function switchArchivePreview(recordId) {
+    appState.previewRecordId = recordId;
+    renderArchivePreview();
+  }
+  function printFromPreview() {
+    const rec = appState.archives.find((r) => r.id === appState.previewRecordId);
+    if (!rec) return;
+    closeArchivePreview();
+    window.openPrintForRecord(rec.id, rec.model, rec.category);
+  }
+  function downloadFromPreview() {
+    const rec = appState.archives.find((r) => r.id === appState.previewRecordId);
+    if (!rec) return;
+    window.downloadArchiveRecordAsPDF(rec.id);
+  }
+  function continueFormFromPreview() {
+    const rec = appState.archives.find((r) => r.id === appState.previewRecordId);
+    if (!rec) return;
+    const personKey = getPersonKey(rec);
+    const category = rec.category;
+    closeArchivePreview();
+    openLaporanForPerson(category, personKey);
+  }
+  function openArchivePerson(category, personKey) {
+    const searchInput = document.getElementById("archiveSearchInput");
+    if (searchInput) searchInput.value = "";
+    openArchiveTab(category || "pelanggaran");
+    const group = getPersonGroupByKey(category || "pelanggaran", personKey);
+    if (group) {
+      openArchivePreviewLama(group.latest.id);
+      return;
+    }
+    const rows = document.querySelectorAll("#archiveTableBody tr[data-person-key]");
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i].getAttribute("data-person-key") === personKey) {
+        if (rows[i].scrollIntoView) rows[i].scrollIntoView({ behavior: "smooth", block: "center" });
+        break;
+      }
+    }
+  }
+  function ensureArchivePreviewModal() {
+    let modal = document.getElementById("archivePreviewModal");
+    if (modal) return modal;
+    modal = document.createElement("div");
+    modal.id = "archivePreviewModal";
+    modal.className = "hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4";
+    modal.innerHTML = `
+                <div class="bg-white rounded-md shadow-xl border border-slate-300 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+                    <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
+                        <div class="min-w-0">
+                            <h3 id="archivePreviewTitle" class="text-sm font-bold truncate">Pratinjau Dokumen Arsip</h3>
+                            <p id="archivePreviewMeta" class="text-[11px] text-slate-300 truncate"></p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="btnArchivePreviewEdit" class="px-3 py-1.5 rounded bg-white text-slate-900 hover:bg-slate-100 text-xs font-semibold transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-pen-to-square"></i> Edit Formulir
+                            </button>
+                            <button type="button" id="btnArchivePreviewPrint" class="px-3 py-1.5 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-print"></i> Buka Cetak
+                            </button>
+                            <button type="button" onclick="closeArchivePreview()" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition">
+                                Tutup
+                            </button>
+                        </div>
+                    </div>
+                    <div id="archivePreviewTabs" class="px-5 py-2 bg-slate-100 border-b border-slate-200 flex flex-wrap gap-1.5 empty:hidden shrink-0"></div>
+                    <div class="flex-1 overflow-auto bg-slate-200 p-5 flex justify-center">
+                        <div id="archivePreviewSheet" class="archive-preview-sheet w-full max-w-[820px] flex flex-col items-center gap-4"></div>
+                    </div>
+                </div>
+            `;
+    modal.addEventListener("click", function(e) {
+      if (e.target === modal) closeArchivePreview();
+    });
+    document.body.appendChild(modal);
+    return modal;
+  }
+  function openArchivePreview(recordId) {
+    const rec = typeof appState !== "undefined" && Array.isArray(appState.archives) ? appState.archives.find((r) => r.id === recordId) : null;
+    if (!rec) {
+      if (typeof showToast === "function") showToast("Berkas tidak ditemukan.");
+      return;
+    }
+    appState.previewRecordId = recordId;
+    const modal = ensureArchivePreviewModal();
+    modal.classList.remove("hidden");
+    const title = document.getElementById("archivePreviewTitle");
+    const meta = document.getElementById("archivePreviewMeta");
+    const sheet = document.getElementById("archivePreviewSheet");
+    const btnEdit = document.getElementById("btnArchivePreviewEdit");
+    const btnPrint = document.getElementById("btnArchivePreviewPrint");
+    if (title) title.textContent = rec.pelapor && rec.pelapor !== "-" ? rec.pelapor : "Dokumen Arsip";
+    if (meta) {
+      const shortCode = typeof getModelShortLabel === "function" ? getModelShortLabel(rec.model) : rec.model;
+      meta.textContent = `${shortCode} \u2022 ${rec.nomor || "-"} \u2022 ${rec.tanggal || "-"}`;
+    }
+    if (btnEdit) {
+      btnEdit.onclick = function() {
+        closeArchivePreview();
+        editArchiveRecord(rec.id);
+      };
+    }
+    if (btnPrint) {
+      btnPrint.onclick = function() {
+        closeArchivePreview();
+        if (typeof window.switchMenu === "function") window.switchMenu("cetak");
+        setTimeout(function() {
+          if (typeof window.initCetakTwoStepSelector === "function") {
+            window.initCetakTwoStepSelector(rec.pelapor, rec.id);
+          }
+        }, 50);
+      };
+    }
+    if (sheet) {
+      if (rec.data && rec.data.directSheetHTML) {
+        sheet.innerHTML = `<div class="bg-white shadow border border-slate-300 p-6 w-full text-black" style="font-family: Arial, Helvetica, sans-serif; line-height: 1.45;">${rec.data.directSheetHTML}</div>`;
+      } else if (typeof generateOfficialDocumentHTML === "function") {
+        sheet.innerHTML = generateOfficialDocumentHTML(rec.model, rec.data || {});
+      } else {
+        sheet.innerHTML = '<div class="bg-white p-6 rounded border border-slate-300 text-sm text-slate-600">Pratinjau isi dokumen belum tersedia.</div>';
+      }
+    }
+  }
+  function closeArchivePreview() {
+    const modal = document.getElementById("archivePreviewModal");
+    if (modal) modal.classList.add("hidden");
+    const sheet = document.getElementById("archivePreviewSheet");
+    if (sheet) sheet.innerHTML = "";
+  }
+  function editArchiveRecord(recordId) {
+    const rec = typeof appState !== "undefined" && Array.isArray(appState.archives) ? appState.archives.find((r) => r.id === recordId) : null;
+    if (!rec) {
+      if (typeof showToast === "function") showToast("Berkas tidak ditemukan.");
+      return;
+    }
+    window.__sentraEditingArchiveId = rec.id;
+    const code = String(rec.model || "B1").trim().toUpperCase();
+    const isPel = code === "B1" || code === "B3" || code === "B3_1" || code === "B4";
+    if (typeof window.switchMenu === "function") window.switchMenu("laporan");
+    if (typeof openLaporanCategory === "function") openLaporanCategory(isPel ? "pelanggaran" : "sengketa");
+    if (typeof openSpecificForm === "function") openSpecificForm(code);
+    const sel = document.getElementById("modelBSelectDropdown");
+    if (sel) sel.value = code;
+    const nomorEl = document.getElementById("wadah_nomor");
+    const pelaporEl = document.getElementById("wadah_pelapor");
+    const tglEl = document.getElementById("wadah_tanggal");
+    if (nomorEl) nomorEl.value = rec.nomor || "";
+    if (pelaporEl) pelaporEl.value = rec.pelapor || "";
+    if (tglEl) tglEl.value = rec.tanggal || "";
+    const loadData = Object.assign({}, rec.data || {});
+    if (!loadData.nomor && rec.nomor) loadData.nomor = rec.nomor;
+    if (!loadData.pelapor_nama && rec.pelapor) loadData.pelapor_nama = rec.pelapor;
+    if (!loadData.nama && rec.pelapor) loadData.nama = rec.pelapor;
+    if (!loadData.p1_nama && rec.pelapor) loadData.p1_nama = rec.pelapor;
+    if (!loadData.hari_tgl_lapor && rec.tanggal) loadData.hari_tgl_lapor = rec.tanggal;
+    if (!loadData.hari_tgl && rec.tanggal) loadData.hari_tgl = rec.tanggal;
+    const sendLoad = function() {
+      const fr = document.getElementById("psppEditorFrame");
+      if (fr && fr.contentWindow) {
+        try {
+          fr.contentWindow.postMessage({
+            type: "SENTRA_EDITOR_LOAD_RECORD",
+            recordId: rec.id,
+            form: code.toLowerCase(),
+            label: (rec.pelapor || "-") + " (" + code + ")",
+            data: loadData
+          }, "*");
+        } catch (e) {
+        }
+      }
+    };
+    setTimeout(sendLoad, 120);
+    setTimeout(sendLoad, 450);
+    if (typeof showToast === "function") {
+      showToast("Membuka berkas " + (rec.pelapor || code) + " untuk diedit.");
+    }
+  }
+
+  // src/lib/core/archive-file-picker.js
+  var archive_file_picker_exports = {};
+  __export(archive_file_picker_exports, {
+    closeFilePickerModal: () => closeFilePickerModal,
+    openFilePickerModal: () => openFilePickerModal,
+    renderFilePickerList: () => renderFilePickerList,
+    selectArchiveFileFromModal: () => selectArchiveFileFromModal
+  });
 
   // src/lib/core/print-preview.js
   var print_preview_exports = {};
@@ -5074,1553 +5392,7 @@ Data yang dihapus tidak dapat dikembalikan.`;
     if (fileInput) fileInput.value = "";
   }
 
-  // src/lib/core/legacy-monolith.js
-  var __PSPP__ = window.__SENTRA_PSPP__ || { PSPP_TEMPLATES: [], PSPP_SHARED_CSS: "" };
-  var PSPP_TEMPLATES = __PSPP__.PSPP_TEMPLATES;
-  var PSPP_SHARED_CSS = __PSPP__.PSPP_SHARED_CSS;
-  var getPsppTemplate = (code) => PSPP_TEMPLATES.find((t) => t.code === code);
-  var isPsppModel = (code) => PSPP_TEMPLATES.some((t) => t.code === code);
-  function escapeHtmlText(value) {
-    return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function getAllModelsByCategory(category) {
-    const builtins = BUILTIN_MODELS.filter((m) => m.category === category);
-    const customs = appState.customTemplates.filter((t) => t.category === category).map((t) => ({
-      code: t.code,
-      category: t.category,
-      label: t.label,
-      builtin: false
-    }));
-    return [...builtins, ...customs];
-  }
-  function getModelLabelByCode(code) {
-    const b = BUILTIN_MODELS.find((m) => m.code === code);
-    if (b) return b.label;
-    const c = appState.customTemplates.find((t) => t.code === code);
-    if (c) return c.label;
-    return code;
-  }
-  function getCategoryForModel(code) {
-    const builtin = BUILTIN_MODELS.find((m) => m.code === code);
-    if (builtin) return builtin.category;
-    const custom = appState.customTemplates.find((t) => t.code === code);
-    if (custom) return custom.category;
-    return isPsppModel(code) ? "sengketa" : "pelanggaran";
-  }
-  function switchSettingsFormCategory(category) {
-    appState.settingsActiveCategory = category;
-    const btnPel = document.getElementById("btnSetCatPelanggaran");
-    const btnSgk = document.getElementById("btnSetCatSengketa");
-    const iconPel = document.getElementById("iconSetCatPelanggaran");
-    const iconSgk = document.getElementById("iconSetCatSengketa");
-    const label = document.getElementById("settingsFormSelectLabel");
-    if (!btnPel || !btnSgk || !iconPel || !iconSgk || !label) {
-      populateSettingsFormDropdown();
-      return;
-    }
-    if (category === "pelanggaran") {
-      btnPel.className = "p-3.5 rounded border-2 border-sentra-red bg-red-50/40 text-left transition flex items-center justify-between";
-      btnSgk.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
-      iconPel.className = "fa-solid fa-circle-check text-sentra-red text-base";
-      iconSgk.className = "fa-regular fa-circle text-slate-400 text-base";
-      label.innerText = "Pilih Opsi Formulir (Penanganan Pelanggaran):";
-    } else {
-      btnSgk.className = "p-3.5 rounded border-2 border-sentra-gold bg-amber-50/40 text-left transition flex items-center justify-between";
-      btnPel.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
-      iconSgk.className = "fa-solid fa-circle-check text-sentra-gold text-base";
-      iconPel.className = "fa-regular fa-circle text-slate-400 text-base";
-      label.innerText = "Pilih Opsi Formulir (Penyelesaian Sengketa):";
-    }
-    populateSettingsFormDropdown();
-  }
-  function populateSettingsFormDropdown() {
-    const select = document.getElementById("settingsFormSelectDropdown");
-    if (!select) return;
-    select.innerHTML = "";
-    const models = getAllModelsByCategory(appState.settingsActiveCategory);
-    models.forEach((m) => {
-      const opt = document.createElement("option");
-      opt.value = m.code;
-      const isReplaced = Boolean(appState.replacedForms[m.code]);
-      opt.textContent = isReplaced ? `${m.label} (File Diperbarui)` : m.label;
-      select.appendChild(opt);
-    });
-    handleSettingsFormSelectionChange();
-  }
-  function handleSettingsFormSelectionChange() {
-    const code = document.getElementById("settingsFormSelectDropdown")?.value;
-    const statusText = document.getElementById("selectedFormStatusText");
-    const btnRestore = document.getElementById("btnRestoreDefaultForm");
-    if (!code || !statusText) return;
-    if (appState.replacedForms[code]) {
-      const m = appState.replacedForms[code].margins;
-      const marginInfo = m ? ` [Margin Otomatis Template: Atas ${m.top}, Kanan ${m.right}, Bawah ${m.bottom}, Kiri ${m.left}]` : "";
-      statusText.innerText = `Menggunakan File Template: ${appState.replacedForms[code].fileName}${marginInfo}`;
-      btnRestore.classList.remove("hidden");
-    } else if (code.startsWith("UPLOAD_")) {
-      const custom = appState.customTemplates.find((t) => t.code === code);
-      const m = custom?.margins;
-      const marginInfo = m ? ` [Margin Otomatis Template: Atas ${m.top}, Kanan ${m.right}, Bawah ${m.bottom}, Kiri ${m.left}]` : "";
-      statusText.innerText = custom ? `File Template: ${custom.fileName}${marginInfo}` : "File Formulir Tambahan";
-      btnRestore.classList.add("hidden");
-    } else {
-      statusText.innerText = "Format Resmi Template Bawaslu Kota Pasuruan (F4 - Margin Otomatis Sesuai Template)";
-      btnRestore.classList.add("hidden");
-    }
-  }
-  function populateAllStaffSignerDropdowns() {
-    const dropdowns = document.querySelectorAll(".signer-dropdown");
-    dropdowns.forEach((select) => {
-      const prevVal = select.value;
-      select.innerHTML = "";
-      if (appState.staffSigners.length === 0) {
-        const emptyOpt = document.createElement("option");
-        emptyOpt.value = "";
-        emptyOpt.textContent = "-- Belum ada pegawai --";
-        select.appendChild(emptyOpt);
-      } else {
-        appState.staffSigners.forEach((name) => {
-          const opt = document.createElement("option");
-          opt.value = name;
-          opt.textContent = name;
-          if (name === prevVal) opt.selected = true;
-          select.appendChild(opt);
-        });
-      }
-      if (prevVal && !appState.staffSigners.includes(prevVal) && !(appState.deletedStaffNames || []).includes(prevVal)) {
-        const sementara = document.createElement("option");
-        sementara.value = prevVal;
-        sementara.textContent = prevVal;
-        sementara.dataset.sementara = "1";
-        sementara.selected = true;
-        select.appendChild(sementara);
-      }
-    });
-    const statSigner = document.getElementById("statDefaultSigner");
-    if (statSigner) {
-      statSigner.innerText = appState.staffSigners.length > 0 ? `${appState.staffSigners.length} Pegawai Terdaftar` : "Belum ada nama pegawai";
-    }
-    renderStaffSignersSettingsList();
-  }
-  function handleAddStaffSigner(event) {
-    event.preventDefault();
-    const input = document.getElementById("newStaffSignerName");
-    const name = input.value.trim();
-    if (!name) return;
-    if (!appState.staffSigners.includes(name)) {
-      appState.staffSigners.push(name);
-    }
-    if (appState.deletedStaffNames) {
-      appState.deletedStaffNames = appState.deletedStaffNames.filter((n) => n !== name);
-    }
-    input.value = "";
-    populateAllStaffSignerDropdowns();
-    showToast(`Pegawai "${name}" berhasil ditambahkan ke opsi Penerima Laporan.`);
-    const api = window.sentraApi;
-    if (api && typeof api.addStaffSigner === "function") {
-      api.addStaffSigner(name).then(() => {
-        if (typeof muatDaftarPegawai === "function") muatDaftarPegawai();
-      }).catch((err) => {
-        showToast(`Gagal menyimpan pegawai: ${err.message}`);
-      });
-    }
-  }
-  function removeStaffSigner(index) {
-    const nama = appState.staffSigners[index];
-    if (!appState.deletedStaffNames) appState.deletedStaffNames = [];
-    if (nama && !appState.deletedStaffNames.includes(nama)) {
-      appState.deletedStaffNames.push(nama);
-    }
-    appState.staffSigners.splice(index, 1);
-    document.querySelectorAll("select.signer-dropdown").forEach((select) => {
-      Array.from(select.options).forEach((opt) => {
-        if (opt.dataset && opt.dataset.sementara === "1" && opt.value === nama) {
-          opt.remove();
-        }
-      });
-      if (select.value === nama) select.value = "";
-    });
-    populateAllStaffSignerDropdowns();
-    showToast("Nama pegawai dihapus.");
-    const api = window.sentraApi;
-    if (api && typeof api.removeStaffSigner === "function" && nama) {
-      api.removeStaffSigner(nama).then(() => {
-        if (typeof muatDaftarPegawai === "function") muatDaftarPegawai();
-      }).catch((err) => {
-        showToast(`Gagal menghapus pegawai: ${err.message}`);
-      });
-    }
-  }
-  function renderStaffSignersSettingsList() {
-    const container = document.getElementById("staffSignersListContainer");
-    if (!container) return;
-    container.innerHTML = "";
-    if (appState.staffSigners.length === 0) {
-      container.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Belum ada nama pegawai. Silakan tambahkan melalui kolom di samping kiri.</div>`;
-      return;
-    }
-    appState.staffSigners.forEach((name, idx) => {
-      const row = document.createElement("div");
-      row.className = "px-3.5 py-2 flex items-center justify-between text-xs bg-white";
-      row.innerHTML = `
-                    <span class="font-semibold text-slate-800">${idx + 1}. ${name}</span>
-                    <button type="button" onclick="removeStaffSigner(${idx})" class="text-red-600 hover:underline text-[11px] font-medium">Hapus</button>
-                `;
-      container.appendChild(row);
-    });
-  }
-  async function muatPengaturanStempel() {
-    const api = window.sentraApi;
-    if (!api || typeof api.getSettings !== "function") return;
-    try {
-      const hasil = await api.getSettings();
-      const nilai = hasil && hasil.settings || {};
-      if (nilai.stamp_mode) appState.stampMode = String(nilai.stamp_mode);
-      if (nilai.stamp_custom) appState.customStampDataUrl = String(nilai.stamp_custom);
-      sinkronkanPilihanStempel();
-    } catch (err) {
-      console.warn("[SENTRA] pengaturan stempel tidak terbaca:", err);
-    }
-  }
-  async function muatDaftarPegawai() {
-    const api = window.sentraApi;
-    if (!api || typeof api.listStaffSigners !== "function") return;
-    try {
-      const daftar = await api.listStaffSigners();
-      appState.staffSigners = (daftar || []).map((p) => String(p.nama || "").trim()).filter(Boolean);
-      populateAllStaffSignerDropdowns();
-    } catch (err) {
-      console.warn("[SENTRA] daftar pegawai tidak terbaca:", err);
-    }
-  }
-  if (!window.__hapusBarisPrintBound) {
-    window.__hapusBarisPrintBound = true;
-    window.addEventListener("beforeprint", function() {
-      document.querySelectorAll("." + KELAS_TOMBOL_HAPUS_BARIS).forEach(function(el) {
-        el.dataset.hapusSembunyi = "1";
-        el.style.display = "none";
-      });
-    });
-    window.addEventListener("afterprint", function() {
-      document.querySelectorAll("." + KELAS_TOMBOL_HAPUS_BARIS).forEach(function(el) {
-        if (el.dataset.hapusSembunyi === "1") {
-          el.style.display = "";
-          delete el.dataset.hapusSembunyi;
-        }
-      });
-    });
-  }
-  function saveDirectWorkspaceSheetToArchive(options) {
-    const bridgeSave = window.saveDirectWorkspaceSheetToArchive;
-    if (typeof bridgeSave === "function" && bridgeSave !== saveDirectWorkspaceSheetToArchive) {
-      return bridgeSave(options);
-    }
-    if (!validasiLaporanWajib(null, "simpan", options?.silent)) return;
-    showToast("Fungsi simpan belum siap. Muat ulang halaman lalu coba lagi.");
-    return void 0;
-  }
-  function switchMenu(menuName) {
-    appState.currentMenu = menuName;
-    const loginScreen = document.getElementById("loginScreen");
-    const mainApp = document.getElementById("mainAppLayout");
-    if (loginScreen) {
-      loginScreen.classList.add("hidden");
-      loginScreen.classList.remove("flex");
-    }
-    if (mainApp) {
-      mainApp.classList.remove("hidden");
-    }
-    ["dashboard", "laporan", "cetak", "arsip", "pengaturan"].forEach((v2) => {
-      const el = document.getElementById("view-" + v2);
-      if (el) el.classList.add("hidden");
-    });
-    const targetEl = document.getElementById("view-" + menuName);
-    if (targetEl) {
-      targetEl.classList.remove("hidden");
-    }
-    if (menuName === "laporan" && typeof renderFormStepFlow2 === "function") {
-      renderFormStepFlow2();
-    }
-    document.querySelectorAll(".nav-item").forEach((btn) => {
-      btn.className = "nav-item w-full flex items-center justify-between px-3 py-2.5 rounded text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition";
-    });
-    const activeBtn = document.getElementById("nav-" + menuName);
-    if (activeBtn) activeBtn.className = "nav-item w-full flex items-center justify-between px-3 py-2.5 rounded text-xs font-semibold transition bg-sentra-red text-white";
-    const titles = {
-      dashboard: ["Dashboard Pelayanan", "Rekapitulasi data penanganan pelanggaran dan penyelesaian sengketa"],
-      laporan: ["Input Laporan & Sengketa", "Formulir Penanganan Pelanggaran dan Penyelesaian Sengketa Bawaslu Kota Pasuruan"],
-      cetak: ["Cetak Laporan", "Pilih berkas dokumen dan nama penerima untuk dicetak atau diunduh ke PDF (F4)"],
-      arsip: ["Arsip Dokumen", "Penyimpanan terpisah untuk dokumen Penanganan Pelanggaran dan Penyelesaian Sengketa"],
-      pengaturan: ["Pengaturan Sistem", "Kelola file formulir, daftar pegawai penerima, tema tampilan, dan akun login"]
-    };
-    if (titles[menuName]) {
-      document.getElementById("pageTitle").innerText = titles[menuName][0];
-      document.getElementById("pageSubtitle").innerText = titles[menuName][1];
-    }
-    if (menuName === "laporan") {
-      populateLaporanFormDropdown(appState.activeLaporanCategory);
-      refreshPelaporStatus2();
-    } else if (menuName === "cetak") {
-      openPrintCategory(appState.activePrintCategory || "pelanggaran");
-    } else if (menuName === "arsip") {
-      populateArchiveFilterDropdown();
-      renderArchiveTables();
-    } else if (menuName === "dashboard") {
-      populateDashboardQuickSelects();
-      renderDashboardData();
-    } else if (menuName === "pengaturan") {
-      populateSettingsFormDropdown();
-      renderStaffSignersSettingsList();
-    }
-  }
-  LAPORAN_FORM_SCHEMAS.B3_1 = LAPORAN_FORM_SCHEMAS.B3;
-  async function saveCredentialsSettings(event) {
-    event.preventDefault();
-    const usernameInput = document.getElementById("settingUsername");
-    const lamaInput = document.getElementById("settingPasswordLama");
-    const baruInput = document.getElementById("settingPassword");
-    if (!usernameInput || !lamaInput || !baruInput) return;
-    const username = usernameInput.value.trim();
-    const passwordLama = lamaInput.value;
-    const passwordBaru = baruInput.value;
-    if (!username || !passwordLama || !passwordBaru) {
-      showToast("Username, password lama, dan password baru wajib diisi.");
-      return;
-    }
-    if (passwordBaru.length < 6) {
-      showToast("Password baru minimal 6 karakter.");
-      return;
-    }
-    const api = window.sentraApi;
-    if (!api || typeof api.changeCredentials !== "function") {
-      showToast("Sistem belum siap menyimpan. Muat ulang halaman (Ctrl+F5).");
-      return;
-    }
-    try {
-      const hasil = await api.changeCredentials({
-        username,
-        passwordLama,
-        passwordBaru
-      });
-      const sidebarUser = document.getElementById("sidebarUsernameDisplay");
-      if (sidebarUser && hasil && hasil.user && hasil.user.username) {
-        sidebarUser.innerText = hasil.user.username;
-      }
-      lamaInput.value = "";
-      baruInput.value = "";
-      showToast("Username dan password berhasil diperbarui. Gunakan saat login berikutnya.");
-    } catch (err) {
-      showToast(err && err.message || "Gagal menyimpan kredensial baru.");
-    }
-  }
-  function saveLoginTextSettings(event) {
-    event.preventDefault();
-    appState.loginContent.heading = document.getElementById("settingLoginHeading").value.trim();
-    appState.loginContent.desc = document.getElementById("settingLoginDesc").value.trim();
-    document.getElementById("displayLoginHeading").innerText = appState.loginContent.heading;
-    document.getElementById("displayLoginDesc").innerText = appState.loginContent.desc;
-    showToast("Teks halaman login berhasil disimpan.");
-  }
-  function setColorTheme(theme) {
-    appState.colorTheme = theme;
-    const cardLight = document.getElementById("cardThemeLight");
-    const cardDark = document.getElementById("cardThemeDark");
-    const checkLight = document.getElementById("checkThemeLight");
-    const checkDark = document.getElementById("checkThemeDark");
-    const badgeLabel = document.getElementById("activeThemeBadgeLabel");
-    if (theme === "dark") {
-      document.body.classList.add("theme-dark");
-      if (cardDark) cardDark.className = "p-3.5 rounded border-2 border-sentra-gold bg-slate-800 text-left transition flex items-center justify-between";
-      if (cardLight) cardLight.className = "p-3.5 rounded border border-slate-700 text-left transition flex items-center justify-between";
-      if (checkDark) checkDark.className = "fa-solid fa-circle-check text-amber-400 text-base";
-      if (checkLight) checkLight.className = "fa-regular fa-circle text-slate-500 text-base";
-      if (badgeLabel) badgeLabel.innerText = "Tema Gelap";
-    } else {
-      document.body.classList.remove("theme-dark");
-      if (cardLight) cardLight.className = "p-3.5 rounded border-2 border-sentra-red bg-red-50/20 text-left transition flex items-center justify-between";
-      if (cardDark) cardDark.className = "p-3.5 rounded border border-slate-300 text-left transition flex items-center justify-between";
-      if (checkLight) checkLight.className = "fa-solid fa-circle-check text-sentra-red text-base";
-      if (checkDark) checkDark.className = "fa-regular fa-circle text-slate-400 text-base";
-      if (badgeLabel) badgeLabel.innerText = "Tema Terang";
-    }
-  }
-  function normalkanTautan(nilai, jenis) {
-    const teks = String(nilai || "").trim();
-    if (!teks) return "";
-    if (/^https?:\/\//i.test(teks)) return teks;
-    const bersih = teks.replace(/^@/, "").replace(/^\/+|\/+$/g, "");
-    if (!bersih) return "";
-    if (jenis === "instagram") return `https://instagram.com/${bersih}`;
-    if (jenis === "youtube") {
-      return /\s/.test(bersih) ? `https://www.youtube.com/results?search_query=${encodeURIComponent(bersih)}` : `https://www.youtube.com/@${bersih}`;
-    }
-    return `https://${bersih}`;
-  }
-  function labelTautan(nilai) {
-    return String(nilai || "").replace(/^https?:\/\//i, "").replace(/\/+$/, "");
-  }
-  function renderLoginIdentity() {
-    const bar = document.getElementById("loginIdentityBar");
-    const wadah = document.getElementById("loginIdentityLinks");
-    if (!bar || !wadah) return;
-    const identitas = appState.loginIdentity || {};
-    const daftar = [
-      {
-        jenis: "instagram",
-        nilai: identitas.instagram,
-        label: "Instagram",
-        ikon: "fa-brands fa-instagram",
-        warna: "hover:bg-pink-600/20 hover:border-pink-500/60 hover:text-pink-300"
-      },
-      {
-        jenis: "youtube",
-        nilai: identitas.youtube,
-        label: "YouTube",
-        ikon: "fa-brands fa-youtube",
-        warna: "hover:bg-red-600/20 hover:border-red-500/60 hover:text-red-300"
-      },
-      {
-        jenis: "website",
-        nilai: identitas.website,
-        label: "Website",
-        ikon: "fa-solid fa-globe",
-        warna: "hover:bg-sky-600/20 hover:border-sky-500/60 hover:text-sky-300"
-      }
-    ].filter((x) => String(x.nilai || "").trim());
-    if (daftar.length === 0) {
-      bar.classList.add("hidden");
-      wadah.innerHTML = "";
-      return;
-    }
-    bar.classList.remove("hidden");
-    wadah.innerHTML = daftar.map((x) => {
-      const href = normalkanTautan(x.nilai, x.jenis);
-      return `<a href="${escapeHtmlText(href)}" target="_blank" rel="noopener noreferrer"
-                    title="${escapeHtmlText(x.label)} \u2014 ${escapeHtmlText(labelTautan(x.nilai))}"
-                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-500/60 bg-slate-800/50 text-slate-200 text-[11px] font-medium transition ${x.warna}">
-                    <i class="${x.ikon} text-sm"></i>
-                    <span>${escapeHtmlText(x.label)}</span>
-                    <span class="text-slate-400 hidden sm:inline">${escapeHtmlText(labelTautan(x.nilai))}</span>
-                </a>`;
-    }).join("");
-  }
-  function saveLoginIdentitySettings(event) {
-    event.preventDefault();
-    const ambil = (id) => {
-      const el = document.getElementById(id);
-      return el ? el.value.trim() : "";
-    };
-    appState.loginIdentity = {
-      instagram: ambil("settingLoginInstagram"),
-      youtube: ambil("settingLoginYoutube"),
-      website: ambil("settingLoginWebsite")
-    };
-    renderLoginIdentity();
-    const api = window.sentraApi;
-    if (api && typeof api.saveSettings === "function") {
-      api.saveSettings({
-        login_instagram: appState.loginIdentity.instagram,
-        login_youtube: appState.loginIdentity.youtube,
-        login_website: appState.loginIdentity.website
-      }).then(() => showToast("Identitas resmi halaman login tersimpan di database.")).catch((err) => {
-        console.error("[SENTRA] gagal menyimpan identitas login:", err);
-        showToast("Identitas tampil, tetapi gagal disimpan ke database.");
-      });
-      return;
-    }
-    showToast("Identitas resmi halaman login berhasil disimpan.");
-  }
-  function isiFormIdentitasLogin() {
-    const identitas = appState.loginIdentity || {};
-    const pasang = (id, nilai) => {
-      const el = document.getElementById(id);
-      if (el) el.value = nilai || "";
-    };
-    pasang("settingLoginInstagram", identitas.instagram);
-    pasang("settingLoginYoutube", identitas.youtube);
-    pasang("settingLoginWebsite", identitas.website);
-  }
-  function handleLogin(event) {
-    event.preventDefault();
-    const alertBox = document.getElementById("loginAlert");
-    const alertText = document.getElementById("loginAlertText");
-    if (alertBox) alertBox.classList.remove("hidden");
-    if (alertText) {
-      alertText.innerText = "Sistem belum siap memeriksa login. Muat ulang halaman ini (Ctrl+F5).";
-    }
-  }
-  function openLogoutModal() {
-    document.getElementById("logoutModal").classList.remove("hidden");
-  }
-  function closeLogoutModal() {
-    document.getElementById("logoutModal").classList.add("hidden");
-  }
-  function confirmLogout() {
-    closeLogoutModal();
-    document.getElementById("mainAppLayout").classList.add("hidden");
-    const loginScreen = document.getElementById("loginScreen");
-    loginScreen.classList.remove("hidden");
-    loginScreen.classList.add("flex");
-    const loginUser = document.getElementById("loginUsername");
-    const loginPass = document.getElementById("loginPassword");
-    if (loginUser) loginUser.value = "";
-    if (loginPass) loginPass.value = "";
-    showToast("Anda telah keluar dari aplikasi.");
-  }
-  function togglePasswordVisibility(id) {
-    const el = document.getElementById(id);
-    el.type = el.type === "password" ? "text" : "password";
-  }
-  window.__sentraOriginalOnload = function() {
-    updateLiveClock();
-    populateAllStaffSignerDropdowns();
-    populateDashboardQuickSelects();
-    populateLaporanFormDropdown("pelanggaran");
-    refreshPelaporStatus2();
-    populateArchiveFilterDropdown();
-    populateSettingsFormDropdown();
-    loadSheetIntoDirectWorkspace("B1");
-    if (typeof renderFormStepFlow2 === "function") renderFormStepFlow2();
-    appState.archives[0].data = { nomor: appState.archives[0].nomor, pelapor_nama: appState.archives[0].pelapor, tanggal: appState.archives[0].tanggal, ttd_penerima: "", directSheetHTML: generateOfficialDocumentHTML("B1", { nomor: appState.archives[0].nomor, pelapor_nama: appState.archives[0].pelapor, dilaporkan_tgl: appState.archives[0].tanggal }) };
-    appState.archives[1].data = { nomor: appState.archives[1].nomor, nama: appState.archives[1].pelapor, tanggal: appState.archives[1].tanggal, ttd_penerima: "", directSheetHTML: generateOfficialDocumentHTML("B3", { nomor: appState.archives[1].nomor, nama: appState.archives[1].pelapor, haritgl: appState.archives[1].tanggal }) };
-    appState.archives[2].data = { nomor: appState.archives[2].nomor, nama: appState.archives[2].pelapor, tanggal: appState.archives[2].tanggal, ttd_penerima: "", directSheetHTML: generateOfficialDocumentHTML("B3_1", { nomor: appState.archives[2].nomor, nama: appState.archives[2].pelapor, haritgl: appState.archives[2].tanggal }) };
-    appState.archives[3].data = { nomor_tbpl: appState.archives[3].nomor, ttd_pelapor: appState.archives[3].pelapor, tanggal: appState.archives[3].tanggal, directSheetHTML: generateOfficialDocumentHTML("B4", { nomor_tbpl: appState.archives[3].nomor, ttd_pelapor: appState.archives[3].pelapor, tempat_tgl_ttd: appState.archives[3].tanggal }) };
-    renderDashboardData();
-    renderLoginIdentity();
-    isiFormIdentitasLogin();
-    if (typeof window.renderLoginBackgroundSettings === "function") window.renderLoginBackgroundSettings();
-  };
-  window.__sentraResetActiveEditor = function() {
-    const edFrame = document.getElementById("psppEditorFrame");
-    if (edFrame && edFrame.contentWindow) {
-      try {
-        edFrame.contentWindow.postMessage({ type: "SENTRA_EDITOR_RESET" }, "*");
-      } catch (e) {
-      }
-    }
-    ["wadah_nomor", "wadah_pelapor", "wadah_tanggal"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.value = "";
-    });
-  };
-  window.__sentraLastEditorSnapshot = null;
-  window.addEventListener("message", function(ev) {
-    const d = ev && ev.data;
-    if (!d || typeof d !== "object") return;
-    if (d.type === "SENTRA_EDITOR_NAVIGATE" && d.form) {
-      const code = String(d.form).trim().toUpperCase();
-      const isPel = code === "B1" || code === "B3" || code === "B3_1" || code === "B4";
-      if (typeof openLaporanCategory === "function") {
-        openLaporanCategory(isPel ? "pelanggaran" : "sengketa");
-      }
-      if (typeof openSpecificForm === "function") {
-        openSpecificForm(code);
-      }
-      const sel = document.getElementById("modelBSelectDropdown");
-      if (sel) sel.value = code;
-      const ws = document.getElementById("laporanWorkspaceGrid");
-      if (ws) ws.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else if (d.type === "SENTRA_EDITOR_SAVE" || d.type === "SENTRA_EDITOR_AUTOSAVE") {
-      const isAuto = d.type === "SENTRA_EDITOR_AUTOSAVE";
-      window.__sentraLastEditorSnapshot = d;
-      const dataObj = d.data || {};
-      const nomorEl = document.getElementById("wadah_nomor");
-      const pelaporEl = document.getElementById("wadah_pelapor");
-      const tglEl = document.getElementById("wadah_tanggal");
-      if (nomorEl && !nomorEl.value.trim()) {
-        nomorEl.value = dataObj.nomor || dataObj.nomor_reg || dataObj.nomor_tbpl || dataObj.nomor_tt || dataObj.reg_1 || dataObj.no_registrasi || d.form + "/" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
-      }
-      if (pelaporEl && !pelaporEl.value.trim()) {
-        pelaporEl.value = dataObj.pelapor_nama || dataObj.nama || dataObj.p1_nama || dataObj.yang_menerima || dataObj.nama_pemohon || dataObj.nama_pelapor || "Pelapor / Pemohon";
-      }
-      if (tglEl && !tglEl.value.trim()) {
-        tglEl.value = dataObj.hari_tgl_lapor || dataObj.hari_tgl || dataObj.tanggal || dataObj.tgl_ttd || (/* @__PURE__ */ new Date()).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
-      }
-      const bridgeSave = window.saveDirectWorkspaceSheetToArchive;
-      if (typeof bridgeSave === "function" && bridgeSave !== saveDirectWorkspaceSheetToArchive) {
-        Promise.resolve(bridgeSave({ silent: isAuto, auto: isAuto })).then(function(ok) {
-          if (!isAuto && ok !== false) {
-            window.__sentraResetActiveEditor();
-          }
-        });
-      } else if (!isAuto) {
-        const code = String(d.form || appState.activeFormModel || "B1").toUpperCase();
-        const isPel = code === "B1" || code === "B3" || code === "B3_1" || code === "B4";
-        const rec = {
-          id: "rec_" + Date.now(),
-          category: isPel ? "pelanggaran" : "sengketa",
-          model: code,
-          modelLabel: d.title || code,
-          nomor: nomorEl && nomorEl.value.trim() || code,
-          pelapor: pelaporEl && pelaporEl.value.trim() || "Pelapor / Pemohon",
-          tanggal: tglEl && tglEl.value.trim() || (/* @__PURE__ */ new Date()).toLocaleDateString("id-ID"),
-          data: Object.assign({}, dataObj, { directSheetHTML: d.html || "" })
-        };
-        if (typeof appState !== "undefined" && Array.isArray(appState.archives)) {
-          appState.archives.unshift(rec);
-          if (typeof renderDashboardData === "function") renderDashboardData();
-          if (typeof renderArchiveTables === "function") renderArchiveTables();
-        }
-        window.__sentraResetActiveEditor();
-        if (typeof switchMenu === "function") switchMenu("cetak");
-        setTimeout(function() {
-          if (typeof window.initCetakTwoStepSelector === "function") {
-            window.initCetakTwoStepSelector(rec.pelapor, rec.id);
-          }
-        }, 60);
-        if (typeof showToast === "function") showToast("Berkas tersimpan ke Arsip dan siap dicetak.");
-      }
-    }
-  });
-  (function() {
-    if (typeof switchMenu === "function") {
-      const _origSwitch = switchMenu;
-      switchMenu = function(menu) {
-        _origSwitch(menu);
-        if (menu === "cetak") {
-          setTimeout(function() {
-            window.initCetakTwoStepSelector();
-          }, 40);
-        }
-      };
-    }
-    window.addEventListener("DOMContentLoaded", function() {
-      setTimeout(function() {
-        window.initCetakTwoStepSelector();
-      }, 120);
-    });
-  })();
-  window.addEventListener("message", function(ev) {
-    const d = ev && ev.data;
-    if (!d || typeof d !== "object") return;
-    if (d.type === "SENTRA_EDITOR_CANCEL_EDIT") {
-      window.__sentraEditingArchiveId = null;
-      return;
-    }
-    if (d.type === "SENTRA_EDITOR_SAVE" && (d.recordId || window.__sentraEditingArchiveId)) {
-      const editId = d.recordId || window.__sentraEditingArchiveId;
-      window.__sentraEditingArchiveId = null;
-      if (typeof appState !== "undefined" && Array.isArray(appState.archives)) {
-        const idxOrig = appState.archives.findIndex((r) => r.id === editId);
-        if (idxOrig > 0 && appState.archives[0] && appState.archives[0].id !== editId && String(appState.archives[0].id).startsWith("rec_")) {
-          const newest = appState.archives.shift();
-          const target = appState.archives.find((r) => r.id === editId);
-          if (target) {
-            target.nomor = newest.nomor;
-            target.pelapor = newest.pelapor;
-            target.tanggal = newest.tanggal;
-            target.data = newest.data;
-            if (typeof renderDashboardData === "function") renderDashboardData();
-            if (typeof renderArchiveTables === "function") renderArchiveTables();
-            setTimeout(function() {
-              if (typeof window.initCetakTwoStepSelector === "function") {
-                window.initCetakTwoStepSelector(target.pelapor, target.id);
-              }
-            }, 80);
-            if (typeof showToast === "function") {
-              showToast("Perubahan berkas arsip berhasil disimpan.");
-            }
-          }
-        }
-      }
-    }
-  });
-  window.syncEvidencePhotosToEditorFrame = function() {
-    const fr = document.getElementById("psppEditorFrame");
-    if (!fr || !fr.contentWindow) return;
-    const cb = document.getElementById("b1_attach_images_pdf");
-    const imgs = typeof appState !== "undefined" && Array.isArray(appState.evidenceImages) ? appState.evidenceImages : [];
-    const show = cb ? cb.checked || imgs.length > 0 && cb.dataset.userUnchecked !== "1" : imgs.length > 0;
-    try {
-      fr.contentWindow.postMessage({
-        type: "SENTRA_EDITOR_SET_EVIDENCE",
-        images: show ? imgs : []
-      }, "*");
-    } catch (e) {
-    }
-  };
-  (function() {
-    if (typeof toggleAttachedImagesOnSheet === "function") {
-      const _origToggle = toggleAttachedImagesOnSheet;
-      setToggleAttachedImagesOnSheet(function() {
-        const cb = document.getElementById("b1_attach_images_pdf");
-        if (cb && !cb.checked && appState.evidenceImages.length > 0) {
-          cb.dataset.userUnchecked = "1";
-        } else if (cb && cb.checked) {
-          cb.dataset.userUnchecked = "0";
-        }
-        _origToggle();
-        window.syncEvidencePhotosToEditorFrame();
-      });
-    }
-    if (typeof syncEvidenceImagesToFields === "function") {
-      const _origSync = syncEvidenceImagesToFields;
-      setSyncEvidenceImagesToFields(function() {
-        const cb = document.getElementById("b1_attach_images_pdf");
-        if (cb && appState.evidenceImages.length > 0 && cb.dataset.userUnchecked !== "1") {
-          cb.checked = true;
-        }
-        _origSync();
-        window.syncEvidencePhotosToEditorFrame();
-      });
-    }
-    const _origResetEd = window.__sentraResetActiveEditor;
-    window.__sentraResetActiveEditor = function() {
-      if (typeof appState !== "undefined" && Array.isArray(appState.evidenceImages)) {
-        appState.evidenceImages = [];
-        if (typeof renderEvidenceImageThumbnails === "function") renderEvidenceImageThumbnails();
-      }
-      const fileIn = document.getElementById("b1_evidence_images_input");
-      if (fileIn) fileIn.value = "";
-      const cb = document.getElementById("b1_attach_images_pdf");
-      if (cb) {
-        cb.checked = false;
-        cb.dataset.userUnchecked = "0";
-      }
-      if (typeof _origResetEd === "function") _origResetEd();
-      window.syncEvidencePhotosToEditorFrame();
-    };
-  })();
-  window.__sentraLoginBgPhotos = window.__sentraLoginBgPhotos || [];
-  window.__sentraActiveLoginBgId = window.__sentraActiveLoginBgId || null;
-  window.applyStaticLoginBackground = function(dataUrl) {
-    const layer = document.getElementById("loginSlideLayer");
-    if (!layer || !dataUrl) return;
-    if (window.__sentraLoginBgTimer) {
-      clearInterval(window.__sentraLoginBgTimer);
-      window.__sentraLoginBgTimer = null;
-    }
-    layer.innerHTML = `<img src="${dataUrl}" alt="Foto Latar Halaman Login" class="aktif" style="opacity:1;transform:scale(1);transition:none;" />`;
-  };
-  window.initLoginBgEditorSection = function() {
-    const fileInput = document.getElementById("settingLoginBgFiles");
-    if (!fileInput) return;
-    const card = fileInput.closest(".bg-white");
-    if (!card) return;
-    const h3 = card.querySelector("h3");
-    if (h3) h3.textContent = "4. Foto Latar Halaman Login";
-    const descP = card.querySelector("p");
-    if (descP) {
-      descP.textContent = "Pilih foto latar halaman login (tampil statis tanpa slide otomatis). Anda dapat mengatur zoom, posisi, rotasi, dan pencahayaan foto sebelum ditambahkan.";
-    }
-    fileInput.removeAttribute("multiple");
-    const oldAddBtn = card.querySelector('button[onclick*="handleLoginBackgroundUpload"]');
-    if (oldAddBtn) oldAddBtn.style.display = "none";
-    if (!document.getElementById("loginBgEditorBox")) {
-      let drawEditedPreview2 = function() {
-        const canvas = document.getElementById("loginBgEditCanvas");
-        if (!canvas || !editState.img) return;
-        const ctx = canvas.getContext("2d");
-        const cw = canvas.width;
-        const ch = canvas.height;
-        ctx.save();
-        ctx.clearRect(0, 0, cw, ch);
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(0, 0, cw, ch);
-        ctx.filter = `brightness(${editState.bright}%) contrast(${editState.contrast}%)`;
-        const rad = editState.rot * Math.PI / 180;
-        const swapped = editState.rot % 180 !== 0;
-        const iw = swapped ? editState.img.height : editState.img.width;
-        const ih = swapped ? editState.img.width : editState.img.height;
-        const baseScale = Math.max(cw / iw, ch / ih);
-        const scale = baseScale * (editState.zoom / 100);
-        const dx = editState.ox / 100 * cw;
-        const dy = editState.oy / 100 * ch;
-        ctx.translate(cw / 2 + dx, ch / 2 + dy);
-        ctx.rotate(rad);
-        ctx.drawImage(
-          editState.img,
-          -(editState.img.width * scale) / 2,
-          -(editState.img.height * scale) / 2,
-          editState.img.width * scale,
-          editState.img.height * scale
-        );
-        ctx.restore();
-      }, syncLabelsAndDraw2 = function() {
-        document.getElementById("valBgZoom").textContent = editState.zoom + "%";
-        document.getElementById("valBgOffsetX").textContent = editState.ox + "%";
-        document.getElementById("valBgOffsetY").textContent = editState.oy + "%";
-        document.getElementById("valBgBright").textContent = editState.bright + "%";
-        document.getElementById("valBgContrast").textContent = editState.contrast + "%";
-        drawEditedPreview2();
-      }, resetSliders2 = function() {
-        editState.zoom = 100;
-        editState.ox = 0;
-        editState.oy = 0;
-        editState.bright = 100;
-        editState.contrast = 100;
-        editState.rot = 0;
-        document.getElementById("rngBgZoom").value = 100;
-        document.getElementById("rngBgOffsetX").value = 0;
-        document.getElementById("rngBgOffsetY").value = 0;
-        document.getElementById("rngBgBright").value = 100;
-        document.getElementById("rngBgContrast").value = 100;
-        syncLabelsAndDraw2();
-      };
-      var drawEditedPreview = drawEditedPreview2, syncLabelsAndDraw = syncLabelsAndDraw2, resetSliders = resetSliders2;
-      const editorBox = document.createElement("div");
-      editorBox.id = "loginBgEditorBox";
-      editorBox.className = "hidden mt-4 p-4 rounded border border-slate-300 bg-slate-50 space-y-4";
-      editorBox.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-                        <div>
-                            <div class="text-xs font-bold text-slate-900">Edit Foto Sebelum Ditambahkan</div>
-                            <div class="text-[11px] text-slate-500">Atur posisi dan pencahayaan foto. Area gelap bawah menunjukkan perkiraan posisi panel login.</div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" id="btnLoginBgRotate" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold">Putar 90\xB0</button>
-                            <button type="button" id="btnLoginBgResetEdit" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold">Reset</button>
-                            <button type="button" id="btnLoginBgCancelEdit" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold">Batal</button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-                        <div class="lg:col-span-7">
-                            <div class="relative w-full rounded border border-slate-300 overflow-hidden bg-slate-900" style="aspect-ratio: 16 / 9;">
-                                <canvas id="loginBgEditCanvas" width="1280" height="720" class="w-full h-full block"></canvas>
-                                <!-- Panduan posisi panel login bawah agar pengguna tahu bagian foto yang terlihat -->
-                                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-slate-950/35 border-t border-dashed border-white/50 flex items-end justify-between px-4 pb-2 text-[10px] text-white/80 font-semibold">
-                                    <span>Area Panel Sambutan</span>
-                                    <span>Area Kartu Login</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-5 space-y-3 bg-white p-3.5 rounded border border-slate-200">
-                            <div>
-                                <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-1">
-                                    <span>Zoom / Perbesaran</span>
-                                    <span id="valBgZoom">100%</span>
-                                </div>
-                                <input type="range" id="rngBgZoom" min="100" max="220" value="100" class="w-full accent-red-700 cursor-pointer">
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-1">
-                                    <span>Geser Kiri \u2013 Kanan</span>
-                                    <span id="valBgOffsetX">0%</span>
-                                </div>
-                                <input type="range" id="rngBgOffsetX" min="-50" max="50" value="0" class="w-full accent-red-700 cursor-pointer">
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-1">
-                                    <span>Geser Atas \u2013 Bawah</span>
-                                    <span id="valBgOffsetY">0%</span>
-                                </div>
-                                <input type="range" id="rngBgOffsetY" min="-50" max="50" value="0" class="w-full accent-red-700 cursor-pointer">
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-1">
-                                    <span>Kecerahan</span>
-                                    <span id="valBgBright">100%</span>
-                                </div>
-                                <input type="range" id="rngBgBright" min="60" max="140" value="100" class="w-full accent-red-700 cursor-pointer">
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-1">
-                                    <span>Kontras</span>
-                                    <span id="valBgContrast">100%</span>
-                                </div>
-                                <input type="range" id="rngBgContrast" min="70" max="140" value="100" class="w-full accent-red-700 cursor-pointer">
-                            </div>
-
-                            <div class="pt-2 border-t border-slate-200">
-                                <button type="button" id="btnLoginBgApplyAdd" class="w-full py-2 px-4 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-xs font-bold transition">
-                                    Terapkan &amp; Tambahkan Foto
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-      const listEl = document.getElementById("loginBgSettingsList");
-      if (listEl && listEl.parentNode) {
-        listEl.parentNode.insertBefore(editorBox, listEl);
-      } else {
-        card.appendChild(editorBox);
-      }
-      const editState = { img: null, name: "foto-latar.jpg", zoom: 100, ox: 0, oy: 0, bright: 100, contrast: 100, rot: 0 };
-      document.getElementById("rngBgZoom").addEventListener("input", function() {
-        editState.zoom = Number(this.value);
-        syncLabelsAndDraw2();
-      });
-      document.getElementById("rngBgOffsetX").addEventListener("input", function() {
-        editState.ox = Number(this.value);
-        syncLabelsAndDraw2();
-      });
-      document.getElementById("rngBgOffsetY").addEventListener("input", function() {
-        editState.oy = Number(this.value);
-        syncLabelsAndDraw2();
-      });
-      document.getElementById("rngBgBright").addEventListener("input", function() {
-        editState.bright = Number(this.value);
-        syncLabelsAndDraw2();
-      });
-      document.getElementById("rngBgContrast").addEventListener("input", function() {
-        editState.contrast = Number(this.value);
-        syncLabelsAndDraw2();
-      });
-      document.getElementById("btnLoginBgRotate").addEventListener("click", function() {
-        editState.rot = (editState.rot + 90) % 360;
-        syncLabelsAndDraw2();
-      });
-      document.getElementById("btnLoginBgResetEdit").addEventListener("click", resetSliders2);
-      document.getElementById("btnLoginBgCancelEdit").addEventListener("click", function() {
-        editorBox.classList.add("hidden");
-        fileInput.value = "";
-        editState.img = null;
-      });
-      document.getElementById("btnLoginBgApplyAdd").addEventListener("click", async function() {
-        const canvas = document.getElementById("loginBgEditCanvas");
-        if (!canvas || !editState.img) return;
-        const btn = this;
-        btn.disabled = true;
-        btn.textContent = "Menyimpan...";
-        try {
-          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.88));
-          const fname = (editState.name || "foto-latar.jpg").replace(/.[^.]+$/, "") + ".jpg";
-          const file = new File([blob], fname, { type: "image/jpeg" });
-          const api = window.sentraApi;
-          if (api && typeof api.uploadLoginBackgrounds === "function") {
-            await api.uploadLoginBackgrounds([file]);
-          } else {
-            const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
-            const id = "bg_" + Date.now();
-            window.__sentraLoginBgPhotos.unshift({ id, name: editState.name, url: dataUrl });
-            window.__sentraActiveLoginBgId = id;
-            window.applyStaticLoginBackground(dataUrl);
-          }
-          editorBox.classList.add("hidden");
-          fileInput.value = "";
-          editState.img = null;
-          if (typeof window.renderLoginBackgroundSettings === "function") await window.renderLoginBackgroundSettings();
-          if (typeof window.initLoginBackgroundSlideshow === "function") await window.initLoginBackgroundSlideshow();
-          if (typeof window.renderStaticLoginBgList === "function") window.renderStaticLoginBgList();
-          if (typeof showToast === "function") showToast("Foto latar berhasil ditambahkan ke halaman login.");
-        } catch (err) {
-          if (typeof showToast === "function") showToast("Gagal menambah foto: " + (err && err.message ? err.message : err));
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Terapkan & Tambahkan Foto";
-        }
-      });
-      fileInput.addEventListener("change", function(ev) {
-        const file = ev.target.files && ev.target.files[0];
-        if (!file) return;
-        editState.name = file.name || "foto-latar.jpg";
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const img = new Image();
-          img.onload = function() {
-            editState.img = img;
-            editorBox.classList.remove("hidden");
-            resetSliders2();
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-    if (window.__sentraLoginBgPhotos.length === 0) {
-      const existingImg = document.querySelector("#loginSlideLayer img");
-      if (existingImg && existingImg.src) {
-        window.__sentraLoginBgPhotos.push({
-          id: "bg_default",
-          name: "Foto Latar Bawaan",
-          url: existingImg.src
-        });
-        window.__sentraActiveLoginBgId = "bg_default";
-      }
-    }
-    window.renderStaticLoginBgList();
-  };
-  window.renderStaticLoginBgList = async function() {
-    const listEl = document.getElementById("loginBgSettingsList");
-    const countEl = document.getElementById("loginBgCount");
-    let photos = window.__sentraLoginBgPhotos || [];
-    const api = window.sentraApi;
-    if (api && typeof api.listLoginBackgrounds === "function") {
-      try {
-        const remote = await api.listLoginBackgrounds();
-        if (Array.isArray(remote) && remote.length > 0) {
-          photos = remote;
-          window.__sentraLoginBgPhotos = remote;
-        }
-      } catch {
-      }
-    }
-    if (countEl) countEl.textContent = photos.length + " foto tersimpan";
-    if (!listEl) return;
-    if (photos.length === 0) {
-      listEl.innerHTML = '<div class="col-span-full text-xs text-slate-400 py-3">Belum ada foto latar. Pilih file foto di atas untuk mengedit dan menambahkannya.</div>';
-      return;
-    }
-    listEl.innerHTML = photos.map(function(p) {
-      const aktif = p.id === window.__sentraActiveLoginBgId;
-      return `
-                    <div class="rounded border ${aktif ? "border-sentra-red ring-1 ring-sentra-red" : "border-slate-200"} bg-white overflow-hidden flex flex-col">
-                        <div class="relative bg-slate-900" style="aspect-ratio:16/9;">
-                            <img src="${p.url}" alt="${escapeHtmlText(p.name)}" class="w-full h-full object-cover" />
-                            ${aktif ? '<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-sentra-red text-white text-[10px] font-bold">Aktif</span>' : ""}
-                        </div>
-                        <div class="p-2 flex items-center justify-between gap-1.5">
-                            <button type="button" onclick="selectStaticLoginBg('${escapeJsAttr(p.id)}')" class="flex-1 py-1 px-2 rounded ${aktif ? "bg-slate-100 text-slate-600" : "bg-slate-800 hover:bg-slate-900 text-white"} text-[10px] font-semibold">
-                                ${aktif ? "Sedang Dipakai" : "Jadikan Latar"}
-                            </button>
-                            <button type="button" onclick="deleteStaticLoginBg('${escapeJsAttr(p.id)}')" class="py-1 px-2 rounded border border-red-200 hover:bg-red-50 text-red-600 text-[10px] font-semibold" title="Hapus foto">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-    }).join("");
-  };
-  window.selectStaticLoginBg = async function(id) {
-    const found = (window.__sentraLoginBgPhotos || []).find((p) => p.id === id);
-    if (!found) return;
-    window.__sentraActiveLoginBgId = found.id;
-    window.applyStaticLoginBackground(found.url);
-    try {
-      localStorage.setItem("sentra_active_login_bg", id);
-    } catch {
-    }
-    if (typeof window.renderStaticLoginBgList === "function") await window.renderStaticLoginBgList();
-    if (typeof showToast === "function") showToast("Foto latar halaman login diperbarui.");
-  };
-  window.deleteStaticLoginBg = async function(id) {
-    if (!confirm("Hapus foto latar ini?")) return;
-    const api = window.sentraApi;
-    try {
-      if (api && typeof api.deleteLoginBackground === "function") await api.deleteLoginBackground(id);
-    } catch (err) {
-      console.warn(err);
-    }
-    window.__sentraLoginBgPhotos = (window.__sentraLoginBgPhotos || []).filter((p) => p.id !== id);
-    if (window.__sentraActiveLoginBgId === id) {
-      const first = window.__sentraLoginBgPhotos[0];
-      window.__sentraActiveLoginBgId = first ? first.id : null;
-    }
-    if (typeof window.renderLoginBackgroundSettings === "function") await window.renderLoginBackgroundSettings();
-    if (typeof window.initLoginBackgroundSlideshow === "function") await window.initLoginBackgroundSlideshow();
-    if (typeof window.renderStaticLoginBgList === "function") await window.renderStaticLoginBgList();
-    if (typeof showToast === "function") showToast("Foto latar dihapus.");
-  };
-  (function() {
-    if (typeof switchMenu === "function") {
-      const _origSwitchBg = switchMenu;
-      switchMenu = function(menu) {
-        _origSwitchBg(menu);
-        if (menu === "pengaturan") {
-          setTimeout(function() {
-            window.initLoginBgEditorSection();
-          }, 40);
-        }
-      };
-    }
-    window.addEventListener("DOMContentLoaded", function() {
-      setTimeout(function() {
-        window.initLoginBgEditorSection();
-      }, 150);
-    });
-  })();
-  (function() {
-    if (typeof switchMenu === "function") {
-      const _origSwBulk = switchMenu;
-      switchMenu = function(menu) {
-        _origSwBulk(menu);
-        if (menu === "arsip") {
-          setTimeout(function() {
-            window.ensureArchiveBulkDownloadButton();
-          }, 40);
-        }
-      };
-    }
-    window.addEventListener("DOMContentLoaded", function() {
-      setTimeout(function() {
-        window.ensureArchiveBulkDownloadButton();
-      }, 180);
-    });
-  })();
-  (function() {
-    const _origSaveArchive = window.saveDirectWorkspaceSheetToArchive || (typeof saveDirectWorkspaceSheetToArchive === "function" ? saveDirectWorkspaceSheetToArchive : null);
-    window.saveDirectWorkspaceSheetToArchive = function(options) {
-      const edFrame = document.getElementById("psppEditorFrame");
-      const wsGrid = document.getElementById("laporanWorkspaceGrid");
-      if (edFrame && wsGrid && wsGrid.classList.contains("pspp-full-mode") && !options?.fromIframe) {
-        try {
-          edFrame.contentWindow.postMessage({ type: "SENTRA_EDITOR_TRIGGER_SAVE" }, "*");
-          return;
-        } catch (e) {
-        }
-      }
-      if (typeof _origSaveArchive === "function") {
-        return _origSaveArchive(options);
-      }
-    };
-    if (typeof confirmLogout === "function") {
-      const _origLogout = confirmLogout;
-      confirmLogout = function() {
-        window.__sentraEditingArchiveId = null;
-        if (typeof window.closeArchivePreview === "function") window.closeArchivePreview();
-        _origLogout();
-        const activeBg = (window.__sentraLoginBgPhotos || []).find((p) => p.id === window.__sentraActiveLoginBgId);
-        if (activeBg && typeof window.applyStaticLoginBackground === "function") {
-          window.applyStaticLoginBackground(activeBg.url);
-        }
-        window.scrollTo({ top: 0, behavior: "instant" });
-      };
-    }
-  })();
-  window.addEventListener("message", function(ev) {
-    const d = ev && ev.data;
-    if (d && d.type === "SENTRA_EDITOR_MANUAL_RESET") {
-      ["wadah_nomor", "wadah_pelapor", "wadah_tanggal"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.value = "";
-      });
-      if (typeof appState !== "undefined" && Array.isArray(appState.evidenceImages)) {
-        appState.evidenceImages = [];
-        if (typeof renderEvidenceImageThumbnails === "function") renderEvidenceImageThumbnails();
-      }
-      const fileIn = document.getElementById("b1_evidence_images_input");
-      if (fileIn) fileIn.value = "";
-      if (typeof showToast === "function") showToast("Formulir berhasil direset.");
-    }
-  });
-
-  // src/lib/core/forms-docx-upload.js
-  var forms_docx_upload_exports = {};
-  __export(forms_docx_upload_exports, {
-    extractDocxMarginsFromBuffer: () => extractDocxMarginsFromBuffer,
-    handleDirectDocxLoadInWorkspace: () => handleDirectDocxLoadInWorkspace,
-    handleReplaceSelectedFormFile: () => handleReplaceSelectedFormFile,
-    openSelectedFormFromSettings: () => openSelectedFormFromSettings,
-    parseUploadedFormFile: () => parseUploadedFormFile,
-    restoreDefaultFormTemplate: () => restoreDefaultFormTemplate,
-    submitNewUploadedFormFile: () => submitNewUploadedFormFile,
-    toggleAddFormBox: () => toggleAddFormBox
-  });
-  async function extractDocxMarginsFromBuffer(arrayBuffer) {
-    const defaultMargins = { top: "18mm", right: "20mm", bottom: "18mm", left: "22mm" };
-    if (typeof JSZip === "undefined") return defaultMargins;
-    try {
-      const zip = await JSZip.loadAsync(arrayBuffer);
-      const docXmlFile = zip.file("word/document.xml");
-      if (!docXmlFile) return defaultMargins;
-      const xmlText = await docXmlFile.async("string");
-      const pgMarMatch = xmlText.match(/<w:pgMar[^>]*>/i);
-      if (!pgMarMatch) return defaultMargins;
-      const tag = pgMarMatch[0];
-      const twipsToMm = (twips) => {
-        const val = parseInt(twips, 10);
-        if (isNaN(val) || val <= 0) return null;
-        return (val * 25.4 / 1440).toFixed(1) + "mm";
-      };
-      const topMatch = tag.match(/w:top="(\d+)"/i);
-      const rightMatch = tag.match(/w:right="(\d+)"/i);
-      const bottomMatch = tag.match(/w:bottom="(\d+)"/i);
-      const leftMatch = tag.match(/w:left="(\d+)"/i);
-      return {
-        top: topMatch && twipsToMm(topMatch[1]) || defaultMargins.top,
-        right: rightMatch && twipsToMm(rightMatch[1]) || defaultMargins.right,
-        bottom: bottomMatch && twipsToMm(bottomMatch[1]) || defaultMargins.bottom,
-        left: leftMatch && twipsToMm(leftMatch[1]) || defaultMargins.left
-      };
-    } catch (e) {
-      return defaultMargins;
-    }
-  }
-  async function parseUploadedFormFile(file, callback) {
-    const ext = file.name.split(".").pop().toLowerCase();
-    if (ext === "docx") {
-      const reader = new FileReader();
-      reader.onload = async function(e) {
-        const arrayBuffer = e.target.result;
-        const extractedMargins = await extractDocxMarginsFromBuffer(arrayBuffer);
-        if (typeof docx !== "undefined" && docx.renderAsync) {
-          const tempContainer = document.createElement("div");
-          try {
-            await docx.renderAsync(arrayBuffer, tempContainer, null, {
-              className: "docx",
-              inWrapper: false,
-              ignoreWidth: false,
-              ignoreHeight: false,
-              ignoreFonts: false,
-              breakPages: true,
-              useBase64URL: true
-            });
-            callback(tempContainer.innerHTML, extractedMargins, true);
-            return;
-          } catch (err) {
-            console.warn("Fallback ke mammoth:", err);
-          }
-        }
-        if (typeof mammoth !== "undefined") {
-          mammoth.convertToHtml({ arrayBuffer }).then(function(result) {
-            callback(result.value || `<p>${file.name}</p>`, extractedMargins, false);
-          }).catch(function() {
-            callback(`<p><strong>${file.name}</strong></p>`, extractedMargins, false);
-          });
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    } else {
-      const defaultMargins = { top: "18mm", right: "20mm", bottom: "18mm", left: "22mm" };
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        callback(`<div style="white-space:pre-wrap;">${e.target.result}</div>`, defaultMargins, false);
-      };
-      reader.readAsText(file);
-    }
-  }
-  function handleReplaceSelectedFormFile(event) {
-    const file = event.target.files[0];
-    const selectedCode = document.getElementById("settingsFormSelectDropdown")?.value;
-    if (!file || !selectedCode) return;
-    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
-      if (selectedCode.startsWith("UPLOAD_")) {
-        const custom = appState.customTemplates.find((t) => t.code === selectedCode);
-        if (custom) {
-          custom.fileName = file.name;
-          custom.htmlContent = extractedHtml;
-          custom.margins = extractedMargins;
-          custom.isExactDocx = isExactDocx;
-        }
-      } else {
-        appState.replacedForms[selectedCode] = {
-          fileName: file.name,
-          htmlContent: extractedHtml,
-          margins: extractedMargins,
-          isExactDocx
-        };
-      }
-      event.target.value = "";
-      window.populateSettingsFormDropdown();
-      window.populateDashboardQuickSelects();
-      if (appState.activeFormModel === selectedCode) {
-        window.loadSheetIntoDirectWorkspace(selectedCode);
-      }
-      showToast(`File "${file.name}" berhasil dipasang 100% sesuai template asli!`);
-    });
-  }
-  function handleDirectDocxLoadInWorkspace(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const currentModel = appState.activeFormModel;
-    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
-      appState.replacedForms[currentModel] = {
-        fileName: file.name,
-        htmlContent: extractedHtml,
-        margins: extractedMargins,
-        isExactDocx
-      };
-      event.target.value = "";
-      window.loadSheetIntoDirectWorkspace(currentModel);
-      window.populateSettingsFormDropdown();
-      showToast(`File "${file.name}" dimuat langsung ke wadah F4 (100% sesuai file asli)!`);
-    });
-  }
-  function restoreDefaultFormTemplate() {
-    const selectedCode = document.getElementById("settingsFormSelectDropdown")?.value;
-    if (!selectedCode) return;
-    delete appState.replacedForms[selectedCode];
-    window.populateSettingsFormDropdown();
-    if (appState.activeFormModel === selectedCode) {
-      window.loadSheetIntoDirectWorkspace(selectedCode);
-    }
-    showToast("Formulir dikembalikan ke format bawaan Bawaslu.");
-  }
-  function toggleAddFormBox() {
-    const box = document.getElementById("addFormInlineBox");
-    if (box) box.classList.toggle("hidden");
-  }
-  function submitNewUploadedFormFile() {
-    const nameInput = document.getElementById("newUploadedFormName");
-    const fileInput = document.getElementById("newUploadedFormFile");
-    if (!nameInput || !fileInput) return;
-    const label = nameInput.value.trim();
-    const file = fileInput.files[0];
-    if (!label || !file) {
-      showToast("Masukkan nama formulir dan pilih file terlebih dahulu.");
-      return;
-    }
-    parseUploadedFormFile(file, function(extractedHtml, extractedMargins, isExactDocx) {
-      const newCode = "UPLOAD_" + Date.now();
-      appState.customTemplates.push({
-        code: newCode,
-        category: appState.settingsActiveCategory,
-        label,
-        fileName: file.name,
-        htmlContent: extractedHtml,
-        margins: extractedMargins,
-        isExactDocx
-      });
-      nameInput.value = "";
-      fileInput.value = "";
-      {
-        const kotakTambah = document.getElementById("addFormInlineBox");
-        if (kotakTambah) kotakTambah.classList.add("hidden");
-      }
-      window.populateSettingsFormDropdown();
-      {
-        const selBaru = document.getElementById("settingsFormSelectDropdown");
-        if (selBaru) selBaru.value = newCode;
-      }
-      window.handleSettingsFormSelectionChange();
-      window.populateDashboardQuickSelects();
-      showToast(`Formulir baru "${label}" berhasil ditambahkan ke wadah!`);
-    });
-  }
-  function openSelectedFormFromSettings() {
-    const code = document.getElementById("settingsFormSelectDropdown")?.value;
-    if (!code) return;
-    window.openLaporanCategory(appState.settingsActiveCategory);
-    window.openSpecificForm(code);
-  }
-
-  // src/lib/core/archive-preview.js
-  var archive_preview_exports = {};
-  __export(archive_preview_exports, {
-    closeArchivePreview: () => closeArchivePreview,
-    continueFormFromPreview: () => continueFormFromPreview,
-    downloadFromPreview: () => downloadFromPreview,
-    editArchiveRecord: () => editArchiveRecord,
-    ensureArchivePreviewModal: () => ensureArchivePreviewModal,
-    openArchivePerson: () => openArchivePerson,
-    openArchivePreview: () => openArchivePreview,
-    printFromPreview: () => printFromPreview,
-    renderArchivePreview: () => renderArchivePreview,
-    switchArchivePreview: () => switchArchivePreview
-  });
-  function openArchivePreviewLama(recordId) {
-    const rec = appState.archives.find((r) => r.id === recordId);
-    if (!rec) {
-      showToast("Berkas tidak ditemukan.");
-      return;
-    }
-    appState.previewRecordId = recordId;
-    const modal = document.getElementById("archivePreviewModal");
-    if (modal) modal.classList.remove("hidden");
-    renderArchivePreview();
-  }
-  function renderArchivePreview() {
-    const rec = appState.archives.find((r) => r.id === appState.previewRecordId);
-    const sheet = document.getElementById("archivePreviewSheet");
-    if (!rec || !sheet) return;
-    const title = document.getElementById("archivePreviewTitle");
-    const meta = document.getElementById("archivePreviewMeta");
-    if (title) title.textContent = rec.pelapor && rec.pelapor !== "-" ? rec.pelapor : "Tanpa Nama Pelapor";
-    if (meta) {
-      meta.textContent = `${getModelShortLabel(rec.model)} \u2022 ${rec.nomor || "-"} \u2022 ${rec.tanggal || "-"}`;
-    }
-    const tabs = document.getElementById("archivePreviewTabs");
-    if (tabs) {
-      const group = getPersonGroupByKey(rec.category, getPersonKey(rec));
-      if (group && group.items.length > 1) {
-        tabs.classList.remove("hidden");
-        tabs.innerHTML = `
-                        <span class="text-[11px] text-slate-500 mr-1">Formulir:</span>
-                        ${group.items.map((item) => {
-          const active = item.id === rec.id;
-          return `<button type="button" onclick="switchArchivePreview('${escapeJsAttr(item.id)}')" title="${window.escapeHtmlText(item.nomor)}"
-                                class="px-2.5 py-1 rounded border text-[11px] font-semibold transition ${active ? "bg-sentra-red text-white border-sentra-red" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"}">
-                                ${window.escapeHtmlText(getModelShortLabel(item.model))}
-                            </button>`;
-        }).join(" ")}
-                    `;
-      } else {
-        tabs.classList.add("hidden");
-        tabs.innerHTML = "";
-      }
-    }
-    const html = bersihkanKataSimulasi(rec.data && rec.data.directSheetHTML ? rec.data.directSheetHTML : generateOfficialDocumentHTML(rec.model, rec.data || {}));
-    sheet.innerHTML = terapkanStempelPadaHTML(html);
-    aktifkanLembarEditable(sheet);
-  }
-  function switchArchivePreview(recordId) {
-    appState.previewRecordId = recordId;
-    renderArchivePreview();
-  }
-  function printFromPreview() {
-    const rec = appState.archives.find((r) => r.id === appState.previewRecordId);
-    if (!rec) return;
-    closeArchivePreview();
-    window.openPrintForRecord(rec.id, rec.model, rec.category);
-  }
-  function downloadFromPreview() {
-    const rec = appState.archives.find((r) => r.id === appState.previewRecordId);
-    if (!rec) return;
-    window.downloadArchiveRecordAsPDF(rec.id);
-  }
-  function continueFormFromPreview() {
-    const rec = appState.archives.find((r) => r.id === appState.previewRecordId);
-    if (!rec) return;
-    const personKey = getPersonKey(rec);
-    const category = rec.category;
-    closeArchivePreview();
-    openLaporanForPerson(category, personKey);
-  }
-  function openArchivePerson(category, personKey) {
-    const searchInput = document.getElementById("archiveSearchInput");
-    if (searchInput) searchInput.value = "";
-    openArchiveTab(category || "pelanggaran");
-    const group = getPersonGroupByKey(category || "pelanggaran", personKey);
-    if (group) {
-      openArchivePreviewLama(group.latest.id);
-      return;
-    }
-    const rows = document.querySelectorAll("#archiveTableBody tr[data-person-key]");
-    for (let i = 0; i < rows.length; i++) {
-      if (rows[i].getAttribute("data-person-key") === personKey) {
-        if (rows[i].scrollIntoView) rows[i].scrollIntoView({ behavior: "smooth", block: "center" });
-        break;
-      }
-    }
-  }
-  function ensureArchivePreviewModal() {
-    let modal = document.getElementById("archivePreviewModal");
-    if (modal) return modal;
-    modal = document.createElement("div");
-    modal.id = "archivePreviewModal";
-    modal.className = "hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4";
-    modal.innerHTML = `
-                <div class="bg-white rounded-md shadow-xl border border-slate-300 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
-                    <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
-                        <div class="min-w-0">
-                            <h3 id="archivePreviewTitle" class="text-sm font-bold truncate">Pratinjau Dokumen Arsip</h3>
-                            <p id="archivePreviewMeta" class="text-[11px] text-slate-300 truncate"></p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" id="btnArchivePreviewEdit" class="px-3 py-1.5 rounded bg-white text-slate-900 hover:bg-slate-100 text-xs font-semibold transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-pen-to-square"></i> Edit Formulir
-                            </button>
-                            <button type="button" id="btnArchivePreviewPrint" class="px-3 py-1.5 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-print"></i> Buka Cetak
-                            </button>
-                            <button type="button" onclick="closeArchivePreview()" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition">
-                                Tutup
-                            </button>
-                        </div>
-                    </div>
-                    <div id="archivePreviewTabs" class="px-5 py-2 bg-slate-100 border-b border-slate-200 flex flex-wrap gap-1.5 empty:hidden shrink-0"></div>
-                    <div class="flex-1 overflow-auto bg-slate-200 p-5 flex justify-center">
-                        <div id="archivePreviewSheet" class="archive-preview-sheet w-full max-w-[820px] flex flex-col items-center gap-4"></div>
-                    </div>
-                </div>
-            `;
-    modal.addEventListener("click", function(e) {
-      if (e.target === modal) closeArchivePreview();
-    });
-    document.body.appendChild(modal);
-    return modal;
-  }
-  function openArchivePreview(recordId) {
-    const rec = typeof appState !== "undefined" && Array.isArray(appState.archives) ? appState.archives.find((r) => r.id === recordId) : null;
-    if (!rec) {
-      if (typeof showToast === "function") showToast("Berkas tidak ditemukan.");
-      return;
-    }
-    appState.previewRecordId = recordId;
-    const modal = ensureArchivePreviewModal();
-    modal.classList.remove("hidden");
-    const title = document.getElementById("archivePreviewTitle");
-    const meta = document.getElementById("archivePreviewMeta");
-    const sheet = document.getElementById("archivePreviewSheet");
-    const btnEdit = document.getElementById("btnArchivePreviewEdit");
-    const btnPrint = document.getElementById("btnArchivePreviewPrint");
-    if (title) title.textContent = rec.pelapor && rec.pelapor !== "-" ? rec.pelapor : "Dokumen Arsip";
-    if (meta) {
-      const shortCode = typeof getModelShortLabel === "function" ? getModelShortLabel(rec.model) : rec.model;
-      meta.textContent = `${shortCode} \u2022 ${rec.nomor || "-"} \u2022 ${rec.tanggal || "-"}`;
-    }
-    if (btnEdit) {
-      btnEdit.onclick = function() {
-        closeArchivePreview();
-        editArchiveRecord(rec.id);
-      };
-    }
-    if (btnPrint) {
-      btnPrint.onclick = function() {
-        closeArchivePreview();
-        if (typeof window.switchMenu === "function") window.switchMenu("cetak");
-        setTimeout(function() {
-          if (typeof window.initCetakTwoStepSelector === "function") {
-            window.initCetakTwoStepSelector(rec.pelapor, rec.id);
-          }
-        }, 50);
-      };
-    }
-    if (sheet) {
-      if (rec.data && rec.data.directSheetHTML) {
-        sheet.innerHTML = `<div class="bg-white shadow border border-slate-300 p-6 w-full text-black" style="font-family: Arial, Helvetica, sans-serif; line-height: 1.45;">${rec.data.directSheetHTML}</div>`;
-      } else if (typeof generateOfficialDocumentHTML === "function") {
-        sheet.innerHTML = generateOfficialDocumentHTML(rec.model, rec.data || {});
-      } else {
-        sheet.innerHTML = '<div class="bg-white p-6 rounded border border-slate-300 text-sm text-slate-600">Pratinjau isi dokumen belum tersedia.</div>';
-      }
-    }
-  }
-  function closeArchivePreview() {
-    const modal = document.getElementById("archivePreviewModal");
-    if (modal) modal.classList.add("hidden");
-    const sheet = document.getElementById("archivePreviewSheet");
-    if (sheet) sheet.innerHTML = "";
-  }
-  function editArchiveRecord(recordId) {
-    const rec = typeof appState !== "undefined" && Array.isArray(appState.archives) ? appState.archives.find((r) => r.id === recordId) : null;
-    if (!rec) {
-      if (typeof showToast === "function") showToast("Berkas tidak ditemukan.");
-      return;
-    }
-    window.__sentraEditingArchiveId = rec.id;
-    const code = String(rec.model || "B1").trim().toUpperCase();
-    const isPel = code === "B1" || code === "B3" || code === "B3_1" || code === "B4";
-    if (typeof window.switchMenu === "function") window.switchMenu("laporan");
-    if (typeof openLaporanCategory === "function") openLaporanCategory(isPel ? "pelanggaran" : "sengketa");
-    if (typeof openSpecificForm === "function") openSpecificForm(code);
-    const sel = document.getElementById("modelBSelectDropdown");
-    if (sel) sel.value = code;
-    const nomorEl = document.getElementById("wadah_nomor");
-    const pelaporEl = document.getElementById("wadah_pelapor");
-    const tglEl = document.getElementById("wadah_tanggal");
-    if (nomorEl) nomorEl.value = rec.nomor || "";
-    if (pelaporEl) pelaporEl.value = rec.pelapor || "";
-    if (tglEl) tglEl.value = rec.tanggal || "";
-    const loadData = Object.assign({}, rec.data || {});
-    if (!loadData.nomor && rec.nomor) loadData.nomor = rec.nomor;
-    if (!loadData.pelapor_nama && rec.pelapor) loadData.pelapor_nama = rec.pelapor;
-    if (!loadData.nama && rec.pelapor) loadData.nama = rec.pelapor;
-    if (!loadData.p1_nama && rec.pelapor) loadData.p1_nama = rec.pelapor;
-    if (!loadData.hari_tgl_lapor && rec.tanggal) loadData.hari_tgl_lapor = rec.tanggal;
-    if (!loadData.hari_tgl && rec.tanggal) loadData.hari_tgl = rec.tanggal;
-    const sendLoad = function() {
-      const fr = document.getElementById("psppEditorFrame");
-      if (fr && fr.contentWindow) {
-        try {
-          fr.contentWindow.postMessage({
-            type: "SENTRA_EDITOR_LOAD_RECORD",
-            recordId: rec.id,
-            form: code.toLowerCase(),
-            label: (rec.pelapor || "-") + " (" + code + ")",
-            data: loadData
-          }, "*");
-        } catch (e) {
-        }
-      }
-    };
-    setTimeout(sendLoad, 120);
-    setTimeout(sendLoad, 450);
-    if (typeof showToast === "function") {
-      showToast("Membuka berkas " + (rec.pelapor || code) + " untuk diedit.");
-    }
-  }
-
   // src/lib/core/archive-file-picker.js
-  var archive_file_picker_exports = {};
-  __export(archive_file_picker_exports, {
-    closeFilePickerModal: () => closeFilePickerModal,
-    openFilePickerModal: () => openFilePickerModal,
-    renderFilePickerList: () => renderFilePickerList,
-    selectArchiveFileFromModal: () => selectArchiveFileFromModal
-  });
   function openFilePickerModal() {
     document.getElementById("filePickerModal").classList.remove("hidden");
     renderFilePickerList();
@@ -6673,6 +5445,89 @@ Data yang dihapus tidak dapat dikembalikan.`;
     resetExternalFilePrint();
     window.openPrintForRecord(recordId, modelCode, category);
     showToast("File berhasil dimuat ke lembar cetak.");
+  }
+
+  // src/lib/core/dashboard.js
+  var dashboard_exports = {};
+  __export(dashboard_exports, {
+    openFormFromDashboard: () => openFormFromDashboard,
+    populateDashboardQuickSelects: () => populateDashboardQuickSelects,
+    renderDashboardData: () => renderDashboardData,
+    updateLiveClock: () => updateLiveClock
+  });
+  function updateLiveClock() {
+    const now = /* @__PURE__ */ new Date();
+    const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const dateStr = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+    const pad = (n) => String(n).padStart(2, "0");
+    const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} WIB`;
+    const dateEl = document.getElementById("headerLiveDate");
+    const clockEl = document.getElementById("headerLiveClock");
+    if (dateEl) dateEl.innerText = dateStr;
+    if (clockEl) clockEl.innerText = timeStr;
+  }
+  setInterval(updateLiveClock, 1e3);
+  function populateDashboardQuickSelects() {
+    const pelSelect = document.getElementById("dashQuickPelanggaranSelect");
+    const sgkSelect = document.getElementById("dashQuickSengketaSelect");
+    if (pelSelect) {
+      pelSelect.innerHTML = "";
+      window.getAllModelsByCategory("pelanggaran").forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.code;
+        opt.textContent = m.label;
+        pelSelect.appendChild(opt);
+      });
+    }
+    if (sgkSelect) {
+      sgkSelect.innerHTML = "";
+      window.getAllModelsByCategory("sengketa").forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.code;
+        opt.textContent = m.label;
+        sgkSelect.appendChild(opt);
+      });
+    }
+  }
+  function openFormFromDashboard(category) {
+    const selectId = category === "pelanggaran" ? "dashQuickPelanggaranSelect" : "dashQuickSengketaSelect";
+    const modelCode = document.getElementById(selectId)?.value;
+    openLaporanCategory(category);
+    if (modelCode) openSpecificForm(modelCode);
+  }
+  function renderDashboardData() {
+    const elPel = document.getElementById("statPelanggaranCount");
+    const elSgk = document.getElementById("statSengketaCount");
+    const elReady = document.getElementById("statReadyPrint");
+    if (elPel) elPel.innerText = groupArchivesByPerson(appState.archives.filter((a) => a.category === "pelanggaran")).length;
+    if (elSgk) elSgk.innerText = groupArchivesByPerson(appState.archives.filter((a) => a.category === "sengketa")).length;
+    if (elReady) elReady.innerText = appState.archives.length;
+    const tbody = document.getElementById("dashboardRecentTableBody");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    const groups = groupArchivesByPerson(appState.archives).slice(0, 5);
+    if (groups.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">Belum ada dokumen yang diinput.</td></tr>`;
+      return;
+    }
+    groups.forEach((group) => {
+      const tr = document.createElement("tr");
+      tr.className = "hover:bg-slate-50 transition";
+      tr.innerHTML = `
+                    <td class="py-3 px-4 font-semibold text-slate-800">${window.escapeHtmlText(group.nama)}</td>
+                    <td class="py-3 px-4">
+                        <span class="font-bold text-[10px] uppercase px-1.5 py-0.5 rounded ${group.category === "sengketa" ? "bg-amber-50 text-sentra-gold border border-amber-200" : "bg-red-50 text-sentra-red border border-red-200"}">${window.escapeHtmlText(group.category)}</span>
+                    </td>
+                    <td class="py-3 px-4"><div class="flex flex-wrap items-center gap-1">${renderModelChips(group)}</div></td>
+                    <td class="py-3 px-4 text-slate-600">${window.escapeHtmlText(group.latest.tanggal || "-")}</td>
+                    <td class="py-3 px-4 text-right space-x-1">
+                        <button onclick="openArchivePreview('${escapeJsAttr(group.latest.id)}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white font-semibold text-[11px] transition"><i class="fa-solid fa-eye text-[10px] mr-1"></i>Lihat Berkas</button>
+                        <button onclick="openPrintForRecord('${escapeJsAttr(group.latest.id)}', '${escapeJsAttr(group.latest.model)}', '${escapeJsAttr(group.latest.category)}')" class="px-2.5 py-1 rounded bg-sentra-red text-white font-bold text-[11px]">Cetak</button>
+                    </td>
+                `;
+      tbody.appendChild(tr);
+    });
   }
 
   // src/lib/core/print-cetak-selector.js
@@ -7373,6 +6228,1145 @@ Data yang dihapus tidak dapat dikembalikan.`;
     }
   }
 
+  // src/lib/core/models-nav.js
+  var models_nav_exports = {};
+  __export(models_nav_exports, {
+    PSPP_SHARED_CSS: () => PSPP_SHARED_CSS,
+    PSPP_TEMPLATES: () => PSPP_TEMPLATES,
+    __PSPP__: () => __PSPP__,
+    escapeHtmlText: () => escapeHtmlText,
+    getAllModelsByCategory: () => getAllModelsByCategory,
+    getCategoryForModel: () => getCategoryForModel,
+    getModelLabelByCode: () => getModelLabelByCode,
+    getPsppTemplate: () => getPsppTemplate,
+    isPsppModel: () => isPsppModel,
+    switchMenu: () => switchMenu
+  });
+  var __PSPP__ = window.__SENTRA_PSPP__ || { PSPP_TEMPLATES: [], PSPP_SHARED_CSS: "" };
+  var PSPP_TEMPLATES = __PSPP__.PSPP_TEMPLATES;
+  var PSPP_SHARED_CSS = __PSPP__.PSPP_SHARED_CSS;
+  var getPsppTemplate = (code) => PSPP_TEMPLATES.find((t) => t.code === code);
+  var isPsppModel = (code) => PSPP_TEMPLATES.some((t) => t.code === code);
+  function escapeHtmlText(value) {
+    return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function getAllModelsByCategory(category) {
+    const builtins = BUILTIN_MODELS.filter((m) => m.category === category);
+    const customs = appState.customTemplates.filter((t) => t.category === category).map((t) => ({
+      code: t.code,
+      category: t.category,
+      label: t.label,
+      builtin: false
+    }));
+    return [...builtins, ...customs];
+  }
+  function getModelLabelByCode(code) {
+    const b = BUILTIN_MODELS.find((m) => m.code === code);
+    if (b) return b.label;
+    const c = appState.customTemplates.find((t) => t.code === code);
+    if (c) return c.label;
+    return code;
+  }
+  function getCategoryForModel(code) {
+    const builtin = BUILTIN_MODELS.find((m) => m.code === code);
+    if (builtin) return builtin.category;
+    const custom = appState.customTemplates.find((t) => t.code === code);
+    if (custom) return custom.category;
+    return isPsppModel(code) ? "sengketa" : "pelanggaran";
+  }
+  function switchMenu(menuName) {
+    appState.currentMenu = menuName;
+    const loginScreen = document.getElementById("loginScreen");
+    const mainApp = document.getElementById("mainAppLayout");
+    if (loginScreen) {
+      loginScreen.classList.add("hidden");
+      loginScreen.classList.remove("flex");
+    }
+    if (mainApp) {
+      mainApp.classList.remove("hidden");
+    }
+    ["dashboard", "laporan", "cetak", "arsip", "pengaturan"].forEach((v2) => {
+      const el = document.getElementById("view-" + v2);
+      if (el) el.classList.add("hidden");
+    });
+    const targetEl = document.getElementById("view-" + menuName);
+    if (targetEl) {
+      targetEl.classList.remove("hidden");
+    }
+    if (menuName === "laporan" && typeof renderFormStepFlow2 === "function") {
+      renderFormStepFlow2();
+    }
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.className = "nav-item w-full flex items-center justify-between px-3 py-2.5 rounded text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition";
+    });
+    const activeBtn = document.getElementById("nav-" + menuName);
+    if (activeBtn) activeBtn.className = "nav-item w-full flex items-center justify-between px-3 py-2.5 rounded text-xs font-semibold transition bg-sentra-red text-white";
+    const titles = {
+      dashboard: ["Dashboard Pelayanan", "Rekapitulasi data penanganan pelanggaran dan penyelesaian sengketa"],
+      laporan: ["Input Laporan & Sengketa", "Formulir Penanganan Pelanggaran dan Penyelesaian Sengketa Bawaslu Kota Pasuruan"],
+      cetak: ["Cetak Laporan", "Pilih berkas dokumen dan nama penerima untuk dicetak atau diunduh ke PDF (F4)"],
+      arsip: ["Arsip Dokumen", "Penyimpanan terpisah untuk dokumen Penanganan Pelanggaran dan Penyelesaian Sengketa"],
+      pengaturan: ["Pengaturan Sistem", "Kelola file formulir, daftar pegawai penerima, tema tampilan, dan akun login"]
+    };
+    if (titles[menuName]) {
+      document.getElementById("pageTitle").innerText = titles[menuName][0];
+      document.getElementById("pageSubtitle").innerText = titles[menuName][1];
+    }
+    if (menuName === "laporan") {
+      populateLaporanFormDropdown(appState.activeLaporanCategory);
+      refreshPelaporStatus2();
+    } else if (menuName === "cetak") {
+      openPrintCategory(appState.activePrintCategory || "pelanggaran");
+    } else if (menuName === "arsip") {
+      populateArchiveFilterDropdown();
+      renderArchiveTables();
+    } else if (menuName === "dashboard") {
+      populateDashboardQuickSelects();
+      renderDashboardData();
+    } else if (menuName === "pengaturan") {
+      window.populateSettingsFormDropdown();
+      window.renderStaffSignersSettingsList();
+    }
+    if (menuName === "cetak") {
+      setTimeout(function() {
+        if (typeof window.initCetakTwoStepSelector === "function") window.initCetakTwoStepSelector();
+      }, 40);
+    } else if (menuName === "pengaturan") {
+      setTimeout(function() {
+        if (typeof window.initLoginBgEditorSection === "function") window.initLoginBgEditorSection();
+      }, 40);
+    } else if (menuName === "arsip") {
+      setTimeout(function() {
+        if (typeof window.ensureArchiveBulkDownloadButton === "function") window.ensureArchiveBulkDownloadButton();
+      }, 40);
+    }
+  }
+
+  // src/lib/core/settings-staff.js
+  var settings_staff_exports = {};
+  __export(settings_staff_exports, {
+    handleAddStaffSigner: () => handleAddStaffSigner,
+    handleSettingsFormSelectionChange: () => handleSettingsFormSelectionChange,
+    muatDaftarPegawai: () => muatDaftarPegawai,
+    muatPengaturanStempel: () => muatPengaturanStempel,
+    populateAllStaffSignerDropdowns: () => populateAllStaffSignerDropdowns,
+    populateSettingsFormDropdown: () => populateSettingsFormDropdown,
+    removeStaffSigner: () => removeStaffSigner,
+    renderStaffSignersSettingsList: () => renderStaffSignersSettingsList,
+    switchSettingsFormCategory: () => switchSettingsFormCategory
+  });
+  function switchSettingsFormCategory(category) {
+    appState.settingsActiveCategory = category;
+    const btnPel = document.getElementById("btnSetCatPelanggaran");
+    const btnSgk = document.getElementById("btnSetCatSengketa");
+    const iconPel = document.getElementById("iconSetCatPelanggaran");
+    const iconSgk = document.getElementById("iconSetCatSengketa");
+    const label = document.getElementById("settingsFormSelectLabel");
+    if (!btnPel || !btnSgk || !iconPel || !iconSgk || !label) {
+      populateSettingsFormDropdown();
+      return;
+    }
+    if (category === "pelanggaran") {
+      btnPel.className = "p-3.5 rounded border-2 border-sentra-red bg-red-50/40 text-left transition flex items-center justify-between";
+      btnSgk.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
+      iconPel.className = "fa-solid fa-circle-check text-sentra-red text-base";
+      iconSgk.className = "fa-regular fa-circle text-slate-400 text-base";
+      label.innerText = "Pilih Opsi Formulir (Penanganan Pelanggaran):";
+    } else {
+      btnSgk.className = "p-3.5 rounded border-2 border-sentra-gold bg-amber-50/40 text-left transition flex items-center justify-between";
+      btnPel.className = "p-3.5 rounded border border-slate-300 hover:border-slate-400 bg-white text-left transition flex items-center justify-between";
+      iconSgk.className = "fa-solid fa-circle-check text-sentra-gold text-base";
+      iconPel.className = "fa-regular fa-circle text-slate-400 text-base";
+      label.innerText = "Pilih Opsi Formulir (Penyelesaian Sengketa):";
+    }
+    populateSettingsFormDropdown();
+  }
+  function populateSettingsFormDropdown() {
+    const select = document.getElementById("settingsFormSelectDropdown");
+    if (!select) return;
+    select.innerHTML = "";
+    const models = getAllModelsByCategory(appState.settingsActiveCategory);
+    models.forEach((m) => {
+      const opt = document.createElement("option");
+      opt.value = m.code;
+      const isReplaced = Boolean(appState.replacedForms[m.code]);
+      opt.textContent = isReplaced ? `${m.label} (File Diperbarui)` : m.label;
+      select.appendChild(opt);
+    });
+    handleSettingsFormSelectionChange();
+  }
+  function handleSettingsFormSelectionChange() {
+    const code = document.getElementById("settingsFormSelectDropdown")?.value;
+    const statusText = document.getElementById("selectedFormStatusText");
+    const btnRestore = document.getElementById("btnRestoreDefaultForm");
+    if (!code || !statusText) return;
+    if (appState.replacedForms[code]) {
+      const m = appState.replacedForms[code].margins;
+      const marginInfo = m ? ` [Margin Otomatis Template: Atas ${m.top}, Kanan ${m.right}, Bawah ${m.bottom}, Kiri ${m.left}]` : "";
+      statusText.innerText = `Menggunakan File Template: ${appState.replacedForms[code].fileName}${marginInfo}`;
+      btnRestore.classList.remove("hidden");
+    } else if (code.startsWith("UPLOAD_")) {
+      const custom = appState.customTemplates.find((t) => t.code === code);
+      const m = custom?.margins;
+      const marginInfo = m ? ` [Margin Otomatis Template: Atas ${m.top}, Kanan ${m.right}, Bawah ${m.bottom}, Kiri ${m.left}]` : "";
+      statusText.innerText = custom ? `File Template: ${custom.fileName}${marginInfo}` : "File Formulir Tambahan";
+      btnRestore.classList.add("hidden");
+    } else {
+      statusText.innerText = "Format Resmi Template Bawaslu Kota Pasuruan (F4 - Margin Otomatis Sesuai Template)";
+      btnRestore.classList.add("hidden");
+    }
+  }
+  function populateAllStaffSignerDropdowns() {
+    const dropdowns = document.querySelectorAll(".signer-dropdown");
+    dropdowns.forEach((select) => {
+      const prevVal = select.value;
+      select.innerHTML = "";
+      if (appState.staffSigners.length === 0) {
+        const emptyOpt = document.createElement("option");
+        emptyOpt.value = "";
+        emptyOpt.textContent = "-- Belum ada pegawai --";
+        select.appendChild(emptyOpt);
+      } else {
+        appState.staffSigners.forEach((name) => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          if (name === prevVal) opt.selected = true;
+          select.appendChild(opt);
+        });
+      }
+      if (prevVal && !appState.staffSigners.includes(prevVal) && !(appState.deletedStaffNames || []).includes(prevVal)) {
+        const sementara = document.createElement("option");
+        sementara.value = prevVal;
+        sementara.textContent = prevVal;
+        sementara.dataset.sementara = "1";
+        sementara.selected = true;
+        select.appendChild(sementara);
+      }
+    });
+    const statSigner = document.getElementById("statDefaultSigner");
+    if (statSigner) {
+      statSigner.innerText = appState.staffSigners.length > 0 ? `${appState.staffSigners.length} Pegawai Terdaftar` : "Belum ada nama pegawai";
+    }
+    renderStaffSignersSettingsList();
+  }
+  function handleAddStaffSigner(event) {
+    event.preventDefault();
+    const input = document.getElementById("newStaffSignerName");
+    const name = input.value.trim();
+    if (!name) return;
+    if (!appState.staffSigners.includes(name)) {
+      appState.staffSigners.push(name);
+    }
+    if (appState.deletedStaffNames) {
+      appState.deletedStaffNames = appState.deletedStaffNames.filter((n) => n !== name);
+    }
+    input.value = "";
+    populateAllStaffSignerDropdowns();
+    showToast(`Pegawai "${name}" berhasil ditambahkan ke opsi Penerima Laporan.`);
+    const api = window.sentraApi;
+    if (api && typeof api.addStaffSigner === "function") {
+      api.addStaffSigner(name).then(() => {
+        if (typeof muatDaftarPegawai === "function") muatDaftarPegawai();
+      }).catch((err) => {
+        showToast(`Gagal menyimpan pegawai: ${err.message}`);
+      });
+    }
+  }
+  function removeStaffSigner(index) {
+    const nama = appState.staffSigners[index];
+    if (!appState.deletedStaffNames) appState.deletedStaffNames = [];
+    if (nama && !appState.deletedStaffNames.includes(nama)) {
+      appState.deletedStaffNames.push(nama);
+    }
+    appState.staffSigners.splice(index, 1);
+    document.querySelectorAll("select.signer-dropdown").forEach((select) => {
+      Array.from(select.options).forEach((opt) => {
+        if (opt.dataset && opt.dataset.sementara === "1" && opt.value === nama) {
+          opt.remove();
+        }
+      });
+      if (select.value === nama) select.value = "";
+    });
+    populateAllStaffSignerDropdowns();
+    showToast("Nama pegawai dihapus.");
+    const api = window.sentraApi;
+    if (api && typeof api.removeStaffSigner === "function" && nama) {
+      api.removeStaffSigner(nama).then(() => {
+        if (typeof muatDaftarPegawai === "function") muatDaftarPegawai();
+      }).catch((err) => {
+        showToast(`Gagal menghapus pegawai: ${err.message}`);
+      });
+    }
+  }
+  function renderStaffSignersSettingsList() {
+    const container = document.getElementById("staffSignersListContainer");
+    if (!container) return;
+    container.innerHTML = "";
+    if (appState.staffSigners.length === 0) {
+      container.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Belum ada nama pegawai. Silakan tambahkan melalui kolom di samping kiri.</div>`;
+      return;
+    }
+    appState.staffSigners.forEach((name, idx) => {
+      const row = document.createElement("div");
+      row.className = "px-3.5 py-2 flex items-center justify-between text-xs bg-white";
+      row.innerHTML = `
+                    <span class="font-semibold text-slate-800">${idx + 1}. ${name}</span>
+                    <button type="button" onclick="removeStaffSigner(${idx})" class="text-red-600 hover:underline text-[11px] font-medium">Hapus</button>
+                `;
+      container.appendChild(row);
+    });
+  }
+  async function muatPengaturanStempel() {
+    const api = window.sentraApi;
+    if (!api || typeof api.getSettings !== "function") return;
+    try {
+      const hasil = await api.getSettings();
+      const nilai = hasil && hasil.settings || {};
+      if (nilai.stamp_mode) appState.stampMode = String(nilai.stamp_mode);
+      if (nilai.stamp_custom) appState.customStampDataUrl = String(nilai.stamp_custom);
+      sinkronkanPilihanStempel();
+    } catch (err) {
+      console.warn("[SENTRA] pengaturan stempel tidak terbaca:", err);
+    }
+  }
+  async function muatDaftarPegawai() {
+    const api = window.sentraApi;
+    if (!api || typeof api.listStaffSigners !== "function") return;
+    try {
+      const daftar = await api.listStaffSigners();
+      appState.staffSigners = (daftar || []).map((p) => String(p.nama || "").trim()).filter(Boolean);
+      populateAllStaffSignerDropdowns();
+    } catch (err) {
+      console.warn("[SENTRA] daftar pegawai tidak terbaca:", err);
+    }
+  }
+
+  // src/lib/core/settings-login.js
+  var settings_login_exports = {};
+  __export(settings_login_exports, {
+    closeLogoutModal: () => closeLogoutModal,
+    confirmLogout: () => confirmLogout,
+    handleLogin: () => handleLogin,
+    isiFormIdentitasLogin: () => isiFormIdentitasLogin,
+    labelTautan: () => labelTautan,
+    normalkanTautan: () => normalkanTautan,
+    openLogoutModal: () => openLogoutModal,
+    renderLoginIdentity: () => renderLoginIdentity,
+    saveCredentialsSettings: () => saveCredentialsSettings,
+    saveLoginIdentitySettings: () => saveLoginIdentitySettings,
+    saveLoginTextSettings: () => saveLoginTextSettings,
+    setColorTheme: () => setColorTheme,
+    togglePasswordVisibility: () => togglePasswordVisibility
+  });
+  async function saveCredentialsSettings(event) {
+    event.preventDefault();
+    const usernameInput = document.getElementById("settingUsername");
+    const lamaInput = document.getElementById("settingPasswordLama");
+    const baruInput = document.getElementById("settingPassword");
+    if (!usernameInput || !lamaInput || !baruInput) return;
+    const username = usernameInput.value.trim();
+    const passwordLama = lamaInput.value;
+    const passwordBaru = baruInput.value;
+    if (!username || !passwordLama || !passwordBaru) {
+      showToast("Username, password lama, dan password baru wajib diisi.");
+      return;
+    }
+    if (passwordBaru.length < 6) {
+      showToast("Password baru minimal 6 karakter.");
+      return;
+    }
+    const api = window.sentraApi;
+    if (!api || typeof api.changeCredentials !== "function") {
+      showToast("Sistem belum siap menyimpan. Muat ulang halaman (Ctrl+F5).");
+      return;
+    }
+    try {
+      const hasil = await api.changeCredentials({
+        username,
+        passwordLama,
+        passwordBaru
+      });
+      const sidebarUser = document.getElementById("sidebarUsernameDisplay");
+      if (sidebarUser && hasil && hasil.user && hasil.user.username) {
+        sidebarUser.innerText = hasil.user.username;
+      }
+      lamaInput.value = "";
+      baruInput.value = "";
+      showToast("Username dan password berhasil diperbarui. Gunakan saat login berikutnya.");
+    } catch (err) {
+      showToast(err && err.message || "Gagal menyimpan kredensial baru.");
+    }
+  }
+  function saveLoginTextSettings(event) {
+    event.preventDefault();
+    appState.loginContent.heading = document.getElementById("settingLoginHeading").value.trim();
+    appState.loginContent.desc = document.getElementById("settingLoginDesc").value.trim();
+    document.getElementById("displayLoginHeading").innerText = appState.loginContent.heading;
+    document.getElementById("displayLoginDesc").innerText = appState.loginContent.desc;
+    showToast("Teks halaman login berhasil disimpan.");
+  }
+  function setColorTheme(theme) {
+    appState.colorTheme = theme;
+    const cardLight = document.getElementById("cardThemeLight");
+    const cardDark = document.getElementById("cardThemeDark");
+    const checkLight = document.getElementById("checkThemeLight");
+    const checkDark = document.getElementById("checkThemeDark");
+    const badgeLabel = document.getElementById("activeThemeBadgeLabel");
+    if (theme === "dark") {
+      document.body.classList.add("theme-dark");
+      if (cardDark) cardDark.className = "p-3.5 rounded border-2 border-sentra-gold bg-slate-800 text-left transition flex items-center justify-between";
+      if (cardLight) cardLight.className = "p-3.5 rounded border border-slate-700 text-left transition flex items-center justify-between";
+      if (checkDark) checkDark.className = "fa-solid fa-circle-check text-amber-400 text-base";
+      if (checkLight) checkLight.className = "fa-regular fa-circle text-slate-500 text-base";
+      if (badgeLabel) badgeLabel.innerText = "Tema Gelap";
+    } else {
+      document.body.classList.remove("theme-dark");
+      if (cardLight) cardLight.className = "p-3.5 rounded border-2 border-sentra-red bg-red-50/20 text-left transition flex items-center justify-between";
+      if (cardDark) cardDark.className = "p-3.5 rounded border border-slate-300 text-left transition flex items-center justify-between";
+      if (checkLight) checkLight.className = "fa-solid fa-circle-check text-sentra-red text-base";
+      if (checkDark) checkDark.className = "fa-regular fa-circle text-slate-400 text-base";
+      if (badgeLabel) badgeLabel.innerText = "Tema Terang";
+    }
+  }
+  function normalkanTautan(nilai, jenis) {
+    const teks = String(nilai || "").trim();
+    if (!teks) return "";
+    if (/^https?:\/\//i.test(teks)) return teks;
+    const bersih = teks.replace(/^@/, "").replace(/^\/+|\/+$/g, "");
+    if (!bersih) return "";
+    if (jenis === "instagram") return `https://instagram.com/${bersih}`;
+    if (jenis === "youtube") {
+      return /\s/.test(bersih) ? `https://www.youtube.com/results?search_query=${encodeURIComponent(bersih)}` : `https://www.youtube.com/@${bersih}`;
+    }
+    return `https://${bersih}`;
+  }
+  function labelTautan(nilai) {
+    return String(nilai || "").replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+  }
+  function renderLoginIdentity() {
+    const bar = document.getElementById("loginIdentityBar");
+    const wadah = document.getElementById("loginIdentityLinks");
+    if (!bar || !wadah) return;
+    const identitas = appState.loginIdentity || {};
+    const daftar = [
+      {
+        jenis: "instagram",
+        nilai: identitas.instagram,
+        label: "Instagram",
+        ikon: "fa-brands fa-instagram",
+        warna: "hover:bg-pink-600/20 hover:border-pink-500/60 hover:text-pink-300"
+      },
+      {
+        jenis: "youtube",
+        nilai: identitas.youtube,
+        label: "YouTube",
+        ikon: "fa-brands fa-youtube",
+        warna: "hover:bg-red-600/20 hover:border-red-500/60 hover:text-red-300"
+      },
+      {
+        jenis: "website",
+        nilai: identitas.website,
+        label: "Website",
+        ikon: "fa-solid fa-globe",
+        warna: "hover:bg-sky-600/20 hover:border-sky-500/60 hover:text-sky-300"
+      }
+    ].filter((x) => String(x.nilai || "").trim());
+    if (daftar.length === 0) {
+      bar.classList.add("hidden");
+      wadah.innerHTML = "";
+      return;
+    }
+    bar.classList.remove("hidden");
+    wadah.innerHTML = daftar.map((x) => {
+      const href = normalkanTautan(x.nilai, x.jenis);
+      return `<a href="${escapeHtmlText(href)}" target="_blank" rel="noopener noreferrer"
+                    title="${escapeHtmlText(x.label)} \u2014 ${escapeHtmlText(labelTautan(x.nilai))}"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-500/60 bg-slate-800/50 text-slate-200 text-[11px] font-medium transition ${x.warna}">
+                    <i class="${x.ikon} text-sm"></i>
+                    <span>${escapeHtmlText(x.label)}</span>
+                    <span class="text-slate-400 hidden sm:inline">${escapeHtmlText(labelTautan(x.nilai))}</span>
+                </a>`;
+    }).join("");
+  }
+  function saveLoginIdentitySettings(event) {
+    event.preventDefault();
+    const ambil = (id) => {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    };
+    appState.loginIdentity = {
+      instagram: ambil("settingLoginInstagram"),
+      youtube: ambil("settingLoginYoutube"),
+      website: ambil("settingLoginWebsite")
+    };
+    renderLoginIdentity();
+    const api = window.sentraApi;
+    if (api && typeof api.saveSettings === "function") {
+      api.saveSettings({
+        login_instagram: appState.loginIdentity.instagram,
+        login_youtube: appState.loginIdentity.youtube,
+        login_website: appState.loginIdentity.website
+      }).then(() => showToast("Identitas resmi halaman login tersimpan di database.")).catch((err) => {
+        console.error("[SENTRA] gagal menyimpan identitas login:", err);
+        showToast("Identitas tampil, tetapi gagal disimpan ke database.");
+      });
+      return;
+    }
+    showToast("Identitas resmi halaman login berhasil disimpan.");
+  }
+  function isiFormIdentitasLogin() {
+    const identitas = appState.loginIdentity || {};
+    const pasang = (id, nilai) => {
+      const el = document.getElementById(id);
+      if (el) el.value = nilai || "";
+    };
+    pasang("settingLoginInstagram", identitas.instagram);
+    pasang("settingLoginYoutube", identitas.youtube);
+    pasang("settingLoginWebsite", identitas.website);
+  }
+  function handleLogin(event) {
+    event.preventDefault();
+    const alertBox = document.getElementById("loginAlert");
+    const alertText = document.getElementById("loginAlertText");
+    if (alertBox) alertBox.classList.remove("hidden");
+    if (alertText) {
+      alertText.innerText = "Sistem belum siap memeriksa login. Muat ulang halaman ini (Ctrl+F5).";
+    }
+  }
+  function openLogoutModal() {
+    document.getElementById("logoutModal").classList.remove("hidden");
+  }
+  function closeLogoutModal() {
+    document.getElementById("logoutModal").classList.add("hidden");
+  }
+  function confirmLogoutBase() {
+    closeLogoutModal();
+    document.getElementById("mainAppLayout").classList.add("hidden");
+    const loginScreen = document.getElementById("loginScreen");
+    loginScreen.classList.remove("hidden");
+    loginScreen.classList.add("flex");
+    const loginUser = document.getElementById("loginUsername");
+    const loginPass = document.getElementById("loginPassword");
+    if (loginUser) loginUser.value = "";
+    if (loginPass) loginPass.value = "";
+    showToast("Anda telah keluar dari aplikasi.");
+  }
+  function togglePasswordVisibility(id) {
+    const el = document.getElementById(id);
+    el.type = el.type === "password" ? "text" : "password";
+  }
+  function confirmLogout() {
+    window.__sentraEditingArchiveId = null;
+    if (typeof window.closeArchivePreview === "function") window.closeArchivePreview();
+    confirmLogoutBase();
+    const activeBg = (window.__sentraLoginBgPhotos || []).find((p) => p.id === window.__sentraActiveLoginBgId);
+    if (activeBg && typeof window.applyStaticLoginBackground === "function") {
+      window.applyStaticLoginBackground(activeBg.url);
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  // src/lib/core/login-background.js
+  var login_background_exports = {};
+  __export(login_background_exports, {
+    applyStaticLoginBackground: () => applyStaticLoginBackground,
+    deleteStaticLoginBg: () => deleteStaticLoginBg,
+    initLoginBgEditorSection: () => initLoginBgEditorSection,
+    renderStaticLoginBgList: () => renderStaticLoginBgList,
+    selectStaticLoginBg: () => selectStaticLoginBg
+  });
+  window.__sentraLoginBgPhotos = window.__sentraLoginBgPhotos || [];
+  window.__sentraActiveLoginBgId = window.__sentraActiveLoginBgId || null;
+  function applyStaticLoginBackground(dataUrl) {
+    const layer = document.getElementById("loginSlideLayer");
+    if (!layer || !dataUrl) return;
+    if (window.__sentraLoginBgTimer) {
+      clearInterval(window.__sentraLoginBgTimer);
+      window.__sentraLoginBgTimer = null;
+    }
+    layer.innerHTML = `<img src="${dataUrl}" alt="Foto Latar Halaman Login" class="aktif" style="opacity:1;transform:scale(1);transition:none;" />`;
+  }
+  function initLoginBgEditorSection() {
+    const fileInput = document.getElementById("settingLoginBgFiles");
+    if (!fileInput) return;
+    const card = fileInput.closest(".bg-white");
+    if (!card) return;
+    const h3 = card.querySelector("h3");
+    if (h3) h3.textContent = "4. Foto Latar Halaman Login";
+    const descP = card.querySelector("p");
+    if (descP) {
+      descP.textContent = "Pilih foto latar halaman login (tampil statis tanpa slide otomatis). Anda dapat mengatur zoom, posisi, rotasi, dan pencahayaan foto sebelum ditambahkan.";
+    }
+    fileInput.removeAttribute("multiple");
+    const oldAddBtn = card.querySelector('button[onclick*="handleLoginBackgroundUpload"]');
+    if (oldAddBtn) oldAddBtn.style.display = "none";
+    if (!document.getElementById("loginBgEditorBox")) {
+      let drawEditedPreview2 = function() {
+        const canvas = document.getElementById("loginBgEditCanvas");
+        if (!canvas || !editState.img) return;
+        const ctx = canvas.getContext("2d");
+        const cw = canvas.width;
+        const ch = canvas.height;
+        ctx.save();
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.filter = `brightness(${editState.bright}%) contrast(${editState.contrast}%)`;
+        const rad = editState.rot * Math.PI / 180;
+        const swapped = editState.rot % 180 !== 0;
+        const iw = swapped ? editState.img.height : editState.img.width;
+        const ih = swapped ? editState.img.width : editState.img.height;
+        const baseScale = Math.max(cw / iw, ch / ih);
+        const scale = baseScale * (editState.zoom / 100);
+        const dx = editState.ox / 100 * cw;
+        const dy = editState.oy / 100 * ch;
+        ctx.translate(cw / 2 + dx, ch / 2 + dy);
+        ctx.rotate(rad);
+        ctx.drawImage(
+          editState.img,
+          -(editState.img.width * scale) / 2,
+          -(editState.img.height * scale) / 2,
+          editState.img.width * scale,
+          editState.img.height * scale
+        );
+        ctx.restore();
+      }, syncLabelsAndDraw2 = function() {
+        document.getElementById("valBgZoom").textContent = editState.zoom + "%";
+        document.getElementById("valBgOffsetX").textContent = editState.ox + "%";
+        document.getElementById("valBgOffsetY").textContent = editState.oy + "%";
+        document.getElementById("valBgBright").textContent = editState.bright + "%";
+        document.getElementById("valBgContrast").textContent = editState.contrast + "%";
+        drawEditedPreview2();
+      }, resetSliders2 = function() {
+        editState.zoom = 100;
+        editState.ox = 0;
+        editState.oy = 0;
+        editState.bright = 100;
+        editState.contrast = 100;
+        editState.rot = 0;
+        document.getElementById("rngBgZoom").value = 100;
+        document.getElementById("rngBgOffsetX").value = 0;
+        document.getElementById("rngBgOffsetY").value = 0;
+        document.getElementById("rngBgBright").value = 100;
+        document.getElementById("rngBgContrast").value = 100;
+        syncLabelsAndDraw2();
+      };
+      var drawEditedPreview = drawEditedPreview2, syncLabelsAndDraw = syncLabelsAndDraw2, resetSliders = resetSliders2;
+      const editorBox = document.createElement("div");
+      editorBox.id = "loginBgEditorBox";
+      editorBox.className = "hidden mt-4 p-4 rounded border border-slate-300 bg-slate-50 space-y-4";
+      editorBox.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+                        <div>
+                            <div class="text-xs font-bold text-slate-900">Edit Foto Sebelum Ditambahkan</div>
+                            <div class="text-[11px] text-slate-500">Atur posisi dan pencahayaan foto. Area gelap bawah menunjukkan perkiraan posisi panel login.</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btnLoginBgRotate" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold">Putar 90\xB0</button>
+                            <button type="button" id="btnLoginBgResetEdit" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold">Reset</button>
+                            <button type="button" id="btnLoginBgCancelEdit" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold">Batal</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                        <div class="lg:col-span-7">
+                            <div class="relative w-full rounded border border-slate-300 overflow-hidden bg-slate-900" style="aspect-ratio: 16 / 9;">
+                                <canvas id="loginBgEditCanvas" width="1280" height="720" class="w-full h-full block"></canvas>
+                                <!-- Panduan posisi panel login bawah agar pengguna tahu bagian foto yang terlihat -->
+                                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-slate-950/35 border-t border-dashed border-white/50 flex items-end justify-between px-4 pb-2 text-[10px] text-white/80 font-semibold">
+                                    <span>Area Panel Sambutan</span>
+                                    <span>Area Kartu Login</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 space-y-3 bg-white p-3.5 rounded border border-slate-200">
+                            <div>
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-1">
+                                    <span>Zoom / Perbesaran</span>
+                                    <span id="valBgZoom">100%</span>
+                                </div>
+                                <input type="range" id="rngBgZoom" min="100" max="220" value="100" class="w-full accent-red-700 cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-1">
+                                    <span>Geser Kiri \u2013 Kanan</span>
+                                    <span id="valBgOffsetX">0%</span>
+                                </div>
+                                <input type="range" id="rngBgOffsetX" min="-50" max="50" value="0" class="w-full accent-red-700 cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-1">
+                                    <span>Geser Atas \u2013 Bawah</span>
+                                    <span id="valBgOffsetY">0%</span>
+                                </div>
+                                <input type="range" id="rngBgOffsetY" min="-50" max="50" value="0" class="w-full accent-red-700 cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-1">
+                                    <span>Kecerahan</span>
+                                    <span id="valBgBright">100%</span>
+                                </div>
+                                <input type="range" id="rngBgBright" min="60" max="140" value="100" class="w-full accent-red-700 cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-semibold text-slate-700 mb-1">
+                                    <span>Kontras</span>
+                                    <span id="valBgContrast">100%</span>
+                                </div>
+                                <input type="range" id="rngBgContrast" min="70" max="140" value="100" class="w-full accent-red-700 cursor-pointer">
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-200">
+                                <button type="button" id="btnLoginBgApplyAdd" class="w-full py-2 px-4 rounded bg-sentra-red hover:bg-sentra-redDark text-white text-xs font-bold transition">
+                                    Terapkan &amp; Tambahkan Foto
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+      const listEl = document.getElementById("loginBgSettingsList");
+      if (listEl && listEl.parentNode) {
+        listEl.parentNode.insertBefore(editorBox, listEl);
+      } else {
+        card.appendChild(editorBox);
+      }
+      const editState = { img: null, name: "foto-latar.jpg", zoom: 100, ox: 0, oy: 0, bright: 100, contrast: 100, rot: 0 };
+      document.getElementById("rngBgZoom").addEventListener("input", function() {
+        editState.zoom = Number(this.value);
+        syncLabelsAndDraw2();
+      });
+      document.getElementById("rngBgOffsetX").addEventListener("input", function() {
+        editState.ox = Number(this.value);
+        syncLabelsAndDraw2();
+      });
+      document.getElementById("rngBgOffsetY").addEventListener("input", function() {
+        editState.oy = Number(this.value);
+        syncLabelsAndDraw2();
+      });
+      document.getElementById("rngBgBright").addEventListener("input", function() {
+        editState.bright = Number(this.value);
+        syncLabelsAndDraw2();
+      });
+      document.getElementById("rngBgContrast").addEventListener("input", function() {
+        editState.contrast = Number(this.value);
+        syncLabelsAndDraw2();
+      });
+      document.getElementById("btnLoginBgRotate").addEventListener("click", function() {
+        editState.rot = (editState.rot + 90) % 360;
+        syncLabelsAndDraw2();
+      });
+      document.getElementById("btnLoginBgResetEdit").addEventListener("click", resetSliders2);
+      document.getElementById("btnLoginBgCancelEdit").addEventListener("click", function() {
+        editorBox.classList.add("hidden");
+        fileInput.value = "";
+        editState.img = null;
+      });
+      document.getElementById("btnLoginBgApplyAdd").addEventListener("click", async function() {
+        const canvas = document.getElementById("loginBgEditCanvas");
+        if (!canvas || !editState.img) return;
+        const btn = this;
+        btn.disabled = true;
+        btn.textContent = "Menyimpan...";
+        try {
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.88));
+          const fname = (editState.name || "foto-latar.jpg").replace(/.[^.]+$/, "") + ".jpg";
+          const file = new File([blob], fname, { type: "image/jpeg" });
+          const api = window.sentraApi;
+          if (api && typeof api.uploadLoginBackgrounds === "function") {
+            await api.uploadLoginBackgrounds([file]);
+          } else {
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+            const id = "bg_" + Date.now();
+            window.__sentraLoginBgPhotos.unshift({ id, name: editState.name, url: dataUrl });
+            window.__sentraActiveLoginBgId = id;
+            window.applyStaticLoginBackground(dataUrl);
+          }
+          editorBox.classList.add("hidden");
+          fileInput.value = "";
+          editState.img = null;
+          if (typeof window.renderLoginBackgroundSettings === "function") await window.renderLoginBackgroundSettings();
+          if (typeof window.initLoginBackgroundSlideshow === "function") await window.initLoginBackgroundSlideshow();
+          if (typeof window.renderStaticLoginBgList === "function") window.renderStaticLoginBgList();
+          if (typeof showToast === "function") showToast("Foto latar berhasil ditambahkan ke halaman login.");
+        } catch (err) {
+          if (typeof showToast === "function") showToast("Gagal menambah foto: " + (err && err.message ? err.message : err));
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Terapkan & Tambahkan Foto";
+        }
+      });
+      fileInput.addEventListener("change", function(ev) {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        editState.name = file.name || "foto-latar.jpg";
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            editState.img = img;
+            editorBox.classList.remove("hidden");
+            resetSliders2();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    if (window.__sentraLoginBgPhotos.length === 0) {
+      const existingImg = document.querySelector("#loginSlideLayer img");
+      if (existingImg && existingImg.src) {
+        window.__sentraLoginBgPhotos.push({
+          id: "bg_default",
+          name: "Foto Latar Bawaan",
+          url: existingImg.src
+        });
+        window.__sentraActiveLoginBgId = "bg_default";
+      }
+    }
+    window.renderStaticLoginBgList();
+  }
+  async function renderStaticLoginBgList() {
+    const listEl = document.getElementById("loginBgSettingsList");
+    const countEl = document.getElementById("loginBgCount");
+    let photos = window.__sentraLoginBgPhotos || [];
+    const api = window.sentraApi;
+    if (api && typeof api.listLoginBackgrounds === "function") {
+      try {
+        const remote = await api.listLoginBackgrounds();
+        if (Array.isArray(remote) && remote.length > 0) {
+          photos = remote;
+          window.__sentraLoginBgPhotos = remote;
+        }
+      } catch {
+      }
+    }
+    if (countEl) countEl.textContent = photos.length + " foto tersimpan";
+    if (!listEl) return;
+    if (photos.length === 0) {
+      listEl.innerHTML = '<div class="col-span-full text-xs text-slate-400 py-3">Belum ada foto latar. Pilih file foto di atas untuk mengedit dan menambahkannya.</div>';
+      return;
+    }
+    listEl.innerHTML = photos.map(function(p) {
+      const aktif = p.id === window.__sentraActiveLoginBgId;
+      return `
+                    <div class="rounded border ${aktif ? "border-sentra-red ring-1 ring-sentra-red" : "border-slate-200"} bg-white overflow-hidden flex flex-col">
+                        <div class="relative bg-slate-900" style="aspect-ratio:16/9;">
+                            <img src="${p.url}" alt="${escapeHtmlText(p.name)}" class="w-full h-full object-cover" />
+                            ${aktif ? '<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-sentra-red text-white text-[10px] font-bold">Aktif</span>' : ""}
+                        </div>
+                        <div class="p-2 flex items-center justify-between gap-1.5">
+                            <button type="button" onclick="selectStaticLoginBg('${escapeJsAttr(p.id)}')" class="flex-1 py-1 px-2 rounded ${aktif ? "bg-slate-100 text-slate-600" : "bg-slate-800 hover:bg-slate-900 text-white"} text-[10px] font-semibold">
+                                ${aktif ? "Sedang Dipakai" : "Jadikan Latar"}
+                            </button>
+                            <button type="button" onclick="deleteStaticLoginBg('${escapeJsAttr(p.id)}')" class="py-1 px-2 rounded border border-red-200 hover:bg-red-50 text-red-600 text-[10px] font-semibold" title="Hapus foto">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+    }).join("");
+  }
+  async function selectStaticLoginBg(id) {
+    const found = (window.__sentraLoginBgPhotos || []).find((p) => p.id === id);
+    if (!found) return;
+    window.__sentraActiveLoginBgId = found.id;
+    window.applyStaticLoginBackground(found.url);
+    try {
+      localStorage.setItem("sentra_active_login_bg", id);
+    } catch {
+    }
+    if (typeof window.renderStaticLoginBgList === "function") await window.renderStaticLoginBgList();
+    if (typeof showToast === "function") showToast("Foto latar halaman login diperbarui.");
+  }
+  async function deleteStaticLoginBg(id) {
+    if (!confirm("Hapus foto latar ini?")) return;
+    const api = window.sentraApi;
+    try {
+      if (api && typeof api.deleteLoginBackground === "function") await api.deleteLoginBackground(id);
+    } catch (err) {
+      console.warn(err);
+    }
+    window.__sentraLoginBgPhotos = (window.__sentraLoginBgPhotos || []).filter((p) => p.id !== id);
+    if (window.__sentraActiveLoginBgId === id) {
+      const first = window.__sentraLoginBgPhotos[0];
+      window.__sentraActiveLoginBgId = first ? first.id : null;
+    }
+    if (typeof window.renderLoginBackgroundSettings === "function") await window.renderLoginBackgroundSettings();
+    if (typeof window.initLoginBackgroundSlideshow === "function") await window.initLoginBackgroundSlideshow();
+    if (typeof window.renderStaticLoginBgList === "function") await window.renderStaticLoginBgList();
+    if (typeof showToast === "function") showToast("Foto latar dihapus.");
+  }
+
+  // src/lib/core/bootstrap.js
+  var bootstrap_exports = {};
+  __export(bootstrap_exports, {
+    __sentraOriginalOnload: () => sentraOriginalOnload,
+    __sentraResetActiveEditor: () => resetActiveEditor,
+    saveDirectWorkspaceSheetToArchive: () => saveDirectWorkspaceSheetToArchive,
+    syncEvidencePhotosToEditorFrame: () => syncEvidencePhotosToEditorFrame
+  });
+  if (!window.__hapusBarisPrintBound) {
+    window.__hapusBarisPrintBound = true;
+    window.addEventListener("beforeprint", function() {
+      document.querySelectorAll("." + KELAS_TOMBOL_HAPUS_BARIS).forEach(function(el) {
+        el.dataset.hapusSembunyi = "1";
+        el.style.display = "none";
+      });
+    });
+    window.addEventListener("afterprint", function() {
+      document.querySelectorAll("." + KELAS_TOMBOL_HAPUS_BARIS).forEach(function(el) {
+        if (el.dataset.hapusSembunyi === "1") {
+          el.style.display = "";
+          delete el.dataset.hapusSembunyi;
+        }
+      });
+    });
+  }
+  function saveDirectWorkspaceSheetToArchive(options) {
+    const bridgeSave = window.saveDirectWorkspaceSheetToArchive;
+    if (typeof bridgeSave === "function" && bridgeSave !== saveDirectWorkspaceSheetToArchive) {
+      return bridgeSave(options);
+    }
+    if (!validasiLaporanWajib(null, "simpan", options?.silent)) return;
+    showToast("Fungsi simpan belum siap. Muat ulang halaman lalu coba lagi.");
+    return void 0;
+  }
+  var _origSaveArchive = window.saveDirectWorkspaceSheetToArchive || (typeof saveDirectWorkspaceSheetToArchive === "function" ? saveDirectWorkspaceSheetToArchive : null);
+  window.saveDirectWorkspaceSheetToArchive = function(options) {
+    const edFrame = document.getElementById("psppEditorFrame");
+    const wsGrid = document.getElementById("laporanWorkspaceGrid");
+    if (edFrame && wsGrid && wsGrid.classList.contains("pspp-full-mode") && !options?.fromIframe) {
+      try {
+        edFrame.contentWindow.postMessage({ type: "SENTRA_EDITOR_TRIGGER_SAVE" }, "*");
+        return;
+      } catch (e) {
+      }
+    }
+    if (typeof _origSaveArchive === "function") {
+      return _origSaveArchive(options);
+    }
+  };
+  function sentraOriginalOnload() {
+    updateLiveClock();
+    populateAllStaffSignerDropdowns();
+    populateDashboardQuickSelects();
+    populateLaporanFormDropdown("pelanggaran");
+    refreshPelaporStatus2();
+    populateArchiveFilterDropdown();
+    populateSettingsFormDropdown();
+    loadSheetIntoDirectWorkspace("B1");
+    if (typeof renderFormStepFlow2 === "function") renderFormStepFlow2();
+    appState.archives[0].data = { nomor: appState.archives[0].nomor, pelapor_nama: appState.archives[0].pelapor, tanggal: appState.archives[0].tanggal, ttd_penerima: "", directSheetHTML: generateOfficialDocumentHTML("B1", { nomor: appState.archives[0].nomor, pelapor_nama: appState.archives[0].pelapor, dilaporkan_tgl: appState.archives[0].tanggal }) };
+    appState.archives[1].data = { nomor: appState.archives[1].nomor, nama: appState.archives[1].pelapor, tanggal: appState.archives[1].tanggal, ttd_penerima: "", directSheetHTML: generateOfficialDocumentHTML("B3", { nomor: appState.archives[1].nomor, nama: appState.archives[1].pelapor, haritgl: appState.archives[1].tanggal }) };
+    appState.archives[2].data = { nomor: appState.archives[2].nomor, nama: appState.archives[2].pelapor, tanggal: appState.archives[2].tanggal, ttd_penerima: "", directSheetHTML: generateOfficialDocumentHTML("B3_1", { nomor: appState.archives[2].nomor, nama: appState.archives[2].pelapor, haritgl: appState.archives[2].tanggal }) };
+    appState.archives[3].data = { nomor_tbpl: appState.archives[3].nomor, ttd_pelapor: appState.archives[3].pelapor, tanggal: appState.archives[3].tanggal, directSheetHTML: generateOfficialDocumentHTML("B4", { nomor_tbpl: appState.archives[3].nomor, ttd_pelapor: appState.archives[3].pelapor, tempat_tgl_ttd: appState.archives[3].tanggal }) };
+    renderDashboardData();
+    renderLoginIdentity();
+    isiFormIdentitasLogin();
+    if (typeof window.renderLoginBackgroundSettings === "function") window.renderLoginBackgroundSettings();
+  }
+  function resetActiveEditorBase() {
+    const edFrame = document.getElementById("psppEditorFrame");
+    if (edFrame && edFrame.contentWindow) {
+      try {
+        edFrame.contentWindow.postMessage({ type: "SENTRA_EDITOR_RESET" }, "*");
+      } catch (e) {
+      }
+    }
+    ["wadah_nomor", "wadah_pelapor", "wadah_tanggal"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+  }
+  function resetActiveEditor() {
+    if (Array.isArray(appState.evidenceImages)) {
+      appState.evidenceImages = [];
+      renderEvidenceImageThumbnails();
+    }
+    const fileIn = document.getElementById("b1_evidence_images_input");
+    if (fileIn) fileIn.value = "";
+    const cb = document.getElementById("b1_attach_images_pdf");
+    if (cb) {
+      cb.checked = false;
+      cb.dataset.userUnchecked = "0";
+    }
+    resetActiveEditorBase();
+    window.syncEvidencePhotosToEditorFrame();
+  }
+  window.__sentraLastEditorSnapshot = null;
+  window.addEventListener("message", function(ev) {
+    const d = ev && ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "SENTRA_EDITOR_NAVIGATE" && d.form) {
+      const code = String(d.form).trim().toUpperCase();
+      const isPel = code === "B1" || code === "B3" || code === "B3_1" || code === "B4";
+      if (typeof openLaporanCategory === "function") {
+        openLaporanCategory(isPel ? "pelanggaran" : "sengketa");
+      }
+      if (typeof openSpecificForm === "function") {
+        openSpecificForm(code);
+      }
+      const sel = document.getElementById("modelBSelectDropdown");
+      if (sel) sel.value = code;
+      const ws = document.getElementById("laporanWorkspaceGrid");
+      if (ws) ws.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (d.type === "SENTRA_EDITOR_SAVE" || d.type === "SENTRA_EDITOR_AUTOSAVE") {
+      const isAuto = d.type === "SENTRA_EDITOR_AUTOSAVE";
+      window.__sentraLastEditorSnapshot = d;
+      const dataObj = d.data || {};
+      const nomorEl = document.getElementById("wadah_nomor");
+      const pelaporEl = document.getElementById("wadah_pelapor");
+      const tglEl = document.getElementById("wadah_tanggal");
+      if (nomorEl && !nomorEl.value.trim()) {
+        nomorEl.value = dataObj.nomor || dataObj.nomor_reg || dataObj.nomor_tbpl || dataObj.nomor_tt || dataObj.reg_1 || dataObj.no_registrasi || d.form + "/" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+      }
+      if (pelaporEl && !pelaporEl.value.trim()) {
+        pelaporEl.value = dataObj.pelapor_nama || dataObj.nama || dataObj.p1_nama || dataObj.yang_menerima || dataObj.nama_pemohon || dataObj.nama_pelapor || "Pelapor / Pemohon";
+      }
+      if (tglEl && !tglEl.value.trim()) {
+        tglEl.value = dataObj.hari_tgl_lapor || dataObj.hari_tgl || dataObj.tanggal || dataObj.tgl_ttd || (/* @__PURE__ */ new Date()).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      }
+      const bridgeSave = window.saveDirectWorkspaceSheetToArchive;
+      if (typeof bridgeSave === "function" && bridgeSave !== saveDirectWorkspaceSheetToArchive) {
+        Promise.resolve(bridgeSave({ silent: isAuto, auto: isAuto })).then(function(ok) {
+          if (!isAuto && ok !== false) {
+            window.__sentraResetActiveEditor();
+          }
+        });
+      } else if (!isAuto) {
+        const code = String(d.form || appState.activeFormModel || "B1").toUpperCase();
+        const isPel = code === "B1" || code === "B3" || code === "B3_1" || code === "B4";
+        const rec = {
+          id: "rec_" + Date.now(),
+          category: isPel ? "pelanggaran" : "sengketa",
+          model: code,
+          modelLabel: d.title || code,
+          nomor: nomorEl && nomorEl.value.trim() || code,
+          pelapor: pelaporEl && pelaporEl.value.trim() || "Pelapor / Pemohon",
+          tanggal: tglEl && tglEl.value.trim() || (/* @__PURE__ */ new Date()).toLocaleDateString("id-ID"),
+          data: Object.assign({}, dataObj, { directSheetHTML: d.html || "" })
+        };
+        if (typeof appState !== "undefined" && Array.isArray(appState.archives)) {
+          appState.archives.unshift(rec);
+          if (typeof renderDashboardData === "function") renderDashboardData();
+          if (typeof renderArchiveTables === "function") renderArchiveTables();
+        }
+        window.__sentraResetActiveEditor();
+        if (typeof switchMenu === "function") switchMenu("cetak");
+        setTimeout(function() {
+          if (typeof window.initCetakTwoStepSelector === "function") {
+            window.initCetakTwoStepSelector(rec.pelapor, rec.id);
+          }
+        }, 60);
+        if (typeof showToast === "function") showToast("Berkas tersimpan ke Arsip dan siap dicetak.");
+      }
+    }
+  });
+  window.addEventListener("message", function(ev) {
+    const d = ev && ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "SENTRA_EDITOR_CANCEL_EDIT") {
+      window.__sentraEditingArchiveId = null;
+      return;
+    }
+    if (d.type === "SENTRA_EDITOR_SAVE" && (d.recordId || window.__sentraEditingArchiveId)) {
+      const editId = d.recordId || window.__sentraEditingArchiveId;
+      window.__sentraEditingArchiveId = null;
+      if (typeof appState !== "undefined" && Array.isArray(appState.archives)) {
+        const idxOrig = appState.archives.findIndex((r) => r.id === editId);
+        if (idxOrig > 0 && appState.archives[0] && appState.archives[0].id !== editId && String(appState.archives[0].id).startsWith("rec_")) {
+          const newest = appState.archives.shift();
+          const target = appState.archives.find((r) => r.id === editId);
+          if (target) {
+            target.nomor = newest.nomor;
+            target.pelapor = newest.pelapor;
+            target.tanggal = newest.tanggal;
+            target.data = newest.data;
+            if (typeof renderDashboardData === "function") renderDashboardData();
+            if (typeof renderArchiveTables === "function") renderArchiveTables();
+            setTimeout(function() {
+              if (typeof window.initCetakTwoStepSelector === "function") {
+                window.initCetakTwoStepSelector(target.pelapor, target.id);
+              }
+            }, 80);
+            if (typeof showToast === "function") {
+              showToast("Perubahan berkas arsip berhasil disimpan.");
+            }
+          }
+        }
+      }
+    }
+  });
+  function syncEvidencePhotosToEditorFrame() {
+    const fr = document.getElementById("psppEditorFrame");
+    if (!fr || !fr.contentWindow) return;
+    const cb = document.getElementById("b1_attach_images_pdf");
+    const imgs = typeof appState !== "undefined" && Array.isArray(appState.evidenceImages) ? appState.evidenceImages : [];
+    const show = cb ? cb.checked || imgs.length > 0 && cb.dataset.userUnchecked !== "1" : imgs.length > 0;
+    try {
+      fr.contentWindow.postMessage({
+        type: "SENTRA_EDITOR_SET_EVIDENCE",
+        images: show ? imgs : []
+      }, "*");
+    } catch (e) {
+    }
+  }
+  (function() {
+    if (typeof toggleAttachedImagesOnSheet === "function") {
+      const _origToggle = toggleAttachedImagesOnSheet;
+      setToggleAttachedImagesOnSheet(function() {
+        const cb = document.getElementById("b1_attach_images_pdf");
+        if (cb && !cb.checked && appState.evidenceImages.length > 0) {
+          cb.dataset.userUnchecked = "1";
+        } else if (cb && cb.checked) {
+          cb.dataset.userUnchecked = "0";
+        }
+        _origToggle();
+        window.syncEvidencePhotosToEditorFrame();
+      });
+    }
+    if (typeof syncEvidenceImagesToFields === "function") {
+      const _origSync = syncEvidenceImagesToFields;
+      setSyncEvidenceImagesToFields(function() {
+        const cb = document.getElementById("b1_attach_images_pdf");
+        if (cb && appState.evidenceImages.length > 0 && cb.dataset.userUnchecked !== "1") {
+          cb.checked = true;
+        }
+        _origSync();
+        window.syncEvidencePhotosToEditorFrame();
+      });
+    }
+  })();
+  window.addEventListener("DOMContentLoaded", function() {
+    setTimeout(function() {
+      if (typeof window.initCetakTwoStepSelector === "function") window.initCetakTwoStepSelector();
+    }, 120);
+    setTimeout(function() {
+      if (typeof window.initLoginBgEditorSection === "function") window.initLoginBgEditorSection();
+    }, 150);
+    setTimeout(function() {
+      if (typeof window.ensureArchiveBulkDownloadButton === "function") window.ensureArchiveBulkDownloadButton();
+    }, 180);
+  });
+  window.addEventListener("message", function(ev) {
+    const d = ev && ev.data;
+    if (d && d.type === "SENTRA_EDITOR_MANUAL_RESET") {
+      ["wadah_nomor", "wadah_pelapor", "wadah_tanggal"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      if (typeof appState !== "undefined" && Array.isArray(appState.evidenceImages)) {
+        appState.evidenceImages = [];
+        if (typeof renderEvidenceImageThumbnails === "function") renderEvidenceImageThumbnails();
+      }
+      const fileIn = document.getElementById("b1_evidence_images_input");
+      if (fileIn) fileIn.value = "";
+      if (typeof showToast === "function") showToast("Formulir berhasil direset.");
+    }
+  });
+
   // src/lib/core/index.js
   var RESERVED_WINDOW_KEYS = /* @__PURE__ */ new Set([
     "window",
@@ -7394,23 +7388,15 @@ Data yang dihapus tidak dapat dikembalikan.`;
     "event",
     "external"
   ]);
-  var LEGACY_WINDOW_ASSIGNMENTS = /* @__PURE__ */ new Set([
+  var DIRECT_WINDOW_ASSIGNMENTS = /* @__PURE__ */ new Set([
     "__hapusBarisPrintBound",
     "__sentraActiveLoginBgId",
     "__sentraEditingArchiveId",
     "__sentraLastEditorSnapshot",
     "__sentraLoginBgPhotos",
     "__sentraLoginBgTimer",
-    "__sentraOriginalOnload",
-    "__sentraResetActiveEditor",
     "appState",
-    "applyStaticLoginBackground",
-    "deleteStaticLoginBg",
-    "initLoginBgEditorSection",
-    "renderStaticLoginBgList",
-    "saveDirectWorkspaceSheetToArchive",
-    "selectStaticLoginBg",
-    "syncEvidencePhotosToEditorFrame"
+    "saveDirectWorkspaceSheetToArchive"
   ]);
   var INTERNAL_EXPORTS = /* @__PURE__ */ new Set([
     "setUnduhanMassalAktif",
@@ -7442,13 +7428,17 @@ Data yang dihapus tidak dapat dikembalikan.`;
     ...print_cetak_selector_exports,
     ...pdf_export_exports,
     ...pdf_bulk_exports,
-    ...legacy_monolith_exports,
+    ...models_nav_exports,
+    ...settings_staff_exports,
+    ...settings_login_exports,
+    ...login_background_exports,
+    ...bootstrap_exports,
     esc,
     v,
     showToast
   };
   for (const [name, value] of Object.entries(globals)) {
-    if (!name || name === "default" || RESERVED_WINDOW_KEYS.has(name) || LEGACY_WINDOW_ASSIGNMENTS.has(name) || INTERNAL_EXPORTS.has(name)) {
+    if (!name || name === "default" || RESERVED_WINDOW_KEYS.has(name) || DIRECT_WINDOW_ASSIGNMENTS.has(name) || INTERNAL_EXPORTS.has(name)) {
       continue;
     }
     window[name] = value;
