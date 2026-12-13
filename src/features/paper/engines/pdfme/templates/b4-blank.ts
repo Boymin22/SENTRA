@@ -1,7 +1,7 @@
 import type { PdfmeDocumentTemplate } from "./types";
 import {
   blankF4,
-  headerStatic,
+  headerFields,
   textField,
   type PdfmeField,
 } from "../layout";
@@ -34,7 +34,7 @@ const PARAGRAF_SAMPLE = JSON.stringify({
  * mendorong blok tanda tangan ke halaman berikutnya bila perlu.
  */
 export const B4_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
-  basePdf: blankF4(headerStatic("B.4", 144.4, 49)),
+  basePdf: blankF4(),
   mapInput: (data) => {
     const tempatTanggal = str(data.tempat_tgl_ttd);
     const pelapor =
@@ -53,6 +53,7 @@ export const B4_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
     };
   },
   fields: [
+    ...headerFields("B.4", 144.4, 49),
     textField("hal", "Hal: Pencabutan Laporan", 25, 37.1, 90, 6),
     textField("kepada", "Kepada Yth.", 25, 47.7, 60, 6),
     textField(

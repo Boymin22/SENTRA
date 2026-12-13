@@ -340,10 +340,10 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
             Editor Template pdfme
           </h1>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
-            Geser dan ubah ukuran field di atas halaman. Toolbar kiri berisi
-            Teks, Tabel, Gambar, Garis, Kotak, Elips, Tanda Tangan, SVG, dan QR.
-            Kop logo dan kotak model dikunci dan tampil di setiap halaman;
-            label, tabel, dan isian bisa diedit. Untuk teks panjang, aktifkan{" "}
+            Semua elemen—termasuk kop logo, kotak model, label, tabel, dan
+            isian—adalah field pdfme yang bisa digeser dan diedit. Toolbar kiri
+            berisi Teks, Tabel, Gambar, Garis, Kotak, Elips, Tanda Tangan, SVG,
+            dan QR. Untuk teks panjang, aktifkan{" "}
             <span className="font-semibold text-slate-700">Overflow: expand</span>{" "}
             di panel kanan. Klik{" "}
             <span className="font-semibold text-slate-700">Simpan ke proyek</span>{" "}

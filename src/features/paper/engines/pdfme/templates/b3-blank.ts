@@ -1,7 +1,7 @@
 import type { PdfmeDocumentTemplate } from "./types";
 import {
   blankF4,
-  headerStatic,
+  headerFields,
   tableStyles,
   textField,
   type PdfmeField,
@@ -25,7 +25,7 @@ const SAMPLE_ROWS = [
  * bertambah tinggi dan pindah halaman tanpa terpotong.
  */
 export const B3_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
-  basePdf: blankF4(headerStatic("B.3", 151.4, 44)),
+  basePdf: blankF4(),
   mapInput: (data) => {
     const nomor = str(data.nomor);
     const tempatTanggal = str(data.tempat_tgl_ttd);
@@ -67,6 +67,7 @@ export const B3_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
     };
   },
   fields: [
+    ...headerFields("B.3", 151.4, 44),
     textField(
       "judul",
       "TANDA BUKTI PENYAMPAIAN LAPORAN",

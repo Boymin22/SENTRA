@@ -21,7 +21,7 @@ test("editor template pdfme memuat blangko dan field B3", async ({ page }) => {
   });
 
   await expect(editor.getByText("Template bawaan")).toBeVisible();
-  await expect(editor.getByText("32 field")).toBeVisible();
+  await expect(editor.getByText("35 field")).toBeVisible();
   await expect(
     page.getByTestId("paper-template-designer").locator("canvas").first(),
   ).toBeVisible();

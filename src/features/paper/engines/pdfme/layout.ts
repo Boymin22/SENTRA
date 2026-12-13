@@ -5,7 +5,7 @@ import { BAWASLU_HEADER_LOGO } from "./templates/logo";
 export const F4_WIDTH = 215;
 export const F4_HEIGHT = 330;
 /** [atas, kanan, bawah, kiri] dalam milimeter. */
-export const F4_PADDING: [number, number, number, number] = [35, 20, 18, 22];
+export const F4_PADDING: [number, number, number, number] = [18, 20, 18, 22];
 
 export type PdfmeField = Template["schemas"][number][number];
 export type StaticPdfmeField = NonNullable<BlankPdf["staticSchema"]>[number];
@@ -47,22 +47,7 @@ export function textField(
   };
 }
 
-export function staticTextField(
-  name: string,
-  content: string,
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-  options: TextOptions = {},
-): StaticPdfmeField {
-  return textField(name, content, x, y, width, height, {
-    ...options,
-    readOnly: true,
-  }) as StaticPdfmeField;
-}
-
-export function blankF4(staticSchema: StaticPdfmeField[]): BlankPdf {
+export function blankF4(staticSchema: StaticPdfmeField[] = []): BlankPdf {
   return {
     width: F4_WIDTH,
     height: F4_HEIGHT,
@@ -71,12 +56,12 @@ export function blankF4(staticSchema: StaticPdfmeField[]): BlankPdf {
   };
 }
 
-/** Kop resmi yang tampil di setiap halaman. */
-export function headerStatic(
+/** Kop resmi sebagai field biasa supaya bisa diedit di Designer. */
+export function headerFields(
   model: string,
   boxX: number,
   boxWidth: number,
-): StaticPdfmeField[] {
+): PdfmeField[] {
   return [
     {
       name: "kop_logo",
@@ -86,8 +71,7 @@ export function headerStatic(
       height: 9.6,
       content: BAWASLU_HEADER_LOGO,
       objectFit: "contain",
-      readOnly: true,
-    } as StaticPdfmeField,
+    } as PdfmeField,
     {
       name: "kop_kotak",
       type: "rectangle",
@@ -97,9 +81,8 @@ export function headerStatic(
       color: "",
       borderColor: "#000000",
       borderWidth: 0.3,
-      readOnly: true,
-    } as StaticPdfmeField,
-    staticTextField(
+    } as PdfmeField,
+    textField(
       "kop_model",
       `FORMULIR MODEL ${model}`,
       boxX,
