@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type CSSProperties } from "react";
+import { playSaveSound } from "@/lib/utils/save-sound";
 
 export type SaveOverlayStatus = "idle" | "saving" | "success";
 
@@ -21,6 +22,10 @@ export default function SaveAnimationOverlay({
   successText = "Data Berhasil Disimpan!",
   autoCloseMs = 1600,
 }: SaveAnimationOverlayProps) {
+  useEffect(() => {
+    if (status === "success") playSaveSound("success");
+  }, [status]);
+
   useEffect(() => {
     if (status !== "success" || !onFinish) return;
     const timer = window.setTimeout(onFinish, autoCloseMs);
@@ -52,7 +57,7 @@ export default function SaveAnimationOverlay({
       <div className="relative flex items-center justify-center">
         <div
           aria-hidden
-          className={`absolute h-44 w-44 rounded-full blur-3xl transition-all duration-500 ${
+          className={`absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-all duration-500 ${
             isSuccess
               ? "scale-125 bg-gradient-to-tr from-[#D31117]/40 via-[#C48C27]/40 to-emerald-400/40"
               : "scale-100 bg-gradient-to-tr from-[#D31117]/30 to-[#C48C27]/30 animate-pulse"
@@ -60,23 +65,29 @@ export default function SaveAnimationOverlay({
         />
 
         {!isSuccess && (
-          <div aria-hidden>
-            <div className="absolute h-40 w-40 rounded-full border-[3px] border-transparent border-t-[#D31117] border-r-[#D31117]/40 animate-spin" />
-            <div className="absolute h-32 w-32 rounded-full border-[3px] border-transparent border-b-[#C48C27] border-l-[#C48C27]/40 animate-spin-reverse" />
+          <div
+            aria-hidden
+            className="absolute inset-0 grid place-items-center"
+          >
+            <div className="col-start-1 row-start-1 h-44 w-44 rounded-full border-[3px] border-transparent border-t-[#D31117] border-r-[#D31117]/40 animate-spin" />
+            <div className="col-start-1 row-start-1 h-36 w-36 rounded-full border-[3px] border-transparent border-b-[#C48C27] border-l-[#C48C27]/40 animate-spin-reverse" />
           </div>
         )}
 
         {isSuccess && (
-          <div aria-hidden>
-            <div className="absolute h-36 w-36 rounded-full border-2 border-[#C48C27] animate-shockwave" />
+          <div
+            aria-hidden
+            className="absolute inset-0 grid place-items-center"
+          >
+            <div className="col-start-1 row-start-1 h-36 w-36 rounded-full border-2 border-[#C48C27] animate-shockwave" />
             <div
-              className="absolute h-36 w-36 rounded-full border-2 border-[#D31117] animate-shockwave"
+              className="col-start-1 row-start-1 h-36 w-36 rounded-full border-2 border-[#D31117] animate-shockwave"
               style={{ animationDelay: "150ms" }}
             />
             {particles.map((particle) => (
               <span
                 key={particle.angle}
-                className="absolute h-2.5 w-2.5 rounded-full animate-particle"
+                className="col-start-1 row-start-1 h-2.5 w-2.5 rounded-full animate-particle"
                 style={
                   {
                     backgroundColor: particle.color,
@@ -98,7 +109,7 @@ export default function SaveAnimationOverlay({
           <img
             src={logoSrc}
             alt="Logo Bawaslu"
-            className="h-20 w-20 object-contain drop-shadow-sm"
+            className="h-24 w-24 object-contain drop-shadow-sm"
           />
 
           {isSuccess && (

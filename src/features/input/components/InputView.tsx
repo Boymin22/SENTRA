@@ -11,6 +11,7 @@ import SaveAnimationOverlay, {
   type SaveOverlayStatus,
 } from "@/components/SaveAnimationOverlay";
 import { cn } from "@/lib/utils/cn";
+import { playSaveSound } from "@/lib/utils/save-sound";
 import { createDocument } from "@/lib/api/documents";
 import { hasPdfmeTemplate } from "@/features/paper/engines/pdfme/generate";
 import { usePdfmePaper } from "@/features/paper/hooks/use-pdfme-paper";
@@ -107,6 +108,7 @@ export function InputView() {
     }
 
     setSaveStatus("saving");
+    playSaveSound("saving");
     setSaving(true);
     try {
       const doc = await createDocument({
@@ -124,6 +126,7 @@ export function InputView() {
       setSaveStatus("success");
     } catch (err) {
       setSaveStatus("idle");
+      playSaveSound("error");
       setSaveError(
         err instanceof Error ? err.message : "Gagal menyimpan dokumen.",
       );
