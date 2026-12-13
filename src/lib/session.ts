@@ -14,6 +14,7 @@ const SESSION_DAYS = 7;
 export interface SessionUser {
   id: number;
   username: string;
+  email: string;
   nama: string;
   jabatan: string;
   role: string;
@@ -22,6 +23,7 @@ export interface SessionUser {
 export interface SessionRow {
   user_id: number;
   username: string;
+  email: string | null;
   nama: string;
   jabatan: string;
   role: string;
@@ -75,9 +77,11 @@ export async function getSessionUser(
   const row = await db
     .prepare(
       `SELECT s.user_id, s.expires_at,
-              u.username, u.nama, u.jabatan, u.role
+              u.username, u.nama, u.jabatan, u.role,
+              ue.email
          FROM sessions s
          JOIN users u ON u.id = s.user_id
+         LEFT JOIN user_emails ue ON ue.user_id = u.id
         WHERE s.token_hash = ? AND u.aktif = 1`,
     )
     .bind(tokenHash)
@@ -93,6 +97,7 @@ export async function getSessionUser(
   return {
     id: row.user_id,
     username: row.username,
+    email: row.email ?? "",
     nama: row.nama,
     jabatan: row.jabatan,
     role: row.role,

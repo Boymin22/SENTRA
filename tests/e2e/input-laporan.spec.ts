@@ -7,7 +7,7 @@ test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page })
   const nomor = `TEST/E2E/${Date.now()}`;
 
   await page.goto("/login");
-  await page.getByLabel("Username").fill("admin_sentra");
+  await page.getByLabel("Email atau username").fill("admin_sentra");
   await page.locator("#password").fill("bawaslu2026");
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);

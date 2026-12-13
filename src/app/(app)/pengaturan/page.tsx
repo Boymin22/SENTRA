@@ -12,5 +12,11 @@ export default async function PengaturanPage() {
     redirect("/login");
   }
 
-  return <SettingsView currentUsername={user.username} />;
+  return (
+    <SettingsView
+      currentUsername={user.username}
+      currentEmail={user.email}
+      editorAvailable={process.env.NODE_ENV !== "production"}
+    />
+  );
 }

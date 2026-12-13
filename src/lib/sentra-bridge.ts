@@ -103,6 +103,7 @@ const api = {
   /** Ganti username & password petugas yang sedang login. */
   changeCredentials: (payload: {
     username: string;
+    email?: string;
     passwordLama: string;
     passwordBaru: string;
   }) =>

@@ -98,6 +98,23 @@ Untuk mencoba hasil build di lingkungan Workerd (mirip produksi) tanpa deploy:
 npm run preview
 ```
 
+### Secret email (OTP & notifikasi)
+
+Email memakai Web App Google Apps Script. Daftarkan dua secret berikut
+sebelum atau sesudah deploy:
+
+```bash
+npx wrangler secret put GAS_EMAIL_URL
+npx wrangler secret put GAS_EMAIL_SECRET
+```
+
+Setelah menambah tabel email/OTP di `db/schema.sql`, terapkan ulang skema
+database produksi:
+
+```bash
+npm run db:migrate:remote
+```
+
 ---
 
 ## 6. Auto-deploy dari GitHub (opsional)

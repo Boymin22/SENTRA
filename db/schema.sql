@@ -106,3 +106,52 @@ CREATE TABLE IF NOT EXISTS staff_signers (
   aktif      INTEGER NOT NULL DEFAULT 1,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- ---------------------------------------------------------------------
+-- 7. USER_EMAILS — email login & tujuan kode OTP
+--    Dipisah dari tabel users agar migrasi aman dijalankan berulang
+--    (CREATE TABLE IF NOT EXISTS, tanpa ALTER TABLE).
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS user_emails (
+  user_id    INTEGER PRIMARY KEY,
+  email      TEXT NOT NULL COLLATE NOCASE UNIQUE,
+  verified   INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_user_emails_email
+  ON user_emails (email COLLATE NOCASE);
+
+-- ---------------------------------------------------------------------
+-- 8. PASSWORD_RESET_OTPS — kode OTP lupa sandi
+--    Yang disimpan hanya hash OTP, bukan kode mentahnya.
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS password_reset_otps (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id    INTEGER NOT NULL,
+  otp_hash   TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  attempts   INTEGER NOT NULL DEFAULT 0,
+  used_at    TEXT,
+  created_at TEXT NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_reset_otps_user
+  ON password_reset_otps (user_id, created_at DESC);
+
+-- ---------------------------------------------------------------------
+-- 9. EMAIL_RECIPIENTS — daftar penerima notifikasi email
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS email_recipients (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  nama       TEXT NOT NULL DEFAULT '',
+  email      TEXT NOT NULL COLLATE NOCASE UNIQUE,
+  aktif      INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_email_recipients_email
+  ON email_recipients (email COLLATE NOCASE);

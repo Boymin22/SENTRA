@@ -1,10 +1,11 @@
-import { getDB } from "@/lib/cloudflare";
+import { getDB, getExecutionContext } from "@/lib/cloudflare";
 import {
   DOCUMENT_SUMMARY_COLUMNS,
   mapDocumentSummary,
   mapRow,
   type DocumentRow,
 } from "@/server/db/mappers";
+import { notifyDocumentSaved } from "@/server/services/email-notifications";
 import { fail, ok } from "@/server/http/json";
 import {
   FIELD_LIMITS,
@@ -111,6 +112,11 @@ export const POST = withAuth(async (request, _context, auth) => {
       typeof body.snapshotHtml === "string" ? body.snapshotHtml : null;
 
     const db = await getDB();
+    const existing = await db
+      .prepare("SELECT id FROM documents WHERE id = ?")
+      .bind(id)
+      .first<{ id: string }>();
+
     await db
       .prepare(
         `INSERT INTO documents
@@ -150,6 +156,28 @@ export const POST = withAuth(async (request, _context, auth) => {
       .prepare("SELECT * FROM documents WHERE id = ?")
       .bind(id)
       .first<DocumentRow>();
+
+    // Notifikasi hanya untuk arsip baru, bukan setiap kali diedit.
+    if (!existing) {
+      const notification = notifyDocumentSaved({
+        nomor,
+        modelLabel: modelLabel || model,
+        pelapor,
+        kategori: kategori === "pelanggaran" ? "Pelanggaran" : "Sengketa",
+        status,
+        tanggal,
+      });
+
+      // Kirim di latar belakang agar penyimpanan arsip tidak menunggu
+      // seluruh email selesai. Bila execution context tidak tersedia,
+      // tunggu langsung supaya email tetap terkirim.
+      const ctx = await getExecutionContext().catch(() => null);
+      if (ctx?.waitUntil) {
+        ctx.waitUntil(notification);
+      } else {
+        await notification;
+      }
+    }
 
     return ok({ document: saved ? mapRow(saved) : null });
   } catch (error) {

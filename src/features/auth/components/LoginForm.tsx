@@ -10,14 +10,20 @@ import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
 import { Alert } from "@/components/ui/Alert";
 import { ApiError } from "@/lib/api/client";
-import { login } from "@/lib/api/auth";
+import {
+  login,
+  requestPasswordOtp,
+  resetPassword,
+} from "@/lib/api/auth";
 
 const schema = z.object({
-  username: z.string().trim().min(1, "Username wajib diisi."),
+  identifier: z.string().trim().min(1, "Email atau username wajib diisi."),
   password: z.string().min(1, "Password wajib diisi."),
 });
 
 type LoginValues = z.infer<typeof schema>;
+type Mode = "login" | "reset";
+type ResetStep = "email" | "otp";
 
 interface LoginFormProps {
   heading?: string;
@@ -58,19 +64,32 @@ export function LoginForm({
 }: LoginFormProps) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [mode, setMode] = useState<Mode>("login");
+  const [resetStep, setResetStep] = useState<ResetStep>("email");
+  const [resetEmail, setResetEmail] = useState("");
+  const [resetOtp, setResetOtp] = useState("");
+  const [resetPasswordValue, setResetPasswordValue] = useState("");
+  const [resetConfirm, setResetConfirm] = useState("");
+  const [resetError, setResetError] = useState("");
+  const [resetNotice, setResetNotice] = useState("");
+  const [resetBusy, setResetBusy] = useState(false);
+  const [showResetPassword, setShowResetPassword] = useState(false);
 
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
     resolver: zodResolver(schema),
-    defaultValues: { username: "", password: "" },
+    defaultValues: { identifier: "", password: "" },
   });
 
   async function onSubmit(values: LoginValues) {
     setError(null);
+    setNotice(null);
     try {
       await login(values);
       router.replace("/dashboard");
@@ -81,6 +100,109 @@ export function LoginForm({
           ? err.message
           : "Tidak dapat masuk. Periksa koneksi lalu coba lagi.",
       );
+    }
+  }
+
+  function openReset() {
+    setMode("reset");
+    setResetStep("email");
+    setResetError("");
+    setResetNotice("");
+    setResetOtp("");
+    setResetPasswordValue("");
+    setResetConfirm("");
+    setError(null);
+    setNotice(null);
+  }
+
+  function closeReset() {
+    setMode("login");
+    setResetError("");
+    setResetNotice("");
+  }
+
+  async function handleRequestOtp(event: React.FormEvent) {
+    event.preventDefault();
+    const email = resetEmail.trim();
+    if (!email) {
+      setResetError("Alamat email wajib diisi.");
+      return;
+    }
+
+    setResetBusy(true);
+    setResetError("");
+    setResetNotice("");
+    try {
+      const result = await requestPasswordOtp(email);
+      setResetStep("otp");
+      setResetNotice(
+        result.message ||
+          "Kode OTP sudah dikirim. Periksa kotak masuk dan folder spam.",
+      );
+    } catch (err) {
+      setResetError(
+        err instanceof ApiError ? err.message : "Gagal meminta kode OTP.",
+      );
+    } finally {
+      setResetBusy(false);
+    }
+  }
+
+  async function handleResendOtp() {
+    const email = resetEmail.trim();
+    if (!email) return;
+    setResetBusy(true);
+    setResetError("");
+    try {
+      const result = await requestPasswordOtp(email);
+      setResetNotice(
+        result.message || "Kode OTP baru sudah dikirim ke email Anda.",
+      );
+    } catch (err) {
+      setResetError(
+        err instanceof ApiError ? err.message : "Gagal mengirim ulang OTP.",
+      );
+    } finally {
+      setResetBusy(false);
+    }
+  }
+
+  async function handleResetPassword(event: React.FormEvent) {
+    event.preventDefault();
+    const email = resetEmail.trim();
+    const otp = resetOtp.trim();
+
+    if (!/^\d{6}$/.test(otp)) {
+      setResetError("Kode OTP harus 6 angka.");
+      return;
+    }
+
+    if (resetPasswordValue.length < 6) {
+      setResetError("Sandi baru minimal 6 karakter.");
+      return;
+    }
+
+    if (resetPasswordValue !== resetConfirm) {
+      setResetError("Konfirmasi sandi tidak sama.");
+      return;
+    }
+
+    setResetBusy(true);
+    setResetError("");
+    try {
+      await resetPassword({ email, otp, password: resetPasswordValue });
+      setValue("identifier", email);
+      setNotice("Sandi berhasil diperbarui. Silakan masuk dengan sandi baru.");
+      setMode("login");
+      setResetOtp("");
+      setResetPasswordValue("");
+      setResetConfirm("");
+    } catch (err) {
+      setResetError(
+        err instanceof ApiError ? err.message : "Gagal mengubah sandi.",
+      );
+    } finally {
+      setResetBusy(false);
     }
   }
 
@@ -182,65 +304,202 @@ export function LoginForm({
 
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-5">
-              <h2 className="text-lg font-bold text-slate-900">Masuk ke SENTRA</h2>
+              <h2 className="text-lg font-bold text-slate-900">
+                {mode === "login" ? "Masuk ke SENTRA" : "Atur Ulang Sandi"}
+              </h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                Gunakan akun petugas untuk melanjutkan ke ruang kerja.
+                {mode === "login"
+                  ? "Gunakan email terdaftar atau username petugas untuk melanjutkan."
+                  : resetStep === "email"
+                    ? "Masukkan email akun. Kami akan mengirim kode OTP untuk membuat sandi baru."
+                    : `Masukkan kode OTP yang dikirim ke ${resetEmail}.`}
               </p>
             </div>
 
+            {notice && (
+              <Alert tone="success" className="mb-4">
+                {notice}
+              </Alert>
+            )}
             {error && (
               <Alert tone="error" className="mb-4">
                 {error}
               </Alert>
             )}
 
-            <form className="space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
-              <Field
-                label="Username"
-                htmlFor="username"
-                error={errors.username?.message}
-              >
-                <Input
-                  id="username"
-                  autoComplete="username"
-                  placeholder="admin_sentra"
-                  {...register("username")}
-                />
-              </Field>
-
-              <Field
-                label="Password"
-                htmlFor="password"
-                error={errors.password?.message}
-              >
-                <div className="relative">
+            {mode === "login" ? (
+              <form className="space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
+                <Field
+                  label="Email atau username"
+                  htmlFor="username"
+                  error={errors.identifier?.message}
+                >
                   <Input
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    autoComplete="current-password"
-                    placeholder="••••••••"
-                    className="pr-10"
-                    {...register("password")}
+                    id="username"
+                    autoComplete="username"
+                    placeholder="nama@bawaslu.go.id"
+                    {...register("identifier")}
                   />
+                </Field>
+
+                <Field
+                  label="Password"
+                  htmlFor="password"
+                  error={errors.password?.message}
+                >
+                  <div className="relative">
+                    <Input
+                      id="password"
+                      type={showPassword ? "text" : "password"}
+                      autoComplete="current-password"
+                      placeholder="••••••••"
+                      className="pr-10"
+                      {...register("password")}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((value) => !value)}
+                      className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 transition hover:text-slate-700"
+                      aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
+                    >
+                      <i
+                        className={`fa-regular ${showPassword ? "fa-eye-slash" : "fa-eye"} text-xs`}
+                        aria-hidden
+                      />
+                    </button>
+                  </div>
+                </Field>
+
+                <div className="flex justify-end">
                   <button
                     type="button"
-                    onClick={() => setShowPassword((value) => !value)}
-                    className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 transition hover:text-slate-700"
-                    aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
+                    onClick={openReset}
+                    className="text-[11px] font-semibold text-sentra-red hover:underline"
                   >
-                    <i
-                      className={`fa-regular ${showPassword ? "fa-eye-slash" : "fa-eye"} text-xs`}
-                      aria-hidden
-                    />
+                    Lupa sandi?
                   </button>
                 </div>
-              </Field>
 
-              <Button type="submit" className="w-full" loading={isSubmitting}>
-                <i className="fa-solid fa-right-to-bracket text-xs" aria-hidden />
-                Masuk
-              </Button>
-            </form>
+                <Button type="submit" className="w-full" loading={isSubmitting}>
+                  <i className="fa-solid fa-right-to-bracket text-xs" aria-hidden />
+                  Masuk
+                </Button>
+              </form>
+            ) : resetStep === "email" ? (
+              <form className="space-y-4" onSubmit={handleRequestOtp} noValidate>
+                {resetError && <Alert tone="error">{resetError}</Alert>}
+                <Field label="Email akun" htmlFor="resetEmail">
+                  <Input
+                    id="resetEmail"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="nama@bawaslu.go.id"
+                    value={resetEmail}
+                    onChange={(event) => setResetEmail(event.target.value)}
+                  />
+                </Field>
+                <Button type="submit" className="w-full" loading={resetBusy}>
+                  <i className="fa-solid fa-paper-plane text-xs" aria-hidden />
+                  Kirim Kode OTP
+                </Button>
+                <button
+                  type="button"
+                  onClick={closeReset}
+                  className="w-full text-center text-[11px] font-semibold text-slate-500 hover:text-slate-800"
+                >
+                  Kembali ke login
+                </button>
+              </form>
+            ) : (
+              <form className="space-y-4" onSubmit={handleResetPassword} noValidate>
+                {resetNotice && <Alert tone="success">{resetNotice}</Alert>}
+                {resetError && <Alert tone="error">{resetError}</Alert>}
+
+                <Field
+                  label="Kode OTP"
+                  htmlFor="resetOtp"
+                  hint="6 angka dari email. Berlaku 10 menit."
+                >
+                  <Input
+                    id="resetOtp"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    placeholder="000000"
+                    className="tracking-[0.4em]"
+                    value={resetOtp}
+                    onChange={(event) =>
+                      setResetOtp(event.target.value.replace(/\D/g, "").slice(0, 6))
+                    }
+                  />
+                </Field>
+
+                <Field label="Sandi baru" htmlFor="resetPassword">
+                  <div className="relative">
+                    <Input
+                      id="resetPassword"
+                      type={showResetPassword ? "text" : "password"}
+                      autoComplete="new-password"
+                      placeholder="Minimal 6 karakter"
+                      className="pr-10"
+                      value={resetPasswordValue}
+                      onChange={(event) => setResetPasswordValue(event.target.value)}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowResetPassword((value) => !value)}
+                      className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-slate-400 transition hover:text-slate-700"
+                      aria-label={
+                        showResetPassword ? "Sembunyikan sandi" : "Tampilkan sandi"
+                      }
+                    >
+                      <i
+                        className={`fa-regular ${showResetPassword ? "fa-eye-slash" : "fa-eye"} text-xs`}
+                        aria-hidden
+                      />
+                    </button>
+                  </div>
+                </Field>
+
+                <Field label="Ulangi sandi baru" htmlFor="resetConfirm">
+                  <Input
+                    id="resetConfirm"
+                    type="password"
+                    autoComplete="new-password"
+                    placeholder="Ketik ulang sandi baru"
+                    value={resetConfirm}
+                    onChange={(event) => setResetConfirm(event.target.value)}
+                  />
+                </Field>
+
+                <Button type="submit" className="w-full" loading={resetBusy}>
+                  <i className="fa-solid fa-floppy-disk text-xs" aria-hidden />
+                  Simpan Sandi Baru
+                </Button>
+
+                <div className="flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setResetStep("email");
+                      setResetError("");
+                      setResetNotice("");
+                    }}
+                    className="text-[11px] font-semibold text-slate-500 hover:text-slate-800"
+                  >
+                    Ganti email
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleResendOtp}
+                    disabled={resetBusy}
+                    className="text-[11px] font-semibold text-sentra-red hover:underline disabled:opacity-50"
+                  >
+                    Kirim ulang OTP
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
 
           <p className="mt-4 text-center text-[11px] leading-relaxed text-slate-500">

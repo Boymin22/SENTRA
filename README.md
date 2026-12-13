@@ -49,6 +49,35 @@ password : bawaslu2026
 
 ---
 
+## Email: OTP lupa sandi & notifikasi
+
+Email dikirim lewat **Web App Google Apps Script (GAS)**. Aplikasi memanggil
+`GAS_EMAIL_URL` dengan body `{ token, to, subject, html, senderName }`.
+
+### Lokal
+
+Isi `GAS_EMAIL_URL` dan `GAS_EMAIL_SECRET` di `.env` (dibaca Next.js) atau
+`.dev.vars` (dibaca wrangler). Contoh tersedia di `.dev.vars.example`.
+Setelah mengubah env, jalankan ulang `npm run dev`.
+
+### Produksi
+
+```bash
+# Buat tabel email/OTP di database remote.
+npm run db:migrate:remote
+
+# Simpan kredensial email sebagai secret Workers.
+npx wrangler secret put GAS_EMAIL_URL
+npx wrangler secret put GAS_EMAIL_SECRET
+```
+
+Setelah itu, login bisa memakai **email terdaftar atau username lama**. Isi
+email lewat **Pengaturan → Akun → Email Login** agar tombol **Lupa sandi?**
+bisa mengirim kode OTP. Penerima notifikasi arsip baru dikelola di
+**Pengaturan → Notifikasi Email**.
+
+---
+
 ## Memindahkan project ke komputer lain
 
 Seluruh kode, aset, dan **data aplikasi** (arsip dokumen, berkas bukti,

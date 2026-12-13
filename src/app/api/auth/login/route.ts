@@ -10,6 +10,7 @@ import { fail, ok } from "@/server/http/json";
 interface UserRow {
   id: number;
   username: string;
+  email: string | null;
   password_hash: string;
   nama: string;
   jabatan: string;
@@ -17,31 +18,61 @@ interface UserRow {
   aktif: number;
 }
 
+/**
+ * POST /api/auth/login
+ *
+ * `identifier` boleh berupa email terdaftar atau username lama. Username
+ * tetap didukung supaya akun yang belum mengisi email tidak terkunci.
+ */
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as {
+      identifier?: string;
       username?: string;
       password?: string;
     };
 
-    const username = (body.username ?? "").trim();
+    const identifier = (body.identifier ?? body.username ?? "").trim();
     const password = body.password ?? "";
 
-    if (!username || !password) {
-      return fail("Username dan password wajib diisi.", 400);
+    if (!identifier || !password) {
+      return fail("Email/username dan password wajib diisi.", 400);
     }
 
     const db = await getDB();
-    const user = await db
-      .prepare(
-        `SELECT id, username, password_hash, nama, jabatan, role, aktif
-           FROM users WHERE username = ?`,
-      )
-      .bind(username)
-      .first<UserRow>();
+    const columns = `u.id, u.username, u.password_hash, u.nama, u.jabatan,
+                     u.role, u.aktif, ue.email`;
 
-    // Pesan sengaja dibuat sama untuk user tidak ada vs password salah.
-    const invalid = fail("Username atau password tidak sesuai.", 401);
+    let user: UserRow | null = null;
+
+    if (identifier.includes("@")) {
+      user = await db
+        .prepare(
+          `SELECT ${columns}
+             FROM users u
+             JOIN user_emails ue ON ue.user_id = u.id
+            WHERE ue.email = ? COLLATE NOCASE
+            LIMIT 1`,
+        )
+        .bind(identifier)
+        .first<UserRow>();
+    }
+
+    if (!user) {
+      user = await db
+        .prepare(
+          `SELECT ${columns}
+             FROM users u
+             LEFT JOIN user_emails ue ON ue.user_id = u.id
+            WHERE u.username = ? COLLATE NOCASE
+            LIMIT 1`,
+        )
+        .bind(identifier)
+        .first<UserRow>();
+    }
+
+    // Pesan sengaja dibuat sama untuk akun tidak ada vs password salah.
+    const invalid = fail("Email/username atau password tidak sesuai.", 401);
 
     if (!user || !user.aktif) return invalid;
 
@@ -54,6 +85,7 @@ export async function POST(request: Request) {
       user: {
         id: user.id,
         username: user.username,
+        email: user.email ?? "",
         nama: user.nama,
         jabatan: user.jabatan,
         role: user.role,

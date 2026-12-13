@@ -10,7 +10,14 @@ test("login React lalu dashboard memuat data", async ({ page }) => {
     page.getByRole("heading", { name: "Masuk ke SENTRA" }),
   ).toBeVisible();
 
-  await page.getByLabel("Username").fill("admin_sentra");
+  await page.getByRole("button", { name: "Lupa sandi?" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Atur Ulang Sandi" }),
+  ).toBeVisible();
+  await expect(page.locator("#resetEmail")).toBeVisible();
+  await page.getByRole("button", { name: "Kembali ke login" }).click();
+
+  await page.getByLabel("Email atau username").fill("admin_sentra");
   await page.locator("#password").fill("bawaslu2026");
   await page.getByRole("button", { name: "Masuk" }).click();
 

@@ -41,7 +41,10 @@ INSERT INTO settings (key, value) VALUES
   ('login_leaders', '{"gambar":"/foto%20pimpinan.png","keterangan":""}'),
   ('login_instagram', ''),
   ('login_youtube', ''),
-  ('login_website', '')
+  ('login_website', ''),
+  -- Email & notifikasi. Alamat penerima dikelola lewat Pengaturan.
+  ('email_sender_name', 'SENTRA Bawaslu Kota Pasuruan'),
+  ('email_notify_documents', '1')
 ON CONFLICT (key) DO NOTHING;
 
 -- ---------------------------------------------------------------------

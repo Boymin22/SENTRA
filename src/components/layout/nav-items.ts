@@ -34,7 +34,7 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/pengaturan",
     label: "Pengaturan",
     icon: "fa-gear",
-    description: "Akun, pegawai, dan tampilan",
+    description: "Akun, email, dan tampilan",
   },
 ];
 

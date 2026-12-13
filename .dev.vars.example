@@ -1,0 +1,8 @@
+# Salin file ini menjadi `.dev.vars` untuk pengembangan lokal.
+# `.dev.vars` sudah di-ignore Git, jadi token asli tidak ikut ter-commit.
+
+# URL Web App Google Apps Script yang menangani pengiriman email.
+GAS_EMAIL_URL="https://script.google.com/macros/s/GANTI_DEPLOYMENT_ID/exec"
+
+# Token rahasia yang harus sama dengan token di skrip Apps Script.
+GAS_EMAIL_SECRET="ganti-dengan-token-rahasia"

@@ -11,11 +11,21 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 export interface CloudflareEnv {
   DB: D1Database;
   STORAGE: R2Bucket;
+  /** URL Web App Google Apps Script untuk mengirim email. */
+  GAS_EMAIL_URL?: string;
+  /** Token rahasia yang dicocokkan oleh Google Apps Script. */
+  GAS_EMAIL_SECRET?: string;
 }
 
 export async function getEnv(): Promise<CloudflareEnv> {
   const { env } = await getCloudflareContext({ async: true });
   return env as unknown as CloudflareEnv;
+}
+
+/** Execution context Workers, dipakai untuk tugas latar seperti email. */
+export async function getExecutionContext() {
+  const { ctx } = await getCloudflareContext({ async: true });
+  return ctx;
 }
 
 export async function getDB(): Promise<D1Database> {
