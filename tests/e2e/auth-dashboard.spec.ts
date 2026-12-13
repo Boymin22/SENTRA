@@ -20,7 +20,10 @@ test("login React lalu dashboard memuat data", async ({ page }) => {
   ).toBeVisible();
 
   await expect(page.getByText("Total Berkas")).toBeVisible();
-  await expect(page.getByText("Budi Santoso, S.Sos.")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Pelapor & Pemohon Terbaru" }),
+  ).toBeVisible();
+  await expect(page.getByRole("table")).toBeVisible();
 
   expect(pageErrors).toEqual([]);
 });

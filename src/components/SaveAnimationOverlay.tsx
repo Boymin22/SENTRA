@@ -67,7 +67,7 @@ export default function SaveAnimationOverlay({
         {!isSuccess && (
           <div
             aria-hidden
-            className="absolute inset-0 grid place-items-center"
+            className="absolute left-1/2 top-1/2 grid h-44 w-44 -translate-x-1/2 -translate-y-1/2 place-items-center"
           >
             <div className="col-start-1 row-start-1 h-44 w-44 rounded-full border-[3px] border-transparent border-t-[#D31117] border-r-[#D31117]/40 animate-spin" />
             <div className="col-start-1 row-start-1 h-36 w-36 rounded-full border-[3px] border-transparent border-b-[#C48C27] border-l-[#C48C27]/40 animate-spin-reverse" />
@@ -77,7 +77,7 @@ export default function SaveAnimationOverlay({
         {isSuccess && (
           <div
             aria-hidden
-            className="absolute inset-0 grid place-items-center"
+            className="absolute left-1/2 top-1/2 grid h-44 w-44 -translate-x-1/2 -translate-y-1/2 place-items-center"
           >
             <div className="col-start-1 row-start-1 h-36 w-36 rounded-full border-2 border-[#C48C27] animate-shockwave" />
             <div
