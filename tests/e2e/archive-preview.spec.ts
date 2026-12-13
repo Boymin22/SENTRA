@@ -8,7 +8,7 @@ async function login(page: import("@playwright/test").Page) {
   await expect(page).toHaveURL(/\/dashboard$/);
 }
 
-test("arsip menampilkan daftar dan pratinjau kertas F4", async ({ page }) => {
+test("arsip menampilkan daftar dan pratinjau PDF pdfme", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -23,18 +23,13 @@ test("arsip menampilkan daftar dan pratinjau kertas F4", async ({ page }) => {
   const row = page.getByRole("row", { name: /Budi Santoso/ });
   await row.getByRole("button", { name: "Lihat" }).click();
 
-  await expect(page.getByRole("heading", { name: "Budi Santoso, S.Sos." })).toBeVisible();
-  await expect(page.locator(".paper-root .f4-sheet").first()).toBeVisible();
-
-  await page.getByRole("button", { name: "Tutup" }).click();
-
-  const psppRow = page
-    .getByRole("row", { name: /Belum diisi/ })
-    .filter({ hasText: "PSPP 1" })
-    .filter({ hasText: "Sengketa" })
-    .first();
-  await psppRow.getByRole("button", { name: "Lihat" }).click();
-  await expect(page.locator(".paper-root .pspp-doc").first()).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Budi Santoso, S.Sos." }),
+  ).toBeVisible();
+  await expect(page.locator('iframe[title="Pratinjau PDF F4"]')).toBeVisible({
+    timeout: 45_000,
+  });
+  await expect(page.getByRole("button", { name: "Unduh PDF" })).toBeEnabled();
 
   expect(pageErrors).toEqual([]);
 });

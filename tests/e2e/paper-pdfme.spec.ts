@@ -20,17 +20,6 @@ for (const model of ["B3", "B4"]) {
       "ready",
       { timeout: 45_000 },
     );
-
-    await page.locator("#paperLabEngine").selectOption("pdfme");
-    await expect(page.getByTestId("paper-lab-status")).toHaveAttribute(
-      "data-engine",
-      "pdfme",
-    );
-    await expect(page.getByTestId("paper-lab-status")).toHaveAttribute(
-      "data-status",
-      "ready",
-      { timeout: 60_000 },
-    );
     await expect(page.locator('iframe[title="PDF pdfme"]')).toBeVisible();
 
     const downloadPromise = page.waitForEvent("download", { timeout: 30_000 });

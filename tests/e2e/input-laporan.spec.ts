@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("input laporan B.1 menampilkan pratinjau dan bisa disimpan", async ({ page }) => {
+test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -17,11 +17,13 @@ test("input laporan B.1 menampilkan pratinjau dan bisa disimpan", async ({ page 
     page.getByRole("heading", { name: "Formulir Pelanggaran" }),
   ).toBeVisible();
 
+  await expect(page.locator("#inputModel")).toHaveValue("B3");
   await page.locator("#laporan_nomor").fill(nomor);
-  await page.locator("#laporan_pelapor_nama").fill("Pelapor Uji E2E");
+  await page.locator("#laporan_pelapor").fill("Pelapor Uji E2E");
 
-  await expect(page.locator(".paper-root .f4-sheet").first()).toBeVisible();
-  await expect(page.locator(".paper-root").getByText(nomor)).toBeVisible();
+  await expect(page.locator('iframe[title="Pratinjau PDF F4"]')).toBeVisible({
+    timeout: 45_000,
+  });
 
   await page.getByRole("button", { name: "Simpan ke Arsip" }).click();
   await expect(page.getByText("berhasil disimpan ke arsip")).toBeVisible();
@@ -37,17 +39,15 @@ test("input laporan B.1 menampilkan pratinjau dan bisa disimpan", async ({ page 
     await page.request.delete(`/api/documents/${created.id}`);
   }
 
-  await page.locator("#inputModel").selectOption("B3");
-  await expect(page.locator("#laporan_pelapor")).toBeVisible();
-  await expect(page.locator(".paper-root .f4-sheet").first()).toBeVisible();
-
   await page.locator("#inputModel").selectOption("B4");
-  await expect(page.locator("#laporan_pelapor")).toBeVisible();
-  await expect(page.locator(".paper-root .f4-sheet").first()).toBeVisible();
+  await expect(page.locator("#laporan_alasan")).toBeVisible();
+  await expect(page.locator('iframe[title="Pratinjau PDF F4"]')).toBeVisible({
+    timeout: 45_000,
+  });
 
   await page.getByRole("button", { name: "Sengketa" }).click();
   await expect(
-    page.getByRole("heading", { name: "Blangko PSPP" }),
+    page.getByText("Blangko PSPP belum tersedia dalam pdfme."),
   ).toBeVisible();
 
   expect(pageErrors).toEqual([]);

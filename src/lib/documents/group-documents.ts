@@ -55,6 +55,7 @@ export function groupDocumentsByPerson(documents: DocumentDto[]): PersonGroup[] 
       return String(a.nomor || "").localeCompare(String(b.nomor || ""));
     });
     group.modelCodes = Array.from(new Set(group.items.map((item) => item.model)));
+    group.latest = group.items[group.items.length - 1] ?? group.latest;
     return group;
   });
 }

@@ -1,4 +1,7 @@
-import type { StampOptions } from "../renderers/stamp";
+export interface StampOptions {
+  mode?: string;
+  customUrl?: string | null;
+}
 
 let loaded = false;
 

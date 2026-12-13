@@ -1,41 +1,39 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { showToast } from "@/lib/utils/toast";
-import { downloadPaperPDF } from "../lib/pdf-paper";
+
+function safeFileName(title: string) {
+  return (
+    String(title || "Dokumen")
+      .replace(/[^a-zA-Z0-9-_]+/g, "_")
+      .replace(/^_+|_+$/g, "")
+      .slice(0, 80) || "Dokumen"
+  );
+}
 
 export function PaperDownloadButton({
-  html,
+  pdfUrl,
   title,
   disabled,
 }: {
-  html: string;
+  pdfUrl: string;
   title: string;
   disabled?: boolean;
 }) {
-  const [loading, setLoading] = useState(false);
-
-  async function handleDownload() {
-    setLoading(true);
-    try {
-      await downloadPaperPDF(html, title);
-    } catch (err) {
-      showToast(
-        err instanceof Error ? err.message : "Gagal membuat PDF.",
-      );
-    } finally {
-      setLoading(false);
-    }
+  function handleDownload() {
+    if (!pdfUrl) return;
+    const link = document.createElement("a");
+    link.href = pdfUrl;
+    link.download = `SENTRA_${safeFileName(title)}.pdf`;
+    link.click();
   }
 
   return (
     <Button
       size="sm"
       variant="secondary"
-      loading={loading}
-      disabled={disabled || !html}
-      onClick={() => void handleDownload()}
+      disabled={disabled || !pdfUrl}
+      onClick={handleDownload}
     >
       <i className="fa-solid fa-file-pdf text-[11px]" aria-hidden />
       Unduh PDF

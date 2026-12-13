@@ -2,9 +2,9 @@
 
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
-import { PaperSheet } from "@/features/paper/components/PaperSheet";
 import { PaperDownloadButton } from "@/features/paper/components/PaperDownloadButton";
-import { printPaperHTML } from "@/features/paper/lib/print-paper";
+import { PaperPdfPreview } from "@/features/paper/components/PaperPdfPreview";
+import { printPdfUrl } from "@/features/paper/lib/print-paper";
 import type { PaperPreviewState } from "@/features/paper/hooks/use-paper-preview";
 
 export function PrintPreviewPanel({
@@ -20,19 +20,19 @@ export function PrintPreviewPanel({
             {preview.title || "Pratinjau Dokumen"}
           </h2>
           <p className="mt-0.5 truncate text-[11px] text-slate-500">
-            {preview.meta || "Pilih orang di sebelah kiri untuk menampilkan lembar."}
+            {preview.meta || "Pilih orang di sebelah kiri untuk menampilkan PDF."}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <PaperDownloadButton
-            html={preview.html}
+            pdfUrl={preview.pdfUrl}
             title={preview.title}
             disabled={preview.loading}
           />
           <Button
             size="sm"
-            onClick={() => printPaperHTML(preview.html, preview.title)}
-            disabled={!preview.html || preview.loading}
+            onClick={() => void printPdfUrl(preview.pdfUrl)}
+            disabled={!preview.pdfUrl || preview.loading}
           >
             <i className="fa-solid fa-print text-[11px]" aria-hidden />
             Cetak
@@ -40,22 +40,13 @@ export function PrintPreviewPanel({
         </div>
       </div>
       <CardContent className="max-h-[68vh] overflow-auto bg-slate-200 p-0">
-        {preview.loading ? (
-          <div className="flex min-h-[320px] items-center justify-center gap-3 text-xs text-slate-600">
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-sentra-red" />
-            Menyiapkan lembar…
-          </div>
-        ) : preview.error ? (
-          <div className="flex min-h-[320px] items-center justify-center p-6 text-center text-xs text-red-700">
-            {preview.error}
-          </div>
-        ) : preview.html ? (
-          <PaperSheet html={preview.html} zoom={0.78} className="min-h-full" />
-        ) : (
-          <div className="flex min-h-[320px] items-center justify-center p-6 text-center text-xs text-slate-500">
-            Pilih pelapor atau pemohon untuk melihat lembar F4.
-          </div>
-        )}
+        <PaperPdfPreview
+          pdfUrl={preview.pdfUrl}
+          rendering={preview.loading}
+          error={preview.error}
+          heightClass="h-[68vh]"
+          emptyText="Pilih pelapor atau pemohon untuk melihat PDF."
+        />
       </CardContent>
     </Card>
   );

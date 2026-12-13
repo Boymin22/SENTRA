@@ -181,7 +181,7 @@ export function ArchiveView() {
         open={preview.open}
         title={preview.title}
         meta={preview.meta}
-        html={preview.html}
+        pdfUrl={preview.pdfUrl}
         loading={preview.loading}
         error={preview.error}
         onClose={preview.closePreview}

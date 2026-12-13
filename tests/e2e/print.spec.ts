@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("pusat cetak menampilkan pratinjau F4 dan PSPP", async ({ page }) => {
+test("pusat cetak menampilkan pratinjau PDF pdfme", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -18,11 +18,9 @@ test("pusat cetak menampilkan pratinjau F4 dan PSPP", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Budi Santoso, S.Sos." }),
   ).toBeVisible();
-  await expect(page.locator(".paper-root .f4-sheet").first()).toBeVisible();
-
-  await page.getByRole("button", { name: "Penyelesaian Sengketa" }).click();
-  await expect(page.getByRole("heading", { name: "Belum diisi" })).toBeVisible();
-  await expect(page.locator(".paper-root .pspp-doc").first()).toBeVisible();
+  await expect(page.locator('iframe[title="Pratinjau PDF F4"]')).toBeVisible({
+    timeout: 45_000,
+  });
 
   expect(pageErrors).toEqual([]);
 });

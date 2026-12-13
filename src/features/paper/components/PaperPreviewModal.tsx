@@ -2,15 +2,15 @@
 
 import { useEffect } from "react";
 import { Button } from "@/components/ui/Button";
-import { PaperSheet } from "./PaperSheet";
+import { PaperPdfPreview } from "./PaperPdfPreview";
 import { PaperDownloadButton } from "./PaperDownloadButton";
-import { printPaperHTML } from "../lib/print-paper";
+import { printPdfUrl } from "../lib/print-paper";
 
 interface PaperPreviewModalProps {
   open: boolean;
   title: string;
   meta?: string;
-  html: string;
+  pdfUrl: string;
   loading?: boolean;
   error?: string;
   onClose: () => void;
@@ -20,7 +20,7 @@ export function PaperPreviewModal({
   open,
   title,
   meta,
-  html,
+  pdfUrl,
   loading = false,
   error,
   onClose,
@@ -52,12 +52,16 @@ export function PaperPreviewModal({
             )}
           </div>
           <div className="flex items-center gap-2">
-            <PaperDownloadButton html={html} title={title} disabled={loading} />
+            <PaperDownloadButton
+              pdfUrl={pdfUrl}
+              title={title}
+              disabled={loading || !pdfUrl}
+            />
             <Button
               size="sm"
               variant="secondary"
-              onClick={() => printPaperHTML(html, title)}
-              disabled={!html || loading}
+              onClick={() => void printPdfUrl(pdfUrl)}
+              disabled={!pdfUrl || loading}
             >
               <i className="fa-solid fa-print text-[11px]" aria-hidden />
               Cetak
@@ -70,18 +74,12 @@ export function PaperPreviewModal({
         </div>
 
         <div className="min-h-0 flex-1 overflow-auto bg-slate-200">
-          {loading ? (
-            <div className="flex h-full items-center justify-center gap-3 text-xs text-slate-600">
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-sentra-red" />
-              Menyiapkan lembar…
-            </div>
-          ) : error ? (
-            <div className="flex h-full items-center justify-center p-6 text-center text-xs text-red-700">
-              {error}
-            </div>
-          ) : (
-            <PaperSheet html={html} className="min-h-full bg-slate-200" />
-          )}
+          <PaperPdfPreview
+            pdfUrl={pdfUrl}
+            rendering={loading}
+            error={error || ""}
+            heightClass="h-full min-h-[420px]"
+          />
         </div>
       </div>
     </div>

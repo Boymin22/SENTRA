@@ -9,12 +9,11 @@ import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
 import { cn } from "@/lib/utils/cn";
 import { createDocument } from "@/lib/api/documents";
-import { renderPaperHTML } from "@/features/paper/lib/render-paper";
+import { hasPdfmeTemplate } from "@/features/paper/engines/pdfme/generate";
+import { usePdfmePaper } from "@/features/paper/hooks/use-pdfme-paper";
 import { LaporanForm } from "./LaporanForm";
 import { LaporanPreview } from "./LaporanPreview";
-import { PsppInputView } from "./PsppInputView";
 import { useLaporanSchema } from "../hooks/use-laporan-schema";
-import { useLivePaper } from "../hooks/use-live-paper";
 import { PELANGGARAN_MODELS, getLaporanModel } from "../lib/model-labels";
 
 type Category = "pelanggaran" | "sengketa";
@@ -30,15 +29,13 @@ function formatTanggal(date: Date) {
 
 export function InputView() {
   const [category, setCategory] = useState<Category>("pelanggaran");
-  const [model, setModel] = useState("B1");
+  const [model, setModel] = useState("B3");
   const [data, setData] = useState<Record<string, string>>({});
   const [tanggal, setTanggal] = useState("");
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [message, setMessage] = useState("");
   const [savedId, setSavedId] = useState<string | null>(null);
-  const [paperEditing, setPaperEditing] = useState(false);
-  const [paperEditHtml, setPaperEditHtml] = useState("");
 
   const { schemas, error: schemaError } = useLaporanSchema();
   const sections = schemas?.[model] ?? [];
@@ -59,36 +56,25 @@ export function InputView() {
     [data, tanggal],
   );
 
-  const livePaper = useLivePaper(model, paperData);
+  const livePaper = usePdfmePaper(model, paperData);
 
   function resetDocument() {
     setData({});
     setMessage("");
     setSaveError("");
     setSavedId(null);
-    setPaperEditing(false);
-    setPaperEditHtml("");
   }
 
   function handleCategory(next: Category) {
     setCategory(next);
-    if (next === "pelanggaran") setModel("B1");
+    if (next === "pelanggaran" && !hasPdfmeTemplate(model)) setModel("B3");
     resetDocument();
   }
 
   function handleModel(next: string) {
+    if (!hasPdfmeTemplate(next)) return;
     setModel(next);
     resetDocument();
-  }
-
-  function togglePaperEditing() {
-    if (paperEditing) {
-      setPaperEditing(false);
-      return;
-    }
-    if (!livePaper.html) return;
-    setPaperEditHtml(livePaper.html);
-    setPaperEditing(true);
   }
 
   async function handleSave() {
@@ -109,13 +95,13 @@ export function InputView() {
       setSaveError("Nama Pelapor / Pemohon wajib diisi.");
       return;
     }
+    if (!livePaper.supported) {
+      setSaveError("Dokumen ini belum memiliki template pdfme.");
+      return;
+    }
 
     setSaving(true);
     try {
-      const snapshotHtml = await renderPaperHTML({
-        model,
-        data: paperData,
-      });
       const doc = await createDocument({
         category,
         model,
@@ -124,7 +110,7 @@ export function InputView() {
         pelapor,
         tanggal,
         data: paperData,
-        snapshotHtml,
+        snapshotHtml: null,
       });
       setSavedId(doc.id);
       setMessage(`Dokumen ${nomor} berhasil disimpan ke arsip.`);
@@ -148,8 +134,8 @@ export function InputView() {
         </h1>
         <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
           {category === "pelanggaran"
-            ? "Isi formulir di panel kiri; pratinjau F4 diperbarui otomatis. Simpan untuk menambahkan dokumen ke arsip."
-            : "Pilih blangko PSPP, isi kolom yang tersedia, lalu simpan ke arsip sengketa."}
+            ? "Isi formulir di panel kiri; PDF F4 diperbarui otomatis. Simpan untuk menambahkan dokumen ke arsip."
+            : "Blangko PSPP akan tersedia setelah template pdfme-nya ditambahkan."}
         </p>
       </div>
 
@@ -190,11 +176,15 @@ export function InputView() {
                   onChange={(event) => handleModel(event.target.value)}
                   className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-sentra-red focus:ring-2 focus:ring-sentra-red/15"
                 >
-                  {PELANGGARAN_MODELS.map((option) => (
-                    <option key={option.code} value={option.code}>
-                      {option.label}
-                    </option>
-                  ))}
+                  {PELANGGARAN_MODELS.map((option) => {
+                    const supported = hasPdfmeTemplate(option.code);
+                    return (
+                      <option key={option.code} value={option.code} disabled={!supported}>
+                        {option.label}
+                        {supported ? "" : " — template pdfme belum tersedia"}
+                      </option>
+                    );
+                  })}
                 </select>
               </Field>
 
@@ -212,7 +202,17 @@ export function InputView() {
       </Card>
 
       {category === "sengketa" ? (
-        <PsppInputView />
+        <Card>
+          <CardContent className="space-y-2 py-10 text-center text-xs text-slate-600">
+            <p className="font-semibold text-slate-800">
+              Blangko PSPP belum tersedia dalam pdfme.
+            </p>
+            <p>
+              Template pdfme PSPP 1–27 belum dibuat. Setelah template tersedia,
+              form dan pratinjau PDF akan muncul di sini.
+            </p>
+          </CardContent>
+        </Card>
       ) : (
         <>
           {schemaError && <Alert tone="error">{schemaError}</Alert>}
@@ -241,7 +241,7 @@ export function InputView() {
                 <LaporanForm
                   sections={sections}
                   data={data}
-                  disabled={saving || paperEditing}
+                  disabled={saving}
                   onChange={(key, value) =>
                     setData((current) => ({ ...current, [key]: value }))
                   }
@@ -249,20 +249,13 @@ export function InputView() {
               )}
 
               <div className="flex flex-wrap items-center gap-2">
-                <Button onClick={handleSave} loading={saving} disabled={sections.length === 0}>
+                <Button
+                  onClick={handleSave}
+                  loading={saving}
+                  disabled={sections.length === 0 || !livePaper.supported}
+                >
                   <i className="fa-solid fa-floppy-disk text-xs" aria-hidden />
                   Simpan ke Arsip
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={togglePaperEditing}
-                  disabled={saving || (!paperEditing && !livePaper.html)}
-                >
-                  <i
-                    className={`fa-solid ${paperEditing ? "fa-list" : "fa-pen"} text-xs`}
-                    aria-hidden
-                  />
-                  {paperEditing ? "Selesai Edit Kertas" : "Edit di Kertas"}
                 </Button>
                 <Button variant="secondary" onClick={resetDocument} disabled={saving}>
                   Kosongkan
@@ -272,13 +265,9 @@ export function InputView() {
 
             <div className="self-start xl:sticky xl:top-20">
               <LaporanPreview
-                html={paperEditing ? paperEditHtml : livePaper.html}
+                pdfUrl={livePaper.pdfUrl}
                 rendering={livePaper.rendering}
                 error={livePaper.error}
-                editable={paperEditing}
-                onFieldChange={(key, value) =>
-                  setData((current) => ({ ...current, [key]: value }))
-                }
               />
             </div>
           </div>

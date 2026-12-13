@@ -68,9 +68,10 @@ export function PrintView() {
   const selectedGroup =
     groups.find((group) => group.key === selectedKey) || null;
   const selectedDoc = selectedGroup
-    ? selectedGroup.items.find(
-        (item) => modelFilter === "ALL" || item.model === modelFilter,
-      ) || selectedGroup.latest
+    ? modelFilter === "ALL"
+      ? selectedGroup.latest
+      : selectedGroup.items.find((item) => item.model === modelFilter) ||
+        selectedGroup.latest
     : null;
 
   useEffect(() => {
