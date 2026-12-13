@@ -14,7 +14,7 @@ test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page })
 
   await page.goto("/laporan");
   await expect(
-    page.getByRole("heading", { name: "Formulir Pelanggaran" }),
+    page.getByRole("heading", { name: "Input Laporan" }),
   ).toBeVisible();
 
   await expect(page.locator("#inputModel")).toHaveValue("B3");

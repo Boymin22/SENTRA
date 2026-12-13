@@ -126,20 +126,6 @@ export function InputView() {
   return (
     <div className="flex flex-col gap-4 xl:h-full xl:min-h-0 xl:flex-row xl:overflow-hidden">
       <div className="flex min-w-0 flex-col gap-4 xl:h-full xl:min-h-0 xl:w-[42%] xl:shrink-0">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sentra-red">
-            Input Laporan
-          </p>
-          <h1 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
-            {category === "pelanggaran" ? "Formulir Pelanggaran" : "Formulir Sengketa"}
-          </h1>
-          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
-            {category === "pelanggaran"
-              ? "Isi formulir di panel kiri; PDF F4 diperbarui otomatis. Simpan untuk menambahkan dokumen ke arsip."
-              : "Blangko PSPP akan tersedia setelah template pdfme-nya ditambahkan."}
-          </p>
-        </div>
-
         <Card>
           <CardContent className="flex flex-wrap items-end gap-4">
             <div>

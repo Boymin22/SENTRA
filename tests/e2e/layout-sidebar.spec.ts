@@ -66,6 +66,35 @@ test.describe("layout sidebar dan laporan", () => {
     ).toBeVisible({ timeout: 45_000 });
     await expect(page.getByText("Pratinjau PDF F4")).toHaveCount(0);
 
+    const canvas = page.getByTestId("paper-pdf-canvas").locator("canvas");
+    const beforeZoom = await canvas.boundingBox();
+    expect(beforeZoom).not.toBeNull();
+    await expect(page.getByRole("slider", { name: "Zoom PDF" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Perbesar PDF" }).click();
+    await expect
+      .poll(async () => (await canvas.boundingBox())?.width ?? 0)
+      .toBeGreaterThan(beforeZoom!.width + 5);
+
+    await page.getByRole("button", { name: "Kembalikan zoom ke pas" }).click();
+    await expect
+      .poll(async () => Math.round((await canvas.boundingBox())?.width ?? 0))
+      .toBe(Math.round(beforeZoom!.width));
+
+    const previewBox = await preview.boundingBox();
+    expect(previewBox).not.toBeNull();
+    await page.mouse.move(
+      previewBox!.x + previewBox!.width / 2,
+      previewBox!.y + previewBox!.height / 2,
+    );
+    await page.keyboard.down("Control");
+    await page.mouse.wheel(0, -240);
+    await page.keyboard.up("Control");
+    await expect
+      .poll(async () => (await canvas.boundingBox())?.width ?? 0)
+      .toBeGreaterThan(beforeZoom!.width + 5);
+    await page.getByRole("button", { name: "Kembalikan zoom ke pas" }).click();
+
     const mainBox = await page.getByTestId("app-main").boundingBox();
     const previewBefore = await preview.boundingBox();
     expect(previewBefore).not.toBeNull();
