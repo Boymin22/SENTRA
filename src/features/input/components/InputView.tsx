@@ -37,6 +37,8 @@ export function InputView() {
   const [saveError, setSaveError] = useState("");
   const [message, setMessage] = useState("");
   const [savedId, setSavedId] = useState<string | null>(null);
+  const [paperEditing, setPaperEditing] = useState(false);
+  const [paperEditHtml, setPaperEditHtml] = useState("");
 
   const { schemas, error: schemaError } = useLaporanSchema();
   const sections = schemas?.[model] ?? [];
@@ -64,6 +66,8 @@ export function InputView() {
     setMessage("");
     setSaveError("");
     setSavedId(null);
+    setPaperEditing(false);
+    setPaperEditHtml("");
   }
 
   function handleCategory(next: Category) {
@@ -75,6 +79,16 @@ export function InputView() {
   function handleModel(next: string) {
     setModel(next);
     resetDocument();
+  }
+
+  function togglePaperEditing() {
+    if (paperEditing) {
+      setPaperEditing(false);
+      return;
+    }
+    if (!livePaper.html) return;
+    setPaperEditHtml(livePaper.html);
+    setPaperEditing(true);
   }
 
   async function handleSave() {
@@ -227,7 +241,7 @@ export function InputView() {
                 <LaporanForm
                   sections={sections}
                   data={data}
-                  disabled={saving}
+                  disabled={saving || paperEditing}
                   onChange={(key, value) =>
                     setData((current) => ({ ...current, [key]: value }))
                   }
@@ -239,6 +253,17 @@ export function InputView() {
                   <i className="fa-solid fa-floppy-disk text-xs" aria-hidden />
                   Simpan ke Arsip
                 </Button>
+                <Button
+                  variant="secondary"
+                  onClick={togglePaperEditing}
+                  disabled={saving || (!paperEditing && !livePaper.html)}
+                >
+                  <i
+                    className={`fa-solid ${paperEditing ? "fa-list" : "fa-pen"} text-xs`}
+                    aria-hidden
+                  />
+                  {paperEditing ? "Selesai Edit Kertas" : "Edit di Kertas"}
+                </Button>
                 <Button variant="secondary" onClick={resetDocument} disabled={saving}>
                   Kosongkan
                 </Button>
@@ -247,9 +272,13 @@ export function InputView() {
 
             <div className="self-start xl:sticky xl:top-20">
               <LaporanPreview
-                html={livePaper.html}
+                html={paperEditing ? paperEditHtml : livePaper.html}
                 rendering={livePaper.rendering}
                 error={livePaper.error}
+                editable={paperEditing}
+                onFieldChange={(key, value) =>
+                  setData((current) => ({ ...current, [key]: value }))
+                }
               />
             </div>
           </div>

@@ -7,6 +7,7 @@ import { LoginIdentitySettings } from "./LoginIdentitySettings";
 import { StaffSettings } from "./StaffSettings";
 import { StampSettings } from "./StampSettings";
 import { LoginBackgroundSettings } from "./LoginBackgroundSettings";
+import { ThemeSettings } from "./ThemeSettings";
 import { useSettings } from "../hooks/use-settings";
 import { SettingsComingSoon } from "./SettingsComingSoon";
 
@@ -76,13 +77,7 @@ export function SettingsView({ currentUsername }: { currentUsername: string }) {
 
       {tab === "pegawai" && <StaffSettings />}
 
-      {tab === "tampilan" && (
-        <SettingsComingSoon
-          title="Tema Tampilan"
-          description="Pemilih tema terang/gelap akan dipindahkan setelah komponen antarmuka baru selesai distandarkan."
-          features={["Tema terang", "Tema gelap", "Preferensi tersimpan"]}
-        />
-      )}
+      {tab === "tampilan" && <ThemeSettings />}
 
       {tab === "stempel" && (
         <div className="space-y-4">

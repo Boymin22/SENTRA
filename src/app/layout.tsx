@@ -40,7 +40,15 @@ export default function RootLayout({
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('sentra_theme')==='dark')document.body.classList.add('theme-dark');}catch(e){}",
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
