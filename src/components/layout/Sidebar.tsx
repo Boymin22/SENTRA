@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils/cn";
@@ -10,6 +11,22 @@ export function Sidebar() {
   const pathname = usePathname();
   const sidebarOpen = useUiStore((state) => state.sidebarOpen);
   const setSidebarOpen = useUiStore((state) => state.setSidebarOpen);
+  const sidebarPinned = useUiStore((state) => state.sidebarPinned);
+  const toggleSidebarPinned = useUiStore((state) => state.toggleSidebarPinned);
+  const [hovered, setHovered] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
+
+  const expanded = sidebarPinned || hovered || focusWithin;
+
+  function handlePinToggle(event: MouseEvent<HTMLButtonElement>) {
+    const willPin = !sidebarPinned;
+    toggleSidebarPinned();
+    if (!willPin) {
+      setHovered(false);
+      setFocusWithin(false);
+      event.currentTarget.blur();
+    }
+  }
 
   return (
     <>
@@ -22,13 +39,32 @@ export function Sidebar() {
         aria-hidden
       />
       <aside
+        data-testid="app-sidebar"
+        aria-label="Navigasi utama"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocusCapture={() => setFocusWithin(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+            setFocusWithin(false);
+          }
+        }}
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-slate-950 text-slate-200 transition-transform lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col overflow-hidden bg-slate-950 text-slate-200 transition-[width,transform] duration-200 ease-out",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
+          "lg:translate-x-0",
+          expanded ? "lg:w-64 lg:shadow-2xl lg:shadow-black/30" : "lg:w-16",
         )}
       >
-        <div className="flex h-16 items-center gap-3 border-b border-white/10 px-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-white p-1.5">
+        <div
+          className={cn(
+            "flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-5",
+            expanded
+              ? "lg:justify-start lg:px-5"
+              : "lg:justify-center lg:px-0",
+          )}
+        >
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white p-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/sentra/logo-bawaslu-lambang.png"
@@ -36,7 +72,12 @@ export function Sidebar() {
               className="h-full w-full object-contain"
             />
           </div>
-          <div className="min-w-0">
+          <div
+            className={cn(
+              "min-w-0 overflow-hidden transition-all duration-150",
+              expanded ? "lg:w-44 lg:opacity-100" : "lg:w-0 lg:opacity-0",
+            )}
+          >
             <p className="text-sm font-bold tracking-wide text-white">SENTRA</p>
             <p className="truncate text-[10px] text-slate-400">
               Bawaslu Kota Pasuruan
@@ -44,7 +85,39 @@ export function Sidebar() {
           </div>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+        <nav
+          aria-label="Menu aplikasi"
+          className="flex-1 space-y-1 overflow-y-auto overflow-x-hidden px-2 py-3"
+        >
+          <button
+            type="button"
+            onClick={handlePinToggle}
+            aria-pressed={sidebarPinned}
+            aria-label={sidebarPinned ? "Ciutkan sidebar" : "Buka sidebar"}
+            className={cn(
+              "mb-2 hidden w-full items-center gap-3 rounded-md px-3 py-2 text-[11px] font-medium text-slate-400 transition hover:bg-white/10 hover:text-white lg:flex",
+              expanded
+                ? "lg:justify-start lg:px-3"
+                : "lg:justify-center lg:px-0",
+            )}
+          >
+            <i
+              className={cn(
+                "fa-solid w-4 shrink-0 text-center",
+                sidebarPinned ? "fa-angles-left" : "fa-angles-right",
+              )}
+              aria-hidden
+            />
+            <span
+              className={cn(
+                "overflow-hidden whitespace-nowrap transition-all duration-150",
+                expanded ? "lg:w-44 lg:opacity-100" : "lg:w-0 lg:opacity-0",
+              )}
+            >
+              {sidebarPinned ? "Ciutkan sidebar" : "Buka sidebar"}
+            </span>
+          </button>
+
           {NAV_ITEMS.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -53,19 +126,37 @@ export function Sidebar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
+                aria-current={active ? "page" : undefined}
+                title={expanded ? undefined : item.label}
                 className={cn(
-                  "flex items-start gap-3 rounded-md px-3 py-2.5 text-xs font-medium transition",
+                  "flex items-center gap-3 rounded-md px-3 py-2.5 text-xs font-medium transition",
+                  expanded
+                    ? "lg:justify-start lg:px-3"
+                    : "lg:justify-center lg:px-0",
                   active
                     ? "bg-sentra-red text-white"
                     : "text-slate-300 hover:bg-white/10 hover:text-white",
                 )}
               >
-                <i className={cn("fa-solid mt-0.5 w-4 text-center", item.icon)} aria-hidden />
-                <span className="min-w-0">
-                  <span className="block font-semibold">{item.label}</span>
+                <i
+                  className={cn(
+                    "fa-solid w-4 shrink-0 text-center",
+                    item.icon,
+                  )}
+                  aria-hidden
+                />
+                <span
+                  className={cn(
+                    "min-w-0 overflow-hidden transition-all duration-150",
+                    expanded ? "lg:w-44 lg:opacity-100" : "lg:w-0 lg:opacity-0",
+                  )}
+                >
+                  <span className="block whitespace-nowrap font-semibold">
+                    {item.label}
+                  </span>
                   <span
                     className={cn(
-                      "mt-0.5 block text-[10px] leading-snug",
+                      "mt-0.5 block whitespace-nowrap text-[10px] leading-snug",
                       active ? "text-white/70" : "text-slate-500",
                     )}
                   >
@@ -77,13 +168,37 @@ export function Sidebar() {
           })}
         </nav>
 
-        <div className="border-t border-white/10 px-4 py-3">
+        <div className="shrink-0 border-t border-white/10 p-2">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-[11px] font-medium text-slate-400 transition hover:bg-white/10 hover:text-white lg:hidden"
+          >
+            <i className="fa-solid fa-xmark w-4 shrink-0 text-center" aria-hidden />
+            <span className="whitespace-nowrap">Tutup menu</span>
+          </button>
+
           <Link
             href="/legacy"
-            className="flex items-center gap-2 text-[11px] font-medium text-slate-400 transition hover:text-white"
+            className={cn(
+              "flex items-center gap-3 rounded-md px-3 py-2 text-[11px] font-medium text-slate-400 transition hover:bg-white/10 hover:text-white",
+              expanded
+                ? "lg:justify-start lg:px-3"
+                : "lg:justify-center lg:px-0",
+            )}
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden />
-            Buka aplikasi lama
+            <i
+              className="fa-solid fa-arrow-up-right-from-square w-4 shrink-0 text-center text-[10px]"
+              aria-hidden
+            />
+            <span
+              className={cn(
+                "overflow-hidden whitespace-nowrap transition-all duration-150",
+                expanded ? "lg:w-44 lg:opacity-100" : "lg:w-0 lg:opacity-0",
+              )}
+            >
+              Buka aplikasi lama
+            </span>
           </Link>
         </div>
       </aside>

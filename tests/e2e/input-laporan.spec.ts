@@ -21,9 +21,9 @@ test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page })
   await page.locator("#laporan_nomor").fill(nomor);
   await page.locator("#laporan_pelapor").fill("Pelapor Uji E2E");
 
-  await expect(page.locator('iframe[title="Pratinjau PDF F4"]')).toBeVisible({
-    timeout: 45_000,
-  });
+  await expect(
+    page.getByTestId("paper-pdf-canvas").locator("canvas"),
+  ).toBeVisible({ timeout: 45_000 });
 
   await page.getByRole("button", { name: "Simpan ke Arsip" }).click();
   await expect(page.getByText("berhasil disimpan ke arsip")).toBeVisible();
@@ -41,9 +41,9 @@ test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page })
 
   await page.locator("#inputModel").selectOption("B4");
   await expect(page.locator("#laporan_alasan")).toBeVisible();
-  await expect(page.locator('iframe[title="Pratinjau PDF F4"]')).toBeVisible({
-    timeout: 45_000,
-  });
+  await expect(
+    page.getByTestId("paper-pdf-canvas").locator("canvas"),
+  ).toBeVisible({ timeout: 45_000 });
 
   await page.getByRole("button", { name: "Sengketa" }).click();
   await expect(

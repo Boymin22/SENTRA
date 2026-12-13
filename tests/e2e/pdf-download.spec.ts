@@ -16,9 +16,9 @@ test("arsip bisa mengunduh PDF pdfme", async ({ page }) => {
     .getByRole("row", { name: /Budi Santoso/ })
     .getByRole("button", { name: "Lihat" })
     .click();
-  await expect(page.locator('iframe[title="Pratinjau PDF F4"]')).toBeVisible({
-    timeout: 45_000,
-  });
+  await expect(
+    page.getByTestId("paper-pdf-canvas").locator("canvas"),
+  ).toBeVisible({ timeout: 45_000 });
 
   const downloadPromise = page.waitForEvent("download", { timeout: 60_000 });
   await page.getByRole("button", { name: "Unduh PDF" }).click();

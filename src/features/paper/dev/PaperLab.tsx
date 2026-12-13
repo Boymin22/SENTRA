@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PdfCanvasPreview } from "../components/PdfCanvasPreview";
 import { usePdfmePaper } from "../hooks/use-pdfme-paper";
 import { PAPER_SAMPLES, getPaperSample } from "./paper-samples";
 
@@ -73,11 +74,12 @@ export function PaperLab({ initialModel }: { initialModel?: string }) {
       </div>
 
       {paper.pdfUrl && !paper.error ? (
-        <iframe
-          title="PDF pdfme"
-          src={`${paper.pdfUrl}#toolbar=0&navpanes=0&view=FitH`}
-          className="h-[900px] w-full rounded-lg border border-slate-300 bg-white"
-        />
+        <div
+          data-testid="pdfme-preview"
+          className="h-[900px] w-full overflow-hidden rounded-lg border border-slate-300 bg-slate-200"
+        >
+          <PdfCanvasPreview pdfUrl={paper.pdfUrl} />
+        </div>
       ) : (
         <div className="flex min-h-[320px] items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white p-6 text-center text-xs text-slate-500">
           {paper.rendering ? (

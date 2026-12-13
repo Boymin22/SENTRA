@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils/cn";
+import { PdfCanvasPreview } from "./PdfCanvasPreview";
 
 export function PaperPdfPreview({
   pdfUrl,
@@ -41,16 +42,17 @@ export function PaperPdfPreview({
         )}
       >
         <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-sentra-red" />
-        Menyiapkan PDF…
+        {emptyText}
       </div>
     );
   }
 
   return (
-    <iframe
-      title="Pratinjau PDF F4"
-      src={`${pdfUrl}#toolbar=0&navpanes=0&view=FitH`}
-      className={cn("w-full bg-white", heightClass, className)}
-    />
+    <div
+      data-testid="paper-pdf-canvas"
+      className={cn("bg-slate-200", heightClass, className)}
+    >
+      <PdfCanvasPreview pdfUrl={pdfUrl} />
+    </div>
   );
 }

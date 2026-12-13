@@ -20,7 +20,9 @@ for (const model of ["B3", "B4"]) {
       "ready",
       { timeout: 45_000 },
     );
-    await expect(page.locator('iframe[title="PDF pdfme"]')).toBeVisible();
+    await expect(
+      page.getByTestId("pdfme-preview").locator("canvas"),
+    ).toBeVisible();
 
     const downloadPromise = page.waitForEvent("download", { timeout: 30_000 });
     await page.locator("#paperLabDownloadPdfme").click();

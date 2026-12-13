@@ -124,131 +124,136 @@ export function InputView() {
   }
 
   return (
-    <div className="space-y-5">
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sentra-red">
-          Input Laporan
-        </p>
-        <h1 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
-          {category === "pelanggaran" ? "Formulir Pelanggaran" : "Formulir Sengketa"}
-        </h1>
-        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
-          {category === "pelanggaran"
-            ? "Isi formulir di panel kiri; PDF F4 diperbarui otomatis. Simpan untuk menambahkan dokumen ke arsip."
-            : "Blangko PSPP akan tersedia setelah template pdfme-nya ditambahkan."}
-        </p>
-      </div>
+    <div className="flex flex-col gap-4 xl:h-full xl:min-h-0 xl:flex-row xl:overflow-hidden">
+      <div className="flex min-w-0 flex-col gap-4 xl:h-full xl:min-h-0 xl:w-[42%] xl:shrink-0">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sentra-red">
+            Input Laporan
+          </p>
+          <h1 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
+            {category === "pelanggaran" ? "Formulir Pelanggaran" : "Formulir Sengketa"}
+          </h1>
+          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
+            {category === "pelanggaran"
+              ? "Isi formulir di panel kiri; PDF F4 diperbarui otomatis. Simpan untuk menambahkan dokumen ke arsip."
+              : "Blangko PSPP akan tersedia setelah template pdfme-nya ditambahkan."}
+          </p>
+        </div>
 
-      <Card>
-        <CardContent className="flex flex-wrap items-end gap-4">
-          <div>
-            <p className="mb-1.5 text-[11px] font-semibold text-slate-600">Kategori</p>
-            <div className="flex rounded-md border border-slate-200 bg-slate-50 p-0.5">
-              {(
-                [
-                  ["pelanggaran", "Pelanggaran"],
-                  ["sengketa", "Sengketa"],
-                ] as Array<[Category, string]>
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => handleCategory(value)}
-                  className={cn(
-                    "rounded px-3 py-1.5 text-[11px] font-semibold transition",
-                    category === value
-                      ? "bg-white text-slate-900 shadow-sm"
-                      : "text-slate-500 hover:text-slate-800",
-                  )}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {category === "pelanggaran" && (
-            <>
-              <Field label="Formulir" htmlFor="inputModel" className="min-w-[240px] flex-1">
-                <select
-                  id="inputModel"
-                  value={model}
-                  onChange={(event) => handleModel(event.target.value)}
-                  className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-sentra-red focus:ring-2 focus:ring-sentra-red/15"
-                >
-                  {PELANGGARAN_MODELS.map((option) => {
-                    const supported = hasPdfmeTemplate(option.code);
-                    return (
-                      <option key={option.code} value={option.code} disabled={!supported}>
-                        {option.label}
-                        {supported ? "" : " — template pdfme belum tersedia"}
-                      </option>
-                    );
-                  })}
-                </select>
-              </Field>
-
-              <Field label="Tanggal Laporan" htmlFor="inputTanggal" className="min-w-[240px] flex-1">
-                <Input
-                  id="inputTanggal"
-                  value={tanggal}
-                  onChange={(event) => setTanggal(event.target.value)}
-                  placeholder="Senin, 2 November 2026"
-                />
-              </Field>
-            </>
-          )}
-        </CardContent>
-      </Card>
-
-      {category === "sengketa" ? (
         <Card>
-          <CardContent className="space-y-2 py-10 text-center text-xs text-slate-600">
-            <p className="font-semibold text-slate-800">
-              Blangko PSPP belum tersedia dalam pdfme.
-            </p>
-            <p>
-              Template pdfme PSPP 1–27 belum dibuat. Setelah template tersedia,
-              form dan pratinjau PDF akan muncul di sini.
-            </p>
+          <CardContent className="flex flex-wrap items-end gap-4">
+            <div>
+              <p className="mb-1.5 text-[11px] font-semibold text-slate-600">Kategori</p>
+              <div className="flex rounded-md border border-slate-200 bg-slate-50 p-0.5">
+                {(
+                  [
+                    ["pelanggaran", "Pelanggaran"],
+                    ["sengketa", "Sengketa"],
+                  ] as Array<[Category, string]>
+                ).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => handleCategory(value)}
+                    className={cn(
+                      "rounded px-3 py-1.5 text-[11px] font-semibold transition",
+                      category === value
+                        ? "bg-white text-slate-900 shadow-sm"
+                        : "text-slate-500 hover:text-slate-800",
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {category === "pelanggaran" && (
+              <>
+                <Field label="Formulir" htmlFor="inputModel" className="min-w-[220px] flex-1">
+                  <select
+                    id="inputModel"
+                    value={model}
+                    onChange={(event) => handleModel(event.target.value)}
+                    className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-sentra-red focus:ring-2 focus:ring-sentra-red/15"
+                  >
+                    {PELANGGARAN_MODELS.map((option) => {
+                      const supported = hasPdfmeTemplate(option.code);
+                      return (
+                        <option key={option.code} value={option.code} disabled={!supported}>
+                          {option.label}
+                          {supported ? "" : " (template pdfme belum tersedia)"}
+                        </option>
+                      );
+                    })}
+                  </select>
+                </Field>
+
+                <Field label="Tanggal Laporan" htmlFor="inputTanggal" className="min-w-[220px] flex-1">
+                  <Input
+                    id="inputTanggal"
+                    value={tanggal}
+                    onChange={(event) => setTanggal(event.target.value)}
+                    placeholder="Senin, 2 November 2026"
+                  />
+                </Field>
+              </>
+            )}
           </CardContent>
         </Card>
-      ) : (
-        <>
-          {schemaError && <Alert tone="error">{schemaError}</Alert>}
-          {saveError && <Alert tone="error">{saveError}</Alert>}
-          {message && (
-            <Alert tone="success">
-              {message}{" "}
-              {savedId && (
-                <Link href="/arsip" className="font-semibold underline underline-offset-2">
-                  Buka Arsip
-                </Link>
-              )}
-            </Alert>
-          )}
 
-          <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-            <div className="space-y-4">
-              {sections.length === 0 ? (
-                <Card>
-                  <CardContent className="flex items-center justify-center gap-2 py-16 text-xs text-slate-500">
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-sentra-red" />
-                    Memuat formulir…
-                  </CardContent>
-                </Card>
-              ) : (
-                <LaporanForm
-                  sections={sections}
-                  data={data}
-                  disabled={saving}
-                  onChange={(key, value) =>
-                    setData((current) => ({ ...current, [key]: value }))
-                  }
-                />
-              )}
+        {category === "sengketa" ? (
+          <Card>
+            <CardContent className="space-y-2 py-10 text-center text-xs text-slate-600">
+              <p className="font-semibold text-slate-800">
+                Blangko PSPP belum tersedia dalam pdfme.
+              </p>
+              <p>
+                Template pdfme PSPP 1–27 belum dibuat. Setelah template tersedia,
+                form dan pratinjau PDF akan muncul di sini.
+              </p>
+            </CardContent>
+          </Card>
+        ) : (
+          <>
+            {schemaError && <Alert tone="error">{schemaError}</Alert>}
+            {saveError && <Alert tone="error">{saveError}</Alert>}
+            {message && (
+              <Alert tone="success">
+                {message}{" "}
+                {savedId && (
+                  <Link href="/arsip" className="font-semibold underline underline-offset-2">
+                    Buka Arsip
+                  </Link>
+                )}
+              </Alert>
+            )}
 
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="flex min-h-0 flex-1 flex-col gap-3">
+              <div
+                data-testid="laporan-form-scroll"
+                className="min-h-0 xl:flex-1 xl:overflow-y-auto xl:pr-2"
+              >
+                {sections.length === 0 ? (
+                  <Card>
+                    <CardContent className="flex items-center justify-center gap-2 py-16 text-xs text-slate-500">
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-sentra-red" />
+                      Memuat formulir…
+                    </CardContent>
+                  </Card>
+                ) : (
+                  <LaporanForm
+                    sections={sections}
+                    data={data}
+                    disabled={saving}
+                    onChange={(key, value) =>
+                      setData((current) => ({ ...current, [key]: value }))
+                    }
+                  />
+                )}
+              </div>
+
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
                 <Button
                   onClick={handleSave}
                   loading={saving}
@@ -262,17 +267,26 @@ export function InputView() {
                 </Button>
               </div>
             </div>
+          </>
+        )}
+      </div>
 
-            <div className="self-start xl:sticky xl:top-20">
-              <LaporanPreview
-                pdfUrl={livePaper.pdfUrl}
-                rendering={livePaper.rendering}
-                error={livePaper.error}
-              />
-            </div>
+      <div
+        data-testid="laporan-preview-panel"
+        className="min-w-0 xl:h-full xl:min-h-0 xl:flex-1"
+      >
+        {category === "sengketa" ? (
+          <div className="flex h-[70vh] items-center justify-center rounded-lg border border-slate-200 bg-slate-200 p-6 text-center text-xs text-slate-500 xl:h-full">
+            Pratinjau PDF PSPP belum tersedia.
           </div>
-        </>
-      )}
+        ) : (
+          <LaporanPreview
+            pdfUrl={livePaper.pdfUrl}
+            rendering={livePaper.rendering}
+            error={livePaper.error}
+          />
+        )}
+      </div>
     </div>
   );
 }

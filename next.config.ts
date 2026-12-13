@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   // reactStrictMode dimatikan karena aplikasi ini memakai banyak manipulasi DOM
   // imperatif (lembar kerja F4, preview cetak, upload bukti) yang tidak idempotent.
   reactStrictMode: false,
+  devIndicators: false,
   images: {
     unoptimized: true,
   },

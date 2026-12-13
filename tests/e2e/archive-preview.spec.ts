@@ -26,9 +26,9 @@ test("arsip menampilkan daftar dan pratinjau PDF pdfme", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Budi Santoso, S.Sos." }),
   ).toBeVisible();
-  await expect(page.locator('iframe[title="Pratinjau PDF F4"]')).toBeVisible({
-    timeout: 45_000,
-  });
+  await expect(
+    page.getByTestId("paper-pdf-canvas").locator("canvas"),
+  ).toBeVisible({ timeout: 45_000 });
   await expect(page.getByRole("button", { name: "Unduh PDF" })).toBeEnabled();
 
   expect(pageErrors).toEqual([]);
