@@ -1,0 +1,31 @@
+import { expect, test } from "@playwright/test";
+
+test("login React lalu dashboard memuat data", async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  await page.goto("/login");
+
+  await expect(
+    page.getByRole("heading", { name: "Masuk ke SENTRA" }),
+  ).toBeVisible();
+
+  await page.getByLabel("Username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(
+    page.getByRole("heading", { name: "Rekapitulasi SENTRA" }),
+  ).toBeVisible();
+
+  await expect(page.getByText("Total Berkas")).toBeVisible();
+  await expect(page.getByText("Budi Santoso, S.Sos.")).toBeVisible();
+
+  expect(pageErrors).toEqual([]);
+});
+
+test("aplikasi lama tetap tampil di root", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#loginScreen")).toBeVisible();
+});

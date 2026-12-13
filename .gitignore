@@ -18,6 +18,12 @@ build/
 *.log
 npm-debug.log*
 
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
 # Folder sementara uji ekspor PDF (dibuat & dihapus sendiri oleh test-pspp.mjs)
 tmp-pdf/
 

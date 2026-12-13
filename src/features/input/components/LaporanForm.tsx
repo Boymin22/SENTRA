@@ -1,0 +1,105 @@
+"use client";
+
+import { Field } from "@/components/ui/Field";
+import { Input } from "@/components/ui/Input";
+import { Textarea } from "@/components/ui/Textarea";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
+import { cn } from "@/lib/utils/cn";
+import type { LaporanField, LaporanSection } from "../hooks/use-laporan-schema";
+
+function FieldControl({
+  field,
+  value,
+  disabled,
+  onChange,
+}: {
+  field: LaporanField;
+  value: string;
+  disabled: boolean;
+  onChange: (value: string) => void;
+}) {
+  if (field.type === "select") {
+    return (
+      <select
+        id={`laporan_${field.key}`}
+        value={value}
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.value)}
+        className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-sentra-red focus:ring-2 focus:ring-sentra-red/15 disabled:bg-slate-100"
+      >
+        <option value="">— Pilih —</option>
+        {(field.options ?? []).map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+    );
+  }
+
+  if (field.type === "textarea") {
+    return (
+      <Textarea
+        id={`laporan_${field.key}`}
+        value={value}
+        rows={field.rows ?? 3}
+        disabled={disabled}
+        placeholder={field.placeholder}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    );
+  }
+
+  return (
+    <Input
+      id={`laporan_${field.key}`}
+      value={value}
+      disabled={disabled}
+      placeholder={field.placeholder}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  );
+}
+
+export function LaporanForm({
+  sections,
+  data,
+  disabled,
+  onChange,
+}: {
+  sections: LaporanSection[];
+  data: Record<string, string>;
+  disabled: boolean;
+  onChange: (key: string, value: string) => void;
+}) {
+  return (
+    <div className="space-y-4">
+      {sections.map((section) => (
+        <Card key={section.title}>
+          <CardHeader>
+            <CardTitle>{section.title}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {section.fields.map((field) => (
+                <Field
+                  key={field.key}
+                  label={field.label}
+                  htmlFor={`laporan_${field.key}`}
+                  className={cn(field.span === 2 && "sm:col-span-2")}
+                >
+                  <FieldControl
+                    field={field}
+                    value={data[field.key] ?? ""}
+                    disabled={disabled}
+                    onChange={(value) => onChange(field.key, value)}
+                  />
+                </Field>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+}

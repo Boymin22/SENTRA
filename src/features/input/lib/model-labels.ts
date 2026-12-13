@@ -1,0 +1,15 @@
+export interface LaporanModelOption {
+  code: string;
+  label: string;
+}
+
+export const PELANGGARAN_MODELS: LaporanModelOption[] = [
+  { code: "B1", label: "B.1 — Formulir Laporan" },
+  { code: "B3", label: "B.3 — Tanda Bukti Penyampaian Laporan" },
+  { code: "B3_1", label: "B.3.1 — Tanda Bukti Perbaikan Laporan" },
+  { code: "B4", label: "B.4 — Pencabutan Laporan" },
+];
+
+export function getLaporanModel(code: string) {
+  return PELANGGARAN_MODELS.find((model) => model.code === code);
+}
