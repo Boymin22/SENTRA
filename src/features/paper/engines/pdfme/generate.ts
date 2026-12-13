@@ -5,8 +5,10 @@ import {
   B4_PDFME_TEMPLATE,
   type PdfmeDocumentTemplate,
 } from "./templates/b4";
+import { B3_PDFME_TEMPLATE } from "./templates/b3";
 
 const TEMPLATES: Record<string, PdfmeDocumentTemplate> = {
+  B3: B3_PDFME_TEMPLATE,
   B4: B4_PDFME_TEMPLATE,
 };
 
@@ -44,7 +46,11 @@ export async function generatePdfmeBlob(
 
   const bytes = await generate({
     template,
-    inputs: [data as Record<string, string>],
+    inputs: [
+      (definition.mapInput
+        ? definition.mapInput(data)
+        : data) as Record<string, string>,
+    ],
     plugins: { Text: text },
   });
 
