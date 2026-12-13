@@ -60,11 +60,11 @@ export function Sidebar() {
           className={cn(
             "flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-5",
             expanded
-              ? "lg:justify-start lg:px-5"
-              : "lg:justify-center lg:px-0",
+              ? "lg:justify-start lg:gap-3 lg:px-5"
+              : "lg:justify-center lg:gap-0 lg:px-0",
           )}
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white p-1.5">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/sentra/logo-bawaslu-lambang.png"
@@ -95,15 +95,15 @@ export function Sidebar() {
             aria-pressed={sidebarPinned}
             aria-label={sidebarPinned ? "Ciutkan sidebar" : "Buka sidebar"}
             className={cn(
-              "mb-2 hidden w-full items-center gap-3 rounded-md px-3 py-2 text-[11px] font-medium text-slate-400 transition hover:bg-white/10 hover:text-white lg:flex",
+              "mb-2 hidden w-full items-center gap-3 rounded-lg px-3 py-2.5 text-[11px] font-medium text-slate-400 transition hover:bg-white/10 hover:text-white lg:flex",
               expanded
-                ? "lg:justify-start lg:px-3"
-                : "lg:justify-center lg:px-0",
+                ? "lg:h-auto lg:w-full lg:justify-start lg:px-3 lg:py-2.5"
+                : "lg:h-12 lg:w-12 lg:justify-center lg:gap-0 lg:p-0",
             )}
           >
             <i
               className={cn(
-                "fa-solid w-4 shrink-0 text-center",
+                "fa-solid w-6 shrink-0 text-center text-[18px]",
                 sidebarPinned ? "fa-angles-left" : "fa-angles-right",
               )}
               aria-hidden
@@ -129,10 +129,10 @@ export function Sidebar() {
                 aria-current={active ? "page" : undefined}
                 title={expanded ? undefined : item.label}
                 className={cn(
-                  "flex items-center gap-3 rounded-md px-3 py-2.5 text-xs font-medium transition",
+                  "flex items-center gap-3 rounded-lg px-3 py-2.5 text-xs font-medium transition",
                   expanded
-                    ? "lg:justify-start lg:px-3"
-                    : "lg:justify-center lg:px-0",
+                    ? "lg:h-auto lg:w-full lg:justify-start lg:px-3 lg:py-2.5"
+                    : "lg:h-12 lg:w-12 lg:justify-center lg:gap-0 lg:p-0",
                   active
                     ? "bg-sentra-red text-white"
                     : "text-slate-300 hover:bg-white/10 hover:text-white",
@@ -140,7 +140,7 @@ export function Sidebar() {
               >
                 <i
                   className={cn(
-                    "fa-solid w-4 shrink-0 text-center",
+                    "fa-solid w-6 shrink-0 text-center text-[20px]",
                     item.icon,
                   )}
                   aria-hidden
@@ -172,23 +172,23 @@ export function Sidebar() {
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-[11px] font-medium text-slate-400 transition hover:bg-white/10 hover:text-white lg:hidden"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[11px] font-medium text-slate-400 transition hover:bg-white/10 hover:text-white lg:hidden"
           >
-            <i className="fa-solid fa-xmark w-4 shrink-0 text-center" aria-hidden />
+            <i className="fa-solid fa-xmark w-5 shrink-0 text-center text-[18px]" aria-hidden />
             <span className="whitespace-nowrap">Tutup menu</span>
           </button>
 
           <Link
             href="/legacy"
             className={cn(
-              "flex items-center gap-3 rounded-md px-3 py-2 text-[11px] font-medium text-slate-400 transition hover:bg-white/10 hover:text-white",
+              "flex items-center gap-3 rounded-lg px-3 py-2 text-[11px] font-medium text-slate-400 transition hover:bg-white/10 hover:text-white",
               expanded
-                ? "lg:justify-start lg:px-3"
-                : "lg:justify-center lg:px-0",
+                ? "lg:h-auto lg:w-full lg:justify-start lg:px-3 lg:py-2"
+                : "lg:h-12 lg:w-12 lg:justify-center lg:gap-0 lg:p-0",
             )}
           >
             <i
-              className="fa-solid fa-arrow-up-right-from-square w-4 shrink-0 text-center text-[10px]"
+              className="fa-solid fa-arrow-up-right-from-square w-5 shrink-0 text-center text-[18px]"
               aria-hidden
             />
             <span
@@ -205,3 +205,4 @@ export function Sidebar() {
     </>
   );
 }
+
