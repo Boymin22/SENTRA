@@ -1,0 +1,52 @@
+import { expect, test } from "@playwright/test";
+import fs from "node:fs";
+import { PDFDocument } from "@pdfme/pdf-lib";
+
+test("pdfme B.4 menghasilkan PDF F4 vektor", async ({ page }) => {
+  test.setTimeout(90_000);
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  await page.goto("/login");
+  await page.getByLabel("Username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto("/dev/paper-lab?model=B4");
+  await expect(page.getByTestId("paper-lab-status")).toHaveAttribute(
+    "data-status",
+    "ready",
+    { timeout: 45_000 },
+  );
+
+  await page.locator("#paperLabEngine").selectOption("pdfme");
+  await expect(page.getByTestId("paper-lab-status")).toHaveAttribute(
+    "data-engine",
+    "pdfme",
+  );
+  await expect(page.getByTestId("paper-lab-status")).toHaveAttribute(
+    "data-status",
+    "ready",
+    { timeout: 60_000 },
+  );
+  await expect(page.locator('iframe[title="PDF pdfme"]')).toBeVisible();
+
+  const downloadPromise = page.waitForEvent("download", { timeout: 30_000 });
+  await page.locator("#paperLabDownloadPdfme").click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("SENTRA_B4_pdfme.pdf");
+
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const bytes = fs.readFileSync(path!);
+  expect(bytes.subarray(0, 4).toString()).toBe("%PDF");
+
+  const pdf = await PDFDocument.load(bytes);
+  expect(pdf.getPageCount()).toBe(1);
+  const [size] = pdf.getPages().map((item) => item.getSize());
+  expect(size.width).toBeCloseTo(609.12, 0);
+  expect(size.height).toBeCloseTo(935.04, 0);
+
+  expect(pageErrors).toEqual([]);
+});

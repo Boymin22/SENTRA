@@ -1,0 +1,164 @@
+/**
+ * Data contoh untuk lab renderer dokumen.
+ *
+ * Dipakai halaman /dev/paper-lab dan tes Playwright. Sengaja berisi teks
+ * panjang pada kolom uraian/alasan agar masalah overflow cepat terlihat.
+ */
+
+export interface PaperSample {
+  model: string;
+  label: string;
+  /** Teks yang wajib muncul di pratinjau. */
+  mustContain: string;
+  data: Record<string, string>;
+}
+
+const B1: PaperSample = {
+  model: "B1",
+  label: "B.1 — Formulir Laporan",
+  mustContain: "Ahmad Contoh",
+  data: {
+    nomor: "001/LP/PL/Kota-Pasuruan/2026",
+    pelapor_nama: "Ahmad Contoh",
+    pelapor_ttl: "Pasuruan, 1 Januari 1990",
+    pelapor_jk: "Laki-laki",
+    pelapor_pekerjaan: "Swasta",
+    pelapor_wni: "WNI",
+    pelapor_alamat: "Jl. Contoh No. 12, Kelurahan Purworejo, Kota Pasuruan",
+    pelapor_hp: "0812-3456-7890",
+    pelapor_email: "ahmad.contoh@example.com",
+    terlapor_nama: "Terlapor Contoh",
+    terlapor_hp: "0813-1111-2222",
+    terlapor_alamat: "Jl. Terlapor No. 5, Kota Pasuruan",
+    peristiwa_nama: "Dugaan pelanggaran administrasi Pemilu",
+    peristiwa_tempat: "Kantor KPU Kota Pasuruan",
+    peristiwa_tgl_kejadian: "Senin, 12 Januari 2026",
+    peristiwa_tgl_diketahui: "Selasa, 13 Januari 2026",
+    saksi1_nama: "Saksi Satu",
+    saksi1_hp: "0811-1111-1111",
+    saksi1_alamat: "Jl. Saksi Satu No. 1",
+    saksi2_nama: "Saksi Dua",
+    saksi2_hp: "0811-2222-2222",
+    saksi2_alamat: "Jl. Saksi Dua No. 2",
+    saksi3_nama: "Saksi Tiga",
+    saksi3_hp: "0811-3333-3333",
+    saksi3_alamat: "Jl. Saksi Tiga No. 3",
+    bukti_a: "Salinan surat keputusan",
+    bukti_b: "Dokumentasi foto kegiatan",
+    uraian:
+      "Pada hari Senin, 12 Januari 2026, terjadi dugaan pelanggaran administrasi " +
+      "Pemilu di Kantor KPU Kota Pasuruan. Pelapor melihat dan mencatat kejadian " +
+      "tersebut, kemudian menyampaikan laporan ini disertai bukti-bukti yang relevan. " +
+      "Uraian ini sengaja dibuat panjang untuk menguji apakah teks tetap berada di " +
+      "dalam kertas dan tidak menabrak bagian tanda tangan di bawahnya.",
+    dilaporkan_di: "Kota Pasuruan",
+    dilaporkan_pukul: "10.00 WIB",
+    tanggal: "Rabu, 14 Januari 2026",
+    dilaporkan_tgl: "Rabu, 14 Januari 2026",
+    penerima: "Petugas Penerima",
+    ttd_penerima: "Petugas Penerima",
+    ttd_pelapor: "Ahmad Contoh",
+  },
+};
+
+const B3: PaperSample = {
+  model: "B3",
+  label: "B.3 — Tanda Bukti Penyampaian Laporan",
+  mustContain: "Ahmad Contoh",
+  data: {
+    nomor: "002/TBPL/2026",
+    pelapor: "Ahmad Contoh",
+    nama: "Ahmad Contoh",
+    pelapor_nama: "Ahmad Contoh",
+    ttl: "Pasuruan, 1 Januari 1990",
+    hp: "0812-3456-7890",
+    alamat: "Jl. Contoh No. 12, Kota Pasuruan",
+    waktu: "10.00 WIB",
+    tanggal: "Rabu, 14 Januari 2026",
+    haritgl: "Rabu, 14 Januari 2026",
+    dok1: "Formulir Laporan Model B.1",
+    dok1_bentuk: "Formulir Laporan Model B.1",
+    dok1_jml: "1 Rangkap",
+    bukti_a: "Salinan surat keputusan",
+    dok2_bentuk: "Salinan surat keputusan",
+    dok2_jml: "1 Bundel",
+    bukti_b: "Dokumentasi foto kegiatan",
+    dok3_bentuk: "Dokumentasi foto kegiatan",
+    dok3_jml: "1 Lembar",
+    tempat_tgl_ttd: "Pasuruan, 14 Januari 2026",
+    penerima: "Petugas Penerima",
+    ttd_penerima: "Petugas Penerima",
+  },
+};
+
+const B3_1: PaperSample = {
+  ...B3,
+  model: "B3_1",
+  label: "B.3.1 — Tanda Bukti Perbaikan Laporan",
+};
+
+const B4: PaperSample = {
+  model: "B4",
+  label: "B.4 — Pencabutan Laporan",
+  mustContain: "kekeluargaan",
+  data: {
+    di_tempat: "Kota Pasuruan",
+    hari_lapor: "Rabu",
+    tanggal: "14 Januari 2026",
+    tgl_lapor: "14 Januari 2026",
+    nomor: "002/TBPL/2026",
+    nomor_tbpl: "002/TBPL/2026",
+    alasan:
+      "Pelapor mencabut laporan karena telah menyelesaikan permasalahan secara " +
+      "kekeluargaan dan tidak akan melanjutkan proses laporan ini. Alasan ini " +
+      "ditulis panjang untuk memastikan paragraf tetap rapi di dalam kertas F4.",
+    tempat_tgl_ttd: "Pasuruan, 15 Januari 2026",
+    pelapor: "Ahmad Contoh",
+    pelapor_nama: "Ahmad Contoh",
+    ttd_pelapor: "Ahmad Contoh",
+  },
+};
+
+const PSPP1: PaperSample = {
+  model: "PSPP1",
+  label: "PSPP 1 — Permohonan Penyelesaian Sengketa",
+  mustContain: "Pemohon Contoh",
+  data: {
+    nomor: "001/PSPP/KOTA/2026",
+    lampiran: "1 berkas",
+    pspp1_id_1: "Pemohon Contoh",
+    pspp1_id_2: "WNI",
+    pspp1_id_3: "Jl. Pemohon No. 10, Kota Pasuruan",
+    pspp1_id_4: "0812-0000-1111",
+    pspp1_id_5: "pemohon@example.com",
+    pspp1_id_6: "KPU Kota Pasuruan",
+    pspp1_id_7: "Lembaga Penyelenggara Pemilu",
+    pspp1_id_8: "Jl. Termohon No. 2, Kota Pasuruan",
+    pspp1_id_9: "0812-0000-2222",
+    pspp1_id_10: "termohon@example.com",
+    pspp1_partai: "Partai Contoh",
+    pspp1_surat_kuasa_nomor: "01/SK/2026",
+    pspp1_surat_kuasa_tanggal: "10 Januari 2026",
+    pspp1_kuasa_1: "Kuasa Satu",
+    pspp1_kuasa_2: "Kuasa Dua",
+    pspp1_advokat_kedudukan: "Kota Pasuruan",
+    pspp1_advokat_alamat: "Jl. Advokat No. 7",
+    pspp1_advokat_telp: "0812-0000-3333",
+    pspp1_advokat_nomor: "01/ADV/2026",
+    pspp1_advokat_email: "advokat@example.com",
+    pspp1_objek_nomor: "123/KPU/2026",
+    pspp1_objek_tahun: "2026",
+    pspp1_objek_tentang: "Keputusan penetapan peserta Pemilu",
+    pspp1_objek_tanggal: "5 Januari 2026",
+    pspp1_termohon_kedudukan: "Kota Pasuruan",
+    pspp1_termohon_alamat: "Jl. Termohon No. 2, Kota Pasuruan",
+    pspp1_termohon_telp: "0812-0000-2222",
+    pspp1_kota_tanggal: "Pasuruan, 14 Januari 2026",
+  },
+};
+
+export const PAPER_SAMPLES: PaperSample[] = [B1, B3, B3_1, B4, PSPP1];
+
+export function getPaperSample(model: string) {
+  return PAPER_SAMPLES.find((sample) => sample.model === model);
+}
