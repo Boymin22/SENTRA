@@ -86,9 +86,9 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
 
     (async () => {
       try {
-        const [ui, schemas, pdfResponse] = await Promise.all([
+        const [ui, engine, pdfResponse] = await Promise.all([
           import("@pdfme/ui"),
-          import("@pdfme/schemas"),
+          import("../engines/pdfme/plugins"),
           fetch(definition.basePdfUrl, { credentials: "include" }),
         ]);
 
@@ -104,7 +104,7 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
         instance = new ui.Designer({
           domContainer: containerRef.current,
           template: { basePdf, schemas: [resolved.fields] },
-          plugins: { Text: schemas.text },
+          plugins: engine.PDFME_PLUGINS,
           options: {
             lang: "en",
             zoomLevel: 1,
@@ -331,7 +331,10 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
             Editor Template pdfme
           </h1>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
-            Geser dan ubah ukuran field di atas blangko. Klik{" "}
+            Geser dan ubah ukuran field di atas blangko. Toolbar kiri berisi
+            Teks, Tabel, Gambar, Garis, Kotak, Elips, Tanda Tangan, SVG, dan QR.
+            Kop, label, dan garis tabel dari blangko resmi tetap; tambahkan
+            elemen baru lewat toolbar bila perlu menimpanya. Klik{" "}
             <span className="font-semibold text-slate-700">Simpan ke proyek</span>{" "}
             agar hasilnya dipakai generator PDF. Halaman ini hanya aktif saat
             development.

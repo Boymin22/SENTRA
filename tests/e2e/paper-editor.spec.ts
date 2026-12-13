@@ -23,6 +23,18 @@ test("editor template pdfme memuat blangko dan field B3", async ({ page }) => {
     page.getByTestId("paper-template-designer").locator("canvas").first(),
   ).toBeVisible();
   await expect(
+    page.locator(".pdfme-designer-plugin-table"),
+  ).toBeVisible();
+  await expect(
+    page.locator(".pdfme-designer-plugin-image"),
+  ).toBeVisible();
+  await expect(
+    page.locator(".pdfme-designer-plugin-line"),
+  ).toBeVisible();
+  await expect(
+    page.locator(".pdfme-designer-plugin-rectangle"),
+  ).toBeVisible();
+  await expect(
     editor.getByRole("button", { name: "Simpan ke proyek" }),
   ).toBeEnabled();
 

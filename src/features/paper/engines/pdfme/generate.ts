@@ -1,10 +1,10 @@
 import type { Template } from "@pdfme/common";
 import { generate } from "@pdfme/generator";
-import { text } from "@pdfme/schemas";
 import {
   PDFME_TEMPLATES,
   getPdfmeTemplateDefinition,
 } from "./templates";
+import { PDFME_PLUGINS } from "./plugins";
 import { resolvePdfmeFields } from "./template-source";
 
 export function hasPdfmeTemplate(model: string) {
@@ -41,14 +41,32 @@ export async function generatePdfmeBlob(
     schemas: [resolved.fields],
   };
 
+  /**
+   * Field yang ditambahkan dari editor punya nilai awal di `content`.
+   * Gabungkan sebagai input default supaya label, tabel, dan gambar baru
+   * tetap tercetak walaupun formulir tidak mengirim nilai untuk field itu.
+   */
+  const defaultContent = Object.fromEntries(
+    resolved.fields
+      .filter(
+        (field) =>
+          typeof field.content === "string" && field.content.length > 0,
+      )
+      .map((field) => [field.name, field.content as string]),
+  );
+  const mappedInput = definition.mapInput
+    ? definition.mapInput(data)
+    : data;
+
   const bytes = await generate({
     template,
     inputs: [
-      (definition.mapInput
-        ? definition.mapInput(data)
-        : data) as Record<string, string>,
+      {
+        ...defaultContent,
+        ...mappedInput,
+      } as Record<string, string>,
     ],
-    plugins: { Text: text },
+    plugins: PDFME_PLUGINS,
   });
 
   return new Blob([bytes.slice().buffer], { type: "application/pdf" });
