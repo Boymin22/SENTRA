@@ -25,7 +25,15 @@ test("login React lalu dashboard memuat data", async ({ page }) => {
   expect(pageErrors).toEqual([]);
 });
 
-test("aplikasi lama tetap tampil di root", async ({ page }) => {
+test("root mengarah ke login untuk pengunjung baru", async ({ page }) => {
   await page.goto("/");
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(
+    page.getByRole("heading", { name: "Masuk ke SENTRA" }),
+  ).toBeVisible();
+});
+
+test("aplikasi lama tetap tampil di /legacy", async ({ page }) => {
+  await page.goto("/legacy");
   await expect(page.locator("#loginScreen")).toBeVisible();
 });

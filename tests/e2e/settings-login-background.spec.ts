@@ -5,7 +5,7 @@ const PNG = Buffer.from(
   "base64",
 );
 
-test("foto latar login bisa diunggah, aktif, dan tampil di login", async ({
+test("foto latar login bisa diedit, diunggah, aktif, dan tampil di login", async ({
   page,
   browser,
 }) => {
@@ -23,15 +23,25 @@ test("foto latar login bisa diunggah, aktif, dan tampil di login", async ({
     page.getByRole("heading", { name: "Foto Latar Halaman Login" }),
   ).toBeVisible();
 
-  const fileName = `latar-e2e-${Date.now()}.png`;
-  await page.locator("#loginBackgroundFiles").setInputFiles({
+  const baseName = `latar-e2e-${Date.now()}`;
+  const fileName = `${baseName}.png`;
+  const uploadedName = `${baseName}.jpg`;
+  await page.getByRole("button", { name: "Tambah Foto" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Edit Foto Latar Login" }),
+  ).toBeVisible();
+
+  await page.locator("#loginBackgroundEditorFile").setInputFiles({
     name: fileName,
     mimeType: "image/png",
     buffer: PNG,
   });
 
-  await expect(page.getByText("1 foto berhasil diunggah.")).toBeVisible();
-  await expect(page.getByText(fileName)).toBeVisible();
+  await expect(page.locator("canvas")).toBeVisible();
+  await page.getByRole("button", { name: /Terapkan & Tambahkan/ }).click();
+
+  await expect(page.getByText("Foto latar berhasil ditambahkan.")).toBeVisible();
+  await expect(page.getByText(uploadedName)).toBeVisible();
   await expect(page.getByText("Aktif", { exact: true })).toBeVisible();
 
   const context = await browser.newContext();
@@ -47,8 +57,8 @@ test("foto latar login bisa diunggah, aktif, dan tampil di login", async ({
   const listPayload = (await listResponse.json()) as {
     photos?: Array<{ id: string; name: string }>;
   };
-  const uploaded = listPayload.photos?.find(
-    (photo) => photo.name === fileName,
+  const uploaded = listPayload.photos?.find((photo) =>
+    photo.name.startsWith(baseName),
   );
   if (uploaded) {
     await page.request.delete("/api/login-background", {

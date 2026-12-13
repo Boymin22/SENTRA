@@ -14,6 +14,7 @@ test("pusat cetak menampilkan pratinjau F4 dan PSPP", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Cetak & Pratinjau F4" }),
   ).toBeVisible();
+  await page.getByRole("button", { name: /Budi Santoso/ }).click();
   await expect(
     page.getByRole("heading", { name: "Budi Santoso, S.Sos." }),
   ).toBeVisible();

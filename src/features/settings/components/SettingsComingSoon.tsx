@@ -30,7 +30,7 @@ export function SettingsComingSoon({
         </ul>
         <p className="rounded-md border border-amber-200 bg-amber-50 px-3.5 py-3 text-xs leading-relaxed text-amber-900">
           Sementara ini gunakan{" "}
-          <Link href="/" className="font-semibold underline underline-offset-2">
+          <Link href="/legacy" className="font-semibold underline underline-offset-2">
             aplikasi lama
           </Link>{" "}
           untuk pengaturan ini. Data yang sudah ada tetap aman.

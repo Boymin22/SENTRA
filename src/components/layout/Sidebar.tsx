@@ -79,7 +79,7 @@ export function Sidebar() {
 
         <div className="border-t border-white/10 px-4 py-3">
           <Link
-            href="/"
+            href="/legacy"
             className="flex items-center gap-2 text-[11px] font-medium text-slate-400 transition hover:text-white"
           >
             <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden />

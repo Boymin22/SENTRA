@@ -28,7 +28,11 @@ test("arsip menampilkan daftar dan pratinjau kertas F4", async ({ page }) => {
 
   await page.getByRole("button", { name: "Tutup" }).click();
 
-  const psppRow = page.getByRole("row", { name: /Belum diisi/ });
+  const psppRow = page
+    .getByRole("row", { name: /Belum diisi/ })
+    .filter({ hasText: "PSPP 1" })
+    .filter({ hasText: "Sengketa" })
+    .first();
   await psppRow.getByRole("button", { name: "Lihat" }).click();
   await expect(page.locator(".paper-root .pspp-doc").first()).toBeVisible();
 

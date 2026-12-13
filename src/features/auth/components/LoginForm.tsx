@@ -245,7 +245,7 @@ export function LoginForm({
 
           <p className="mt-4 text-center text-[11px] leading-relaxed text-slate-500">
             Aplikasi baru sedang dimigrasi bertahap. Untuk sementara,{" "}
-            <a href="/" className="font-semibold text-sentra-red hover:underline">
+            <a href="/legacy" className="font-semibold text-sentra-red hover:underline">
               aplikasi lama
             </a>{" "}
             tetap tersedia.

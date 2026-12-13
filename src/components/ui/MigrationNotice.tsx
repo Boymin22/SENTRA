@@ -43,7 +43,7 @@ export function MigrationNotice({
 
           <div className="rounded-md border border-amber-200 bg-amber-50 px-3.5 py-3 text-xs leading-relaxed text-amber-900">
             Halaman ini belum aktif di antarmuka baru. Sementara ini, gunakan{" "}
-            <Link href="/" className="font-semibold underline underline-offset-2">
+            <Link href="/legacy" className="font-semibold underline underline-offset-2">
               aplikasi lama
             </Link>{" "}
             untuk modul tersebut. Aplikasi lama tetap berjalan normal.
