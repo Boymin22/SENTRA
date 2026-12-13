@@ -1,3 +1,5 @@
+import { triggerHtml2PdfDownload } from "../renderers/pdf";
+
 const HTML2PDF_SRC =
   "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
 
@@ -37,13 +39,10 @@ function safeFileName(title: string) {
   );
 }
 
-/** Unduh HTML kertas sebagai PDF F4 memakai pipeline lama. */
+/** Unduh HTML kertas sebagai PDF F4 memakai pipeline aplikasi baru. */
 export async function downloadPaperPDF(html: string, title: string) {
   if (!html) throw new Error("Belum ada dokumen untuk diunduh.");
   await loadHtml2Pdf();
-  const { triggerHtml2PdfDownload } = await import(
-    "@/lib/core/pdf-export.js"
-  );
   const fileName = `SENTRA_${safeFileName(title)}.pdf`;
   await triggerHtml2PdfDownload(html, fileName);
 }

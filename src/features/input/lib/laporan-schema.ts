@@ -1,0 +1,292 @@
+/* Skema formulir input laporan B.1, B.3, B.3.1, dan B.4. */
+
+export interface LaporanField {
+  key: string;
+  label: string;
+  type: "text" | "textarea" | "select";
+  options?: string[];
+  span?: number;
+  placeholder?: string;
+  rows?: number;
+}
+
+export interface LaporanSection {
+  title: string;
+  fields: LaporanField[];
+}
+
+export type LaporanSchemas = Record<string, LaporanSection[]>;
+
+export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
+  B1: [
+    {
+      title: "Identitas Laporan",
+      fields: [
+        {
+          key: "nomor",
+          label: "Nomor Laporan",
+          type: "text",
+          span: 2,
+          placeholder: "Contoh: 001/LP/PL/Kota-Pasuruan/…",
+        },
+      ],
+    },
+    {
+      title: "1. Identitas Pelapor",
+      fields: [
+        {
+          key: "pelapor_nama",
+          label: "Nama",
+          type: "text",
+          placeholder: "Nama lengkap pelapor",
+        },
+        {
+          key: "pelapor_ttl",
+          label: "Tempat / Tanggal Lahir",
+          type: "text",
+          placeholder: "Contoh: Pasuruan, 1 Januari 1990",
+        },
+        {
+          key: "pelapor_jk",
+          label: "Jenis Kelamin",
+          type: "select",
+          options: ["Laki-laki", "Perempuan"],
+        },
+        { key: "pelapor_pekerjaan", label: "Pekerjaan", type: "text" },
+        {
+          key: "pelapor_wni",
+          label: "Kewarganegaraan",
+          type: "text",
+          placeholder: "WNI / WNA",
+        },
+        {
+          key: "pelapor_alamat",
+          label: "Alamat",
+          type: "textarea",
+          span: 2,
+        },
+        { key: "pelapor_hp", label: "No. Telp / HP", type: "text" },
+        { key: "pelapor_email", label: "E-Mail", type: "text" },
+      ],
+    },
+    {
+      title: "2. Identitas Terlapor",
+      fields: [
+        { key: "terlapor_nama", label: "Nama", type: "text" },
+        { key: "terlapor_hp", label: "No. Telp / HP", type: "text" },
+        {
+          key: "terlapor_alamat",
+          label: "Alamat",
+          type: "textarea",
+          span: 2,
+        },
+      ],
+    },
+    {
+      title: "3. Peristiwa yang Dilaporkan",
+      fields: [
+        {
+          key: "peristiwa_nama",
+          label: "Peristiwa",
+          type: "text",
+          span: 2,
+        },
+        {
+          key: "peristiwa_tempat",
+          label: "Tempat Kejadian",
+          type: "text",
+          span: 2,
+        },
+        {
+          key: "peristiwa_tgl_kejadian",
+          label: "Hari & Tanggal Kejadian",
+          type: "text",
+        },
+        {
+          key: "peristiwa_tgl_diketahui",
+          label: "Hari & Tanggal Diketahui",
+          type: "text",
+        },
+      ],
+    },
+    {
+      title: "4. Saksi-saksi",
+      fields: [
+        { key: "saksi1_nama", label: "Saksi 1 — Nama", type: "text" },
+        {
+          key: "saksi1_hp",
+          label: "Saksi 1 — No. Telp / HP",
+          type: "text",
+        },
+        {
+          key: "saksi1_alamat",
+          label: "Saksi 1 — Alamat",
+          type: "text",
+          span: 2,
+        },
+        { key: "saksi2_nama", label: "Saksi 2 — Nama", type: "text" },
+        {
+          key: "saksi2_hp",
+          label: "Saksi 2 — No. Telp / HP",
+          type: "text",
+        },
+        {
+          key: "saksi2_alamat",
+          label: "Saksi 2 — Alamat",
+          type: "text",
+          span: 2,
+        },
+        { key: "saksi3_nama", label: "Saksi 3 — Nama", type: "text" },
+        {
+          key: "saksi3_hp",
+          label: "Saksi 3 — No. Telp / HP",
+          type: "text",
+        },
+        {
+          key: "saksi3_alamat",
+          label: "Saksi 3 — Alamat",
+          type: "text",
+          span: 2,
+        },
+      ],
+    },
+    {
+      title: "5. Bukti-Bukti",
+      fields: [
+        { key: "bukti_a", label: "Bukti a", type: "text", span: 2 },
+        { key: "bukti_b", label: "Bukti b", type: "text", span: 2 },
+      ],
+    },
+    {
+      title: "6. Uraian Singkat Kejadian",
+      fields: [
+        {
+          key: "uraian",
+          label: "Uraian kronologis",
+          type: "textarea",
+          span: 2,
+          rows: 6,
+        },
+      ],
+    },
+    {
+      title: "7. Tempat, Tanggal & Tanda Tangan",
+      fields: [
+        { key: "dilaporkan_di", label: "Dilaporkan di", type: "text" },
+        { key: "dilaporkan_pukul", label: "Pukul", type: "text" },
+        {
+          key: "tanggal",
+          label: "Hari & Tanggal Laporan",
+          type: "text",
+          span: 2,
+        },
+        { key: "penerima", label: "Nama Penerima Laporan", type: "text" },
+      ],
+    },
+  ],
+  B3: [
+    {
+      title: "Identitas Penerima Laporan",
+      fields: [
+        {
+          key: "nomor",
+          label: "Nomor Tanda Bukti",
+          type: "text",
+          span: 2,
+        },
+        { key: "pelapor", label: "Nama", type: "text" },
+        { key: "ttl", label: "Tempat / Tanggal Lahir", type: "text" },
+        { key: "hp", label: "No. Telp / HP", type: "text" },
+        { key: "waktu", label: "Waktu", type: "text" },
+        { key: "alamat", label: "Alamat", type: "textarea", span: 2 },
+        { key: "tanggal", label: "Hari & Tanggal", type: "text" },
+      ],
+    },
+    {
+      title: "Dokumen yang Disampaikan",
+      fields: [
+        {
+          key: "dok1",
+          label: "Dokumen 1 — Bentuk",
+          type: "text",
+          span: 2,
+        },
+        { key: "dok1_jml", label: "Dokumen 1 — Jumlah", type: "text" },
+        {
+          key: "bukti_a",
+          label: "Dokumen 2 — Bentuk",
+          type: "text",
+          span: 2,
+        },
+        { key: "dok2_jml", label: "Dokumen 2 — Jumlah", type: "text" },
+        {
+          key: "bukti_b",
+          label: "Dokumen 3 — Bentuk",
+          type: "text",
+          span: 2,
+        },
+        { key: "dok3_jml", label: "Dokumen 3 — Jumlah", type: "text" },
+      ],
+    },
+    {
+      title: "Tempat, Tanggal & Tanda Tangan",
+      fields: [
+        {
+          key: "tempat_tgl_ttd",
+          label: "Tempat & Tanggal",
+          type: "text",
+          span: 2,
+        },
+        { key: "penerima", label: "Nama Penerima Laporan", type: "text" },
+      ],
+    },
+  ],
+  B4: [
+    {
+      title: "Tujuan Pencabutan",
+      fields: [
+        {
+          key: "di_tempat",
+          label: "Ditujukan ke (di)",
+          type: "text",
+          span: 2,
+        },
+      ],
+    },
+    {
+      title: "Isi Pencabutan Laporan",
+      fields: [
+        { key: "hari_lapor", label: "Hari Laporan", type: "text" },
+        { key: "tanggal", label: "Tanggal Laporan", type: "text" },
+        {
+          key: "nomor",
+          label: "Nomor Tanda Bukti Penyampaian Laporan",
+          type: "text",
+          span: 2,
+        },
+        {
+          key: "alasan",
+          label: "Alasan Pencabutan",
+          type: "textarea",
+          span: 2,
+          rows: 4,
+        },
+      ],
+    },
+    {
+      title: "Tanda Tangan",
+      fields: [
+        {
+          key: "tempat_tgl_ttd",
+          label: "Tempat & Tanggal",
+          type: "text",
+          span: 2,
+        },
+        { key: "pelapor", label: "Nama Pelapor", type: "text" },
+      ],
+    },
+  ],
+};
+
+// B.3.1 memakai susunan isian yang sama dengan B.3.
+LAPORAN_FORM_SCHEMAS.B3_1 = LAPORAN_FORM_SCHEMAS.B3;

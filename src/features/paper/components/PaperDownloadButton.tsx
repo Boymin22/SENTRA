@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { showToast } from "@/lib/core/utils.js";
+import { showToast } from "@/lib/utils/toast";
 import { downloadPaperPDF } from "../lib/pdf-paper";
 
 export function PaperDownloadButton({

@@ -1,47 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  LAPORAN_FORM_SCHEMAS,
+  type LaporanSchemas,
+} from "../lib/laporan-schema";
 
-export interface LaporanField {
-  key: string;
-  label: string;
-  type: "text" | "textarea" | "select";
-  options?: string[];
-  span?: number;
-  placeholder?: string;
-  rows?: number;
-}
+export type {
+  LaporanField,
+  LaporanSection,
+  LaporanSchemas,
+} from "../lib/laporan-schema";
 
-export interface LaporanSection {
-  title: string;
-  fields: LaporanField[];
-}
-
-export type LaporanSchemas = Record<string, LaporanSection[]>;
-
-export function useLaporanSchema() {
-  const [schemas, setSchemas] = useState<LaporanSchemas | null>(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let active = true;
-    import("@/lib/core/forms-input.js")
-      .then((module) => {
-        if (!active) return;
-        setSchemas(
-          (module.LAPORAN_FORM_SCHEMAS ?? {}) as unknown as LaporanSchemas,
-        );
-      })
-      .catch((err: unknown) => {
-        if (!active) return;
-        setError(
-          err instanceof Error ? err.message : "Gagal memuat skema formulir.",
-        );
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  return { schemas, error };
+/** Skema formulir B.1–B.4 tersedia statis, tanpa unduh modul core. */
+export function useLaporanSchema(): {
+  schemas: LaporanSchemas;
+  error: string;
+} {
+  return { schemas: LAPORAN_FORM_SCHEMAS, error: "" };
 }

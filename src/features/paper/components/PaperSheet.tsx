@@ -8,10 +8,11 @@ import {
   type HTMLAttributes,
 } from "react";
 import { cn } from "@/lib/utils/cn";
-
-type EditableWindow = Window & {
-  kunciLebarFieldPspp?: (root: HTMLElement) => void;
-};
+import {
+  attachDotFieldBehavior,
+  attachPsppFieldBehavior,
+  attachSheetPasteCleanup,
+} from "../lib/paper-editor";
 
 export interface PaperSheetProps extends HTMLAttributes<HTMLDivElement> {
   html: string;
@@ -34,20 +35,11 @@ export const PaperSheet = forwardRef<HTMLDivElement, PaperSheetProps>(
       const root = innerRef.current;
       if (!root) return;
 
-      let disposed = false;
-      void Promise.all([
-        import("@/lib/core/dom-input.js"),
-        import("@/lib/core/pspp-render.js"),
-      ]).then(([domInput, pspp]) => {
-        if (disposed) return;
-        const editableWindow = window as EditableWindow;
-        editableWindow.kunciLebarFieldPspp ??= pspp.kunciLebarFieldPspp;
-        root.contentEditable = "true";
-        root.setAttribute("spellcheck", "false");
-        domInput.attachDotFieldBehavior(root);
-        domInput.attachPsppFieldBehavior(root);
-        domInput.attachSheetPasteCleanup(root);
-      });
+      root.contentEditable = "true";
+      root.setAttribute("spellcheck", "false");
+      attachDotFieldBehavior(root);
+      attachPsppFieldBehavior(root);
+      attachSheetPasteCleanup(root);
 
       const onInput = () => {
         const selection = window.getSelection();
@@ -62,7 +54,6 @@ export const PaperSheet = forwardRef<HTMLDivElement, PaperSheetProps>(
 
       root.addEventListener("input", onInput);
       return () => {
-        disposed = true;
         root.removeEventListener("input", onInput);
       };
     }, [editable, html]);

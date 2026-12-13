@@ -1,28 +1,29 @@
+import type { StampOptions } from "../renderers/stamp";
+
 let loaded = false;
 
-type PaperState = {
-  stampMode?: string;
-  customStampDataUrl?: string | null;
+const paperState: Required<StampOptions> = {
+  mode: "box",
+  customUrl: null,
 };
 
-async function getPaperState(): Promise<PaperState> {
-  const { appState } = await import("@/lib/core/state.js");
-  return appState as PaperState;
+/** Pengaturan stempel yang dipakai renderer kertas saat ini. */
+export function getPaperStampSettings(): Required<StampOptions> {
+  return paperState;
 }
 
-/** Sinkronkan mode stempel dari database ke state renderer kertas. */
+/** Sinkronkan mode stempel dari database ke renderer kertas. */
 export async function ensurePaperSettings() {
   if (loaded) return;
   try {
-    const state = await getPaperState();
     const response = await fetch("/api/settings", { credentials: "include" });
     if (response.ok) {
       const payload = (await response.json()) as {
         settings?: Record<string, string>;
       };
       const settings = payload.settings ?? {};
-      state.stampMode = settings.stamp_mode || "box";
-      state.customStampDataUrl = settings.stamp_custom || null;
+      paperState.mode = settings.stamp_mode || "box";
+      paperState.customUrl = settings.stamp_custom || null;
     }
     loaded = true;
   } catch {
@@ -31,9 +32,8 @@ export async function ensurePaperSettings() {
 }
 
 /** Terapkan pilihan stempel tanpa menunggu fetch berikutnya. */
-export async function setPaperStamp(mode: string, customUrl?: string | null) {
-  const state = await getPaperState();
-  state.stampMode = mode || "box";
-  state.customStampDataUrl = customUrl || null;
+export function setPaperStamp(mode: string, customUrl?: string | null) {
+  paperState.mode = mode || "box";
+  paperState.customUrl = customUrl || null;
   loaded = true;
 }

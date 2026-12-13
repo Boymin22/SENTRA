@@ -6,6 +6,11 @@ import {
   findPsppTemplate,
   loadPsppPayload,
 } from "@/features/paper/lib/pspp-data-client";
+import {
+  cariJudulBagianPspp,
+  cariLabelFieldPspp,
+  labelDariKunciFieldPspp,
+} from "../lib/pspp-labels";
 
 export interface PsppField {
   key: string;
@@ -37,11 +42,8 @@ export function usePsppSchema(model: string) {
     setLoading(true);
     setError("");
 
-    Promise.all([
-      loadPsppPayload(),
-      import("@/lib/core/pspp-labels.js"),
-    ])
-      .then(([payload, labels]) => {
+    loadPsppPayload()
+      .then((payload) => {
         if (!active) return;
 
         const list = payload.templates.filter(
@@ -68,12 +70,12 @@ export function usePsppSchema(model: string) {
           seen.add(key);
 
           const rawLabel =
-            labels.cariLabelFieldPspp(element) ||
-            labels.labelDariKunciFieldPspp(key) ||
+            cariLabelFieldPspp(element) ||
+            labelDariKunciFieldPspp(key) ||
             key;
           const label = rapikanLabel(rawLabel, key);
           const sectionTitle =
-            labels.cariJudulBagianPspp(element) || "Isian";
+            cariJudulBagianPspp(element) || "Isian";
           const placeholder = element.getAttribute("data-placeholder") || "";
 
           const field: PsppField = {
