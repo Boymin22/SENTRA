@@ -26,7 +26,13 @@ test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page })
   ).toBeVisible({ timeout: 45_000 });
 
   await page.getByRole("button", { name: "Simpan ke Arsip" }).click();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeVisible({
+    timeout: 15_000,
+  });
   await expect(page.getByText("berhasil disimpan ke arsip")).toBeVisible();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeHidden({
+    timeout: 5_000,
+  });
 
   expect(pageErrors).toEqual([]);
 

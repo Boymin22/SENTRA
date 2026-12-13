@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
+import SaveAnimationOverlay, {
+  type SaveOverlayStatus,
+} from "@/components/SaveAnimationOverlay";
 import { cn } from "@/lib/utils/cn";
 import { createDocument } from "@/lib/api/documents";
 import { hasPdfmeTemplate } from "@/features/paper/engines/pdfme/generate";
@@ -33,9 +36,12 @@ export function InputView() {
   const [data, setData] = useState<Record<string, string>>({});
   const [tanggal, setTanggal] = useState("");
   const [saving, setSaving] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<SaveOverlayStatus>("idle");
   const [saveError, setSaveError] = useState("");
   const [message, setMessage] = useState("");
   const [savedId, setSavedId] = useState<string | null>(null);
+
+  const finishSaveOverlay = useCallback(() => setSaveStatus("idle"), []);
 
   const { schemas, error: schemaError } = useLaporanSchema();
   const sections = schemas?.[model] ?? [];
@@ -100,6 +106,7 @@ export function InputView() {
       return;
     }
 
+    setSaveStatus("saving");
     setSaving(true);
     try {
       const doc = await createDocument({
@@ -114,7 +121,9 @@ export function InputView() {
       });
       setSavedId(doc.id);
       setMessage(`Dokumen ${nomor} berhasil disimpan ke arsip.`);
+      setSaveStatus("success");
     } catch (err) {
+      setSaveStatus("idle");
       setSaveError(
         err instanceof Error ? err.message : "Gagal menyimpan dokumen.",
       );
@@ -273,6 +282,11 @@ export function InputView() {
           />
         )}
       </div>
+
+      <SaveAnimationOverlay
+        status={saveStatus}
+        onFinish={finishSaveOverlay}
+      />
     </div>
   );
 }
