@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { PdfCanvasPreview } from "../components/PdfCanvasPreview";
 import { usePdfmePaper } from "../hooks/use-pdfme-paper";
 import { PAPER_SAMPLES, getPaperSample } from "./paper-samples";
@@ -25,6 +26,12 @@ export function PaperLab({ initialModel }: { initialModel?: string }) {
           Halaman development untuk melihat hasil PDF pdfme. Hanya dokumen yang
           sudah punya template yang bisa dirender.
         </p>
+        <Link
+          href={`/dev/paper-editor?model=${model}`}
+          className="mt-3 inline-flex h-8 items-center rounded-md border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+        >
+          Buka editor template
+        </Link>
       </div>
 
       <div className="rounded-lg border border-slate-200 bg-white p-4">

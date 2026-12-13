@@ -31,6 +31,7 @@
     "@pdfme/common": "^6.2.8",
     "@pdfme/generator": "^6.2.8",
     "@pdfme/schemas": "^6.2.8",
+    "@pdfme/ui": "^6.2.8",
     "clsx": "^2.1.1",
     "next": "^16.4.5",
     "pdfjs-dist": "^6.5.438",

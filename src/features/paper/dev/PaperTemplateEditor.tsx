@@ -1,0 +1,483 @@
+"use client";
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+} from "react";
+import Link from "next/link";
+import type { Template } from "@pdfme/common";
+import type { Designer } from "@pdfme/ui";
+import { Button } from "@/components/ui/Button";
+import { cn } from "@/lib/utils/cn";
+import {
+  PDFME_TEMPLATES,
+  getPdfmeTemplateDefinition,
+} from "../engines/pdfme/templates";
+import {
+  PDFME_TEMPLATE_JSON_VERSION,
+  isPdfmeFields,
+  parseSavedPdfmeTemplate,
+  pdfmeTemplateSaveUrl,
+  type SavedPdfmeTemplate,
+} from "../engines/pdfme/template-json";
+import { resolvePdfmeFields } from "../engines/pdfme/template-source";
+
+type TemplateFields = Template["schemas"][number];
+type SaveState =
+  | { kind: "idle"; text: string }
+  | { kind: "ok"; text: string }
+  | { kind: "error"; text: string };
+
+const MODELS = Object.keys(PDFME_TEMPLATES);
+
+const MODEL_LABELS: Record<string, string> = {
+  B3: "B.3 — Tanda Bukti Penyampaian Laporan",
+  B4: "B.4 — Pencabutan Laporan",
+};
+
+function fieldCountOf(template: Template) {
+  return template.schemas[0]?.length ?? 0;
+}
+
+export function PaperTemplateEditor({ initialModel }: { initialModel?: string }) {
+  const [model, setModel] = useState(
+    initialModel && PDFME_TEMPLATES[initialModel] ? initialModel : "B3",
+  );
+  const [ready, setReady] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [fieldCount, setFieldCount] = useState(0);
+  const [source, setSource] = useState<"project" | "builtin">("builtin");
+  const [dirty, setDirty] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [status, setStatus] = useState<SaveState>({ kind: "idle", text: "" });
+  const [reloadKey, setReloadKey] = useState(0);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const designerRef = useRef<Designer | null>(null);
+  const basePdfRef = useRef<Uint8Array<ArrayBuffer> | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    let instance: Designer | null = null;
+    const definition = getPdfmeTemplateDefinition(model);
+
+    setLoading(true);
+    setReady(false);
+    setError("");
+    setDirty(false);
+    setStatus({ kind: "idle", text: "" });
+
+    if (!definition) {
+      setLoading(false);
+      setError(`Template pdfme untuk ${model} belum terdaftar.`);
+      return;
+    }
+
+    const container = containerRef.current;
+    if (!container) {
+      setLoading(false);
+      setError("Wadah editor tidak ditemukan.");
+      return;
+    }
+    container.innerHTML = "";
+
+    (async () => {
+      try {
+        const [ui, schemas, pdfResponse] = await Promise.all([
+          import("@pdfme/ui"),
+          import("@pdfme/schemas"),
+          fetch(definition.basePdfUrl, { credentials: "include" }),
+        ]);
+
+        if (!pdfResponse.ok) {
+          throw new Error("Gagal memuat PDF blangko.");
+        }
+
+        const basePdf = new Uint8Array(await pdfResponse.arrayBuffer());
+        const resolved = await resolvePdfmeFields(model, definition.fields);
+
+        if (cancelled || !containerRef.current) return;
+
+        instance = new ui.Designer({
+          domContainer: containerRef.current,
+          template: { basePdf, schemas: [resolved.fields] },
+          plugins: { Text: schemas.text },
+          options: {
+            lang: "en",
+            zoomLevel: 1,
+            maxZoom: 200,
+            sidebarOpen: true,
+          },
+        });
+
+        instance.onChangeTemplate((template) => {
+          if (cancelled) return;
+          setFieldCount(fieldCountOf(template));
+          setDirty(true);
+          setStatus({ kind: "idle", text: "" });
+        });
+
+        basePdfRef.current = basePdf;
+        designerRef.current = instance;
+        setSource(resolved.source);
+        setFieldCount(resolved.fields.length);
+        setLoading(false);
+        setReady(true);
+      } catch (err) {
+        if (cancelled) return;
+        setLoading(false);
+        setReady(false);
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Gagal membuka editor template.",
+        );
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      designerRef.current = null;
+      instance?.destroy();
+      if (containerRef.current) containerRef.current.innerHTML = "";
+    };
+  }, [model, reloadKey]);
+
+  useEffect(() => {
+    if (!dirty) return;
+    const handler = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handler);
+    return () => window.removeEventListener("beforeunload", handler);
+  }, [dirty]);
+
+  function handleModelChange(event: ChangeEvent<HTMLSelectElement>) {
+    const next = event.target.value;
+    if (next === model) return;
+    if (
+      dirty &&
+      !window.confirm(
+        "Ganti model? Perubahan yang belum disimpan akan hilang.",
+      )
+    ) {
+      return;
+    }
+    setModel(next);
+  }
+
+  function handleDownload() {
+    const designer = designerRef.current;
+    if (!designer) return;
+
+    const fields = designer.getTemplate().schemas[0];
+    if (!isPdfmeFields(fields)) {
+      setStatus({ kind: "error", text: "Field template tidak valid." });
+      return;
+    }
+
+    const payload: SavedPdfmeTemplate = {
+      version: PDFME_TEMPLATE_JSON_VERSION,
+      model,
+      updatedAt: new Date().toISOString(),
+      fields,
+    };
+    const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `SENTRA_${model}_template.json`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+    setStatus({ kind: "ok", text: "Template diunduh sebagai JSON." });
+  }
+
+  async function handleImport(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    const designer = designerRef.current;
+    if (!designer) return;
+
+    try {
+      const parsed: unknown = JSON.parse(await file.text());
+      const saved = parseSavedPdfmeTemplate(parsed, model);
+      const rawFields = (parsed as { fields?: unknown } | null)?.fields;
+      const fields: TemplateFields | null = saved?.fields
+        ? saved.fields
+        : isPdfmeFields(rawFields)
+          ? rawFields
+          : isPdfmeFields(parsed)
+            ? parsed
+            : null;
+
+      if (!fields) {
+        throw new Error(
+          `Berkas JSON tidak berisi field pdfme yang valid untuk ${model}.`,
+        );
+      }
+
+      designer.updateTemplate({
+        basePdf: (basePdfRef.current ??
+          designer.getTemplate().basePdf) as Template["basePdf"],
+        schemas: [fields],
+      });
+      setFieldCount(fields.length);
+      setDirty(true);
+      setStatus({
+        kind: "ok",
+        text: `Template diimpor: ${fields.length} field. Simpan untuk menerapkan.`,
+      });
+    } catch (err) {
+      setStatus({
+        kind: "error",
+        text:
+          err instanceof Error ? err.message : "Gagal membaca berkas JSON.",
+      });
+    }
+  }
+
+  async function handleSave() {
+    const designer = designerRef.current;
+    if (!designer) return;
+
+    const fields = designer.getTemplate().schemas[0];
+    if (!isPdfmeFields(fields)) {
+      setStatus({ kind: "error", text: "Field template tidak valid." });
+      return;
+    }
+
+    setSaving(true);
+    setStatus({ kind: "idle", text: "" });
+
+    try {
+      const response = await fetch(pdfmeTemplateSaveUrl(model), {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields }),
+      });
+      const body = (await response.json().catch(() => null)) as {
+        error?: string;
+      } | null;
+
+      if (!response.ok) {
+        throw new Error(body?.error || "Gagal menyimpan template.");
+      }
+
+      setSource("project");
+      setFieldCount(fields.length);
+      setDirty(false);
+      setStatus({
+        kind: "ok",
+        text: `Template ${model} tersimpan: ${fields.length} field.`,
+      });
+    } catch (err) {
+      setStatus({
+        kind: "error",
+        text: err instanceof Error ? err.message : "Gagal menyimpan template.",
+      });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleReset() {
+    const message =
+      source === "project"
+        ? "Hapus template tersimpan dan kembali ke template bawaan?"
+        : "Muat ulang template bawaan? Perubahan yang belum disimpan akan hilang.";
+    if (!window.confirm(message)) return;
+
+    try {
+      const response = await fetch(pdfmeTemplateSaveUrl(model), {
+        method: "DELETE",
+      });
+      if (!response.ok) {
+        throw new Error("Gagal menghapus template tersimpan.");
+      }
+      setStatus({ kind: "ok", text: "Kembali ke template bawaan." });
+      setReloadKey((key) => key + 1);
+    } catch (err) {
+      setStatus({
+        kind: "error",
+        text: err instanceof Error ? err.message : "Gagal memuat ulang.",
+      });
+    }
+  }
+
+  return (
+    <div
+      data-testid="paper-template-editor"
+      data-ready={ready ? "true" : "false"}
+      data-model={model}
+      className="space-y-3"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <Link
+            href={`/dev/paper-lab?model=${model}`}
+            className="text-[11px] font-semibold text-slate-500 hover:text-sentra-red"
+          >
+            ← Lab PDF
+          </Link>
+          <h1 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
+            Editor Template pdfme
+          </h1>
+          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
+            Geser dan ubah ukuran field di atas blangko. Klik{" "}
+            <span className="font-semibold text-slate-700">Simpan ke proyek</span>{" "}
+            agar hasilnya dipakai generator PDF. Halaman ini hanya aktif saat
+            development.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-end gap-2">
+          <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600">
+            Model
+            <select
+              id="paperEditorModel"
+              value={model}
+              onChange={handleModelChange}
+              className="h-8 min-w-[220px] rounded-md border border-slate-300 bg-white px-2.5 text-xs font-normal text-slate-800"
+            >
+              {MODELS.map((item) => (
+                <option key={item} value={item}>
+                  {MODEL_LABELS[item] ?? item}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            onClick={handleDownload}
+            disabled={!ready}
+          >
+            Unduh JSON
+          </Button>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={handleImport}
+          />
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={!ready}
+          >
+            Impor
+          </Button>
+
+          <Button
+            type="button"
+            size="sm"
+            onClick={handleSave}
+            loading={saving}
+            disabled={!ready || loading}
+          >
+            Simpan ke proyek
+          </Button>
+
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            onClick={handleReset}
+            disabled={!ready}
+          >
+            Reset
+          </Button>
+        </div>
+      </div>
+
+      <div
+        className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] text-slate-600"
+        aria-live="polite"
+      >
+        <span
+          className={cn(
+            "rounded-full px-2 py-0.5 font-semibold",
+            source === "project"
+              ? "bg-emerald-50 text-emerald-700"
+              : "bg-slate-100 text-slate-600",
+          )}
+        >
+          {source === "project" ? "Template proyek" : "Template bawaan"}
+        </span>
+        <span className="rounded-full bg-slate-100 px-2 py-0.5 font-semibold">
+          {fieldCount} field
+        </span>
+        {dirty && (
+          <span className="rounded-full bg-amber-50 px-2 py-0.5 font-semibold text-amber-700">
+            Belum disimpan
+          </span>
+        )}
+        {status.kind !== "idle" && (
+          <span
+            role={status.kind === "error" ? "alert" : "status"}
+            className={cn(
+              "font-medium",
+              status.kind === "error" ? "text-red-600" : "text-emerald-700",
+            )}
+          >
+            {status.text}
+          </span>
+        )}
+        {status.kind === "idle" && (
+          <span className="ml-auto text-slate-400">
+            Hasil edit disimpan ke public/paper-templates/{model}/template.json
+          </span>
+        )}
+      </div>
+
+      <div className="relative overflow-hidden rounded-lg border border-slate-300 bg-slate-200">
+        <div
+          ref={containerRef}
+          data-testid="paper-template-designer"
+          className="h-[calc(100dvh-15rem)] min-h-[520px] w-full"
+        />
+
+        {(loading || error) && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-100/95 p-6 text-center">
+            {error ? (
+              <>
+                <p role="alert" className="max-w-lg text-xs text-red-700">
+                  {error}
+                </p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => setReloadKey((key) => key + 1)}
+                >
+                  Coba lagi
+                </Button>
+              </>
+            ) : (
+              <>
+                <span className="h-6 w-6 animate-spin rounded-full border-2 border-slate-300 border-t-sentra-red" />
+                <p className="text-xs text-slate-500">
+                  Memuat editor pdfme dan blangko {model}…
+                </p>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

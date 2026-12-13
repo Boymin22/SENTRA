@@ -1,0 +1,30 @@
+import { expect, test } from "@playwright/test";
+
+test("editor template pdfme memuat blangko dan field B3", async ({ page }) => {
+  test.setTimeout(90_000);
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  await page.goto("/login");
+  await page.getByLabel("Username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto("/dev/paper-editor?model=B3");
+  const editor = page.getByTestId("paper-template-editor");
+  await expect(editor).toHaveAttribute("data-ready", "true", {
+    timeout: 60_000,
+  });
+
+  await expect(editor.getByText("Template bawaan")).toBeVisible();
+  await expect(editor.getByText("16 field")).toBeVisible();
+  await expect(
+    page.getByTestId("paper-template-designer").locator("canvas").first(),
+  ).toBeVisible();
+  await expect(
+    editor.getByRole("button", { name: "Simpan ke proyek" }),
+  ).toBeEnabled();
+
+  expect(pageErrors).toEqual([]);
+});

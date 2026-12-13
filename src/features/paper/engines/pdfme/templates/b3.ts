@@ -1,4 +1,4 @@
-import type { PdfmeDocumentTemplate } from "./b4";
+import type { PdfmeDocumentTemplate } from "./types";
 
 /**
  * Template pdfme B.3 — Tanda Bukti Penyampaian Laporan.

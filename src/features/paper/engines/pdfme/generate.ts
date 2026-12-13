@@ -2,18 +2,13 @@ import type { Template } from "@pdfme/common";
 import { generate } from "@pdfme/generator";
 import { text } from "@pdfme/schemas";
 import {
-  B4_PDFME_TEMPLATE,
-  type PdfmeDocumentTemplate,
-} from "./templates/b4";
-import { B3_PDFME_TEMPLATE } from "./templates/b3";
-
-const TEMPLATES: Record<string, PdfmeDocumentTemplate> = {
-  B3: B3_PDFME_TEMPLATE,
-  B4: B4_PDFME_TEMPLATE,
-};
+  PDFME_TEMPLATES,
+  getPdfmeTemplateDefinition,
+} from "./templates";
+import { resolvePdfmeFields } from "./template-source";
 
 export function hasPdfmeTemplate(model: string) {
-  return Boolean(TEMPLATES[model]);
+  return Boolean(PDFME_TEMPLATES[model]);
 }
 
 /**
@@ -26,14 +21,16 @@ export async function generatePdfmeBlob(
   model: string,
   data: Record<string, unknown>,
 ): Promise<Blob> {
-  const definition = TEMPLATES[model];
+  const definition = getPdfmeTemplateDefinition(model);
   if (!definition) {
     throw new Error(`Template pdfme untuk ${model} belum tersedia.`);
   }
 
-  const response = await fetch(definition.basePdfUrl, {
-    credentials: "include",
-  });
+  const [response, resolved] = await Promise.all([
+    fetch(definition.basePdfUrl, { credentials: "include" }),
+    resolvePdfmeFields(model, definition.fields),
+  ]);
+
   if (!response.ok) {
     throw new Error("Gagal memuat PDF blangko.");
   }
@@ -41,7 +38,7 @@ export async function generatePdfmeBlob(
   const basePdf = new Uint8Array(await response.arrayBuffer());
   const template: Template = {
     basePdf,
-    schemas: [definition.fields],
+    schemas: [resolved.fields],
   };
 
   const bytes = await generate({
