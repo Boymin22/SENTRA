@@ -3,6 +3,9 @@ import type { PdfmeDocumentTemplate } from "./types";
 /**
  * Template pdfme B.4 — Pencabutan Laporan.
  *
+ * @deprecated Versi base PDF lama. Aplikasi sekarang memakai
+ * `b4-blank.ts` agar alasan panjang bisa mengalir ke halaman berikutnya.
+ *
  * Koordinat dalam milimeter, dihitung dari kertas F4 215 x 330 mm.
  * Base PDF berasal dari formulir HTML yang dibersihkan nilai isiannya,
  * sehingga garis, kop, dan teks resmi tetap vektor.

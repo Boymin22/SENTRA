@@ -4,6 +4,8 @@ import {
   ellipse,
   image,
   line,
+  list,
+  multiVariableText,
   rectangle,
   signature,
   svg,
@@ -19,7 +21,9 @@ import {
  */
 export const PDFME_PLUGINS: Plugins = {
   Text: text,
+  "Multi-variable Text": multiVariableText,
   Table: table,
+  List: list,
   Image: image,
   Signature: signature,
   SVG: svg,

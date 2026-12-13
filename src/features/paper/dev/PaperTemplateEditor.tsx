@@ -23,6 +23,7 @@ import {
   type SavedPdfmeTemplate,
 } from "../engines/pdfme/template-json";
 import { resolvePdfmeFields } from "../engines/pdfme/template-source";
+import { loadPdfmeFonts } from "../engines/pdfme/fonts";
 
 type TemplateFields = Template["schemas"][number];
 type SaveState =
@@ -56,7 +57,7 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
   const [reloadKey, setReloadKey] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const designerRef = useRef<Designer | null>(null);
-  const basePdfRef = useRef<Uint8Array<ArrayBuffer> | null>(null);
+  const basePdfRef = useRef<Template["basePdf"] | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -86,17 +87,22 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
 
     (async () => {
       try {
-        const [ui, engine, pdfResponse] = await Promise.all([
+        const [ui, engine, fonts, basePdf] = await Promise.all([
           import("@pdfme/ui"),
           import("../engines/pdfme/plugins"),
-          fetch(definition.basePdfUrl, { credentials: "include" }),
+          loadPdfmeFonts(),
+          definition.basePdf
+            ? Promise.resolve(definition.basePdf)
+            : fetch(definition.basePdfUrl!, { credentials: "include" }).then(
+                async (response) => {
+                  if (!response.ok) {
+                    throw new Error("Gagal memuat PDF blangko.");
+                  }
+                  return new Uint8Array(await response.arrayBuffer());
+                },
+              ),
         ]);
 
-        if (!pdfResponse.ok) {
-          throw new Error("Gagal memuat PDF blangko.");
-        }
-
-        const basePdf = new Uint8Array(await pdfResponse.arrayBuffer());
         const resolved = await resolvePdfmeFields(model, definition.fields);
 
         if (cancelled || !containerRef.current) return;
@@ -110,17 +116,20 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
             zoomLevel: 1,
             maxZoom: 200,
             sidebarOpen: true,
+            font: fonts,
           },
         });
 
+        const mountedAt = Date.now();
         instance.onChangeTemplate((template) => {
           if (cancelled) return;
           setFieldCount(fieldCountOf(template));
+          if (Date.now() - mountedAt < 750) return;
           setDirty(true);
           setStatus({ kind: "idle", text: "" });
         });
 
-        basePdfRef.current = basePdf;
+        basePdfRef.current = basePdf as Template["basePdf"];
         designerRef.current = instance;
         setSource(resolved.source);
         setFieldCount(resolved.fields.length);
@@ -331,10 +340,12 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
             Editor Template pdfme
           </h1>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
-            Geser dan ubah ukuran field di atas blangko. Toolbar kiri berisi
+            Geser dan ubah ukuran field di atas halaman. Toolbar kiri berisi
             Teks, Tabel, Gambar, Garis, Kotak, Elips, Tanda Tangan, SVG, dan QR.
-            Kop, label, dan garis tabel dari blangko resmi tetap; tambahkan
-            elemen baru lewat toolbar bila perlu menimpanya. Klik{" "}
+            Kop logo dan kotak model dikunci dan tampil di setiap halaman;
+            label, tabel, dan isian bisa diedit. Untuk teks panjang, aktifkan{" "}
+            <span className="font-semibold text-slate-700">Overflow: expand</span>{" "}
+            di panel kanan. Klik{" "}
             <span className="font-semibold text-slate-700">Simpan ke proyek</span>{" "}
             agar hasilnya dipakai generator PDF. Halaman ini hanya aktif saat
             development.
@@ -448,6 +459,12 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
       </div>
 
       <div className="relative overflow-hidden rounded-lg border border-slate-300 bg-slate-200">
+        <style>{`
+          [data-testid="paper-template-designer"] .pdfme-designer-canvas div[style*="background: rgb(255, 77, 79)"] {
+            background: rgba(15, 23, 42, 0.04) !important;
+            opacity: 1 !important;
+          }
+        `}</style>
         <div
           ref={containerRef}
           data-testid="paper-template-designer"

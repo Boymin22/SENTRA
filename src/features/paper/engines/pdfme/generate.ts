@@ -1,14 +1,33 @@
 import type { Template } from "@pdfme/common";
 import { generate } from "@pdfme/generator";
+import { PDFME_PLUGINS } from "./plugins";
+import { loadPdfmeFonts } from "./fonts";
+import { resolvePdfmeFields } from "./template-source";
 import {
   PDFME_TEMPLATES,
   getPdfmeTemplateDefinition,
 } from "./templates";
-import { PDFME_PLUGINS } from "./plugins";
-import { resolvePdfmeFields } from "./template-source";
 
 export function hasPdfmeTemplate(model: string) {
   return Boolean(PDFME_TEMPLATES[model]);
+}
+
+async function loadBasePdf(definition: {
+  basePdf?: Template["basePdf"];
+  basePdfUrl?: string;
+}) {
+  if (definition.basePdf) return definition.basePdf;
+  if (!definition.basePdfUrl) {
+    throw new Error("Template belum punya halaman dasar.");
+  }
+
+  const response = await fetch(definition.basePdfUrl, {
+    credentials: "include",
+  });
+  if (!response.ok) {
+    throw new Error("Gagal memuat PDF blangko.");
+  }
+  return new Uint8Array(await response.arrayBuffer());
 }
 
 /**
@@ -26,16 +45,12 @@ export async function generatePdfmeBlob(
     throw new Error(`Template pdfme untuk ${model} belum tersedia.`);
   }
 
-  const [response, resolved] = await Promise.all([
-    fetch(definition.basePdfUrl, { credentials: "include" }),
+  const [basePdf, resolved, fonts] = await Promise.all([
+    loadBasePdf(definition),
     resolvePdfmeFields(model, definition.fields),
+    loadPdfmeFonts(),
   ]);
 
-  if (!response.ok) {
-    throw new Error("Gagal memuat PDF blangko.");
-  }
-
-  const basePdf = new Uint8Array(await response.arrayBuffer());
   const template: Template = {
     basePdf,
     schemas: [resolved.fields],
@@ -67,6 +82,7 @@ export async function generatePdfmeBlob(
       } as Record<string, string>,
     ],
     plugins: PDFME_PLUGINS,
+    options: { font: fonts },
   });
 
   return new Blob([bytes.slice().buffer], { type: "application/pdf" });

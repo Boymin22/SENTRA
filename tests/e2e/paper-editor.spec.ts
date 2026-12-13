@@ -11,6 +11,9 @@ test("editor template pdfme memuat blangko dan field B3", async ({ page }) => {
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
 
+  // Pastikan tidak ada template tersimpan dari sesi pengembangan sebelumnya.
+  await page.request.delete("/api/dev/paper-templates/B3");
+
   await page.goto("/dev/paper-editor?model=B3");
   const editor = page.getByTestId("paper-template-editor");
   await expect(editor).toHaveAttribute("data-ready", "true", {
@@ -18,7 +21,7 @@ test("editor template pdfme memuat blangko dan field B3", async ({ page }) => {
   });
 
   await expect(editor.getByText("Template bawaan")).toBeVisible();
-  await expect(editor.getByText("16 field")).toBeVisible();
+  await expect(editor.getByText("32 field")).toBeVisible();
   await expect(
     page.getByTestId("paper-template-designer").locator("canvas").first(),
   ).toBeVisible();

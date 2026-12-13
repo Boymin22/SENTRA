@@ -226,6 +226,15 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
           span: 2,
         },
         { key: "dok3_jml", label: "Dokumen 3 — Jumlah", type: "text" },
+        {
+          key: "dokumen_tambahan",
+          label: "Dokumen Tambahan",
+          type: "textarea",
+          span: 2,
+          rows: 3,
+          placeholder:
+            "Satu dokumen per baris, contoh: Fotokopi KTP | 1 lembar",
+        },
       ],
     },
     {

@@ -3,6 +3,9 @@ import type { PdfmeDocumentTemplate } from "./types";
 /**
  * Template pdfme B.3 — Tanda Bukti Penyampaian Laporan.
  *
+ * @deprecated Versi base PDF lama. Aplikasi sekarang memakai
+ * `b3-blank.ts` agar teks dan tabel bisa mengalir ke halaman berikutnya.
+ *
  * Base PDF dibuat dari formulir HTML dengan nilai contoh, lalu area isian
  * dibersihkan. Karena B.3 berupa tabel dengan sel tetap, hasilnya jauh
  * lebih stabil daripada B.4 yang punya paragraf panjang.
