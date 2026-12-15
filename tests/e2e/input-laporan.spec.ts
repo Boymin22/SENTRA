@@ -27,8 +27,27 @@ test("input B.1 pdfme menampilkan form dan pratinjau dua halaman", async ({ page
   await page.locator("#laporan_uraian").fill("Uraian kronologis kejadian.");
 
   await expect(
-    page.getByTestId("paper-pdf-canvas").locator("canvas"),
+    page.getByTestId("paper-pdf-canvas").locator("canvas").first(),
   ).toBeVisible({ timeout: 45_000 });
+  const b1Canvases = page.getByTestId("paper-pdf-canvas").locator("canvas");
+  await expect(b1Canvases).toHaveCount(2, { timeout: 30_000 });
+  await expect(
+    page.getByRole("button", { name: "Halaman berikutnya" }),
+  ).toHaveCount(0);
+  const scrolledPreview = await page
+    .getByTestId("pdf-preview-scroll")
+    .evaluate((el) => {
+      el.scrollTop = el.scrollHeight;
+      return {
+        top: el.scrollTop,
+        scrollHeight: el.scrollHeight,
+        clientHeight: el.clientHeight,
+      };
+    });
+  expect(scrolledPreview.scrollHeight).toBeGreaterThan(
+    scrolledPreview.clientHeight,
+  );
+  expect(scrolledPreview.top).toBeGreaterThan(0);
 
   await page.getByRole("button", { name: "Simpan ke Arsip" }).click();
   await expect(page.getByText("Data Berhasil Disimpan!")).toBeVisible({
@@ -74,7 +93,7 @@ test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page })
   await page.locator("#laporan_pelapor").fill("Pelapor Uji E2E");
 
   await expect(
-    page.getByTestId("paper-pdf-canvas").locator("canvas"),
+    page.getByTestId("paper-pdf-canvas").locator("canvas").first(),
   ).toBeVisible({ timeout: 45_000 });
 
   await page.getByRole("button", { name: "Simpan ke Arsip" }).click();
@@ -100,7 +119,7 @@ test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page })
   await page.locator("#inputModel").selectOption("B4");
   await expect(page.locator("#laporan_alasan")).toBeVisible();
   await expect(
-    page.getByTestId("paper-pdf-canvas").locator("canvas"),
+    page.getByTestId("paper-pdf-canvas").locator("canvas").first(),
   ).toBeVisible({ timeout: 45_000 });
 
   await page.getByRole("button", { name: "Sengketa" }).click();

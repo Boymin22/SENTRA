@@ -63,11 +63,11 @@ test.describe("layout sidebar dan laporan", () => {
 
     const preview = page.getByTestId("laporan-preview-panel");
     await expect(
-      page.getByTestId("paper-pdf-canvas").locator("canvas"),
+      page.getByTestId("paper-pdf-canvas").locator("canvas").first(),
     ).toBeVisible({ timeout: 45_000 });
     await expect(page.getByText("Pratinjau PDF F4")).toHaveCount(0);
 
-    const canvas = page.getByTestId("paper-pdf-canvas").locator("canvas");
+    const canvas = page.getByTestId("paper-pdf-canvas").locator("canvas").first();
     const beforeZoom = await canvas.boundingBox();
     expect(beforeZoom).not.toBeNull();
     await expect(page.getByRole("slider", { name: "Zoom PDF" })).toBeVisible();

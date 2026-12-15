@@ -7,10 +7,12 @@ import { cn } from "@/lib/utils/cn";
 const MIN_ZOOM = 0.5;
 const MAX_ZOOM = 3;
 const ZOOM_STEP = 0.1;
+const PAGE_GAP_PX = 16;
 
 /**
- * Render PDF ke canvas supaya pratinjau punya latar putih bersih,
- * ukurannya pas di panel, dan bisa di-zoom tanpa menggeser halaman.
+ * Render seluruh halaman PDF ke canvas secara vertikal dalam satu area
+ * yang bisa di-scroll. Halaman berikutnya muncul di bawah halaman
+ * sebelumnya, bukan lewat tombol navigasi.
  */
 export function PdfCanvasPreview({
   pdfUrl,
@@ -21,13 +23,11 @@ export function PdfCanvasPreview({
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
-  const hostRef = useRef<HTMLDivElement>(null);
+  const pagesHostRef = useRef<HTMLDivElement>(null);
   const pdfRef = useRef<PDFDocumentProxy | null>(null);
-  const renderTaskRef = useRef<RenderTask | null>(null);
+  const renderTasksRef = useRef<RenderTask[]>([]);
   const renderTokenRef = useRef(0);
   const zoomRef = useRef(1);
-  const [pageNumber, setPageNumber] = useState(1);
-  const [numPages, setNumPages] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -41,47 +41,64 @@ export function PdfCanvasPreview({
     zoomRef.current = zoom;
   }, [zoom]);
 
-  const renderPage = useCallback(async () => {
+  const cancelRenderTasks = useCallback(() => {
+    for (const task of renderTasksRef.current) task.cancel();
+    renderTasksRef.current = [];
+  }, []);
+
+  const renderAllPages = useCallback(async () => {
     const pdf = pdfRef.current;
     const viewport = viewportRef.current;
-    const host = hostRef.current;
+    const host = pagesHostRef.current;
     if (!pdf || !viewport || !host) return;
 
-    renderTaskRef.current?.cancel();
+    cancelRenderTasks();
     const token = ++renderTokenRef.current;
-    const page = await pdf.getPage(pageNumber);
-    const baseViewport = page.getViewport({ scale: 1 });
+
     const rect = viewport.getBoundingClientRect();
+    const firstPage = await pdf.getPage(1);
+    const firstBase = firstPage.getViewport({ scale: 1 });
+    const availableWidth = rect.width - 24;
+    const availableHeight = rect.height - 24;
     const fitScale = Math.min(
-      (rect.width - 24) / baseViewport.width,
-      (rect.height - 24) / baseViewport.height,
+      availableWidth / firstBase.width,
+      availableHeight / firstBase.height,
     );
     if (!Number.isFinite(fitScale) || fitScale <= 0) return;
 
     const scale = fitScale * zoom;
     const dpr = Math.max(2, window.devicePixelRatio || 1);
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.floor(baseViewport.width * scale * dpr);
-    canvas.height = Math.floor(baseViewport.height * scale * dpr);
-    canvas.style.width = `${baseViewport.width * scale}px`;
-    canvas.style.height = `${baseViewport.height * scale}px`;
-    canvas.className =
-      "block max-w-none bg-white shadow-[0_2px_16px_rgba(15,23,42,0.18)]";
+    const canvases: HTMLCanvasElement[] = [];
 
-    const context = canvas.getContext("2d");
-    if (!context) return;
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+      const page = await pdf.getPage(pageNumber);
+      const baseViewport = page.getViewport({ scale: 1 });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.floor(baseViewport.width * scale * dpr);
+      canvas.height = Math.floor(baseViewport.height * scale * dpr);
+      canvas.style.width = `${baseViewport.width * scale}px`;
+      canvas.style.height = `${baseViewport.height * scale}px`;
+      canvas.className =
+        "block shrink-0 rounded-[2px] bg-white shadow-[0_2px_16px_rgba(15,23,42,0.18)]";
 
-    const task = page.render({
-      canvas,
-      canvasContext: context,
-      viewport: page.getViewport({ scale: scale * dpr }),
-    });
-    renderTaskRef.current = task;
-    await task.promise;
+      const context = canvas.getContext("2d");
+      if (!context) continue;
+
+      const task = page.render({
+        canvas,
+        canvasContext: context,
+        viewport: page.getViewport({ scale: scale * dpr }),
+      });
+      renderTasksRef.current.push(task);
+      await task.promise;
+
+      if (token !== renderTokenRef.current) return;
+      canvases.push(canvas);
+    }
 
     if (token !== renderTokenRef.current || !host.isConnected) return;
-    host.replaceChildren(canvas);
-  }, [pageNumber, zoom]);
+    host.replaceChildren(...canvases);
+  }, [cancelRenderTasks, zoom]);
 
   useEffect(() => {
     let cancelled = false;
@@ -90,10 +107,9 @@ export function PdfCanvasPreview({
     > | null = null;
     setLoading(true);
     setError("");
-    setPageNumber(1);
-    setNumPages(0);
     setZoom(1);
     pdfRef.current = null;
+    cancelRenderTasks();
 
     void import("pdfjs-dist")
       .then((pdfjs) => {
@@ -107,7 +123,6 @@ export function PdfCanvasPreview({
           return;
         }
         pdfRef.current = pdf;
-        setNumPages(pdf.numPages);
         setLoading(false);
       })
       .catch((err: unknown) => {
@@ -121,11 +136,11 @@ export function PdfCanvasPreview({
     return () => {
       cancelled = true;
       renderTokenRef.current += 1;
-      renderTaskRef.current?.cancel();
+      cancelRenderTasks();
       void loadingTask?.destroy();
       pdfRef.current = null;
     };
-  }, [pdfUrl]);
+  }, [pdfUrl, cancelRenderTasks]);
 
   useEffect(() => {
     if (loading || !pdfRef.current) return;
@@ -133,7 +148,7 @@ export function PdfCanvasPreview({
 
     const run = () => {
       if (!active) return;
-      void renderPage().catch((err: unknown) => {
+      void renderAllPages().catch((err: unknown) => {
         if (
           err instanceof Error &&
           err.name === "RenderingCancelledException"
@@ -157,9 +172,9 @@ export function PdfCanvasPreview({
       active = false;
       renderTokenRef.current += 1;
       observer?.disconnect();
-      renderTaskRef.current?.cancel();
+      cancelRenderTasks();
     };
-  }, [loading, renderPage]);
+  }, [loading, renderAllPages, cancelRenderTasks]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -188,10 +203,16 @@ export function PdfCanvasPreview({
     >
       <div
         ref={viewportRef}
+        data-testid="pdf-preview-scroll"
         className="absolute inset-0 overflow-auto overscroll-contain p-3"
+        style={{ scrollbarGutter: "stable" }}
       >
-        <div className="flex min-h-full min-w-full items-center justify-center">
-          <div ref={hostRef} className="flex items-center justify-center" />
+        <div className="mx-auto flex w-max min-w-full flex-col items-center">
+          <div
+            ref={pagesHostRef}
+            className="flex flex-col items-center"
+            style={{ gap: PAGE_GAP_PX }}
+          />
         </div>
       </div>
 
@@ -210,35 +231,6 @@ export function PdfCanvasPreview({
 
       {!loading && !error && (
         <div className="absolute bottom-3 left-1/2 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-1 rounded-full border border-slate-300 bg-white/95 px-2 py-1 shadow-lg">
-          {numPages > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={() => setPageNumber((page) => Math.max(1, page - 1))}
-                disabled={pageNumber <= 1}
-                aria-label="Halaman sebelumnya"
-                className="flex h-11 w-11 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-300"
-              >
-                <i className="fa-solid fa-chevron-left text-[11px]" aria-hidden />
-              </button>
-              <span className="min-w-12 text-center text-[11px] font-semibold text-slate-600">
-                {pageNumber}/{numPages}
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  setPageNumber((page) => Math.min(numPages, page + 1))
-                }
-                disabled={pageNumber >= numPages}
-                aria-label="Halaman berikutnya"
-                className="flex h-11 w-11 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-300"
-              >
-                <i className="fa-solid fa-chevron-right text-[11px]" aria-hidden />
-              </button>
-              <span className="mx-1 h-6 w-px bg-slate-200" aria-hidden />
-            </>
-          )}
-
           <button
             type="button"
             onClick={() => setZoomClamped(zoom - ZOOM_STEP)}

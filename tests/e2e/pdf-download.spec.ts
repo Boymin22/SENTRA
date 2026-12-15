@@ -18,7 +18,7 @@ test("arsip bisa mengunduh PDF pdfme", async ({ page }) => {
     .getByRole("button", { name: "Lihat" })
     .click();
   await expect(
-    page.getByTestId("paper-pdf-canvas").locator("canvas"),
+    page.getByTestId("paper-pdf-canvas").locator("canvas").first(),
   ).toBeVisible({ timeout: 45_000 });
 
   const downloadPromise = page.waitForEvent("download", { timeout: 60_000 });

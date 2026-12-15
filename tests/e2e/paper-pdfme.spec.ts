@@ -22,7 +22,7 @@ for (const model of ["B3", "B4"]) {
       { timeout: 45_000 },
     );
     await expect(
-      page.getByTestId("pdfme-preview").locator("canvas"),
+      page.getByTestId("pdfme-preview").locator("canvas").first(),
     ).toBeVisible();
 
     const downloadPromise = page.waitForEvent("download", { timeout: 30_000 });
@@ -64,8 +64,22 @@ test("pdfme B1 menghasilkan PDF dua halaman 210 x 330 mm", async ({ page }) => {
     { timeout: 45_000 },
   );
   await expect(
-    page.getByTestId("pdfme-preview").locator("canvas"),
+    page.getByTestId("pdfme-preview").locator("canvas").first(),
   ).toBeVisible();
+  const b1Canvases = page.getByTestId("pdfme-preview").locator("canvas");
+  await expect(b1Canvases).toHaveCount(2, { timeout: 30_000 });
+  await expect(
+    page.getByRole("button", { name: "Halaman berikutnya" }),
+  ).toHaveCount(0);
+  const scrollInfo = await page
+    .getByTestId("pdf-preview-scroll")
+    .evaluate((el) => ({ scrollHeight: el.scrollHeight, clientHeight: el.clientHeight }));
+  expect(scrollInfo.scrollHeight).toBeGreaterThan(scrollInfo.clientHeight);
+  const firstBox = await b1Canvases.nth(0).boundingBox();
+  const secondBox = await b1Canvases.nth(1).boundingBox();
+  expect(firstBox).not.toBeNull();
+  expect(secondBox).not.toBeNull();
+  expect(secondBox!.y).toBeGreaterThan(firstBox!.y + firstBox!.height - 1);
 
   const downloadPromise = page.waitForEvent("download", { timeout: 30_000 });
   await page.locator("#paperLabDownloadPdfme").click();
