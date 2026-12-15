@@ -6,7 +6,7 @@
  *
  * Kenapa tidak memakai /api/settings?
  *  Endpoint itu mewajibkan sesi. Halaman login justru dibuka SEBELUM
- *  petugas punya sesi, sehingga foto pimpinan dan tautan resmi tidak akan
+ *  petugas punya sesi, sehingga teks sambutan dan tautan resmi tidak akan
  *  pernah muncul di sana. Route ini hanya membuka kunci tampilan, bukan
  *  data pengguna:
  *    - daftar putih (whitelist) key, bukan seluruh tabel settings;

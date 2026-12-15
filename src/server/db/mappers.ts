@@ -33,8 +33,8 @@ export interface DocumentDto {
 /**
  * Kolom daftar arsip: sengaja tanpa `snapshot_html` yang besar.
  *
- * `data_json` tetap diambil karena app-core legacy membaca isian formulir
- * (termasuk `directSheetHTML`) dari sana saat pratinjau/cetak.
+ * `data_json` tetap diambil karena isian formulir tersimpan di sana dan
+ * dipakai saat membuka kembali/mencetak dokumen.
  */
 export const DOCUMENT_SUMMARY_COLUMNS = [
   "id",

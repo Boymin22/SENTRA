@@ -44,7 +44,7 @@ interface LoginFormProps {
 const DEFAULT_HEADING =
   "Pelayanan administrasi penanganan pelanggaran dan penyelesaian sengketa.";
 const DEFAULT_DESC =
-  "Kelola formulir B.1–B.4, blangko PSPP, arsip dokumen, dan kebutuhan cetak F4 dalam satu alur kerja yang tertata.";
+  "Kelola formulir B.1–B.4, arsip dokumen, dan kebutuhan cetak F4 dalam satu alur kerja yang tertata.";
 
 function normalizedLink(
   value: string | undefined,
@@ -720,7 +720,7 @@ export function LoginForm({
         <div className="bwl-login-corner bwl-login-corner--left">
           <span className="bwl-login-corner-logo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sentra/logo-bawaslu-lambang.png" alt="Lambang Bawaslu" />
+            <img src="/brand/logo-bawaslu-lambang.png" alt="Lambang Bawaslu" />
           </span>
           <span className="bwl-login-corner-copy">
             <strong>SENTRA</strong>
@@ -734,7 +734,7 @@ export function LoginForm({
           </span>
           <span className="bwl-login-corner-logo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sentra/logo-bawaslu-lambang.png" alt="Lambang Bawaslu" />
+            <img src="/brand/logo-bawaslu-lambang.png" alt="Lambang Bawaslu" />
           </span>
         </div>
       </div>
@@ -838,7 +838,7 @@ export function LoginForm({
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src="/sentra/logo-bawaslu-lambang.png"
+                            src="/brand/logo-bawaslu-lambang.png"
                             alt="Lambang Bawaslu"
                           />
                         </div>
@@ -1354,11 +1354,7 @@ export function LoginForm({
                       )}
 
                       <div className="bwl-login-foot">
-                        <p>
-                          Aplikasi baru sedang dimigrasi bertahap. Untuk
-                          sementara, <a href="/legacy">aplikasi lama</a> tetap
-                          tersedia.
-                        </p>
+                        <p>Sistem internal Bawaslu Kota Pasuruan.</p>
                       </div>
                     </div>
                   </section>

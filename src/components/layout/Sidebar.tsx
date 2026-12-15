@@ -67,7 +67,7 @@ export function Sidebar() {
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/sentra/logo-bawaslu-lambang.png"
+              src="/brand/logo-bawaslu-lambang.png"
               alt="Logo Bawaslu"
               className="h-full w-full object-contain"
             />
@@ -177,29 +177,6 @@ export function Sidebar() {
             <i className="fa-solid fa-xmark w-5 shrink-0 text-center text-[18px]" aria-hidden />
             <span className="whitespace-nowrap">Tutup menu</span>
           </button>
-
-          <Link
-            href="/legacy"
-            className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2 text-[11px] font-medium text-slate-400 transition hover:bg-white/10 hover:text-white",
-              expanded
-                ? "lg:h-auto lg:w-full lg:justify-start lg:px-3 lg:py-2"
-                : "lg:h-12 lg:w-12 lg:justify-center lg:gap-0 lg:p-0",
-            )}
-          >
-            <i
-              className="fa-solid fa-arrow-up-right-from-square w-5 shrink-0 text-center text-[18px]"
-              aria-hidden
-            />
-            <span
-              className={cn(
-                "overflow-hidden whitespace-nowrap transition-all duration-150",
-                expanded ? "lg:w-44 lg:opacity-100" : "lg:w-0 lg:opacity-0",
-              )}
-            >
-              Buka aplikasi lama
-            </span>
-          </Link>
         </div>
       </aside>
     </>

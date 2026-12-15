@@ -33,12 +33,6 @@ INSERT INTO settings (key, value) VALUES
   ('login_desc',
    'Portal internal petugas Bawaslu Kota Pasuruan untuk pencatatan laporan, pembuatan tanda bukti penyampaian maupun perbaikan laporan (Model B.1, B.3, B.3.1, B.4), registrasi sengketa, serta pengelolaan arsip dokumen secara terstruktur.'),
   ('stamp_mode', 'box'),
-  ('evidence_video_drive_link',
-   'https://drive.google.com/drive/folders/1BawasluPasuruanBuktiVideo'),
-  -- Foto pimpinan resmi halaman login. Berkas gambarnya tersedia pada
-  -- public/foto pimpinan.png; petugas tetap dapat mengganti atau menghapusnya
-  -- melalui menu Pengaturan (foto disimpan sebagai JSON di `login_leaders`).
-  ('login_leaders', '{"gambar":"/foto%20pimpinan.png","keterangan":""}'),
   ('login_instagram', ''),
   ('login_youtube', ''),
   ('login_website', ''),
@@ -48,7 +42,7 @@ INSERT INTO settings (key, value) VALUES
 ON CONFLICT (key) DO NOTHING;
 
 -- ---------------------------------------------------------------------
--- DOCUMENTS — 5 arsip contoh (sama seperti di versi HTML statis)
+-- DOCUMENTS — arsip contoh awal
 -- created_by diambil lewat subquery agar tidak bergantung pada nilai id,
 -- karena AUTOINCREMENT bisa melanjutkan penomoran setelah data direset.
 -- ---------------------------------------------------------------------

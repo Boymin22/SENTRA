@@ -28,8 +28,7 @@
       ]
     },
     "types": [
-      "./cloudflare-env.d.ts",
-      "./src/types/sentra-globals.d.ts"
+      "./cloudflare-env.d.ts"
     ]
   },
   "include": [

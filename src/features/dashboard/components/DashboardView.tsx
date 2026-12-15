@@ -30,8 +30,8 @@ export function DashboardView() {
             Rekapitulasi SENTRA
           </h1>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
-            Ringkasan pelapor, pemohon, dan berkas yang tersimpan. Halaman ini
-            adalah bagian awal migrasi antarmuka React.
+            Ringkasan pelapor, pemohon, dan berkas yang tersimpan di arsip
+            SENTRA.
           </p>
         </div>
         <Button
@@ -92,22 +92,6 @@ export function DashboardView() {
       ) : (
         <RecentPersonsTable groups={groups.slice(0, 5)} />
       )}
-
-      <Card>
-        <CardContent className="flex flex-wrap items-start gap-3 text-xs leading-relaxed text-slate-600">
-          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-50 text-sentra-gold">
-            <i className="fa-solid fa-code-branch text-[11px]" aria-hidden />
-          </span>
-          <p className="min-w-0 flex-1">
-            <span className="font-semibold text-slate-800">
-              Migrasi bertahap.
-            </span>{" "}
-            Dashboard, login, dan kerangka aplikasi sudah memakai React +
-            Tailwind. Halaman Input Laporan, Cetak, Arsip, dan Pengaturan masih
-            dialihkan ke aplikasi lama sampai modulnya selesai dimigrasi.
-          </p>
-        </CardContent>
-      </Card>
     </div>
   );
 }

@@ -45,7 +45,8 @@ test("root mengarah ke login untuk pengunjung baru", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("aplikasi lama tetap tampil di /legacy", async ({ page }) => {
-  await page.goto("/legacy");
-  await expect(page.locator("#loginScreen")).toBeVisible();
+test("aplikasi lama sudah tidak tersedia", async ({ page }) => {
+  const response = await page.goto("/legacy");
+  expect(response?.status()).toBe(404);
+  await expect(page.locator("#loginScreen")).toHaveCount(0);
 });

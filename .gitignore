@@ -24,9 +24,6 @@ playwright-report/
 blob-report/
 playwright/.cache/
 
-# Folder sementara uji ekspor PDF (dibuat & dihapus sendiri oleh test-pspp.mjs)
-tmp-pdf/
-
 # Env
 .env
 .env*.local
@@ -40,9 +37,6 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 cloudflare-env.d.ts
-
-# Arsip versi lama (tidak dipakai runtime)
-arsip/
 
 # Dokumentasi & aset desain (screenshot, wireframe, alat debug)
 docs/

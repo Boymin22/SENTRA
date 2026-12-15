@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
           },
-          // SAMEORIGIN, bukan DENY: editor PSPP memakai iframe same-origin.
+          // SAMEORIGIN dipakai untuk pratinjau/iframe internal same-origin.
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },

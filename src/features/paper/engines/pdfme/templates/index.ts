@@ -5,7 +5,7 @@ import type { PdfmeDocumentTemplate } from "./types";
 
 export type { PdfmeDocumentTemplate };
 
-/** Template pdfme yang sudah tersedia di aplikasi baru. */
+/** Template pdfme yang tersedia di aplikasi. */
 export const PDFME_TEMPLATES: Record<string, PdfmeDocumentTemplate> = {
   B1: B1_BLANK_TEMPLATE,
   B3: B3_BLANK_TEMPLATE,

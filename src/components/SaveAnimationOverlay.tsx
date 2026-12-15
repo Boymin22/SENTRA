@@ -17,7 +17,7 @@ interface SaveAnimationOverlayProps {
 export default function SaveAnimationOverlay({
   status,
   onFinish,
-  logoSrc = "/sentra/logo-bawaslu-lambang.png",
+  logoSrc = "/brand/logo-bawaslu-lambang.png",
   savingText = "Menyimpan data...",
   successText = "Data Berhasil Disimpan!",
   autoCloseMs = 1600,
