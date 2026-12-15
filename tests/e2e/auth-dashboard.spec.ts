@@ -5,6 +5,7 @@ test("login React lalu dashboard memuat data", async ({ page }) => {
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
   await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
 
   await expect(
     page.getByRole("heading", { name: "Masuk ke SENTRA" }),
@@ -38,6 +39,7 @@ test("login React lalu dashboard memuat data", async ({ page }) => {
 test("root mengarah ke login untuk pengunjung baru", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/login$/);
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Masuk ke SENTRA" }),
   ).toBeVisible();

@@ -22,8 +22,6 @@ export default async function LoginPage() {
     getLoginBackgroundPhotos(),
     getActiveLoginBackgroundId(),
   ]);
-  const activePhoto =
-    photos.find((photo) => photo.id === activeId) || photos[0] || null;
 
   return (
     <LoginForm
@@ -32,7 +30,8 @@ export default async function LoginPage() {
       instagram={appearance.instagram}
       youtube={appearance.youtube}
       website={appearance.website}
-      backgroundUrl={activePhoto?.url}
+      backgrounds={photos}
+      activeBackgroundId={activeId ?? photos[0]?.id ?? null}
     />
   );
 }

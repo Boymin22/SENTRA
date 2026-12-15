@@ -5,6 +5,7 @@ test("pengaturan menampilkan akun, identitas, dan pegawai", async ({ page }) => 
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
   await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
   await page.getByLabel("Email atau username").fill("admin_sentra");
   await page.locator("#password").fill("bawaslu2026");
   await page.getByRole("button", { name: "Masuk" }).click();
@@ -39,6 +40,7 @@ test("pengaturan menampilkan akun, identitas, dan pegawai", async ({ page }) => 
 
 test("pengaturan bisa menambah dan menghapus penerima email", async ({ page }) => {
   await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
   await page.getByLabel("Email atau username").fill("admin_sentra");
   await page.locator("#password").fill("bawaslu2026");
   await page.getByRole("button", { name: "Masuk" }).click();

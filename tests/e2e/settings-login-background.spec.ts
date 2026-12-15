@@ -12,6 +12,7 @@ test("foto latar login bisa diedit, diunggah, aktif, dan tampil di login", async
   page.on("dialog", (dialog) => void dialog.accept());
 
   await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
   await page.getByLabel("Email atau username").fill("admin_sentra");
   await page.locator("#password").fill("bawaslu2026");
   await page.getByRole("button", { name: "Masuk" }).click();
