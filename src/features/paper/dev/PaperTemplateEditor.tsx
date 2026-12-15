@@ -17,7 +17,7 @@ import {
 } from "../engines/pdfme/templates";
 import {
   PDFME_TEMPLATE_JSON_VERSION,
-  isPdfmeFields,
+  normalizePdfmePages,
   parseSavedPdfmeTemplate,
   pdfmeTemplateSaveUrl,
   type SavedPdfmeTemplate,
@@ -25,7 +25,7 @@ import {
 import { resolvePdfmeFields } from "../engines/pdfme/template-source";
 import { loadPdfmeFonts } from "../engines/pdfme/fonts";
 
-type TemplateFields = Template["schemas"][number];
+type TemplateFields = Template["schemas"];
 type SaveState =
   | { kind: "idle"; text: string }
   | { kind: "ok"; text: string }
@@ -34,12 +34,13 @@ type SaveState =
 const MODELS = Object.keys(PDFME_TEMPLATES);
 
 const MODEL_LABELS: Record<string, string> = {
+  B1: "B.1 — Formulir Laporan",
   B3: "B.3 — Tanda Bukti Penyampaian Laporan",
   B4: "B.4 — Pencabutan Laporan",
 };
 
 function fieldCountOf(template: Template) {
-  return template.schemas[0]?.length ?? 0;
+  return template.schemas.reduce((total, page) => total + page.length, 0);
 }
 
 export function PaperTemplateEditor({ initialModel }: { initialModel?: string }) {
@@ -109,7 +110,7 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
 
         instance = new ui.Designer({
           domContainer: containerRef.current,
-          template: { basePdf, schemas: [resolved.fields] },
+          template: { basePdf, schemas: resolved.fields },
           plugins: engine.PDFME_PLUGINS,
           options: {
             lang: "en",
@@ -132,7 +133,7 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
         basePdfRef.current = basePdf as Template["basePdf"];
         designerRef.current = instance;
         setSource(resolved.source);
-        setFieldCount(resolved.fields.length);
+        setFieldCount(resolved.fields.flat().length);
         setLoading(false);
         setReady(true);
       } catch (err) {
@@ -183,8 +184,8 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
     const designer = designerRef.current;
     if (!designer) return;
 
-    const fields = designer.getTemplate().schemas[0];
-    if (!isPdfmeFields(fields)) {
+    const fields = normalizePdfmePages(designer.getTemplate().schemas);
+    if (!fields) {
       setStatus({ kind: "error", text: "Field template tidak valid." });
       return;
     }
@@ -219,13 +220,10 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
       const parsed: unknown = JSON.parse(await file.text());
       const saved = parseSavedPdfmeTemplate(parsed, model);
       const rawFields = (parsed as { fields?: unknown } | null)?.fields;
-      const fields: TemplateFields | null = saved?.fields
-        ? saved.fields
-        : isPdfmeFields(rawFields)
-          ? rawFields
-          : isPdfmeFields(parsed)
-            ? parsed
-            : null;
+      const fields: TemplateFields | null =
+        saved?.fields ??
+        normalizePdfmePages(rawFields) ??
+        normalizePdfmePages(parsed);
 
       if (!fields) {
         throw new Error(
@@ -236,13 +234,13 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
       designer.updateTemplate({
         basePdf: (basePdfRef.current ??
           designer.getTemplate().basePdf) as Template["basePdf"],
-        schemas: [fields],
+        schemas: fields,
       });
-      setFieldCount(fields.length);
+      setFieldCount(fields.flat().length);
       setDirty(true);
       setStatus({
         kind: "ok",
-        text: `Template diimpor: ${fields.length} field. Simpan untuk menerapkan.`,
+        text: `Template diimpor: ${fields.flat().length} field. Simpan untuk menerapkan.`,
       });
     } catch (err) {
       setStatus({
@@ -257,8 +255,8 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
     const designer = designerRef.current;
     if (!designer) return;
 
-    const fields = designer.getTemplate().schemas[0];
-    if (!isPdfmeFields(fields)) {
+    const fields = normalizePdfmePages(designer.getTemplate().schemas);
+    if (!fields) {
       setStatus({ kind: "error", text: "Field template tidak valid." });
       return;
     }
@@ -281,11 +279,11 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
       }
 
       setSource("project");
-      setFieldCount(fields.length);
+      setFieldCount(fields.flat().length);
       setDirty(false);
       setStatus({
         kind: "ok",
-        text: `Template ${model} tersimpan: ${fields.length} field.`,
+        text: `Template ${model} tersimpan: ${fields.flat().length} field.`,
       });
     } catch (err) {
       setStatus({

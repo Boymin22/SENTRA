@@ -42,7 +42,7 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
         },
         {
           key: "pelapor_ttl",
-          label: "Tempat / Tanggal Lahir",
+          label: "Tempat/Tgl Lahir",
           type: "text",
           placeholder: "Contoh: Pasuruan, 1 Januari 1990",
         },
@@ -65,7 +65,7 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
           type: "textarea",
           span: 2,
         },
-        { key: "pelapor_hp", label: "No. Telp / HP", type: "text" },
+        { key: "pelapor_hp", label: "No.Telp/HP", type: "text" },
         { key: "pelapor_email", label: "E-Mail", type: "text" },
       ],
     },
@@ -73,13 +73,13 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
       title: "2. Identitas Terlapor",
       fields: [
         { key: "terlapor_nama", label: "Nama", type: "text" },
-        { key: "terlapor_hp", label: "No. Telp / HP", type: "text" },
         {
           key: "terlapor_alamat",
           label: "Alamat",
           type: "textarea",
           span: 2,
         },
+        { key: "terlapor_hp", label: "No. Telp/HP", type: "text" },
       ],
     },
     {
@@ -99,12 +99,12 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
         },
         {
           key: "peristiwa_tgl_kejadian",
-          label: "Hari & Tanggal Kejadian",
+          label: "Hari dan Tanggal Kejadian",
           type: "text",
         },
         {
           key: "peristiwa_tgl_diketahui",
-          label: "Hari & Tanggal Diketahui",
+          label: "Hari dan Tanggal Diketahui",
           type: "text",
         },
       ],
@@ -176,7 +176,7 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
         { key: "dilaporkan_pukul", label: "Pukul", type: "text" },
         {
           key: "tanggal",
-          label: "Hari & Tanggal Laporan",
+          label: "Hari dan Tanggal Laporan",
           type: "text",
           span: 2,
         },

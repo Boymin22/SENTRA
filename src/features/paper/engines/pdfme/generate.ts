@@ -53,7 +53,7 @@ export async function generatePdfmeBlob(
 
   const template: Template = {
     basePdf,
-    schemas: [resolved.fields],
+    schemas: resolved.fields,
   };
 
   /**
@@ -63,6 +63,7 @@ export async function generatePdfmeBlob(
    */
   const defaultContent = Object.fromEntries(
     resolved.fields
+      .flat()
       .filter(
         (field) =>
           typeof field.content === "string" && field.content.length > 0,

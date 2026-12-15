@@ -1,5 +1,10 @@
 import type { BlankPdf, Template } from "@pdfme/common";
-import { PDFME_FONT, PDFME_FONT_BOLD } from "./fonts";
+import {
+  PDFME_FONT,
+  PDFME_FONT_BOLD,
+  PDFME_FONT_SERIF,
+  PDFME_FONT_SERIF_BOLD,
+} from "./fonts";
 import { BAWASLU_HEADER_LOGO } from "./templates/logo";
 
 export const F4_WIDTH = 215;
@@ -13,11 +18,22 @@ export type StaticPdfmeField = NonNullable<BlankPdf["staticSchema"]>[number];
 interface TextOptions {
   fontSize?: number;
   bold?: boolean;
+  serif?: boolean;
   align?: "left" | "center" | "right" | "justify";
   valign?: "top" | "middle" | "bottom";
   lineHeight?: number;
   overflow?: "visible" | "expand";
   readOnly?: boolean;
+  underline?: boolean;
+  /** Garis bawah tipis ala isian formulir. */
+  bottomBorder?: boolean;
+}
+
+function fontNameFor(options: TextOptions) {
+  if (options.serif) {
+    return options.bold ? PDFME_FONT_SERIF_BOLD : PDFME_FONT_SERIF;
+  }
+  return options.bold ? PDFME_FONT_BOLD : PDFME_FONT;
 }
 
 export function textField(
@@ -37,23 +53,39 @@ export function textField(
     width,
     height,
     fontSize: options.fontSize ?? 12,
-    fontName: options.bold ? PDFME_FONT_BOLD : PDFME_FONT,
+    fontName: fontNameFor(options),
     fontColor: "#000000",
     alignment: options.align ?? "left",
     verticalAlignment: options.valign ?? "middle",
     lineHeight: options.lineHeight ?? 1.35,
     ...(options.overflow ? { overflow: options.overflow } : {}),
     ...(options.readOnly ? { readOnly: true } : {}),
+    ...(options.underline ? { underline: true } : {}),
+    ...(options.bottomBorder
+      ? {
+          borderColor: "#000000",
+          borderWidth: { top: 0, right: 0, bottom: 0.25, left: 0 },
+        }
+      : {}),
+  };
+}
+
+export function blankPaper(
+  width: number,
+  height: number,
+  padding: [number, number, number, number],
+  staticSchema: StaticPdfmeField[] = [],
+): BlankPdf {
+  return {
+    width,
+    height,
+    padding,
+    staticSchema,
   };
 }
 
 export function blankF4(staticSchema: StaticPdfmeField[] = []): BlankPdf {
-  return {
-    width: F4_WIDTH,
-    height: F4_HEIGHT,
-    padding: F4_PADDING,
-    staticSchema,
-  };
+  return blankPaper(F4_WIDTH, F4_HEIGHT, F4_PADDING, staticSchema);
 }
 
 /** Kop resmi sebagai field biasa supaya bisa diedit di Designer. */

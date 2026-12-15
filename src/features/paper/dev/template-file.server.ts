@@ -24,7 +24,7 @@ function templatePath(model: string) {
  */
 export async function saveDevTemplate(
   model: string,
-  fields: Template["schemas"][number],
+  fields: Template["schemas"],
 ) {
   const updatedAt = new Date().toISOString();
   const payload: SavedPdfmeTemplate = {
@@ -41,7 +41,7 @@ export async function saveDevTemplate(
     "utf8",
   );
 
-  return { fields: fields.length, updatedAt };
+  return { fields: fields.flat().length, updatedAt };
 }
 
 export async function deleteDevTemplate(model: string) {

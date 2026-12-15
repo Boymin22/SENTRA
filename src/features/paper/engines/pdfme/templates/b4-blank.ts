@@ -53,7 +53,8 @@ export const B4_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
     };
   },
   fields: [
-    ...headerFields("B.4", 144.4, 49),
+    [
+      ...headerFields("B.4", 144.4, 49),
     textField("hal", "Hal: Pencabutan Laporan", 25, 37.1, 90, 6),
     textField("kepada", "Kepada Yth.", 25, 47.7, 60, 6),
     textField(
@@ -137,5 +138,6 @@ export const B4_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
       25,
       { lineHeight: 1.45, valign: "top" },
     ),
+    ],
   ],
 };

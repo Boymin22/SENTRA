@@ -4,7 +4,7 @@ import {
   pdfmeTemplateJsonUrl,
 } from "./template-json";
 
-type TemplateFields = Template["schemas"][number];
+type TemplateFields = Template["schemas"];
 
 export interface ResolvedPdfmeTemplate {
   fields: TemplateFields;

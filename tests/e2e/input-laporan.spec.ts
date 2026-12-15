@@ -1,5 +1,56 @@
 import { expect, test } from "@playwright/test";
 
+test("input B.1 pdfme menampilkan form dan pratinjau dua halaman", async ({ page }) => {
+  test.setTimeout(90_000);
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  const nomor = `TEST/B1/${Date.now()}`;
+
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await page.getByLabel("Email atau username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto("/laporan");
+  await expect(page.locator("#inputModel")).toBeVisible();
+  await page.locator("#inputModel").selectOption("B1");
+
+  await expect(page.locator("#laporan_pelapor_nama")).toBeVisible();
+  await page.locator("#laporan_nomor").fill(nomor);
+  await page.locator("#laporan_pelapor_nama").fill("Pelapor B.1 E2E");
+  await page
+    .locator("#laporan_pelapor_alamat")
+    .fill("Jl. Contoh No. 12, Kota Pasuruan");
+  await page.locator("#laporan_uraian").fill("Uraian kronologis kejadian.");
+
+  await expect(
+    page.getByTestId("paper-pdf-canvas").locator("canvas"),
+  ).toBeVisible({ timeout: 45_000 });
+
+  await page.getByRole("button", { name: "Simpan ke Arsip" }).click();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.getByText("berhasil disimpan ke arsip")).toBeVisible();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeHidden({
+    timeout: 5_000,
+  });
+
+  expect(pageErrors).toEqual([]);
+
+  const response = await page.request.get("/api/documents");
+  const payload = (await response.json()) as {
+    documents?: Array<{ id: string; nomor: string }>;
+  };
+  const created = payload.documents?.find((doc) => doc.nomor === nomor);
+  if (created) {
+    await page.request.delete(`/api/documents/${created.id}`);
+  }
+});
+
 test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));

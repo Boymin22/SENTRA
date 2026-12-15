@@ -67,7 +67,8 @@ export const B3_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
     };
   },
   fields: [
-    ...headerFields("B.3", 151.4, 44),
+    [
+      ...headerFields("B.3", 151.4, 44),
     textField(
       "judul",
       "TANDA BUKTI PENYAMPAIAN LAPORAN",
@@ -171,5 +172,6 @@ export const B3_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
       25,
       { lineHeight: 1.45, valign: "top" },
     ),
+    ],
   ],
 };

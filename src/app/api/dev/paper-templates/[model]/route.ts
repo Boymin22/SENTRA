@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { PDFME_TEMPLATES } from "@/features/paper/engines/pdfme/templates";
 import {
-  isPdfmeFields,
+  normalizePdfmePages,
   parseSavedPdfmeTemplate,
 } from "@/features/paper/engines/pdfme/template-json";
 
@@ -46,8 +46,10 @@ export async function PUT(
   }
 
   const saved = parseSavedPdfmeTemplate(body, model);
-  const fields = saved?.fields ?? (body as { fields?: unknown } | null)?.fields;
-  if (!isPdfmeFields(fields)) {
+  const rawFields =
+    saved?.fields ?? (body as { fields?: unknown } | null)?.fields ?? body;
+  const fields = normalizePdfmePages(rawFields);
+  if (!fields) {
     return NextResponse.json(
       { error: "Daftar field template tidak valid." },
       { status: 400 },

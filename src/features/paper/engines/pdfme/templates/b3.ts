@@ -18,8 +18,9 @@ export const B3_PDFME_TEMPLATE: PdfmeDocumentTemplate = {
       data.ttd_pelapor || data.pelapor_nama || data.pelapor || "",
   }),
   fields: [
-    {
-      name: "nomor",
+    [
+      {
+        name: "nomor",
       type: "text",
       position: { x: 102.14, y: 43.75 },
       width: 45,
@@ -210,5 +211,6 @@ export const B3_PDFME_TEMPLATE: PdfmeDocumentTemplate = {
       alignment: "center",
       verticalAlignment: "middle",
     },
+    ],
   ],
 };
