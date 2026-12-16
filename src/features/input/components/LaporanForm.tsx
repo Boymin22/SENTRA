@@ -11,14 +11,51 @@ function FieldControl({
   field,
   value,
   disabled,
+  staffOptions,
+  staffLoading,
   onChange,
 }: {
   field: LaporanField;
   value: string;
   disabled: boolean;
+  staffOptions: string[];
+  staffLoading: boolean;
   onChange: (value: string) => void;
 }) {
   if (field.type === "select") {
+    const fromStaff = field.optionsSource === "staff";
+    const baseOptions = fromStaff ? staffOptions : (field.options ?? []);
+    // Nilai lama yang tidak ada lagi di daftar pegawai tetap ditampilkan
+    // agar tidak hilang diam-diam saat formulir dibuka kembali.
+    const options =
+      value && !baseOptions.includes(value)
+        ? [value, ...baseOptions]
+        : baseOptions;
+
+    if (fromStaff && staffLoading) {
+      return (
+        <select
+          id={`laporan_${field.key}`}
+          disabled
+          className="h-10 w-full rounded-md border border-slate-300 bg-slate-100 px-3 text-sm text-slate-500 outline-none"
+        >
+          <option value="">Memuat daftar pegawai…</option>
+        </select>
+      );
+    }
+
+    if (fromStaff && staffOptions.length === 0) {
+      return (
+        <Input
+          id={`laporan_${field.key}`}
+          value={value}
+          disabled={disabled}
+          placeholder={field.placeholder ?? "Nama penerima laporan"}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      );
+    }
+
     return (
       <select
         id={`laporan_${field.key}`}
@@ -28,7 +65,7 @@ function FieldControl({
         className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-sentra-red focus:ring-2 focus:ring-sentra-red/15 disabled:bg-slate-100"
       >
         <option value="">— Pilih —</option>
-        {(field.options ?? []).map((option) => (
+        {options.map((option) => (
           <option key={option} value={option}>
             {option}
           </option>
@@ -65,11 +102,16 @@ export function LaporanForm({
   sections,
   data,
   disabled,
+  staffOptions = [],
+  staffLoading = false,
   onChange,
 }: {
   sections: LaporanSection[];
   data: Record<string, string>;
   disabled: boolean;
+  /** Nama pegawai aktif untuk field dengan `optionsSource: "staff"`. */
+  staffOptions?: string[];
+  staffLoading?: boolean;
   onChange: (key: string, value: string) => void;
 }) {
   return (
@@ -93,6 +135,8 @@ export function LaporanForm({
                     field={field}
                     value={data[field.key] ?? ""}
                     disabled={disabled}
+                    staffOptions={staffOptions}
+                    staffLoading={staffLoading}
                     onChange={(value) => onChange(field.key, value)}
                   />
                 </Field>

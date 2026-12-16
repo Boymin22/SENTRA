@@ -1,7 +1,7 @@
 {
   "version": 1,
   "model": "B3",
-  "updatedAt": "2026-12-15T03:36:52.473Z",
+  "updatedAt": "2026-12-16T07:23:58.252Z",
   "fields": [
     {
       "name": "kop_logo",
@@ -69,7 +69,7 @@
       "content": "NOMOR:",
       "position": {
         "x": 83.1,
-        "y": 43.75
+        "y": 42.3
       },
       "width": 18.5,
       "height": 6,
@@ -86,7 +86,7 @@
       "content": "",
       "position": {
         "x": 102.14,
-        "y": 43.75
+        "y": 42.3
       },
       "width": 45,
       "height": 6,
@@ -103,7 +103,7 @@
       "content": "Telah diterima dari",
       "position": {
         "x": 22,
-        "y": 54.1
+        "y": 51.8
       },
       "width": 60,
       "height": 6,
@@ -120,7 +120,7 @@
       "content": "Nama",
       "position": {
         "x": 22,
-        "y": 60.9
+        "y": 56.8
       },
       "width": 84,
       "height": 6,
@@ -137,7 +137,7 @@
       "content": ":",
       "position": {
         "x": 107.4,
-        "y": 60.9
+        "y": 56.8
       },
       "width": 3,
       "height": 6,
@@ -154,7 +154,7 @@
       "content": "",
       "position": {
         "x": 138.12,
-        "y": 60.9
+        "y": 56.8
       },
       "width": 48,
       "height": 6,
@@ -171,7 +171,7 @@
       "content": "Tempat Tanggal Lahir",
       "position": {
         "x": 22,
-        "y": 67.46
+        "y": 61.8
       },
       "width": 84,
       "height": 6,
@@ -188,7 +188,7 @@
       "content": ":",
       "position": {
         "x": 107.4,
-        "y": 67.46
+        "y": 61.8
       },
       "width": 3,
       "height": 6,
@@ -205,7 +205,7 @@
       "content": "",
       "position": {
         "x": 138.12,
-        "y": 67.46
+        "y": 61.8
       },
       "width": 50,
       "height": 6,
@@ -222,7 +222,7 @@
       "content": "Alamat",
       "position": {
         "x": 22,
-        "y": 74.02
+        "y": 66.8
       },
       "width": 84,
       "height": 6,
@@ -239,7 +239,7 @@
       "content": ":",
       "position": {
         "x": 107.4,
-        "y": 74.02
+        "y": 66.8
       },
       "width": 3,
       "height": 6,
@@ -256,10 +256,10 @@
       "content": "",
       "position": {
         "x": 138.12,
-        "y": 74.02
+        "y": 66.8
       },
       "width": 50,
-      "height": 12,
+      "height": 6,
       "fontSize": 12,
       "fontName": "Liberation Sans",
       "fontColor": "#000000",
@@ -274,7 +274,7 @@
       "content": "No.Telp/HP",
       "position": {
         "x": 22,
-        "y": 86.29
+        "y": 73
       },
       "width": 84,
       "height": 6,
@@ -291,7 +291,7 @@
       "content": ":",
       "position": {
         "x": 107.4,
-        "y": 86.29
+        "y": 73
       },
       "width": 3,
       "height": 6,
@@ -308,7 +308,7 @@
       "content": "",
       "position": {
         "x": 138.12,
-        "y": 86.29
+        "y": 73
       },
       "width": 45,
       "height": 6,
@@ -325,7 +325,7 @@
       "content": "Hari dan Tanggal",
       "position": {
         "x": 22,
-        "y": 92.85
+        "y": 78
       },
       "width": 84,
       "height": 6,
@@ -342,7 +342,7 @@
       "content": ":",
       "position": {
         "x": 107.4,
-        "y": 92.85
+        "y": 78
       },
       "width": 3,
       "height": 6,
@@ -358,11 +358,11 @@
       "type": "text",
       "content": "",
       "position": {
-        "x": 112.98,
-        "y": 92.06
+        "x": 138.12,
+        "y": 78
       },
-      "width": 78.85,
-      "height": 6.09,
+      "width": 50,
+      "height": 6,
       "fontSize": 12,
       "fontName": "Liberation Sans",
       "fontColor": "#000000",
@@ -376,7 +376,7 @@
       "content": "Waktu",
       "position": {
         "x": 22,
-        "y": 99.41
+        "y": 83
       },
       "width": 84,
       "height": 6,
@@ -393,7 +393,7 @@
       "content": ":",
       "position": {
         "x": 107.4,
-        "y": 99.41
+        "y": 83
       },
       "width": 3,
       "height": 6,
@@ -410,7 +410,7 @@
       "content": "",
       "position": {
         "x": 138.12,
-        "y": 99.41
+        "y": 83
       },
       "width": 30,
       "height": 6,
@@ -427,7 +427,7 @@
       "content": "Dokumen:",
       "position": {
         "x": 22,
-        "y": 110.2
+        "y": 93
       },
       "width": 40,
       "height": 6,
@@ -443,10 +443,10 @@
       "type": "table",
       "position": {
         "x": 24.8,
-        "y": 117.5
+        "y": 98.6
       },
       "width": 160.5,
-      "height": 30.63,
+      "height": 34,
       "content": "[[\"1.\",\"Formulir Laporan Model B.1\",\"1 Rangkap\"],[\"2.\",\"Salinan surat keputusan\",\"1 Bundel\"],[\"3.\",\"Dokumentasi foto kegiatan\",\"1 Lembar\"]]",
       "showHead": true,
       "repeatHead": false,
@@ -524,7 +524,7 @@
       "content": "Terkait dengan Laporan dugaan pelanggaran Pemilu DPR/DPD/DPRD Provinsi/DPRD Kabupaten/Kota atau Pemilu Presiden dan Wakil Presiden.**",
       "position": {
         "x": 22,
-        "y": 153.2
+        "y": 134.3
       },
       "width": 171,
       "height": 14,
@@ -541,7 +541,7 @@
       "content": "",
       "position": {
         "x": 135,
-        "y": 170.12
+        "y": 149.6
       },
       "width": 60,
       "height": 6,
@@ -558,7 +558,7 @@
       "content": "Diterima oleh,",
       "position": {
         "x": 22,
-        "y": 179.2
+        "y": 159.6
       },
       "width": 45,
       "height": 6,
@@ -575,7 +575,7 @@
       "content": "",
       "position": {
         "x": 46.89,
-        "y": 223.02
+        "y": 171.6
       },
       "width": 60,
       "height": 6,
@@ -592,7 +592,7 @@
       "content": "",
       "position": {
         "x": 136.58,
-        "y": 223.02
+        "y": 171.6
       },
       "width": 60,
       "height": 6,
@@ -609,7 +609,7 @@
       "content": "Penerima Laporan",
       "position": {
         "x": 46.89,
-        "y": 241.6
+        "y": 181.1
       },
       "width": 60,
       "height": 6,
@@ -626,7 +626,7 @@
       "content": "Pelapor",
       "position": {
         "x": 136.58,
-        "y": 241.6
+        "y": 181.1
       },
       "width": 60,
       "height": 6,
@@ -643,7 +643,7 @@
       "content": "Keterangan:\n*    diberi nomor penyampaian laporan\n**   diisi sesuai dengan jenis pemilunya\n**   diisi tempat, tanggal, bulan dan tahun",
       "position": {
         "x": 22,
-        "y": 265.2
+        "y": 200.6
       },
       "width": 171,
       "height": 25,

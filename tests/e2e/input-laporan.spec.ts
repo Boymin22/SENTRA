@@ -26,6 +26,19 @@ test("input B.1 pdfme menampilkan form dan pratinjau dua halaman", async ({ page
     .fill("Jl. Contoh No. 12, Kota Pasuruan");
   await page.locator("#laporan_uraian").fill("Uraian kronologis kejadian.");
 
+  // B.1 juga memakai pilihan pegawai untuk nama penerima laporan.
+  const penerima = page.locator("#laporan_penerima");
+  await expect(penerima).toHaveJSProperty("tagName", "SELECT");
+  const staffNames = await penerima
+    .locator("option")
+    .evaluateAll((options) =>
+      options
+        .map((option) => (option as HTMLOptionElement).value)
+        .filter(Boolean),
+    );
+  expect(staffNames.length).toBeGreaterThan(0);
+  await penerima.selectOption(staffNames[0]);
+
   await expect(
     page.getByTestId("paper-pdf-canvas").locator("canvas").first(),
   ).toBeVisible({ timeout: 45_000 });
@@ -92,6 +105,23 @@ test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page })
   await page.locator("#laporan_nomor").fill(nomor);
   await page.locator("#laporan_pelapor").fill("Pelapor Uji E2E");
 
+  // Field penerima laporan berupa pilihan dari daftar pegawai aktif.
+  const staffResponse = await page.request.get("/api/staff-signers");
+  const staffPayload = (await staffResponse.json()) as {
+    signers: Array<{ nama: string }>;
+  };
+  const staffNames = staffPayload.signers.map((signer) => signer.nama);
+  const penerima = page.locator("#laporan_penerima");
+  await expect(penerima).toHaveJSProperty("tagName", "SELECT");
+  await expect(penerima.locator("option")).toHaveText([
+    "— Pilih —",
+    ...staffNames,
+  ]);
+  if (staffNames.length > 0) {
+    await penerima.selectOption(staffNames[0]);
+    await expect(penerima).toHaveValue(staffNames[0]);
+  }
+
   await expect(
     page.getByTestId("paper-pdf-canvas").locator("canvas").first(),
   ).toBeVisible({ timeout: 45_000 });
@@ -109,9 +139,16 @@ test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page })
 
   const response = await page.request.get("/api/documents");
   const payload = (await response.json()) as {
-    documents?: Array<{ id: string; nomor: string }>;
+    documents?: Array<{
+      id: string;
+      nomor: string;
+      penerima: string;
+    }>;
   };
   const created = payload.documents?.find((doc) => doc.nomor === nomor);
+  if (staffNames.length > 0) {
+    expect(created?.penerima).toBe(staffNames[0]);
+  }
   if (created) {
     await page.request.delete(`/api/documents/${created.id}`);
   }
@@ -158,6 +195,19 @@ test("input B.3.1 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page 
     .locator("#laporan_dok1")
     .fill("Dokumen Perbaikan Kelengkapan Laporan");
   await page.locator("#laporan_dok1_jml").fill("1 (satu) berkas");
+
+  // B.3.1 mewarisi field penerima B.3: pilihan dari daftar pegawai.
+  const penerima = page.locator("#laporan_penerima");
+  await expect(penerima).toHaveJSProperty("tagName", "SELECT");
+  const staffNames = await penerima
+    .locator("option")
+    .evaluateAll((options) =>
+      options
+        .map((option) => (option as HTMLOptionElement).value)
+        .filter(Boolean),
+    );
+  expect(staffNames.length).toBeGreaterThan(0);
+  await penerima.selectOption(staffNames[0]);
 
   await expect(
     page.getByTestId("paper-pdf-canvas").locator("canvas").first(),

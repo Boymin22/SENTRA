@@ -5,6 +5,12 @@ export interface LaporanField {
   label: string;
   type: "text" | "textarea" | "select";
   options?: string[];
+  /**
+   * Sumber pilihan dinamis. `"staff"` memakai daftar pegawai aktif dari
+   * Pengaturan → Pegawai; bila daftar kosong, field kembali menjadi
+   * isian teks biasa.
+   */
+  optionsSource?: "staff";
   span?: number;
   placeholder?: string;
   hint?: string;
@@ -181,7 +187,13 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
           type: "text",
           span: 2,
         },
-        { key: "penerima", label: "Nama Penerima Laporan", type: "text" },
+        {
+          key: "penerima",
+          label: "Nama Penerima Laporan",
+          type: "select",
+          optionsSource: "staff",
+          hint: "Pilih dari daftar pegawai di Pengaturan → Pegawai.",
+        },
       ],
     },
   ],
@@ -247,7 +259,13 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
           type: "text",
           span: 2,
         },
-        { key: "penerima", label: "Nama Penerima Laporan", type: "text" },
+        {
+          key: "penerima",
+          label: "Nama Penerima Laporan",
+          type: "select",
+          optionsSource: "staff",
+          hint: "Pilih dari daftar pegawai di Pengaturan → Pegawai.",
+        },
       ],
     },
   ],

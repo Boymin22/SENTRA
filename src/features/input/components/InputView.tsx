@@ -13,6 +13,7 @@ import SaveAnimationOverlay, {
 import { cn } from "@/lib/utils/cn";
 import { playSaveSound } from "@/lib/utils/save-sound";
 import { createDocument } from "@/lib/api/documents";
+import { listStaffSigners } from "@/lib/api/staff";
 import { hasPdfmeTemplate } from "@/features/paper/engines/pdfme/generate";
 import { usePdfmePaper } from "@/features/paper/hooks/use-pdfme-paper";
 import { LaporanForm } from "./LaporanForm";
@@ -41,6 +42,7 @@ export function InputView() {
   const [saveError, setSaveError] = useState("");
   const [message, setMessage] = useState("");
   const [savedId, setSavedId] = useState<string | null>(null);
+  const [staffOptions, setStaffOptions] = useState<string[] | null>(null);
 
   const finishSaveOverlay = useCallback(() => setSaveStatus("idle"), []);
 
@@ -49,6 +51,23 @@ export function InputView() {
 
   useEffect(() => {
     setTanggal(formatTanggal(new Date()));
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    void listStaffSigners()
+      .then((signers) => {
+        if (!active) return;
+        setStaffOptions(signers.map((signer) => signer.nama));
+      })
+      .catch(() => {
+        // Daftar pegawai opsional: bila gagal dimuat, field penerima
+        // tetap bisa diisi sebagai teks biasa.
+        if (active) setStaffOptions([]);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const paperData = useMemo(
@@ -93,6 +112,7 @@ export function InputView() {
     const pelapor = String(
       data.pelapor_nama || data.pelapor || data.nama || "",
     ).trim();
+    const penerima = String(data.penerima || data.ttd_penerima || "").trim();
 
     if (!nomor) {
       setSaveError("Nomor Formulir / Surat wajib diisi.");
@@ -117,6 +137,7 @@ export function InputView() {
         modelLabel: getLaporanModel(model)?.label || model,
         nomor,
         pelapor,
+        penerima: penerima || undefined,
         tanggal,
         data: paperData,
         snapshotHtml: null,
@@ -244,6 +265,8 @@ export function InputView() {
                     sections={sections}
                     data={data}
                     disabled={saving}
+                    staffOptions={staffOptions ?? []}
+                    staffLoading={staffOptions === null}
                     onChange={(key, value) =>
                       setData((current) => ({ ...current, [key]: value }))
                     }
