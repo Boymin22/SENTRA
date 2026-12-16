@@ -36,6 +36,7 @@ const MODELS = Object.keys(PDFME_TEMPLATES);
 const MODEL_LABELS: Record<string, string> = {
   B1: "B.1 — Formulir Laporan",
   B3: "B.3 — Tanda Bukti Penyampaian Laporan",
+  B3_1: "B.3.1 — Tanda Bukti Perbaikan Laporan",
   B4: "B.4 — Pencabutan Laporan",
 };
 

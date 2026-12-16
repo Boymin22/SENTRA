@@ -129,3 +129,58 @@ test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page })
 
   expect(pageErrors).toEqual([]);
 });
+
+test("input B.3.1 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page }) => {
+  test.setTimeout(90_000);
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  const nomor = `TEST/B31/${Date.now()}`;
+
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await page.getByLabel("Email atau username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto("/laporan");
+  await expect(page.locator("#inputModel")).toBeVisible();
+  await expect(
+    page.locator('#inputModel option[value="B3_1"]'),
+  ).toBeEnabled();
+  await page.locator("#inputModel").selectOption("B3_1");
+
+  await expect(page.locator("#laporan_nomor")).toBeVisible();
+  await page.locator("#laporan_nomor").fill(nomor);
+  await page.locator("#laporan_pelapor").fill("Pelapor B.3.1 E2E");
+  await page
+    .locator("#laporan_dok1")
+    .fill("Dokumen Perbaikan Kelengkapan Laporan");
+  await page.locator("#laporan_dok1_jml").fill("1 (satu) berkas");
+
+  await expect(
+    page.getByTestId("paper-pdf-canvas").locator("canvas").first(),
+  ).toBeVisible({ timeout: 45_000 });
+
+  await page.getByRole("button", { name: "Simpan ke Arsip" }).click();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.getByText("berhasil disimpan ke arsip")).toBeVisible();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeHidden({
+    timeout: 5_000,
+  });
+
+  expect(pageErrors).toEqual([]);
+
+  const response = await page.request.get("/api/documents");
+  const payload = (await response.json()) as {
+    documents?: Array<{ id: string; nomor: string; model: string }>;
+  };
+  const created = payload.documents?.find((doc) => doc.nomor === nomor);
+  expect(created?.model).toBe("B3_1");
+  if (created) {
+    await page.request.delete(`/api/documents/${created.id}`);
+  }
+});

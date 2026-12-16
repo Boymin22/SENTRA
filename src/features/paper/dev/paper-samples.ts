@@ -95,6 +95,18 @@ const B3_1: PaperSample = {
   ...B3,
   model: "B3_1",
   label: "B.3.1 — Tanda Bukti Perbaikan Laporan",
+  data: {
+    ...B3.data,
+    dok1: "Dokumen Perbaikan Kelengkapan Laporan",
+    dok1_bentuk: "Dokumen Perbaikan Kelengkapan Laporan",
+    dok1_jml: "1 (satu) berkas",
+    bukti_a: "Alat Bukti Tambahan",
+    dok2_bentuk: "Alat Bukti Tambahan",
+    dok2_jml: "1 (satu) berkas",
+    bukti_b: "",
+    dok3_bentuk: "",
+    dok3_jml: "",
+  },
 };
 
 const B4: PaperSample = {

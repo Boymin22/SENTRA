@@ -86,6 +86,7 @@ export function LaporanForm({
                   key={field.key}
                   label={field.label}
                   htmlFor={`laporan_${field.key}`}
+                  hint={field.hint}
                   className={cn(field.span === 2 && "sm:col-span-2")}
                 >
                   <FieldControl

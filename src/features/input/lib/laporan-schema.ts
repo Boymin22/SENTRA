@@ -7,6 +7,7 @@ export interface LaporanField {
   options?: string[];
   span?: number;
   placeholder?: string;
+  hint?: string;
   rows?: number;
 }
 
@@ -297,5 +298,38 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
   ],
 };
 
-// B.3.1 memakai susunan isian yang sama dengan B.3.
-LAPORAN_FORM_SCHEMAS.B3_1 = LAPORAN_FORM_SCHEMAS.B3;
+// B.3.1 memakai susunan isian yang sama dengan B.3, tetapi label
+// disesuaikan dengan formulir Tanda Bukti Perbaikan Laporan.
+function cloneSections(
+  sections: LaporanSection[],
+  overrides: Record<
+    string,
+    Partial<Pick<LaporanField, "label" | "placeholder" | "hint">>
+  > = {},
+): LaporanSection[] {
+  return sections.map((section) => ({
+    title: section.title,
+    fields: section.fields.map((field) => ({
+      ...field,
+      ...(overrides[field.key] ?? {}),
+    })),
+  }));
+}
+
+LAPORAN_FORM_SCHEMAS.B3_1 = cloneSections(LAPORAN_FORM_SCHEMAS.B3, {
+  nomor: {
+    label: "Nomor Tanda Bukti Penyampaian Laporan",
+    placeholder: "Nomor sama dengan Tanda Bukti Penyampaian Laporan (B.3)",
+    hint: "* diberi nomor yang sama dengan Tanda Bukti Penyampaian Laporan",
+  },
+  dok1: {
+    label: "Dokumen 1 — Bentuk",
+    placeholder: "Dokumen Perbaikan Kelengkapan Laporan",
+  },
+  dok1_jml: { placeholder: "1 (satu) berkas" },
+  bukti_a: { placeholder: "Alat Bukti Tambahan" },
+}).map((section) =>
+  section.title === "Dokumen yang Disampaikan"
+    ? { ...section, title: "Dokumen Perbaikan yang Disampaikan" }
+    : section,
+);
