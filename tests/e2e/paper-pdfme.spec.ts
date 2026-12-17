@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { PDFDocument } from "@pdfme/pdf-lib";
 
 for (const model of ["B3", "B3_1", "B4"]) {
-  test(`pdfme ${model} menghasilkan PDF F4 vektor`, async ({ page }) => {
+  test(`pdfme ${model} menghasilkan PDF 210 x 330 mm vektor`, async ({ page }) => {
     test.setTimeout(90_000);
     const pageErrors: string[] = [];
     page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -38,8 +38,8 @@ for (const model of ["B3", "B3_1", "B4"]) {
     const pdf = await PDFDocument.load(bytes);
     expect(pdf.getPageCount()).toBe(1);
     const [size] = pdf.getPages().map((item) => item.getSize());
-    expect(size.width).toBeCloseTo(609.12, 0);
-    expect(size.height).toBeCloseTo(935.04, 0);
+    expect(size.width).toBeCloseTo(595.28, 0);
+    expect(size.height).toBeCloseTo(935.43, 0);
 
     expect(pageErrors).toEqual([]);
   });
@@ -102,7 +102,7 @@ test("pdfme B1 menghasilkan PDF dua halaman 210 x 330 mm", async ({ page }) => {
   expect(pageErrors).toEqual([]);
 });
 
-test("pdfme PSPP 1 menghasilkan PDF dua halaman A4 210 x 297 mm", async ({ page }) => {
+test("pdfme PSPP 1 menghasilkan PDF dua halaman 210 x 294 mm", async ({ page }) => {
   test.setTimeout(120_000);
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -139,7 +139,7 @@ test("pdfme PSPP 1 menghasilkan PDF dua halaman A4 210 x 297 mm", async ({ page 
   for (const pageItem of pdf.getPages()) {
     const size = pageItem.getSize();
     expect(size.width).toBeCloseTo(595.28, 0);
-    expect(size.height).toBeCloseTo(841.89, 0);
+    expect(size.height).toBeCloseTo(833.39, 0);
   }
 
   expect(pageErrors).toEqual([]);
