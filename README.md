@@ -86,11 +86,13 @@ npx wrangler secret put GAS_EMAIL_SECRET
 
 - **Login** — email atau username, OTP lupa sandi, latar bergilir.
 - **Dashboard** — rekapitulasi arsip dan pelapor/pemohon terbaru.
-- **Input Laporan** — formulir dinamis untuk Model B.1, B.3, dan B.4 dengan
-  pratinjau PDF pdfme langsung.
-- **Template pdfme** — halaman F4 dibangun ulang dari field pdfme; semua
-  elemen (kop logo, kotak model, label, tabel, baris isian, tanda tangan)
-  bisa diedit dan teks panjang bisa mengalir ke halaman berikutnya.
+- **Input Laporan** — formulir dinamis untuk Model B.1, B.3, B.4 (Pelanggaran)
+  serta PSPP 1, PSPP 2, dan PSPP 3 (Sengketa) dengan pratinjau PDF pdfme
+  langsung.
+- **Template pdfme** — blangko B.1/B.3/B.4 (F4) dan PSPP 1–3 (210×294 mm)
+  dibangun ulang dari field pdfme; semua elemen (kop logo, kotak model, label,
+  tabel, baris isian, tanda tangan) bisa diedit dan teks panjang bisa mengalir
+  ke halaman berikutnya.
 - **Arsip** — daftar dokumen, pratinjau PDF, unduh, hapus.
 - **Cetak** — pratinjau dan cetak PDF per kategori/pelapor.
 - **Pengaturan** — akun & email, identitas login, pegawai, notifikasi email,
@@ -130,7 +132,7 @@ src/
   server/                repository, service, template email
 public/
   brand/                 logo Bawaslu
-  fonts/                 Liberation Sans & Serif (TTF, OFL)
+  fonts/                 Liberation Sans & Serif, URW Bookman (PSPP)
   paper-templates/       template.json hasil editor
   pdf.worker.min.mjs     worker pdf.js
 db/

@@ -141,6 +141,7 @@ const PSPP1: PaperSample = {
     pspp1_surat_kuasa_tanggal: "10 Januari 2026",
     pspp1_kuasa_1: "Kuasa Satu",
     pspp1_kuasa_2: "Kuasa Dua",
+    pspp1_kuasa_3: "Kuasa Tiga",
     pspp1_advokat_kedudukan: "Kota Pasuruan",
     pspp1_advokat_alamat: "Jl. Advokat No. 7",
     pspp1_advokat_telp: "0812-0000-3333",
@@ -153,11 +154,88 @@ const PSPP1: PaperSample = {
     pspp1_termohon_kedudukan: "Kota Pasuruan",
     pspp1_termohon_alamat: "Jl. Termohon No. 2, Kota Pasuruan",
     pspp1_termohon_telp: "0812-0000-2222",
-    pspp1_kota_tanggal: "Pasuruan, 14 Januari 2026",
+    pspp1_bagian_2:
+      "Bawaslu Kota Pasuruan berwenang memeriksa dan memutus permohonan penyelesaian sengketa proses Pemilu sesuai ketentuan peraturan perundang-undangan.",
+    pspp1_bagian_3:
+      "Pemohon memiliki kedudukan hukum sebagai pihak yang dirugikan secara langsung oleh Keputusan KPU Kota Pasuruan.",
+    pspp1_bagian_4:
+      "Termohon memiliki kedudukan hukum sebagai penyelenggara Pemilu yang mengeluarkan objek sengketa.",
+    pspp1_bagian_5:
+      "Permohonan diajukan dalam tenggat waktu yang ditentukan setelah Pemohon mengetahui Keputusan KPU Kota Pasuruan.",
+    pspp1_bagian_6:
+      "Pokok permohonan adalah permintaan agar Majelis Adjudikasi memeriksa objek sengketa sebagaimana diuraikan Pemohon.",
+    pspp1_bagian_7:
+      "Alasan permohonan didasarkan pada keputusan yang dinilai merugikan hak Pemohon dalam tahapan Pemilu.",
+    pspp1_bagian_8:
+      "Meminta Majelis Adjudikasi menerima permohonan dan memeriksa objek sengketa sesuai ketentuan.",
+    pspp1_kota_tanggal: "14 Januari 2026",
+    pspp1_nama_pemohon: "Pemohon Contoh",
+    pspp1_nama_kuasa_hukum: "Kuasa Satu",
   },
 };
 
-export const PAPER_SAMPLES: PaperSample[] = [B1, B3, B3_1, B4, PSPP1];
+const PSPP2: PaperSample = {
+  model: "PSPP2",
+  label: "PSPP 2 — Surat Kuasa Khusus",
+  mustContain: "Pemberi Kuasa Contoh",
+  data: {
+    nomor: "002/SK/2026",
+    pspp2_p1_nama: "Pemberi Kuasa Contoh",
+    pspp2_p1_jabatan: "Ketua Umum Partai Contoh",
+    pspp2_p1_ttl: "Pasuruan, 1 Januari 1980",
+    pspp2_p1_wn: "WNI",
+    pspp2_p1_pekerjaan: "Ketua Partai",
+    pspp2_p1_alamat: "Jl. Partai No. 1, Kota Pasuruan",
+    pspp2_p2_nama: "Pemberi Kuasa Kedua",
+    pspp2_p2_jabatan: "Ketua Partai Politik Contoh",
+    pspp2_p2_ttl: "Pasuruan, 2 Februari 1982",
+    pspp2_p2_wn: "WNI",
+    pspp2_p2_pekerjaan: "Ketua Partai",
+    pspp2_p2_alamat: "Jl. Partai No. 2, Kota Pasuruan",
+    pspp2_kuasa_1: "Advokat Satu",
+    pspp2_kuasa_2: "Advokat Dua",
+    pspp2_kuasa_3: "Advokat Tiga",
+    pspp2_alamat_kantor: "Jl. Advokat No. 7, Kota Pasuruan",
+    pspp2_kota_tanggal: "14 Januari 2026",
+  },
+};
+
+const PSPP3: PaperSample = {
+  model: "PSPP3",
+  label: "PSPP 3 — Tanda Terima Dokumen",
+  mustContain: "Pemohon Contoh",
+  data: {
+    nomor: "001/PS.PNM.(ONL/LG)/Kota Pasuruan/I/2026",
+    pelapor: "Pemohon Contoh",
+    pspp3_nama_2: "Termohon Contoh",
+    pspp3_hari: "Senin",
+    pspp3_tanggal: "14",
+    pspp3_bulan: "Januari",
+    pspp3_tahun: "2026",
+    pspp3_pukul: "10.00 WIB",
+    pspp3_diserahkan_oleh: "Pemohon Contoh",
+    pspp3_r1_cetak: "1",
+    pspp3_r1_digital: "1",
+    pspp3_r1_keterangan: "Asli dan salinan digital",
+    pspp3_r2_cetak: "1",
+    pspp3_r3_cetak: "1",
+    pspp3_r3_digital: "1",
+    pspp3_r4_cetak: "1",
+    pspp3_r4_digital: "1",
+    pspp3_r5_cetak: "1",
+    pspp3_r6_cetak: "1",
+  },
+};
+
+export const PAPER_SAMPLES: PaperSample[] = [
+  B1,
+  B3,
+  B3_1,
+  B4,
+  PSPP1,
+  PSPP2,
+  PSPP3,
+];
 
 export function getPaperSample(model: string) {
   return PAPER_SAMPLES.find((sample) => sample.model === model);

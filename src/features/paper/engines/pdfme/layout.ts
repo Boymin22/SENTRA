@@ -1,6 +1,9 @@
 import type { BlankPdf, Template } from "@pdfme/common";
 import {
   PDFME_FONT,
+  PDFME_FONT_BOOKMAN,
+  PDFME_FONT_BOOKMAN_DEMI,
+  PDFME_FONT_BOOKMAN_ITALIC,
   PDFME_FONT_BOLD,
   PDFME_FONT_SERIF,
   PDFME_FONT_SERIF_BOLD,
@@ -25,11 +28,19 @@ interface TextOptions {
   overflow?: "visible" | "expand";
   readOnly?: boolean;
   underline?: boolean;
+  italic?: boolean;
+  /** Font Bookman (dipakai blangko PSPP). */
+  bookman?: boolean;
   /** Garis bawah tipis ala isian formulir. */
   bottomBorder?: boolean;
 }
 
 function fontNameFor(options: TextOptions) {
+  if (options.bookman) {
+    if (options.bold) return PDFME_FONT_BOOKMAN_DEMI;
+    if (options.italic) return PDFME_FONT_BOOKMAN_ITALIC;
+    return PDFME_FONT_BOOKMAN;
+  }
   if (options.serif) {
     return options.bold ? PDFME_FONT_SERIF_BOLD : PDFME_FONT_SERIF;
   }

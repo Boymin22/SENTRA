@@ -37,6 +37,9 @@ const MODEL_LABELS: Record<string, string> = {
   B1: "B.1 — Formulir Laporan",
   B3: "B.3 — Tanda Bukti Penyampaian Laporan",
   B4: "B.4 — Pencabutan Laporan",
+  PSPP1: "PSPP 1 — Permohonan Penyelesaian Sengketa",
+  PSPP2: "PSPP 2 — Surat Kuasa Khusus",
+  PSPP3: "PSPP 3 — Tanda Terima Dokumen",
 };
 
 function fieldCountOf(template: Template) {

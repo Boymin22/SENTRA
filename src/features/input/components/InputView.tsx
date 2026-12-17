@@ -18,7 +18,11 @@ import { usePdfmePaper } from "@/features/paper/hooks/use-pdfme-paper";
 import { LaporanForm } from "./LaporanForm";
 import { LaporanPreview } from "./LaporanPreview";
 import { useLaporanSchema } from "../hooks/use-laporan-schema";
-import { PELANGGARAN_MODELS, getLaporanModel } from "../lib/model-labels";
+import {
+  PELANGGARAN_MODELS,
+  SENGKETA_MODELS,
+  getLaporanModel,
+} from "../lib/model-labels";
 
 type Category = "pelanggaran" | "sengketa";
 
@@ -51,19 +55,27 @@ export function InputView() {
     setTanggal(formatTanggal(new Date()));
   }, []);
 
-  const paperData = useMemo(
-    () => ({
+  const paperData = useMemo(() => {
+    const merged: Record<string, string> = {
       ...data,
       tanggal: data.tanggal || tanggal,
       dilaporkan_tgl: data.dilaporkan_tgl || tanggal,
       hari_tgl_lapor: data.hari_tgl_lapor || tanggal,
       hari_tgl: data.hari_tgl || tanggal,
       tempat_tgl_ttd: data.tempat_tgl_ttd || tanggal,
-    }),
-    [data, tanggal],
-  );
+    };
+    if (!merged.pspp1_kota_tanggal) {
+      merged.pspp1_kota_tanggal = tanggal.replace(/^[^,]+,\s*/, "");
+    }
+    if (!merged.pspp2_kota_tanggal) {
+      merged.pspp2_kota_tanggal = tanggal.replace(/^[^,]+,\s*/, "");
+    }
+    return merged;
+  }, [data, tanggal]);
 
   const livePaper = usePdfmePaper(model, paperData);
+  const modelOptions =
+    category === "pelanggaran" ? PELANGGARAN_MODELS : SENGKETA_MODELS;
 
   function resetDocument() {
     setData({});
@@ -74,7 +86,10 @@ export function InputView() {
 
   function handleCategory(next: Category) {
     setCategory(next);
-    if (next === "pelanggaran" && !hasPdfmeTemplate(model)) setModel("B3");
+    const list = next === "pelanggaran" ? PELANGGARAN_MODELS : SENGKETA_MODELS;
+    if (!list.some((item) => item.code === model)) {
+      setModel(next === "pelanggaran" ? "B3" : "PSPP1");
+    }
     resetDocument();
   }
 
@@ -166,124 +181,102 @@ export function InputView() {
               </div>
             </div>
 
-            {category === "pelanggaran" && (
-              <>
-                <Field label="Formulir" htmlFor="inputModel" className="min-w-[220px] flex-1">
-                  <select
-                    id="inputModel"
-                    value={model}
-                    onChange={(event) => handleModel(event.target.value)}
-                    className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-sentra-red focus:ring-2 focus:ring-sentra-red/15"
-                  >
-                    {PELANGGARAN_MODELS.map((option) => {
-                      const supported = hasPdfmeTemplate(option.code);
-                      return (
-                        <option key={option.code} value={option.code} disabled={!supported}>
-                          {option.label}
-                          {supported ? "" : " (template pdfme belum tersedia)"}
-                        </option>
-                      );
-                    })}
-                  </select>
-                </Field>
+            <Field label="Formulir" htmlFor="inputModel" className="min-w-[220px] flex-1">
+              <select
+                id="inputModel"
+                value={model}
+                onChange={(event) => handleModel(event.target.value)}
+                className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-sentra-red focus:ring-2 focus:ring-sentra-red/15"
+              >
+                {modelOptions.map((option) => {
+                  const supported = hasPdfmeTemplate(option.code);
+                  return (
+                    <option key={option.code} value={option.code} disabled={!supported}>
+                      {option.label}
+                      {supported ? "" : " (template pdfme belum tersedia)"}
+                    </option>
+                  );
+                })}
+              </select>
+            </Field>
 
-                <Field label="Tanggal Laporan" htmlFor="inputTanggal" className="min-w-[220px] flex-1">
-                  <Input
-                    id="inputTanggal"
-                    value={tanggal}
-                    onChange={(event) => setTanggal(event.target.value)}
-                    placeholder="Senin, 2 November 2026"
-                  />
-                </Field>
-              </>
-            )}
+            <Field
+              label={category === "pelanggaran" ? "Tanggal Laporan" : "Tanggal Surat"}
+              htmlFor="inputTanggal"
+              className="min-w-[220px] flex-1"
+            >
+              <Input
+                id="inputTanggal"
+                value={tanggal}
+                onChange={(event) => setTanggal(event.target.value)}
+                placeholder="Senin, 2 November 2026"
+              />
+            </Field>
           </CardContent>
         </Card>
 
-        {category === "sengketa" ? (
-          <Card>
-            <CardContent className="space-y-2 py-10 text-center text-xs text-slate-600">
-              <p className="font-semibold text-slate-800">
-                Blangko PSPP belum tersedia dalam pdfme.
-              </p>
-              <p>
-                Template pdfme PSPP 1–27 belum dibuat. Setelah template tersedia,
-                form dan pratinjau PDF akan muncul di sini.
-              </p>
-            </CardContent>
-          </Card>
-        ) : (
-          <>
-            {schemaError && <Alert tone="error">{schemaError}</Alert>}
-            {saveError && <Alert tone="error">{saveError}</Alert>}
-            {message && (
-              <Alert tone="success">
-                {message}{" "}
-                {savedId && (
-                  <Link href="/arsip" className="font-semibold underline underline-offset-2">
-                    Buka Arsip
-                  </Link>
-                )}
-              </Alert>
+        {schemaError && <Alert tone="error">{schemaError}</Alert>}
+        {saveError && <Alert tone="error">{saveError}</Alert>}
+        {message && (
+          <Alert tone="success">
+            {message}{" "}
+            {savedId && (
+              <Link href="/arsip" className="font-semibold underline underline-offset-2">
+                Buka Arsip
+              </Link>
             )}
-
-            <div className="flex min-h-0 flex-1 flex-col gap-3">
-              <div
-                data-testid="laporan-form-scroll"
-                className="min-h-0 xl:flex-1 xl:overflow-y-auto xl:pr-2"
-              >
-                {sections.length === 0 ? (
-                  <Card>
-                    <CardContent className="flex items-center justify-center gap-2 py-16 text-xs text-slate-500">
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-sentra-red" />
-                      Memuat formulir…
-                    </CardContent>
-                  </Card>
-                ) : (
-                  <LaporanForm
-                    sections={sections}
-                    data={data}
-                    disabled={saving}
-                    onChange={(key, value) =>
-                      setData((current) => ({ ...current, [key]: value }))
-                    }
-                  />
-                )}
-              </div>
-
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
-                <Button
-                  onClick={handleSave}
-                  loading={saving}
-                  disabled={sections.length === 0 || !livePaper.supported}
-                >
-                  <i className="fa-solid fa-floppy-disk text-xs" aria-hidden />
-                  Simpan ke Arsip
-                </Button>
-                <Button variant="secondary" onClick={resetDocument} disabled={saving}>
-                  Kosongkan
-                </Button>
-              </div>
-            </div>
-          </>
+          </Alert>
         )}
+
+        <div className="flex min-h-0 flex-1 flex-col gap-3">
+          <div
+            data-testid="laporan-form-scroll"
+            className="min-h-0 xl:flex-1 xl:overflow-y-auto xl:pr-2"
+          >
+            {sections.length === 0 ? (
+              <Card>
+                <CardContent className="flex items-center justify-center gap-2 py-16 text-xs text-slate-500">
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-sentra-red" />
+                  Memuat formulir…
+                </CardContent>
+              </Card>
+            ) : (
+              <LaporanForm
+                sections={sections}
+                data={data}
+                disabled={saving}
+                onChange={(key, value) =>
+                  setData((current) => ({ ...current, [key]: value }))
+                }
+              />
+            )}
+          </div>
+
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <Button
+              onClick={handleSave}
+              loading={saving}
+              disabled={sections.length === 0 || !livePaper.supported}
+            >
+              <i className="fa-solid fa-floppy-disk text-xs" aria-hidden />
+              Simpan ke Arsip
+            </Button>
+            <Button variant="secondary" onClick={resetDocument} disabled={saving}>
+              Kosongkan
+            </Button>
+          </div>
+        </div>
       </div>
 
       <div
         data-testid="laporan-preview-panel"
         className="min-w-0 xl:h-full xl:min-h-0 xl:flex-1"
       >
-        {category === "sengketa" ? (
-          <div className="flex h-[70vh] items-center justify-center rounded-lg border border-slate-200 bg-slate-200 p-6 text-center text-xs text-slate-500 xl:h-full">
-            Pratinjau PDF PSPP belum tersedia.
-          </div>
-        ) : (
-          <LaporanPreview
-            pdfUrl={livePaper.pdfUrl}
-            rendering={livePaper.rendering}
-            error={livePaper.error}
-          />
-        )}
+        <LaporanPreview
+          pdfUrl={livePaper.pdfUrl}
+          rendering={livePaper.rendering}
+          error={livePaper.error}
+        />
       </div>
 
       <SaveAnimationOverlay

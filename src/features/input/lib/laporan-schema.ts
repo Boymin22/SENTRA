@@ -299,3 +299,421 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
 
 // B.3.1 memakai susunan isian yang sama dengan B.3.
 LAPORAN_FORM_SCHEMAS.B3_1 = LAPORAN_FORM_SCHEMAS.B3;
+
+// ---------------------------------------------------------------------
+// Formulir Sengketa (PSPP 1–3)
+// ---------------------------------------------------------------------
+
+LAPORAN_FORM_SCHEMAS.PSPP1 = [
+  {
+    title: "Identitas Surat Permohonan",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PSPP/2026",
+      },
+      {
+        key: "lampiran",
+        label: "Lampiran",
+        type: "text",
+        placeholder: "Contoh: 1 berkas",
+      },
+      {
+        key: "pspp1_kota_tanggal",
+        label: "Tempat, Tanggal Surat (setelah \"Pasuruan,\")",
+        type: "text",
+        placeholder: "Contoh: 14 Januari 2026",
+      },
+    ],
+  },
+  {
+    title: "1. Identitas Pemohon",
+    fields: [
+      {
+        key: "pelapor",
+        label: "Nama Pemohon (Nama Pekerjaan)",
+        type: "text",
+        span: 2,
+        placeholder: "Nama pemohon",
+      },
+      { key: "pspp1_id_2", label: "Kewarganegaraan", type: "text" },
+      { key: "pspp1_id_4", label: "Nomor Telepon/HP", type: "text" },
+      {
+        key: "pspp1_id_3",
+        label: "Alamat",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp1_id_5",
+        label: "Alamat e-mail",
+        type: "text",
+        span: 2,
+      },
+    ],
+  },
+  {
+    title: "2. Identitas Termohon",
+    fields: [
+      {
+        key: "pspp1_id_6",
+        label: "Nama Termohon (Nama Pekerjaan)",
+        type: "text",
+        span: 2,
+      },
+      { key: "pspp1_id_7", label: "Kewarganegaraan", type: "text" },
+      { key: "pspp1_id_9", label: "Nomor Telepon/HP", type: "text" },
+      {
+        key: "pspp1_id_8",
+        label: "Alamat",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp1_id_10",
+        label: "Alamat e-mail",
+        type: "text",
+        span: 2,
+      },
+    ],
+  },
+  {
+    title: "Kedudukan, Surat Kuasa & Advokat",
+    fields: [
+      {
+        key: "pspp1_partai",
+        label: "Partai Politik (bila bertindak atas nama partai)",
+        type: "text",
+        span: 2,
+      },
+      { key: "pspp1_surat_kuasa_nomor", label: "Nomor Surat Kuasa Khusus", type: "text" },
+      { key: "pspp1_surat_kuasa_tanggal", label: "Tanggal Surat Kuasa Khusus", type: "text" },
+      { key: "pspp1_kuasa_1", label: "Penerima Kuasa 1", type: "text", span: 2 },
+      { key: "pspp1_kuasa_2", label: "Penerima Kuasa 2", type: "text", span: 2 },
+      { key: "pspp1_kuasa_3", label: "Penerima Kuasa 3 (opsional)", type: "text", span: 2 },
+      { key: "pspp1_advokat_kedudukan", label: "Kedudukan Advokat", type: "text" },
+      { key: "pspp1_advokat_nomor", label: "Nomor Advokat", type: "text" },
+      { key: "pspp1_advokat_telp", label: "Nomor Telepon/HP Advokat", type: "text" },
+      {
+        key: "pspp1_advokat_email",
+        label: "Alamat e-mail Advokat",
+        type: "text",
+      },
+      {
+        key: "pspp1_advokat_alamat",
+        label: "Alamat Advokat",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Objek Sengketa & Termohon",
+    fields: [
+      { key: "pspp1_objek_nomor", label: "Nomor Keputusan / Berita Acara", type: "text" },
+      { key: "pspp1_objek_tahun", label: "Tahun", type: "text" },
+      {
+        key: "pspp1_objek_tentang",
+        label: "Tentang",
+        type: "text",
+        span: 2,
+      },
+      { key: "pspp1_objek_tanggal", label: "Tanggal Keputusan / Berita Acara", type: "text" },
+      { key: "pspp1_termohon_kedudukan", label: "Kedudukan Termohon", type: "text" },
+      { key: "pspp1_termohon_telp", label: "Nomor Telepon Termohon", type: "text" },
+      {
+        key: "pspp1_termohon_alamat",
+        label: "Alamat Termohon",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Isi Permohonan (Bagian II–VIII)",
+    fields: [
+      {
+        key: "pspp1_bagian_2",
+        label: "II. Kewenangan Bawaslu Kota Pasuruan",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+      {
+        key: "pspp1_bagian_3",
+        label: "III. Kedudukan Hukum Pemohon",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+      {
+        key: "pspp1_bagian_4",
+        label: "IV. Kedudukan Hukum Termohon",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+      {
+        key: "pspp1_bagian_5",
+        label: "V. Tenggat Waktu Pengajuan Permohonan",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+      {
+        key: "pspp1_bagian_6",
+        label: "VI. Pokok Permohonan",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+      {
+        key: "pspp1_bagian_7",
+        label: "VII. Alasan Permohonan",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+      {
+        key: "pspp1_bagian_8",
+        label: "VIII. Petitum (hal-hal yang dimohonkan Pemohon)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+    ],
+  },
+  {
+    title: "Penandatanganan",
+    fields: [
+      { key: "pspp1_nama_pemohon", label: "Nama Pemohon (tanda tangan)", type: "text" },
+      {
+        key: "pspp1_nama_kuasa_hukum",
+        label: "Nama Kuasa Hukum (tanda tangan)",
+        type: "text",
+      },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP2 = [
+  {
+    title: "Identitas Surat Kuasa",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Surat Kuasa",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 002/SK/2026",
+      },
+      {
+        key: "pspp2_kota_tanggal",
+        label: "Tempat, Tanggal Surat (setelah \"Pasuruan,\")",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 14 Januari 2026",
+      },
+    ],
+  },
+  {
+    title: "Pemberi Kuasa 1",
+    fields: [
+      { key: "pelapor", label: "Nama", type: "text", span: 2 },
+      {
+        key: "pspp2_p1_jabatan",
+        label: "Jabatan",
+        type: "text",
+        span: 2,
+        placeholder: "Ketua Umum/Ketua Partai Politik",
+      },
+      { key: "pspp2_p1_ttl", label: "Tempat/Tgl Lahir", type: "text" },
+      { key: "pspp2_p1_wn", label: "Warga Negara", type: "text" },
+      { key: "pspp2_p1_pekerjaan", label: "Pekerjaan", type: "text" },
+      {
+        key: "pspp2_p1_alamat",
+        label: "Alamat",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Pemberi Kuasa 2",
+    fields: [
+      { key: "pspp2_p2_nama", label: "Nama", type: "text", span: 2 },
+      {
+        key: "pspp2_p2_jabatan",
+        label: "Jabatan",
+        type: "text",
+        span: 2,
+        placeholder: "Ketua Umum/Ketua Partai Politik",
+      },
+      { key: "pspp2_p2_ttl", label: "Tempat/Tgl Lahir", type: "text" },
+      { key: "pspp2_p2_wn", label: "Warga Negara", type: "text" },
+      { key: "pspp2_p2_pekerjaan", label: "Pekerjaan", type: "text" },
+      {
+        key: "pspp2_p2_alamat",
+        label: "Alamat",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Penerima Kuasa & Kantor Advokat",
+    fields: [
+      { key: "pspp2_kuasa_1", label: "Penerima Kuasa 1", type: "text", span: 2 },
+      { key: "pspp2_kuasa_2", label: "Penerima Kuasa 2", type: "text", span: 2 },
+      { key: "pspp2_kuasa_3", label: "Penerima Kuasa 3", type: "text", span: 2 },
+      {
+        key: "pspp2_alamat_kantor",
+        label: "Alamat Kantor Advokat/Konsultan Hukum",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+];
+
+const PSPP3_DOKUMEN = [
+  "Permohonan / Jawaban",
+  "Kartu Tanda Penduduk Pemohon",
+  "Objek Sengketa",
+  "Alat Bukti",
+  "Daftar Alat Bukti",
+  "Surat Kuasa Khusus",
+  "Kartu Tanda Penduduk Kuasa Hukum",
+  "Kartu Advokat",
+  "Berita Acara Sumpah Advokat",
+];
+
+function pspp3RincianFields(): LaporanField[] {
+  const fields: LaporanField[] = [];
+  PSPP3_DOKUMEN.forEach((nama, index) => {
+    const n = index + 1;
+    fields.push(
+      {
+        key: `pspp3_r${n}_cetak`,
+        label: `${n}. ${nama} — Dok. Cetak`,
+        type: "text",
+        placeholder: "Jumlah",
+      },
+      {
+        key: `pspp3_r${n}_digital`,
+        label: `${n}. ${nama} — Dok. Digital`,
+        type: "text",
+        placeholder: "Jumlah",
+      },
+      {
+        key: `pspp3_r${n}_keterangan`,
+        label: `${n}. ${nama} — Keterangan`,
+        type: "text",
+        span: 2,
+        placeholder: "Bentuk/format dokumen, mis. asli/fotokopi/doc/pdf",
+      },
+    );
+  });
+  return fields;
+}
+
+function pspp3BarisTambahan(n: number): LaporanField[] {
+  return [
+    {
+      key: `pspp3_r${n}_jenis`,
+      label: `Baris ${n} — Jenis Dokumen`,
+      type: "text",
+      span: 2,
+    },
+    {
+      key: `pspp3_r${n}_cetak`,
+      label: `Baris ${n} — Dok. Cetak`,
+      type: "text",
+      placeholder: "Jumlah",
+    },
+    {
+      key: `pspp3_r${n}_digital`,
+      label: `Baris ${n} — Dok. Digital`,
+      type: "text",
+      placeholder: "Jumlah",
+    },
+    {
+      key: `pspp3_r${n}_keterangan`,
+      label: `Baris ${n} — Keterangan`,
+      type: "text",
+      span: 2,
+    },
+  ];
+}
+
+LAPORAN_FORM_SCHEMAS.PSPP3 = [
+  {
+    title: "Identitas Tanda Terima",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Tanda Terima",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.PNM.(ONL/LG)/Kota Pasuruan/I/2026",
+      },
+      {
+        key: "pelapor",
+        label: "Nama Pemohon / Pihak Terkait (Baris 1)",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp3_nama_2",
+        label: "Nama Tambahan (Baris 2)",
+        type: "text",
+      },
+      {
+        key: "pspp3_nama_3",
+        label: "Nama Tambahan (Baris 3, opsional)",
+        type: "text",
+      },
+      { key: "pspp3_hari", label: "Hari", type: "text", placeholder: "Senin" },
+      { key: "pspp3_tanggal", label: "Tanggal (angka)", type: "text", placeholder: "14" },
+      { key: "pspp3_bulan", label: "Bulan", type: "text", placeholder: "Januari" },
+      { key: "pspp3_tahun", label: "Tahun", type: "text", placeholder: "2026" },
+      { key: "pspp3_pukul", label: "Pukul", type: "text", placeholder: "10.00 WIB" },
+      {
+        key: "pspp3_diserahkan_oleh",
+        label: "Diserahkan oleh",
+        type: "text",
+        span: 2,
+      },
+    ],
+  },
+  {
+    title: "Rincian Dokumen 1–9",
+    fields: pspp3RincianFields(),
+  },
+  {
+    title: "Rincian Dokumen 10–11 & Tambahan",
+    fields: [
+      ...pspp3BarisTambahan(10),
+      ...pspp3BarisTambahan(11),
+      {
+        key: "pspp3_dokumen_tambahan",
+        label: "Dokumen Tambahan (mulai baris 12)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+        placeholder:
+          "Satu dokumen per baris: Jenis Dokumen | Cetak | Digital | Keterangan",
+      },
+    ],
+  },
+];
