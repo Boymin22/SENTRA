@@ -160,11 +160,80 @@ test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page })
   ).toBeVisible({ timeout: 45_000 });
 
   await page.getByRole("button", { name: "Sengketa" }).click();
-  await expect(
-    page.getByText("Blangko PSPP belum tersedia dalam pdfme."),
-  ).toBeVisible();
+  await expect(page.locator("#inputModel")).toHaveValue("PSPP1");
+  await expect(page.locator("#laporan_pspp1_id_1")).toBeVisible();
 
   expect(pageErrors).toEqual([]);
+});
+
+test("input PSPP 1 pdfme menampilkan form, pratinjau dua halaman, dan bisa disimpan", async ({ page }) => {
+  test.setTimeout(120_000);
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  const nomor = `TEST/PSPP1/${Date.now()}`;
+
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await page.getByLabel("Email atau username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto("/laporan");
+  await expect(page.locator("#inputModel")).toBeVisible();
+  await page.getByRole("button", { name: "Sengketa" }).click();
+
+  await expect(page.locator("#inputModel")).toHaveValue("PSPP1");
+  await expect(
+    page.locator('#inputModel option[value="PSPP1"]'),
+  ).toBeEnabled();
+  await expect(page.locator("#laporan_pspp1_id_1")).toBeVisible();
+  await expect(
+    page.getByText("Blangko PSPP belum tersedia dalam pdfme."),
+  ).toHaveCount(0);
+
+  await page.locator("#laporan_nomor").fill(nomor);
+  await page.locator("#laporan_pspp1_id_1").fill("Pemohon PSPP E2E");
+  await page
+    .locator("#laporan_pspp1_id_3")
+    .fill("Jl. Pemohon No. 10, Kota Pasuruan");
+  await page
+    .locator("#laporan_pspp1_kota_tanggal")
+    .fill("Pasuruan, 14 Januari 2026");
+
+  const previewCanvases = page.getByTestId("paper-pdf-canvas").locator("canvas");
+  await expect(previewCanvases.first()).toBeVisible({ timeout: 45_000 });
+  await expect(previewCanvases).toHaveCount(2, { timeout: 30_000 });
+
+  await page.getByRole("button", { name: "Simpan ke Arsip" }).click();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.getByText("berhasil disimpan ke arsip")).toBeVisible();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeHidden({
+    timeout: 5_000,
+  });
+
+  expect(pageErrors).toEqual([]);
+
+  const response = await page.request.get("/api/documents");
+  const payload = (await response.json()) as {
+    documents?: Array<{
+      id: string;
+      nomor: string;
+      category: string;
+      model: string;
+      pelapor: string;
+    }>;
+  };
+  const created = payload.documents?.find((doc) => doc.nomor === nomor);
+  expect(created?.model).toBe("PSPP1");
+  expect(created?.category).toBe("sengketa");
+  expect(created?.pelapor).toBe("Pemohon PSPP E2E");
+  if (created) {
+    await page.request.delete(`/api/documents/${created.id}`);
+  }
 });
 
 test("input B.3.1 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page }) => {

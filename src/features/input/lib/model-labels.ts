@@ -10,6 +10,13 @@ export const PELANGGARAN_MODELS: LaporanModelOption[] = [
   { code: "B4", label: "B.4 — Pencabutan Laporan" },
 ];
 
+export const SENGKETA_MODELS: LaporanModelOption[] = [
+  { code: "PSPP1", label: "PSPP 1 — Permohonan Penyelesaian Sengketa" },
+];
+
 export function getLaporanModel(code: string) {
-  return PELANGGARAN_MODELS.find((model) => model.code === code);
+  return (
+    PELANGGARAN_MODELS.find((model) => model.code === code) ??
+    SENGKETA_MODELS.find((model) => model.code === code)
+  );
 }

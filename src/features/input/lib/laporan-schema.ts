@@ -351,3 +351,156 @@ LAPORAN_FORM_SCHEMAS.B3_1 = cloneSections(LAPORAN_FORM_SCHEMAS.B3, {
     ? { ...section, title: "Dokumen Perbaikan yang Disampaikan" }
     : section,
 );
+
+// PSPP 1 — Permohonan Penyelesaian Sengketa Proses Pemilu.
+LAPORAN_FORM_SCHEMAS.PSPP1 = [
+  {
+    title: "Nomor & Lampiran",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Surat",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PSPP/KOTA/2026",
+      },
+      {
+        key: "lampiran",
+        label: "Lampiran",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 1 berkas",
+      },
+    ],
+  },
+  {
+    title: "1. Identitas Pemohon",
+    fields: [
+      {
+        key: "pspp1_id_1",
+        label: "a. Nama Pekerjaan",
+        type: "text",
+        span: 2,
+        placeholder: "Nama lengkap / pekerjaan pemohon",
+      },
+      {
+        key: "pspp1_id_2",
+        label: "b. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp1_id_3", label: "c. Alamat", type: "text", span: 2 },
+      { key: "pspp1_id_4", label: "d. Nomor Telepen/HP", type: "text" },
+      { key: "pspp1_id_5", label: "e. Alamat e-mail", type: "text" },
+    ],
+  },
+  {
+    title: "2. Identitas Termohon",
+    fields: [
+      {
+        key: "pspp1_id_6",
+        label: "a. Nama Pekerjaan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: KPU Kota Pasuruan",
+      },
+      {
+        key: "pspp1_id_7",
+        label: "b. Kewarganegaraan",
+        type: "text",
+      },
+      { key: "pspp1_id_8", label: "c. Alamat", type: "text", span: 2 },
+      { key: "pspp1_id_9", label: "d. Nomor Telepon/HP", type: "text" },
+      { key: "pspp1_id_10", label: "e. Alamat e-mail", type: "text" },
+    ],
+  },
+  {
+    title: "3. Kuasa & Advokat",
+    fields: [
+      {
+        key: "pspp1_partai",
+        label: "Partai Politik",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp1_surat_kuasa_nomor",
+        label: "Nomor Surat Kuasa Khusus",
+        type: "text",
+      },
+      {
+        key: "pspp1_surat_kuasa_tanggal",
+        label: "Tanggal Surat Kuasa Khusus",
+        type: "text",
+      },
+      { key: "pspp1_kuasa_1", label: "Penerima Kuasa 1", type: "text" },
+      { key: "pspp1_kuasa_2", label: "Penerima Kuasa 2", type: "text" },
+      {
+        key: "pspp1_advokat_kedudukan",
+        label: "Advokat — Kedudukan",
+        type: "text",
+      },
+      {
+        key: "pspp1_advokat_alamat",
+        label: "Advokat — Alamat",
+        type: "text",
+        span: 2,
+      },
+      { key: "pspp1_advokat_telp", label: "Advokat — Telp/HP", type: "text" },
+      { key: "pspp1_advokat_nomor", label: "Advokat — Nomor", type: "text" },
+      { key: "pspp1_advokat_email", label: "Advokat — Email", type: "text" },
+    ],
+  },
+  {
+    title: "4. Objek Sengketa",
+    fields: [
+      {
+        key: "pspp1_objek_nomor",
+        label: "Nomor Keputusan/Berita Acara",
+        type: "text",
+      },
+      { key: "pspp1_objek_tahun", label: "Tahun", type: "text" },
+      {
+        key: "pspp1_objek_tentang",
+        label: "Tentang",
+        type: "text",
+        span: 2,
+      },
+      { key: "pspp1_objek_tanggal", label: "Tanggal", type: "text" },
+    ],
+  },
+  {
+    title: "5. Pihak Termohon (KPU)",
+    fields: [
+      {
+        key: "pspp1_termohon_kedudukan",
+        label: "Kedudukan",
+        type: "text",
+      },
+      {
+        key: "pspp1_termohon_alamat",
+        label: "Alamat",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp1_termohon_telp",
+        label: "Nomor Telepon",
+        type: "text",
+      },
+    ],
+  },
+  {
+    title: "6. Tanda Tangan & Tanggal",
+    fields: [
+      {
+        key: "pspp1_kota_tanggal",
+        label: "Tempat & Tanggal Surat",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: Pasuruan, 14 Januari 2026",
+        hint: "Ditulis lengkap di kanan atas tanda tangan.",
+      },
+    ],
+  },
+];
