@@ -7,11 +7,7 @@ import {
 } from "./fonts";
 import { BAWASLU_HEADER_LOGO } from "./templates/logo";
 
-/**
- * Kertas F4 mengikuti blangko resmi Bawaslu Kota Pasuruan
- * (210 x 330 mm), seragam dengan template B.1.
- */
-export const F4_WIDTH = 210;
+export const F4_WIDTH = 215;
 export const F4_HEIGHT = 330;
 /** [atas, kanan, bawah, kiri] dalam milimeter. */
 export const F4_PADDING: [number, number, number, number] = [18, 20, 18, 22];

@@ -3,7 +3,7 @@ import { blankPaper, textField, type PdfmeField } from "../layout";
 import { PDFME_FONT_SERIF } from "../fonts";
 
 const PSPP1_WIDTH = 210;
-const PSPP1_HEIGHT = 294;
+const PSPP1_HEIGHT = 297;
 /** [atas, kanan, bawah, kiri] dalam milimeter. */
 const PSPP1_PADDING: [number, number, number, number] = [18, 18, 18, 18];
 
@@ -442,7 +442,7 @@ const PAGE_2: PdfmeField[] = [
 /**
  * PSPP 1 — Permohonan Penyelesaian Sengketa Proses Pemilu.
  *
- * Dibangun ulang di atas dua halaman kosong 210 x 294 mm mengikuti
+ * Dibangun ulang di atas dua halaman kosong A4 210 x 297 mm mengikuti
  * blangko resmi PSPP 1. Isian titik-titik dan paragraf panjang memakai
  * field pdfme; paragraf panjang memakai multiVariableText dengan
  * overflow `expand` supaya isian yang panjang mendorong baris di bawahnya.
