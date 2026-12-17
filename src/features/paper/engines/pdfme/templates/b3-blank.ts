@@ -116,10 +116,9 @@ export function createB3BlankTemplate(
         nomor:
           config.nomorBintang === false
             ? nomor
-            : nomor
-              ? `${nomor}*`
-              : "*",
-        tempat_tgl_ttd: tempatTanggal ? `${tempatTanggal}***` : "***",
+            : nomor || "*",
+        // Tanda bintang keterangan hanya tampil selama isian masih kosong.
+        tempat_tgl_ttd: tempatTanggal || "***",
         pelapor_ttd:
           str(data.ttd_pelapor) || str(data.pelapor_nama) || str(data.pelapor),
         penerima: str(data.penerima) || str(data.ttd_penerima),

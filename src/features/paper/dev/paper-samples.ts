@@ -169,7 +169,33 @@ const PSPP1: PaperSample = {
   },
 };
 
-export const PAPER_SAMPLES: PaperSample[] = [B1, B3, B3_1, B4, PSPP1];
+const PSPP2: PaperSample = {
+  model: "PSPP2",
+  label: "PSPP 2 — Surat Kuasa Khusus",
+  mustContain: "Pemberi Kuasa Contoh",
+  data: {
+    nomor: "001/SK/PSPP/2026",
+    pspp2_kota_tanggal: "14 Januari 2026",
+    pspp2_p1_nama: "Pemberi Kuasa Contoh",
+    pspp2_p1_jabatan: "Ketua Umum DPC Partai Contoh",
+    pspp2_p1_ttl: "Pasuruan, 1 Januari 1990",
+    pspp2_p1_wn: "WNI",
+    pspp2_p1_pekerjaan: "Swasta",
+    pspp2_p1_alamat: "Jl. Pemberi No. 1, Kota Pasuruan",
+    pspp2_p2_nama: "Pemberi Kuasa Kedua",
+    pspp2_p2_jabatan: "Sekretaris DPC Partai Contoh",
+    pspp2_p2_ttl: "Pasuruan, 2 Februari 1991",
+    pspp2_p2_wn: "WNI",
+    pspp2_p2_pekerjaan: "Swasta",
+    pspp2_p2_alamat: "Jl. Pemberi No. 2, Kota Pasuruan",
+    pspp2_kuasa_1: "Advokat Contoh Satu, S.H.",
+    pspp2_kuasa_2: "Advokat Contoh Dua, S.H.",
+    pspp2_kuasa_3: "Advokat Contoh Tiga, S.H.",
+    pspp2_alamat_kantor: "Jl. Advokat No. 7, Kota Pasuruan",
+  },
+};
+
+export const PAPER_SAMPLES: PaperSample[] = [B1, B3, B3_1, B4, PSPP1, PSPP2];
 
 export function getPaperSample(model: string) {
   return PAPER_SAMPLES.find((sample) => sample.model === model);

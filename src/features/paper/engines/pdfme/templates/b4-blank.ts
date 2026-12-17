@@ -14,7 +14,7 @@ function str(value: unknown) {
 const PARAGRAF =
   "Sehubungan dengan laporan yang telah saya sampaikan pada hari {hari_lapor} " +
   "tanggal {tanggal} sebagaimana dimaksud Tanda Bukti Penyampaian Laporan " +
-  "Nomor: {nomor}** dengan ini saya sebagai Pelapor menyatakan mencabut " +
+  "Nomor: {nomor} dengan ini saya sebagai Pelapor menyatakan mencabut " +
   "laporan dimaksud dengan alasan {alasan}";
 
 const PARAGRAF_SAMPLE = JSON.stringify({
@@ -39,16 +39,18 @@ export const B4_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
     const tempatTanggal = str(data.tempat_tgl_ttd);
     const pelapor =
       str(data.ttd_pelapor) || str(data.pelapor_nama) || str(data.pelapor);
+    const nomor = str(data.nomor_tbpl) || str(data.nomor);
 
     return {
       ...data,
       isi_pencabutan: JSON.stringify({
         hari_lapor: str(data.hari_lapor),
         tanggal: str(data.tanggal) || str(data.tgl_lapor),
-        nomor: str(data.nomor_tbpl) || str(data.nomor),
+        // Tanda ** keterangan menempel pada nomor selama isian masih kosong.
+        nomor: nomor || "**",
         alasan: str(data.alasan),
       }),
-      tempat_tgl_ttd: tempatTanggal ? `${tempatTanggal}***` : "***",
+      tempat_tgl_ttd: tempatTanggal || "***",
       pelapor: pelapor ? `(${pelapor})` : "",
     };
   },

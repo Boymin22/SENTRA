@@ -27,6 +27,8 @@ interface TextOptions {
   underline?: boolean;
   /** Garis bawah tipis ala isian formulir. */
   bottomBorder?: boolean;
+  /** Jarak antarkarakter dalam point (dipakai untuk menyesuaikan lebar baris). */
+  characterSpacing?: number;
 }
 
 function fontNameFor(options: TextOptions) {
@@ -58,6 +60,7 @@ export function textField(
     alignment: options.align ?? "left",
     verticalAlignment: options.valign ?? "middle",
     lineHeight: options.lineHeight ?? 1.35,
+    ...(options.characterSpacing ? { characterSpacing: options.characterSpacing } : {}),
     ...(options.overflow ? { overflow: options.overflow } : {}),
     ...(options.readOnly ? { readOnly: true } : {}),
     ...(options.underline ? { underline: true } : {}),

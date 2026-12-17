@@ -127,6 +127,7 @@ export function InputView() {
         data.pelapor ||
         data.nama ||
         data.pspp1_id_1 ||
+        data.pspp2_p1_nama ||
         "",
     ).trim();
     const penerima = String(data.penerima || data.ttd_penerima || "").trim();

@@ -487,6 +487,7 @@ export const B1_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
   basePdf: blankPaper(B1_WIDTH, B1_HEIGHT, B1_PADDING),
   mapInput: (data) => {
     const value = (key: string) => str(data[key]) || " ";
+    const nomor = str(data.nomor);
 
     const pelaporNama =
       str(data.pelapor_nama) || str(data.pelapor) || str(data.nama) || " ";
@@ -498,6 +499,8 @@ export const B1_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
 
     return {
       ...data,
+      // Bintang keterangan hanya menempel pada nomor saat masih kosong.
+      nomor_bintang: nomor ? "" : "*",
       nomor: value("nomor"),
       pelapor_nama: pelaporNama,
       pelapor_ttl: value("pelapor_ttl"),

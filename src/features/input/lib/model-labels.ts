@@ -12,6 +12,7 @@ export const PELANGGARAN_MODELS: LaporanModelOption[] = [
 
 export const SENGKETA_MODELS: LaporanModelOption[] = [
   { code: "PSPP1", label: "PSPP 1 — Permohonan Penyelesaian Sengketa" },
+  { code: "PSPP2", label: "PSPP 2 — Surat Kuasa Khusus" },
 ];
 
 export function getLaporanModel(code: string) {

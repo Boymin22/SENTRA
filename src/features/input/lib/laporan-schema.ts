@@ -363,6 +363,7 @@ LAPORAN_FORM_SCHEMAS.PSPP1 = [
         type: "text",
         span: 2,
         placeholder: "Contoh: 001/PSPP/KOTA/2026",
+        hint: "* diisi sesuai dengan nomor permohonan Pemohon",
       },
       {
         key: "lampiran",
@@ -500,6 +501,123 @@ LAPORAN_FORM_SCHEMAS.PSPP1 = [
         span: 2,
         placeholder: "Contoh: Pasuruan, 14 Januari 2026",
         hint: "Ditulis lengkap di kanan atas tanda tangan.",
+      },
+    ],
+  },
+];
+
+// PSPP 2 — Surat Kuasa Khusus.
+LAPORAN_FORM_SCHEMAS.PSPP2 = [
+  {
+    title: "Informasi Surat Kuasa",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Surat Kuasa",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/SK/PSPP/2026",
+        hint: "* diisi sesuai dengan nomor surat kuasa khusus",
+      },
+      {
+        key: "pspp2_kota_tanggal",
+        label: "Tanggal Surat Kuasa",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 14 Januari 2026",
+        hint: "Ditulis setelah “Pasuruan, ” di halaman 2; tanda **) hilang setelah diisi.",
+      },
+    ],
+  },
+  {
+    title: "Pemberi Kuasa 1",
+    fields: [
+      {
+        key: "pspp2_p1_nama",
+        label: "Nama",
+        type: "text",
+        span: 2,
+        placeholder: "Nama lengkap Pemberi Kuasa 1",
+      },
+      {
+        key: "pspp2_p1_jabatan",
+        label: "Jabatan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: Ketua Umum DPC Partai …",
+        hint: "** diisi jabatan Pemberi Kuasa; pilihan bawaan blangko diganti seluruhnya.",
+      },
+      {
+        key: "pspp2_p1_ttl",
+        label: "Tempat/Tgl Lahir",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp2_p1_wn",
+        label: "Warga Negara",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp2_p1_pekerjaan", label: "Pekerjaan", type: "text" },
+      {
+        key: "pspp2_p1_alamat",
+        label: "Alamat",
+        type: "textarea",
+        span: 2,
+      },
+    ],
+  },
+  {
+    title: "Pemberi Kuasa 2",
+    fields: [
+      {
+        key: "pspp2_p2_nama",
+        label: "Nama",
+        type: "text",
+        span: 2,
+        placeholder: "Nama lengkap Pemberi Kuasa 2",
+      },
+      {
+        key: "pspp2_p2_jabatan",
+        label: "Jabatan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: Sekretaris DPC Partai …",
+        hint: "** diisi jabatan Pemberi Kuasa; pilihan bawaan blangko diganti seluruhnya.",
+      },
+      {
+        key: "pspp2_p2_ttl",
+        label: "Tempat/Tgl Lahir",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp2_p2_wn",
+        label: "Warga Negara",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp2_p2_pekerjaan", label: "Pekerjaan", type: "text" },
+      {
+        key: "pspp2_p2_alamat",
+        label: "Alamat",
+        type: "textarea",
+        span: 2,
+      },
+    ],
+  },
+  {
+    title: "Daftar Penerima Kuasa",
+    fields: [
+      { key: "pspp2_kuasa_1", label: "Penerima Kuasa 1", type: "text", span: 2 },
+      { key: "pspp2_kuasa_2", label: "Penerima Kuasa 2", type: "text", span: 2 },
+      { key: "pspp2_kuasa_3", label: "Penerima Kuasa 3", type: "text", span: 2 },
+      {
+        key: "pspp2_alamat_kantor",
+        label: "Alamat Kantor Advokat/Konsultan Hukum",
+        type: "text",
+        span: 2,
       },
     ],
   },

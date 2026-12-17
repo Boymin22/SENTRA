@@ -174,10 +174,10 @@ const LETTERS = ["a.", "b.", "c.", "d.", "e."];
 
 const BERTINDAK_TEXT =
   "Dalam hal ini bertindak untuk dan atas namanya sendiri/Partai\n" +
-  "Politik {pspp1_partai}***) sebagai Bakal Calon Peserta Pemilu/ Calon Peserta\n" +
+  "Politik {pspp1_partai} sebagai Bakal Calon Peserta Pemilu/ Calon Peserta\n" +
   "Pemilu/ Peserta Pemilu****) yang dirugikan secara langsung\n" +
   "akibat dikeluarkannya Keputusan KPU Kota Pasuruan dalam hal\n" +
-  "ini berdasarkan Surat Kuasa Khusus Nomor {pspp1_surat_kuasa_nomor} tanggal {pspp1_surat_kuasa_tanggal}*****)\n" +
+  "ini berdasarkan Surat Kuasa Khusus Nomor {pspp1_surat_kuasa_nomor} tanggal {pspp1_surat_kuasa_tanggal}\n" +
   "memberikan Kuasa kepada :";
 
 const ADVOKAT_TEXT =
@@ -451,9 +451,11 @@ export const PSPP1_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
   basePdf: blankPaper(PSPP1_WIDTH, PSPP1_HEIGHT, PSPP1_PADDING),
   mapInput: (data) => {
     const value = (key: string) => str(data[key]) || DOTS;
-    const partai = str(data.pspp1_partai) || DOTS;
+    // Tanda bintang keterangan menempel pada nilai selama masih kosong.
+    const partai = str(data.pspp1_partai) || `${DOTS}***)`;
     const kuasaNomor = str(data.pspp1_surat_kuasa_nomor) || DOTS;
-    const kuasaTanggal = str(data.pspp1_surat_kuasa_tanggal) || DOTS;
+    const kuasaTanggal =
+      str(data.pspp1_surat_kuasa_tanggal) || `${DOTS}*****)`;
     const advokatKedudukan = str(data.pspp1_advokat_kedudukan) || DOTS;
     const advokatAlamat = str(data.pspp1_advokat_alamat) || DOTS;
     const advokatTelp = str(data.pspp1_advokat_telp) || DOTS;
@@ -475,7 +477,9 @@ export const PSPP1_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
 
     return {
       ...data,
-      nomor: nomor ? `${nomor} *)` : `${DOTS} *)`,
+      // Tanda *) pada nomor hanya dicetak selama nomor masih kosong;
+      // keterangannya tampil di panel kiri Input Laporan.
+      nomor: nomor || `${DOTS} *)`,
       lampiran: lampiran ? `${lampiran} dokumen` : `${DOTS} dokumen`,
       pspp1_id_1: value("pspp1_id_1"),
       pspp1_id_2: value("pspp1_id_2"),

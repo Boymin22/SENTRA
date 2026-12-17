@@ -303,3 +303,78 @@ test("input B.3.1 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page 
     await page.request.delete(`/api/documents/${created.id}`);
   }
 });
+
+test("input PSPP 2 pdfme menampilkan form, pratinjau dua halaman, dan bisa disimpan", async ({ page }) => {
+  test.setTimeout(120_000);
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  const nomor = `TEST/PSPP2/${Date.now()}`;
+
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await page.getByLabel("Email atau username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto("/laporan");
+  await expect(page.locator("#inputModel")).toBeVisible();
+  await page.getByRole("button", { name: "Sengketa" }).click();
+
+  await expect(
+    page.locator('#inputModel option[value="PSPP2"]'),
+  ).toBeEnabled();
+  await page.locator("#inputModel").selectOption("PSPP2");
+
+  await expect(page.locator("#laporan_nomor")).toBeVisible();
+  await expect(page.locator("#laporan_pspp2_kota_tanggal")).toBeVisible();
+  await expect(page.locator("#laporan_pspp2_p1_nama")).toBeVisible();
+  await expect(page.locator("#laporan_pspp2_alamat_kantor")).toBeVisible();
+
+  await page.locator("#laporan_nomor").fill(nomor);
+  await page
+    .locator("#laporan_pspp2_kota_tanggal")
+    .fill("14 Januari 2026");
+  await page.locator("#laporan_pspp2_p1_nama").fill("Pemberi Kuasa E2E");
+  await page
+    .locator("#laporan_pspp2_p1_jabatan")
+    .fill("Ketua Umum DPC Partai E2E");
+  await page.locator("#laporan_pspp2_kuasa_1").fill("Advokat E2E, S.H.");
+  await page
+    .locator("#laporan_pspp2_alamat_kantor")
+    .fill("Jl. Advokat E2E No. 1");
+
+  const previewCanvases = page.getByTestId("paper-pdf-canvas").locator("canvas");
+  await expect(previewCanvases.first()).toBeVisible({ timeout: 45_000 });
+  await expect(previewCanvases).toHaveCount(2, { timeout: 30_000 });
+
+  await page.getByRole("button", { name: "Simpan ke Arsip" }).click();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.getByText("berhasil disimpan ke arsip")).toBeVisible();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeHidden({
+    timeout: 5_000,
+  });
+
+  expect(pageErrors).toEqual([]);
+
+  const response = await page.request.get("/api/documents");
+  const payload = (await response.json()) as {
+    documents?: Array<{
+      id: string;
+      nomor: string;
+      category: string;
+      model: string;
+      pelapor: string;
+    }>;
+  };
+  const created = payload.documents?.find((doc) => doc.nomor === nomor);
+  expect(created?.model).toBe("PSPP2");
+  expect(created?.category).toBe("sengketa");
+  expect(created?.pelapor).toBe("Pemberi Kuasa E2E");
+  if (created) {
+    await page.request.delete(`/api/documents/${created.id}`);
+  }
+});
