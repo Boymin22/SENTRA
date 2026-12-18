@@ -17,6 +17,18 @@ export const SENGKETA_MODELS: LaporanModelOption[] = [
   },
   { code: "PSPP2", label: "PSPP 2 — Surat Kuasa Khusus" },
   { code: "PSPP3", label: "PSPP 3 — Tanda Terima Dokumen" },
+  {
+    code: "PSPP4",
+    label: "PSPP 4 — Berita Acara Verifikasi Permohonan",
+  },
+  {
+    code: "PSPP5",
+    label: "PSPP 5 — Berita Acara Verifikasi Hasil Perbaikan",
+  },
+  {
+    code: "PSPP6",
+    label: "PSPP 6 — Pemberitahuan Registrasi Permohonan",
+  },
 ];
 
 export function getLaporanModel(code: string) {

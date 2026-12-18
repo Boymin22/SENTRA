@@ -384,3 +384,41 @@ test("input PSPP 2 pdfme menampilkan form, pratinjau dua halaman, dan bisa disim
     await page.request.delete(`/api/documents/${created.id}`);
   }
 });
+
+test("input PSPP 3–6 pdfme menampilkan form dan pratinjau dua halaman", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await page.getByLabel("Email atau username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto("/laporan");
+  await page.getByRole("button", { name: "Sengketa" }).click();
+
+  const models: Array<[string, string]> = [
+    ["PSPP3", "#laporan_pspp3_r1_cetak"],
+    ["PSPP4", "#laporan_pspp4_tanggal"],
+    ["PSPP5", "#laporan_pspp5_tanggal"],
+    ["PSPP6", "#laporan_pspp6_id_1"],
+  ];
+
+  for (const [model, selector] of models) {
+    await expect(
+      page.locator(`#inputModel option[value="${model}"]`),
+    ).toBeEnabled();
+    await page.locator("#inputModel").selectOption(model);
+    await expect(page.locator(selector)).toBeVisible();
+    await expect(
+      page.getByTestId("paper-pdf-canvas").locator("canvas"),
+    ).toHaveCount(2, { timeout: 45_000 });
+  }
+
+  expect(pageErrors).toEqual([]);
+});

@@ -239,6 +239,87 @@ const PSPP3: PaperSample = {
   },
 };
 
+const PSPP4: PaperSample = {
+  model: "PSPP4",
+  label: "PSPP 4 — Berita Acara Verifikasi Permohonan",
+  mustContain: "Pemohon Contoh",
+  data: {
+    nomor: "001/PS.PNM.(ONL/LG)/001/I/2026",
+    pelapor: "Pemohon Contoh",
+    pspp4_hari: "Senin",
+    pspp4_tanggal: "14",
+    pspp4_bulan: "Januari",
+    pspp4_tahun: "2026",
+    pspp4_pukul: "10.00 WIB",
+    pspp4_instansi: "Bawaslu Kota Pasuruan",
+    pspp4_status: "tidak lengkap",
+    pspp4_alasan:
+      "keputusan merupakan objek sengketa yang dikecualikan/permohonan diajukan melawati jangka waktu",
+    pspp4_perbaikan: "dokumen permohonan yang belum lengkap",
+    pspp4_tanggal_penetapan: "14 Januari 2026",
+    pspp4_r1_cetak: "1",
+    pspp4_r1_keterangan: "Lengkap",
+    pspp4_r2_cetak: "1",
+    pspp4_r2_keterangan: "Lengkap",
+    pspp4_r3_keterangan: "Lengkap",
+    pspp4_r4_keterangan: "Tidak Lengkap",
+  },
+};
+
+const PSPP5: PaperSample = {
+  model: "PSPP5",
+  label: "PSPP 5 — Berita Acara Verifikasi Hasil Perbaikan",
+  mustContain: "Pemohon Contoh",
+  data: {
+    nomor: "001/PS.PNM.(ONL/LG)/001/I/2026",
+    pelapor: "Pemohon Contoh",
+    pspp5_hari: "Selasa",
+    pspp5_tanggal: "16",
+    pspp5_bulan: "Januari",
+    pspp5_tahun: "2026",
+    pspp5_pukul: "09.00 WIB",
+    pspp5_instansi: "Bawaslu Kota Pasuruan",
+    pspp5_status: "telah",
+    pspp5_register: "dapat diregister",
+    pspp5_catatan: "dilengkapi paling lambat 3 hari kerja",
+    pspp5_r1_cetak: "1",
+    pspp5_r1_keterangan: "Lengkap",
+    pspp5_r2_cetak: "1",
+    pspp5_r2_keterangan: "Lengkap",
+  },
+};
+
+const PSPP6: PaperSample = {
+  model: "PSPP6",
+  label: "PSPP 6 — Pemberitahuan Registrasi Permohonan",
+  mustContain: "Pemohon Contoh",
+  data: {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp6_ba_verif: "001/BA/PSPP/2026",
+    pspp6_tanggal: "16",
+    pspp6_bulan: "Januari",
+    pspp6_tahun: "2026",
+    pspp6_nomor_tanda_terima: "001/PS.PNM.(ONL/LG)/001/I/2026",
+    pspp6_id_1: "Pemohon Contoh",
+    pspp6_id_2: "WNI",
+    pspp6_id_3: "Jl. Pemohon No. 10, Kota Pasuruan",
+    pspp6_id_4: "0812-0000-1111",
+    pspp6_id_5: "pemohon@example.com",
+    pspp6_id_6: "KPU Kota Pasuruan",
+    pspp6_id_7: "Lembaga Penyelenggara Pemilu",
+    pspp6_id_8: "Jl. Termohon No. 2, Kota Pasuruan",
+    pspp6_id_9: "0812-0000-2222",
+    pspp6_id_10: "termohon@example.com",
+    pspp6_status: "memenuhi",
+    pspp6_diregister: "dapat diregister",
+    pspp6_instansi: "Bawaslu Kota Pasuruan",
+    pspp6_pasal: "25",
+    pspp6_perbawaslu_nomor: "3",
+    pspp6_perbawaslu_tahun: "2022",
+    pspp6_kota_tanggal: "16 Januari 2026",
+  },
+};
+
 export const PAPER_SAMPLES: PaperSample[] = [
   B1,
   B3,
@@ -247,6 +328,9 @@ export const PAPER_SAMPLES: PaperSample[] = [
   PSPP1,
   PSPP2,
   PSPP3,
+  PSPP4,
+  PSPP5,
+  PSPP6,
 ];
 
 export function getPaperSample(model: string) {

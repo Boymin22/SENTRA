@@ -327,3 +327,28 @@ test("PDF PSPP 3: tabel dokumen tanpa bintang/titik instruksi", async () => {
   expect(filled).toContain("Asli dan salinan digital");
   expect(filled).not.toContain("*");
 });
+
+test("PDF PSPP 4–6: dua halaman 210 x 294 mm, bersih tanpa bintang", async () => {
+  for (const model of ["PSPP4", "PSPP5", "PSPP6"]) {
+    const blankPages = await pdfLines(await buildPdf(model, {}));
+    expect(blankPages, `${model} dua halaman`).toHaveLength(2);
+    const blank = blankPages.join("\n");
+    expect(blank).not.toContain("*");
+    expect(blank).not.toContain(".....");
+
+    const sample = getPaperSample(model)!;
+    const filledPages = await pdfLines(await buildPdf(model, sample.data));
+    expect(filledPages, `${model} sampel dua halaman`).toHaveLength(2);
+    const filled = filledPages.join("\n");
+    expect(filled).toContain("Bawaslu Kota Pasuruan");
+    expect(filled).not.toContain("*");
+  }
+  const pspp4 = (await pdfLines(await buildPdf("PSPP4", {}))).join("\n");
+  expect(pspp4).toContain("BERITA ACARA");
+  expect(pspp4).toContain("Lengkap/Tidak Lengkap");
+  const pspp5 = (await pdfLines(await buildPdf("PSPP5", {}))).join("\n");
+  expect(pspp5).toContain("HASIL PERBAIKAN");
+  const pspp6 = (await pdfLines(await buildPdf("PSPP6", {}))).join("\n");
+  expect(pspp6).toContain("PEMBERITAHUAN");
+  expect(pspp6).toContain("REGISTRASI PERMOHONAN");
+});

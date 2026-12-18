@@ -45,10 +45,10 @@ for (const model of ["B3", "B3_1", "B4"]) {
   });
 }
 
-test("pdfme PSPP 1–3 menghasilkan PDF dua halaman 210 x 294 mm", async ({
+test("pdfme PSPP 1–6 menghasilkan PDF dua halaman 210 x 294 mm", async ({
   page,
 }) => {
-  test.setTimeout(150_000);
+  test.setTimeout(240_000);
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -59,7 +59,7 @@ test("pdfme PSPP 1–3 menghasilkan PDF dua halaman 210 x 294 mm", async ({
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
 
-  for (const model of ["PSPP1", "PSPP2", "PSPP3"]) {
+  for (const model of ["PSPP1", "PSPP2", "PSPP3", "PSPP4", "PSPP5", "PSPP6"]) {
     await page.goto(`/dev/paper-lab?model=${model}`);
     await expect(page.getByTestId("paper-lab-status")).toHaveAttribute(
       "data-status",

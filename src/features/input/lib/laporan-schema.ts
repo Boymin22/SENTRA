@@ -799,3 +799,354 @@ LAPORAN_FORM_SCHEMAS.PSPP3 = [
     ],
   },
 ];
+
+function psppDokumenRincianFields(
+  prefix: string,
+  keteranganPlaceholder = "Bentuk/format dokumen",
+): LaporanField[] {
+  const fields: LaporanField[] = [];
+  PSPP3_DOKUMEN.forEach((nama, index) => {
+    const n = index + 1;
+    fields.push(
+      {
+        key: `${prefix}_r${n}_cetak`,
+        label: `${n}. ${nama} — Dok. Cetak`,
+        type: "text",
+        placeholder: "Jumlah",
+      },
+      {
+        key: `${prefix}_r${n}_digital`,
+        label: `${n}. ${nama} — Dok. Digital`,
+        type: "text",
+        placeholder: "Jumlah",
+      },
+      {
+        key: `${prefix}_r${n}_keterangan`,
+        label: `${n}. ${nama} — Keterangan`,
+        type: "text",
+        span: 2,
+        placeholder: keteranganPlaceholder,
+      },
+    );
+  });
+  return fields;
+}
+
+function psppDokumenBarisTambahan(
+  prefix: string,
+  n: number,
+  keteranganPlaceholder = "Keterangan",
+): LaporanField[] {
+  return [
+    {
+      key: `${prefix}_r${n}_jenis`,
+      label: `Baris ${n} — Jenis Dokumen`,
+      type: "text",
+      span: 2,
+    },
+    {
+      key: `${prefix}_r${n}_cetak`,
+      label: `Baris ${n} — Dok. Cetak`,
+      type: "text",
+      placeholder: "Jumlah",
+    },
+    {
+      key: `${prefix}_r${n}_digital`,
+      label: `Baris ${n} — Dok. Digital`,
+      type: "text",
+      placeholder: "Jumlah",
+    },
+    {
+      key: `${prefix}_r${n}_keterangan`,
+      label: `Baris ${n} — Keterangan`,
+      type: "text",
+      span: 2,
+      placeholder: keteranganPlaceholder,
+    },
+  ];
+}
+
+const KETERANGAN_VERIFIKASI = "Lengkap/Tidak Lengkap";
+
+LAPORAN_FORM_SCHEMAS.PSPP4 = [
+  {
+    title: "Identitas Arsip",
+    fields: [
+      {
+        key: "pelapor",
+        label: "Nama Pemohon / Kuasa Hukum (untuk arsip)",
+        type: "text",
+        span: 2,
+        hint: "Dipakai untuk pengelompokan arsip; tidak dicetak di PDF.",
+      },
+    ],
+  },
+  {
+    title: "Waktu & Instansi Verifikasi",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Tanda Terima Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.PNM.(ONL/LG)/001/I/2026",
+      },
+      { key: "pspp4_hari", label: "Hari", type: "text", placeholder: "Senin" },
+      { key: "pspp4_tanggal", label: "Tanggal (angka)", type: "text", placeholder: "14" },
+      { key: "pspp4_bulan", label: "Bulan", type: "text", placeholder: "Januari" },
+      { key: "pspp4_tahun", label: "Tahun", type: "text", placeholder: "2026" },
+      { key: "pspp4_pukul", label: "Pukul", type: "text", placeholder: "10.00 WIB" },
+      {
+        key: "pspp4_instansi",
+        label: "Instansi Bawaslu",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: Bawaslu Kota Pasuruan",
+        hint: "Bila dikosongkan, dicetak pilihan \"Bawaslu/Bawaslu Provinsi/Bawaslu Kabupaten/Kota\".",
+      },
+    ],
+  },
+  {
+    title: "Hasil Verifikasi",
+    fields: [
+      {
+        key: "pspp4_status",
+        label: "Status Permohonan",
+        type: "select",
+        options: ["tidak dapat diterima", "tidak lengkap", "lengkap"],
+      },
+      {
+        key: "pspp4_alasan",
+        label: "Alasan Verifikasi",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+        placeholder:
+          "keputusan merupakan objek sengketa yang dikecualikan/permohonan diajukan melawati jangka waktu",
+      },
+      {
+        key: "pspp4_perbaikan",
+        label: "Perbaikan yang Diperlukan",
+        type: "text",
+        span: 2,
+        placeholder: "(hasil verifikasi materiel)",
+      },
+      {
+        key: "pspp4_tanggal_penetapan",
+        label: "Tanggal Penetapan (halaman 2)",
+        type: "text",
+        placeholder: "Contoh: 14 Januari 2026",
+      },
+    ],
+  },
+  {
+    title: "Rincian Dokumen 1–9",
+    fields: psppDokumenRincianFields("pspp4", KETERANGAN_VERIFIKASI),
+  },
+  {
+    title: "Rincian Dokumen 10 & Tambahan",
+    fields: [
+      ...psppDokumenBarisTambahan("pspp4", 10, KETERANGAN_VERIFIKASI),
+      {
+        key: "pspp4_dokumen_tambahan",
+        label: "Dokumen Tambahan (mulai baris 11)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+        placeholder:
+          "Satu dokumen per baris: Jenis Dokumen | Cetak | Digital | Keterangan",
+      },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP5 = [
+  {
+    title: "Identitas Arsip",
+    fields: [
+      {
+        key: "pelapor",
+        label: "Nama Pemohon / Kuasa Hukum (untuk arsip)",
+        type: "text",
+        span: 2,
+        hint: "Dipakai untuk pengelompokan arsip; tidak dicetak di PDF.",
+      },
+    ],
+  },
+  {
+    title: "Waktu & Instansi Verifikasi",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Tanda Terima Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.PNM.(ONL/LG)/001/I/2026",
+      },
+      { key: "pspp5_hari", label: "Hari", type: "text", placeholder: "Selasa" },
+      { key: "pspp5_tanggal", label: "Tanggal (angka)", type: "text", placeholder: "16" },
+      { key: "pspp5_bulan", label: "Bulan", type: "text", placeholder: "Januari" },
+      { key: "pspp5_tahun", label: "Tahun", type: "text", placeholder: "2026" },
+      { key: "pspp5_pukul", label: "Pukul", type: "text", placeholder: "09.00 WIB" },
+      {
+        key: "pspp5_instansi",
+        label: "Instansi Bawaslu",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: Bawaslu Kota Pasuruan",
+      },
+    ],
+  },
+  {
+    title: "Hasil Verifikasi Perbaikan",
+    fields: [
+      {
+        key: "pspp5_status",
+        label: "Syarat Formal & Materiel",
+        type: "select",
+        options: ["tidak", "telah"],
+      },
+      {
+        key: "pspp5_register",
+        label: "Status Registrasi",
+        type: "select",
+        options: ["dapat diregister", "tidak dapat diregister"],
+      },
+      {
+        key: "pspp5_catatan",
+        label: "Catatan Pleno",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Rincian Dokumen 1–9",
+    fields: psppDokumenRincianFields("pspp5", KETERANGAN_VERIFIKASI),
+  },
+  {
+    title: "Rincian Dokumen 10 & Tambahan",
+    fields: [
+      ...psppDokumenBarisTambahan("pspp5", 10, KETERANGAN_VERIFIKASI),
+      {
+        key: "pspp5_dokumen_tambahan",
+        label: "Dokumen Tambahan (mulai baris 11)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+        placeholder:
+          "Satu dokumen per baris: Jenis Dokumen | Cetak | Digital | Keterangan",
+      },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP6 = [
+  {
+    title: "Dasar Berita Acara & Tanda Terima",
+    fields: [
+      {
+        key: "pspp6_ba_verif",
+        label: "Nomor Berita Acara Verifikasi",
+        type: "text",
+        span: 2,
+      },
+      { key: "pspp6_tanggal", label: "Tanggal (angka)", type: "text", placeholder: "16" },
+      { key: "pspp6_bulan", label: "Bulan", type: "text", placeholder: "Januari" },
+      { key: "pspp6_tahun", label: "Tahun", type: "text", placeholder: "2026" },
+      {
+        key: "pspp6_nomor_tanda_terima",
+        label: "Nomor Tanda Terima Permohonan",
+        type: "text",
+        span: 2,
+      },
+    ],
+  },
+  {
+    title: "1. Identitas Pemohon",
+    fields: [
+      {
+        key: "pspp6_id_1",
+        label: "a. Nama Pekerjaan",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp6_id_2",
+        label: "b. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp6_id_3", label: "c. Alamat", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp6_id_4", label: "d. Nomor Telepon/HP", type: "text" },
+      { key: "pspp6_id_5", label: "e. Alamat Email", type: "text" },
+    ],
+  },
+  {
+    title: "2. Identitas Termohon",
+    fields: [
+      {
+        key: "pspp6_id_6",
+        label: "a. Nama Pekerjaan",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp6_id_7",
+        label: "b. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp6_id_8", label: "c. Alamat", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp6_id_9", label: "d. Nomor Telepon/HP", type: "text" },
+      { key: "pspp6_id_10", label: "e. Alamat Email", type: "text" },
+    ],
+  },
+  {
+    title: "Hasil Verifikasi & Register",
+    fields: [
+      {
+        key: "pspp6_status",
+        label: "Syarat Formal & Materiel",
+        type: "select",
+        options: ["memenuhi", "tidak memenuhi"],
+      },
+      {
+        key: "pspp6_diregister",
+        label: "Status Registrasi",
+        type: "select",
+        options: ["dapat diregister", "tidak dapat diregister"],
+      },
+      {
+        key: "pspp6_instansi",
+        label: "Instansi Bawaslu",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: Bawaslu Kota Pasuruan",
+      },
+      { key: "pspp6_pasal", label: "Pasal", type: "text" },
+      { key: "pspp6_perbawaslu_nomor", label: "Nomor Perbawaslu", type: "text" },
+      { key: "pspp6_perbawaslu_tahun", label: "Tahun Perbawaslu", type: "text" },
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+    ],
+  },
+  {
+    title: "Tanda Tangan & Tanggal",
+    fields: [
+      {
+        key: "pspp6_kota_tanggal",
+        label: "Tempat, Tanggal Surat (setelah \"Pasuruan,\")",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 16 Januari 2026",
+      },
+    ],
+  },
+];

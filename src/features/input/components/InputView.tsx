@@ -88,6 +88,7 @@ export function InputView() {
     const tanggalSurat = tanggal.replace(/^[^,]+,\s*/, "");
     if (!merged.pspp1_kota_tanggal) merged.pspp1_kota_tanggal = tanggalSurat;
     if (!merged.pspp2_kota_tanggal) merged.pspp2_kota_tanggal = tanggalSurat;
+    if (!merged.pspp6_kota_tanggal) merged.pspp6_kota_tanggal = tanggalSurat;
     return merged;
   }, [data, tanggal]);
 
@@ -131,6 +132,7 @@ export function InputView() {
         data.nama ||
         data.pspp1_id_1 ||
         data.pspp2_p1_nama ||
+        data.pspp6_id_1 ||
         "",
     ).trim();
     const penerima = String(data.penerima || data.ttd_penerima || "").trim();
