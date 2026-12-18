@@ -275,6 +275,108 @@ test("aturan bintang: field kosong mempertahankan bintang, terisi menghilangkann
   expect(JSON.parse(p11Filled.paragraf_keputusan_pengganti)).toMatchObject({
     majelis_pengganti: "Majelis Pengganti",
   });
+
+  // PSPP 12 — status dan nomor register mengikuti data formulir.
+  const p12Blank = mapped("PSPP12", {});
+  expect(p12Blank.nomor).toBe("");
+  expect(JSON.parse(p12Blank.paragraf_status).pspp12_status).toBe(
+    "diterima/tidak dapat diterima",
+  );
+  const p12Filled = mapped("PSPP12", {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp12_tanggal: "16",
+    pspp12_bulan: "Januari",
+    pspp12_tahun: "2026",
+    pspp12_status: "tidak dapat diterima",
+    pspp12_kota_tanggal: "Pasuruan, 16 Januari 2026",
+  });
+  expect(p12Filled.nomor).toBe("001/PS.REG/Kota Pasuruan/I/2026");
+  expect(JSON.parse(p12Filled.paragraf_pembuka)).toMatchObject({
+    pspp12_tanggal: "16",
+    pspp12_bulan: "Januari",
+    pspp12_tahun: "2026",
+    nomor_register: "001/PS.REG/Kota Pasuruan/I/2026",
+  });
+  expect(JSON.parse(p12Filled.paragraf_status).pspp12_status).toBe(
+    "tidak dapat diterima",
+  );
+  expect(p12Filled.pspp12_kota_tanggal).toBe("16 Januari 2026");
+
+  // PSPP 13 — surat panggilan dengan register fallback ke nomor surat.
+  const p13Blank = mapped("PSPP13", {});
+  expect(p13Blank.nomor).toBe("");
+  expect(JSON.parse(p13Blank.paragraf_pembuka)).toMatchObject({
+    pspp13_nama: "",
+    nomor_register: "",
+  });
+  const p13Filled = mapped("PSPP13", {
+    nomor: "001/SP/PSPP/I/2026",
+    pspp13_nama: "Pemohon Contoh",
+    pspp13_instansi: "Badan Pengawas Pemilihan Umum Kota Pasuruan",
+    pspp13_hari_tanggal: "Senin, 19 Januari 2026",
+  });
+  expect(p13Filled.nomor).toBe("001/SP/PSPP/I/2026");
+  expect(JSON.parse(p13Filled.paragraf_pembuka)).toMatchObject({
+    pspp13_instansi: "Badan Pengawas Pemilihan Umum Kota Pasuruan",
+    pspp13_nama: "Pemohon Contoh",
+    nomor_register: "001/SP/PSPP/I/2026",
+  });
+  expect(p13Filled.pspp13_hari_tanggal).toBe("Senin, 19 Januari 2026");
+
+  // PSPP 14 — tabel jadwal dibangun dari baris berpemisah |.
+  const p14Blank = mapped("PSPP14", {});
+  expect(JSON.parse(p14Blank.pspp14_jadwal)).toEqual([
+    ["1", "", "", "", "", ""],
+    ["2", "", "", "", "", ""],
+    ["dst", "", "", "", "", ""],
+  ]);
+  const p14Filled = mapped("PSPP14", {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp14_jadwal: "Senin, 19 Januari 2026 | 10.00 WIB | Majelis | Awal | Kantor",
+  });
+  expect(JSON.parse(p14Filled.pspp14_jadwal)).toEqual([
+    ["1", "Senin, 19 Januari 2026", "10.00 WIB", "Majelis", "Awal", "Kantor"],
+  ]);
+
+  // PSPP 15 & 16 — pilihan sumpah/berjanji diselaraskan dengan kalimat penutup.
+  const p15Blank = mapped("PSPP15", {});
+  expect(JSON.parse(p15Blank.paragraf_pembuka).pspp15_sumpah).toBe(
+    "bersumpah/berjanji",
+  );
+  expect(JSON.parse(p15Blank.paragraf_penutup).pspp15_janji_noun).toBe(
+    "sumpah/janji",
+  );
+  const p15Filled = mapped("PSPP15", {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp15_nama: "Ahli Contoh, S.H.",
+    pspp15_sumpah: "bersumpah",
+    pspp15_agama: "Islam",
+  });
+  expect(JSON.parse(p15Filled.paragraf_pembuka)).toMatchObject({
+    pspp15_nama: "Ahli Contoh, S.H.",
+    pspp15_sumpah: "bersumpah",
+    pspp15_agama: "Islam",
+    nomor_register: "001/PS.REG/Kota Pasuruan/I/2026",
+  });
+  expect(JSON.parse(p15Filled.paragraf_penutup).pspp15_janji_noun).toBe(
+    "sumpah",
+  );
+  expect(JSON.parse(p15Filled.s15_saya_janji).pspp15_sumpah).toBe(
+    "bersumpah",
+  );
+
+  const p16Filled = mapped("PSPP16", {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp16_nama: "Saksi Contoh",
+    pspp16_sumpah: "berjanji",
+  });
+  expect(JSON.parse(p16Filled.paragraf_pembuka)).toMatchObject({
+    pspp16_nama: "Saksi Contoh",
+    pspp16_sumpah: "berjanji",
+  });
+  expect(JSON.parse(p16Filled.paragraf_penutup).pspp16_janji_noun).toBe(
+    "janji",
+  );
 });
 
 test("PDF B.1: bintang nomor hilang setelah diisi, bintang label tetap", async () => {
@@ -495,5 +597,120 @@ test("PDF PSPP 11: empat halaman 210 x 294 mm, bersih tanpa bintang/titik", asyn
   expect(filled).toContain("Advokat Contoh, S.H.");
   expect(filled).toContain("001/SP/PSPP/2026");
   expect(filled).toContain("Majelis Pengganti");
+  expect(filled).not.toContain("*");
+});
+
+test("PDF PSPP 12: dua halaman, status bersih tanpa bintang/titik", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP12", {}));
+  expect(blankPages).toHaveLength(2);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("PEMBERITAHUAN");
+  expect(blank).toContain("STATUS PERMOHONAN PIHAK TERKAIT");
+  expect(blank).toContain("PROSES PEMILU");
+  expect(blank).toContain("dinyatakan diterima/tidak dapat diterima.");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+  expect(blank).not.toContain("Jika tidak dapat diterima");
+
+  const sample = getPaperSample("PSPP12")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP12", sample.data));
+  expect(filledPages).toHaveLength(2);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("Pemohon Contoh");
+  expect(filled).toContain("dinyatakan tidak dapat diterima.");
+  expect(filled).toContain("Nomor 3 Tahun");
+  expect(filled).toContain("2022 tentang Tata Cara Penyelesaian");
+  expect(filled).not.toContain("*");
+});
+
+test("PDF PSPP 13: surat panggilan tanpa instruksi template", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP13", {}));
+  expect(blankPages).toHaveLength(1);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("Kepada");
+  expect(blank).toContain("memanggil");
+  expect(blank).toContain("menghadiri mediasi/adjudikasi");
+  expect(blank).toContain("Demikian panggilan ini disampaikan.");
+  expect(blank).toContain("(Nama Lengkap)");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+  expect(blank).not.toContain("Jika panggilan disampaikan");
+  expect(blank).not.toContain("Demi mengefektifkan");
+
+  const sample = getPaperSample("PSPP13")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP13", sample.data));
+  expect(filledPages).toHaveLength(1);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("001/SP/PSPP/I/2026");
+  expect(filled).toContain("Pemohon Contoh");
+  expect(filled).toContain("Badan Pengawas Pemilihan Umum Kota Pasuruan");
+  expect(filled).toContain("Mediasi pertama");
+  expect(filled).not.toContain("*");
+});
+
+test("PDF PSPP 14: satu halaman jadwal dengan tabel", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP14", {}));
+  expect(blankPages).toHaveLength(1);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("JADWAL PELAKSANAAN");
+  expect(blank).toContain("PENYELESAIAN SENGKETA PROSES");
+  expect(blank).toContain("HARI/TANGGAL");
+  expect(blank).toContain("PIMPINAN MEDIASI/");
+  expect(blank).toContain("AGENDA");
+  expect(blank).toContain("dst");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+
+  const sample = getPaperSample("PSPP14")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP14", sample.data));
+  expect(filledPages).toHaveLength(1);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("001/PS.REG/Kota Pasuruan/I/2026");
+  expect(filled).toContain("Pemeriksaan");
+  expect(filled).toContain("Pembacaan");
+  expect(filled).not.toContain("*");
+});
+
+test("PDF PSPP 15: berita acara keterangan ahli bersih tanpa bintang/titik", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP15", {}));
+  expect(blankPages).toHaveLength(1);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("BERITA ACARA");
+  expect(blank).toContain("KETERANGAN AHLI DI BAWAH SUMPAH /JANJI");
+  expect(blank).toContain("bersumpah/berjanji");
+  expect(blank.replace(/\s+/g, "")).toContain("sumpah/janji");
+  expect(blank).toContain("(Nama jelas dan tanda tangan)");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+
+  const sample = getPaperSample("PSPP15")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP15", sample.data));
+  expect(filledPages).toHaveLength(1);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("Ahli Contoh, S.H.");
+  expect(filled).toContain("001/PS.REG/Kota Pasuruan/I/2026");
+  expect(filled).toContain("Islam");
+  expect(filled).toContain("berita acara sumpah");
+  expect(filled).not.toContain("*");
+});
+
+test("PDF PSPP 16: berita acara keterangan saksi bersih tanpa bintang/titik", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP16", {}));
+  expect(blankPages).toHaveLength(1);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("BERITA ACARA");
+  expect(blank).toContain("KETERANGAN SAKSI DI BAWAH SUMPAH/JANJI");
+  expect(blank).toContain("sebagai Saksi yang akan memberi keterangan");
+  expect(blank).toContain("bersumpah/berjanji");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+
+  const sample = getPaperSample("PSPP16")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP16", sample.data));
+  expect(filledPages).toHaveLength(1);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("Saksi Contoh");
+  expect(filled).toContain("001/PS.REG/Kota Pasuruan/I/2026");
+  expect(filled).toContain("berita acara sumpah");
   expect(filled).not.toContain("*");
 });

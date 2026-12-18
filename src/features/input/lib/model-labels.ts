@@ -38,6 +38,14 @@ export const SENGKETA_MODELS: LaporanModelOption[] = [
     code: "PSPP11",
     label: "PSPP 11 — Putusan Gugur Permohonan Pihak Terkait",
   },
+  {
+    code: "PSPP12",
+    label: "PSPP 12 — Pemberitahuan Status Permohonan Pihak Terkait",
+  },
+  { code: "PSPP13", label: "PSPP 13 — Surat Panggilan Mediasi/Adjudikasi" },
+  { code: "PSPP14", label: "PSPP 14 — Jadwal Pelaksanaan Penyelesaian Sengketa" },
+  { code: "PSPP15", label: "PSPP 15 — Berita Acara Keterangan Ahli" },
+  { code: "PSPP16", label: "PSPP 16 — Berita Acara Keterangan Saksi" },
 ];
 
 export function getLaporanModel(code: string) {

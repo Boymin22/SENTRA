@@ -1425,3 +1425,256 @@ LAPORAN_FORM_SCHEMAS.PSPP11 = [
     ],
   },
 ];
+
+LAPORAN_FORM_SCHEMAS.PSPP12 = [
+  {
+    title: "Dasar Pemeriksaan & Nomor Register",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+      { key: "pspp12_tanggal", label: "Tanggal (angka)", type: "text", placeholder: "16" },
+      { key: "pspp12_bulan", label: "Bulan", type: "text", placeholder: "Januari" },
+      { key: "pspp12_tahun", label: "Tahun", type: "text", placeholder: "2026" },
+    ],
+  },
+  {
+    title: "1. Identitas Pihak Terkait",
+    fields: [
+      { key: "pspp12_id_1", label: "a. Nama Pekerjaan", type: "text", span: 2 },
+      {
+        key: "pspp12_id_2",
+        label: "b. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp12_id_3", label: "c. Alamat", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp12_id_4", label: "d. Nomor Telepon/HP", type: "text" },
+      { key: "pspp12_id_5", label: "e. Alamat e-mail", type: "text" },
+    ],
+  },
+  {
+    title: "2. Identitas Pihak Lain",
+    fields: [
+      { key: "pspp12_id_6", label: "a. Nama Pekerjaan", type: "text", span: 2 },
+      {
+        key: "pspp12_id_7",
+        label: "b. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp12_id_8", label: "c. Alamat", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp12_id_9", label: "d. Nomor Telepon/HP", type: "text" },
+      { key: "pspp12_id_10", label: "e. Alamat e-mail", type: "text" },
+    ],
+  },
+  {
+    title: "Status Permohonan",
+    fields: [
+      {
+        key: "pspp12_status",
+        label: "Status Permohonan",
+        type: "select",
+        options: ["diterima", "tidak dapat diterima"],
+      },
+      { key: "pspp12_perbawaslu_nomor", label: "Nomor Perbawaslu", type: "text" },
+      { key: "pspp12_perbawaslu_tahun", label: "Tahun Perbawaslu", type: "text" },
+    ],
+  },
+  {
+    title: "Tanda Tangan & Tanggal",
+    fields: [
+      {
+        key: "pspp12_kota_tanggal",
+        label: "Tempat, Tanggal Surat (setelah \"Pasuruan,\")",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 16 Januari 2026",
+      },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP13 = [
+  {
+    title: "Identitas Surat Panggilan",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Surat Panggilan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/SP/PSPP/I/2026",
+      },
+      { key: "lampiran", label: "Lampiran", type: "text" },
+      { key: "perihal", label: "Perihal", type: "text" },
+    ],
+  },
+  {
+    title: "Tujuan Surat",
+    fields: [
+      { key: "pspp13_kepada", label: "Kepada (nama penerima)", type: "text", span: 2 },
+      { key: "pspp13_di", label: "Di (tempat)", type: "text", span: 2 },
+    ],
+  },
+  {
+    title: "Pihak yang Dipanggil & Register",
+    fields: [
+      {
+        key: "pspp13_instansi",
+        label: "Instansi Bawaslu",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: Badan Pengawas Pemilihan Umum Kota Pasuruan",
+        hint: "Bila dikosongkan, dicetak pilihan Badan Pengawas Pemilihan Umum/Badan Pengawas Pemilihan Umum Provinsi/Badan Pengawas Pemilihan Umum Kabupaten/Kota.",
+      },
+      {
+        key: "pspp13_nama",
+        label: "Nama yang Dipanggil",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp13_nomor_register",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+        hint: "Bila dikosongkan, memakai nomor surat panggilan.",
+      },
+    ],
+  },
+  {
+    title: "Jadwal Mediasi/Adjudikasi",
+    fields: [
+      { key: "pspp13_hari_tanggal", label: "Hari/Tanggal", type: "text" },
+      { key: "pspp13_waktu", label: "Waktu", type: "text", placeholder: "10.00 WIB" },
+      { key: "pspp13_tempat", label: "Tempat", type: "text", span: 2 },
+      { key: "pspp13_agenda", label: "Agenda", type: "text", span: 2 },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP14 = [
+  {
+    title: "Identitas Arsip",
+    fields: [
+      {
+        key: "pelapor",
+        label: "Nama Pemohon / Termohon / Pihak Terkait (untuk arsip)",
+        type: "text",
+        span: 2,
+        hint: "Dipakai untuk pengelompokan arsip; tidak dicetak di PDF.",
+      },
+    ],
+  },
+  {
+    title: "Nomor Register",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+    ],
+  },
+  {
+    title: "Jadwal Pelaksanaan",
+    fields: [
+      {
+        key: "pspp14_jadwal",
+        label: "Jadwal (satu baris per agenda)",
+        type: "textarea",
+        span: 2,
+        rows: 5,
+        placeholder:
+          "Satu baris: Hari/Tanggal | Jam | Pimpinan Mediasi/Majelis Adjudikasi | Agenda | Tempat",
+        hint: "Pisahkan kolom dengan tanda |. Baris bertambah otomatis di tabel PDF.",
+      },
+    ],
+  },
+  {
+    title: "Tanda Tangan & Tanggal",
+    fields: [
+      {
+        key: "pspp14_kota_tanggal",
+        label: "Tempat, Tanggal Surat (setelah \"Pasuruan,\")",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 16 Januari 2026",
+      },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP15 = [
+  {
+    title: "Waktu & Nomor Register",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+      { key: "pspp15_hari", label: "Hari", type: "text", placeholder: "Senin" },
+      { key: "pspp15_tanggal", label: "Tanggal (angka)", type: "text", placeholder: "16" },
+      { key: "pspp15_bulan", label: "Bulan", type: "text", placeholder: "Januari" },
+      { key: "pspp15_tahun", label: "Tahun", type: "text", placeholder: "2026" },
+      { key: "pspp15_pukul", label: "Pukul", type: "text", placeholder: "10.00 WIB" },
+    ],
+  },
+  {
+    title: "Identitas & Sumpah Ahli",
+    fields: [
+      { key: "pspp15_nama", label: "Nama Ahli", type: "text", span: 2 },
+      {
+        key: "pspp15_sumpah",
+        label: "Pernyataan",
+        type: "select",
+        options: ["bersumpah", "berjanji"],
+      },
+      { key: "pspp15_agama", label: "Agama", type: "text", placeholder: "Islam" },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP16 = [
+  {
+    title: "Waktu & Nomor Register",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+      { key: "pspp16_hari", label: "Hari", type: "text", placeholder: "Senin" },
+      { key: "pspp16_tanggal", label: "Tanggal (angka)", type: "text", placeholder: "16" },
+      { key: "pspp16_bulan", label: "Bulan", type: "text", placeholder: "Januari" },
+      { key: "pspp16_tahun", label: "Tahun", type: "text", placeholder: "2026" },
+      { key: "pspp16_pukul", label: "Pukul", type: "text", placeholder: "10.00 WIB" },
+    ],
+  },
+  {
+    title: "Identitas & Sumpah Saksi",
+    fields: [
+      { key: "pspp16_nama", label: "Nama Saksi", type: "text", span: 2 },
+      {
+        key: "pspp16_sumpah",
+        label: "Pernyataan",
+        type: "select",
+        options: ["bersumpah", "berjanji"],
+      },
+      { key: "pspp16_agama", label: "Agama", type: "text", placeholder: "Islam" },
+    ],
+  },
+];

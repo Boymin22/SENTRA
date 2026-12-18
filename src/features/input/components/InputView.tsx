@@ -91,6 +91,8 @@ export function InputView() {
     if (!merged.pspp6_kota_tanggal) merged.pspp6_kota_tanggal = tanggalSurat;
     if (!merged.pspp7_kota_tanggal) merged.pspp7_kota_tanggal = tanggalSurat;
     if (!merged.pspp10_kota_tanggal) merged.pspp10_kota_tanggal = tanggalSurat;
+    if (!merged.pspp12_kota_tanggal) merged.pspp12_kota_tanggal = tanggalSurat;
+    if (!merged.pspp14_kota_tanggal) merged.pspp14_kota_tanggal = tanggalSurat;
     return merged;
   }, [data, tanggal]);
 
@@ -137,6 +139,10 @@ export function InputView() {
         data.pspp6_id_1 ||
         data.pspp7_id_1 ||
         data.pspp11_id_1 ||
+        data.pspp12_id_1 ||
+        data.pspp13_nama ||
+        data.pspp15_nama ||
+        data.pspp16_nama ||
         "",
     ).trim();
     const penerima = String(data.penerima || data.ttd_penerima || "").trim();

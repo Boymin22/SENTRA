@@ -11,6 +11,11 @@ import { PSPP6_BLANK_TEMPLATE } from "./pspp6-blank";
 import { PSPP7_BLANK_TEMPLATE } from "./pspp7-blank";
 import { PSPP10_BLANK_TEMPLATE } from "./pspp10-blank";
 import { PSPP11_BLANK_TEMPLATE } from "./pspp11-blank";
+import { PSPP12_BLANK_TEMPLATE } from "./pspp12-blank";
+import { PSPP13_BLANK_TEMPLATE } from "./pspp13-blank";
+import { PSPP14_BLANK_TEMPLATE } from "./pspp14-blank";
+import { PSPP15_BLANK_TEMPLATE } from "./pspp15-blank";
+import { PSPP16_BLANK_TEMPLATE } from "./pspp16-blank";
 import type { PdfmeDocumentTemplate } from "./types";
 
 export type { PdfmeDocumentTemplate };
@@ -30,6 +35,11 @@ export const PDFME_TEMPLATES: Record<string, PdfmeDocumentTemplate> = {
   PSPP7: PSPP7_BLANK_TEMPLATE,
   PSPP10: PSPP10_BLANK_TEMPLATE,
   PSPP11: PSPP11_BLANK_TEMPLATE,
+  PSPP12: PSPP12_BLANK_TEMPLATE,
+  PSPP13: PSPP13_BLANK_TEMPLATE,
+  PSPP14: PSPP14_BLANK_TEMPLATE,
+  PSPP15: PSPP15_BLANK_TEMPLATE,
+  PSPP16: PSPP16_BLANK_TEMPLATE,
 };
 
 export function getPdfmeTemplateDefinition(model: string) {

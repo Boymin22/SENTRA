@@ -47,6 +47,11 @@ const MODEL_LABELS: Record<string, string> = {
   PSPP7: "PSPP 7 — Pemberitahuan Permohonan Tidak Dapat Diterima",
   PSPP10: "PSPP 10 — Daftar Alat Bukti",
   PSPP11: "PSPP 11 — Putusan Gugur Permohonan Pihak Terkait",
+  PSPP12: "PSPP 12 — Pemberitahuan Status Permohonan Pihak Terkait",
+  PSPP13: "PSPP 13 — Surat Panggilan Mediasi/Adjudikasi",
+  PSPP14: "PSPP 14 — Jadwal Pelaksanaan Penyelesaian Sengketa",
+  PSPP15: "PSPP 15 — Berita Acara Keterangan Ahli",
+  PSPP16: "PSPP 16 — Berita Acara Keterangan Saksi",
 };
 
 function fieldCountOf(template: Template) {

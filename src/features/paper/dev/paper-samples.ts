@@ -403,6 +403,100 @@ const PSPP11: PaperSample = {
   },
 };
 
+const PSPP12: PaperSample = {
+  model: "PSPP12",
+  label: "PSPP 12 — Pemberitahuan Status Permohonan Pihak Terkait",
+  mustContain: "Pemohon Contoh",
+  data: {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp12_tanggal: "16",
+    pspp12_bulan: "Januari",
+    pspp12_tahun: "2026",
+    pspp12_id_1: "Pemohon Contoh",
+    pspp12_id_2: "WNI",
+    pspp12_id_3: "Jl. Pemohon No. 10, Kota Pasuruan",
+    pspp12_id_4: "0812-0000-1111",
+    pspp12_id_5: "pemohon@example.com",
+    pspp12_id_6: "KPU Kota Pasuruan",
+    pspp12_id_7: "Lembaga Penyelenggara Pemilu",
+    pspp12_id_8: "Jl. Termohon No. 2, Kota Pasuruan",
+    pspp12_id_9: "0812-0000-2222",
+    pspp12_id_10: "termohon@example.com",
+    pspp12_status: "tidak dapat diterima",
+    pspp12_perbawaslu_nomor: "3",
+    pspp12_perbawaslu_tahun: "2022",
+    pspp12_kota_tanggal: "16 Januari 2026",
+  },
+};
+
+const PSPP13: PaperSample = {
+  model: "PSPP13",
+  label: "PSPP 13 — Surat Panggilan Mediasi/Adjudikasi",
+  mustContain: "Pemohon Contoh",
+  data: {
+    nomor: "001/SP/PSPP/I/2026",
+    lampiran: "1 berkas",
+    perihal: "Panggilan Mediasi",
+    pspp13_kepada: "Pemohon Contoh",
+    pspp13_di: "Kota Pasuruan",
+    pspp13_instansi: "Badan Pengawas Pemilihan Umum Kota Pasuruan",
+    pspp13_nama: "Pemohon Contoh",
+    pspp13_nomor_register: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp13_hari_tanggal: "Senin, 19 Januari 2026",
+    pspp13_waktu: "10.00 WIB",
+    pspp13_tempat: "Kantor Bawaslu Kota Pasuruan",
+    pspp13_agenda: "Mediasi pertama",
+  },
+};
+
+const PSPP14: PaperSample = {
+  model: "PSPP14",
+  label: "PSPP 14 — Jadwal Pelaksanaan Penyelesaian Sengketa",
+  mustContain: "Pemeriksaan Awal",
+  data: {
+    pelapor: "Pemohon Contoh",
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp14_jadwal:
+      "Senin, 19 Januari 2026 | 10.00 WIB | Majelis Adjudikasi | Pemeriksaan Awal | Kantor Bawaslu Kota Pasuruan\n" +
+      "Selasa, 20 Januari 2026 | 13.00 WIB | Majelis Adjudikasi | Pembacaan Putusan | Kantor Bawaslu Kota Pasuruan",
+    pspp14_kota_tanggal: "16 Januari 2026",
+  },
+};
+
+const PSPP15: PaperSample = {
+  model: "PSPP15",
+  label: "PSPP 15 — Berita Acara Keterangan Ahli",
+  mustContain: "Ahli Contoh",
+  data: {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp15_hari: "Senin",
+    pspp15_tanggal: "16",
+    pspp15_bulan: "Januari",
+    pspp15_tahun: "2026",
+    pspp15_pukul: "10.00 WIB",
+    pspp15_nama: "Ahli Contoh, S.H.",
+    pspp15_sumpah: "bersumpah",
+    pspp15_agama: "Islam",
+  },
+};
+
+const PSPP16: PaperSample = {
+  model: "PSPP16",
+  label: "PSPP 16 — Berita Acara Keterangan Saksi",
+  mustContain: "Saksi Contoh",
+  data: {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp16_hari: "Senin",
+    pspp16_tanggal: "16",
+    pspp16_bulan: "Januari",
+    pspp16_tahun: "2026",
+    pspp16_pukul: "10.00 WIB",
+    pspp16_nama: "Saksi Contoh",
+    pspp16_sumpah: "bersumpah",
+    pspp16_agama: "Islam",
+  },
+};
+
 export const PAPER_SAMPLES: PaperSample[] = [
   B1,
   B3,
@@ -417,6 +511,11 @@ export const PAPER_SAMPLES: PaperSample[] = [
   PSPP7,
   PSPP10,
   PSPP11,
+  PSPP12,
+  PSPP13,
+  PSPP14,
+  PSPP15,
+  PSPP16,
 ];
 
 export function getPaperSample(model: string) {

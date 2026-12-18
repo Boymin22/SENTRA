@@ -385,10 +385,10 @@ test("input PSPP 2 pdfme menampilkan form, pratinjau dua halaman, dan bisa disim
   }
 });
 
-test("input PSPP 3–7, 10, 11 pdfme menampilkan form dan pratinjau", async ({
+test("input PSPP 3–7, 10–16 pdfme menampilkan form dan pratinjau", async ({
   page,
 }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(360_000);
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -410,6 +410,11 @@ test("input PSPP 3–7, 10, 11 pdfme menampilkan form dan pratinjau", async ({
     ["PSPP7", "#laporan_pspp7_id_1", 2],
     ["PSPP10", "#laporan_pspp10_alat_bukti", 1],
     ["PSPP11", "#laporan_pspp11_id_1", 4],
+    ["PSPP12", "#laporan_pspp12_id_1", 2],
+    ["PSPP13", "#laporan_lampiran", 1],
+    ["PSPP14", "#laporan_pspp14_jadwal", 1],
+    ["PSPP15", "#laporan_pspp15_nama", 1],
+    ["PSPP16", "#laporan_pspp16_nama", 1],
   ];
 
   for (const [model, selector, expectedPages] of models) {
@@ -426,8 +431,8 @@ test("input PSPP 3–7, 10, 11 pdfme menampilkan form dan pratinjau", async ({
   expect(pageErrors).toEqual([]);
 });
 
-test("input PSPP 7, 10, 11 bisa disimpan ke arsip", async ({ page }) => {
-  test.setTimeout(240_000);
+test("input PSPP 7, 10–16 bisa disimpan ke arsip", async ({ page }) => {
+  test.setTimeout(420_000);
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -470,6 +475,50 @@ test("input PSPP 7, 10, 11 bisa disimpan ke arsip", async ({ page }) => {
         await page
           .locator("#laporan_pspp11_id_1")
           .fill("Pihak Terkait PSPP11 E2E");
+      },
+    },
+    {
+      model: "PSPP12",
+      nomor: `TEST/PSPP12/${stamp}`,
+      pelapor: "Pemohon PSPP12 E2E",
+      fill: async () => {
+        await page
+          .locator("#laporan_pspp12_id_1")
+          .fill("Pemohon PSPP12 E2E");
+      },
+    },
+    {
+      model: "PSPP13",
+      nomor: `TEST/PSPP13/${stamp}`,
+      pelapor: "Pemohon PSPP13 E2E",
+      fill: async () => {
+        await page
+          .locator("#laporan_pspp13_nama")
+          .fill("Pemohon PSPP13 E2E");
+      },
+    },
+    {
+      model: "PSPP14",
+      nomor: `TEST/PSPP14/${stamp}`,
+      pelapor: "Pemohon PSPP14 E2E",
+      fill: async () => {
+        await page.locator("#laporan_pelapor").fill("Pemohon PSPP14 E2E");
+      },
+    },
+    {
+      model: "PSPP15",
+      nomor: `TEST/PSPP15/${stamp}`,
+      pelapor: "Ahli PSPP15 E2E",
+      fill: async () => {
+        await page.locator("#laporan_pspp15_nama").fill("Ahli PSPP15 E2E");
+      },
+    },
+    {
+      model: "PSPP16",
+      nomor: `TEST/PSPP16/${stamp}`,
+      pelapor: "Saksi PSPP16 E2E",
+      fill: async () => {
+        await page.locator("#laporan_pspp16_nama").fill("Saksi PSPP16 E2E");
       },
     },
   ];
