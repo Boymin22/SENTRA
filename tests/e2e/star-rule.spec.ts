@@ -1,0 +1,329 @@
+import { expect, test } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+import { generate } from "@pdfme/generator";
+import type { Template } from "@pdfme/common";
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
+import { PDFME_PLUGINS } from "../../src/features/paper/engines/pdfme/plugins";
+import {
+  PDFME_FONT,
+  PDFME_FONT_BOLD,
+  PDFME_FONT_BOOKMAN,
+  PDFME_FONT_BOOKMAN_DEMI,
+  PDFME_FONT_BOOKMAN_ITALIC,
+  PDFME_FONT_SERIF,
+  PDFME_FONT_SERIF_BOLD,
+} from "../../src/features/paper/engines/pdfme/fonts";
+import { PDFME_TEMPLATES } from "../../src/features/paper/engines/pdfme/templates";
+import { getPaperSample } from "../../src/features/paper/dev/paper-samples";
+
+function loadFonts() {
+  const fontDir = path.join(process.cwd(), "public", "fonts");
+  const read = (name: string) =>
+    new Uint8Array(fs.readFileSync(path.join(fontDir, name)));
+  return {
+    [PDFME_FONT]: {
+      data: read("LiberationSans-Regular.ttf"),
+      fallback: true,
+    },
+    [PDFME_FONT_BOLD]: { data: read("LiberationSans-Bold.ttf") },
+    [PDFME_FONT_SERIF]: { data: read("LiberationSerif-Regular.ttf") },
+    [PDFME_FONT_SERIF_BOLD]: { data: read("LiberationSerif-Bold.ttf") },
+    [PDFME_FONT_BOOKMAN]: { data: read("URWBookman-Light.otf") },
+    [PDFME_FONT_BOOKMAN_DEMI]: { data: read("URWBookman-Demi.otf") },
+    [PDFME_FONT_BOOKMAN_ITALIC]: {
+      data: read("URWBookman-LightItalic.otf"),
+    },
+  };
+}
+
+const FONTS = loadFonts();
+
+/** Bangun PDF seperti generatePdfmeBlob: gabungan defaultContent + mapInput. */
+async function buildPdf(model: string, data: Record<string, unknown>) {
+  const definition = PDFME_TEMPLATES[model];
+  expect(definition, `template ${model} terdaftar`).toBeTruthy();
+  const fields = definition.fields;
+  const defaultContent = Object.fromEntries(
+    fields
+      .flat()
+      .filter(
+        (field) =>
+          typeof field.content === "string" && field.content.length > 0,
+      )
+      .map((field) => [field.name, field.content as string]),
+  );
+  const mapped = definition.mapInput ? definition.mapInput(data) : data;
+  const template: Template = {
+    basePdf: definition.basePdf!,
+    schemas: fields,
+  };
+  return generate({
+    template,
+    inputs: [{ ...defaultContent, ...mapped } as Record<string, string>],
+    plugins: PDFME_PLUGINS,
+    options: { font: FONTS },
+  });
+}
+
+/** Ekstrak teks PDF per baris (dikelompokkan berdasarkan posisi y). */
+async function pdfLines(bytes: Uint8Array) {
+  const doc = await getDocument({
+    data: new Uint8Array(bytes),
+    useSystemFonts: true,
+  }).promise;
+  const pages: string[] = [];
+  for (let i = 1; i <= doc.numPages; i += 1) {
+    const page = await doc.getPage(i);
+    const content = await page.getTextContent();
+    const rows: Array<{
+      y: number;
+      parts: Array<{ x: number; s: string }>;
+    }> = [];
+    for (const item of content.items) {
+      if (!("str" in item)) continue;
+      const y = item.transform[5];
+      const x = item.transform[4];
+      const row = rows.find((entry) => Math.abs(entry.y - y) <= 2);
+      if (row) {
+        row.parts.push({ x, s: item.str });
+      } else {
+        rows.push({ y, parts: [{ x, s: item.str }] });
+      }
+    }
+    pages.push(
+      rows
+        .map((row) =>
+          row.parts
+            .sort((a, b) => a.x - b.x)
+            .map((part) => part.s)
+            .join(""),
+        )
+        .join("\n"),
+    );
+  }
+  await doc.cleanup();
+  return pages;
+}
+
+const mapped = (model: string, data: Record<string, unknown>) => {
+  const template = PDFME_TEMPLATES[model];
+  expect(template, `template ${model} terdaftar`).toBeTruthy();
+  expect(template.mapInput, `template ${model} punya mapInput`).toBeTruthy();
+  return template.mapInput!(data) as Record<string, string>;
+};
+
+test("aturan bintang: field kosong mempertahankan bintang, terisi menghilangkannya", () => {
+  // B.1 — bintang hanya pada field nomor_bintang.
+  expect(mapped("B1", {}).nomor_bintang).toBe("*");
+  const b1Filled = mapped("B1", { nomor: "001/LP/2026" });
+  expect(b1Filled.nomor).toBe("001/LP/2026");
+  expect(b1Filled.nomor_bintang).toBe("");
+
+  // B.3 — bintang menempel pada nomor dan tempat/tanggal.
+  const b3Blank = mapped("B3", {});
+  expect(b3Blank.nomor).toBe("*");
+  expect(b3Blank.tempat_tgl_ttd).toBe("***");
+  const b3Filled = mapped("B3", {
+    nomor: "002/TBPL/2026",
+    tempat_tgl_ttd: "Pasuruan, 14 Januari 2026",
+  });
+  expect(b3Filled.nomor).toBe("002/TBPL/2026");
+  expect(b3Filled.tempat_tgl_ttd).toBe("Pasuruan, 14 Januari 2026");
+
+  // B.3.1 — nomor memang tanpa bintang sejak awal, tempat/tanggal sama.
+  const b31Blank = mapped("B3_1", {});
+  expect(b31Blank.nomor).toBe("");
+  expect(b31Blank.tempat_tgl_ttd).toBe("***");
+  const b31Filled = mapped("B3_1", {
+    nomor: "002/TBPL/2026",
+    tempat_tgl_ttd: "Pasuruan, 14 Januari 2026",
+  });
+  expect(b31Filled.nomor).toBe("002/TBPL/2026");
+  expect(b31Filled.tempat_tgl_ttd).toBe("Pasuruan, 14 Januari 2026");
+
+  // B.4 — ** pada paragraf dan *** pada tempat/tanggal.
+  const b4Blank = mapped("B4", {});
+  expect(JSON.parse(b4Blank.isi_pencabutan).nomor).toBe("**");
+  expect(b4Blank.tempat_tgl_ttd).toBe("***");
+  const b4Filled = mapped("B4", {
+    nomor: "002/TBPL/2026",
+    tempat_tgl_ttd: "Pasuruan, 15 Januari 2026",
+  });
+  expect(JSON.parse(b4Filled.isi_pencabutan).nomor).toBe("002/TBPL/2026");
+  expect(b4Filled.tempat_tgl_ttd).toBe("Pasuruan, 15 Januari 2026");
+
+  // PSPP 1 — penanda bintang dan titik-titik tidak dicetak sama sekali.
+  const p1Blank = mapped("PSPP1", {});
+  expect(p1Blank.nomor).toBe("");
+  expect(JSON.parse(p1Blank.paragraf_bertindak)).toMatchObject({
+    pspp1_partai: "",
+    pspp1_surat_kuasa_tanggal: "",
+  });
+  const p1Filled = mapped("PSPP1", {
+    nomor: "001/PSPP/KOTA/2026",
+    pspp1_partai: "Partai Contoh",
+    pspp1_surat_kuasa_tanggal: "10 Januari 2026",
+  });
+  expect(p1Filled.nomor).toBe("001/PSPP/KOTA/2026");
+  expect(JSON.parse(p1Filled.paragraf_bertindak)).toMatchObject({
+    pspp1_partai: "Partai Contoh",
+    pspp1_surat_kuasa_tanggal: "10 Januari 2026",
+  });
+
+  // PSPP 2 — tidak ada placeholder titik/bintang; jabatan memakai bawaan bersih.
+  const p2Blank = mapped("PSPP2", {});
+  expect(p2Blank.nomor).toBe("");
+  expect(p2Blank.pspp2_p1_jabatan).toBe("Ketua Umum/Ketua Partai Politik");
+  expect(p2Blank.pspp2_p2_jabatan).toBe("Ketua Umum/Ketua Partai Politik");
+  expect(p2Blank.pspp2_kuasa_list).toBe("");
+  expect(p2Blank.pspp2_kota_tanggal).toBe("");
+
+  const p2Filled = mapped("PSPP2", {
+    nomor: "001/SK/PSPP/2026",
+    pspp2_kota_tanggal: "14 Januari 2026",
+    pspp2_p1_jabatan: "Ketua Umum DPC Partai Contoh",
+    pspp2_kuasa_1: "Advokat Contoh Satu, S.H.",
+    pspp2_alamat_kantor: "Jl. Advokat No. 7, Kota Pasuruan",
+  });
+  expect(p2Filled.nomor).toBe("001/SK/PSPP/2026");
+  expect(p2Filled.pspp2_p1_jabatan).toBe("Ketua Umum DPC Partai Contoh");
+  expect(p2Filled.pspp2_kota_tanggal).toBe("14 Januari 2026");
+  expect(p2Filled.pspp2_kuasa_list).toBe("1. Advokat Contoh Satu, S.H.");
+  expect(p2Filled.pspp2_alamat_kantor).toBe("Jl. Advokat No. 7, Kota Pasuruan");
+
+  // PSPP 3 — tabel tidak membawa bintang/titik instruksi.
+  const p3Blank = mapped("PSPP3", {});
+  expect(p3Blank.nomor).toBe("");
+  expect(p3Blank.pspp3_nama_list).toBe("");
+  expect(p3Blank.tabel_dokumen).not.toContain("*");
+  expect(JSON.parse(p3Blank.tabel_dokumen)).toHaveLength(11);
+});
+
+test("PDF B.1: bintang nomor hilang setelah diisi, bintang label tetap", async () => {
+  const blank = (await pdfLines(await buildPdf("B1", {}))).join("\n");
+  expect(blank).toContain("Nomor : *");
+  expect(blank).toContain("E-Mail** :");
+  expect(blank).toContain("saksi.***");
+
+  const sample = getPaperSample("B1")!;
+  const filled = (await pdfLines(await buildPdf("B1", sample.data))).join(
+    "\n",
+  );
+  expect(filled).toMatch(/Nomor : 001\/LP\/PL\/Kota-/);
+  expect(filled).not.toContain("Nomor : *");
+  expect(filled).toContain("E-Mail** : ahmad@example.com");
+  expect(filled).toContain("saksi.***");
+});
+
+test("PDF B.3 dan B.3.1: bintang nomor & tempat/tanggal hilang setelah diisi", async () => {
+  const b3Blank = (await pdfLines(await buildPdf("B3", {}))).join("\n");
+  expect(b3Blank).toContain("NOMOR: *");
+  // Baris tanda tangan kosong berupa ***.
+  expect(b3Blank.split("\n").filter((line) => line === "***")).toHaveLength(
+    1,
+  );
+
+  const b3Sample = getPaperSample("B3")!;
+  const b3Filled = (
+    await pdfLines(await buildPdf("B3", b3Sample.data))
+  ).join("\n");
+  expect(b3Filled).toContain("NOMOR: 002/TBPL/2026");
+  expect(b3Filled).not.toContain("NOMOR: *");
+  expect(b3Filled).toContain("Pasuruan, 14 Januari 2026");
+  expect(b3Filled.split("\n").filter((line) => line === "***")).toHaveLength(
+    0,
+  );
+  // Legenda keterangan tetap memuat bintang.
+  expect(b3Filled).toContain("* diberi nomor penyampaian laporan");
+
+  const b31Blank = (await pdfLines(await buildPdf("B3_1", {}))).join("\n");
+  expect(b31Blank).not.toContain("NOMOR: *");
+  expect(b31Blank.split("\n").filter((line) => line === "***")).toHaveLength(
+    1,
+  );
+  const b31Sample = getPaperSample("B3_1")!;
+  const b31Filled = (
+    await pdfLines(await buildPdf("B3_1", b31Sample.data))
+  ).join("\n");
+  expect(b31Filled).toContain("NOMOR: 002/TBPL/2026");
+  expect(b31Filled.split("\n").filter((line) => line === "***")).toHaveLength(
+    0,
+  );
+});
+
+test("PDF B.4: ** pada nomor dan *** tempat/tanggal hilang setelah diisi", async () => {
+  const blank = (await pdfLines(await buildPdf("B4", {}))).join("\n");
+  expect(blank).toMatch(/Nomor: \*\*/);
+  expect(blank.split("\n").filter((line) => line === "***")).toHaveLength(1);
+
+  const sample = getPaperSample("B4")!;
+  const filled = (await pdfLines(await buildPdf("B4", sample.data))).join(
+    "\n",
+  );
+  expect(filled).toMatch(/Nomor: 002\//);
+  expect(filled).not.toContain("Nomor: **");
+  expect(filled).toContain("Pasuruan, 15 Januari 2026");
+  expect(filled.split("\n").filter((line) => line === "***")).toHaveLength(0);
+  // Legenda keterangan tetap utuh.
+  expect(filled).toContain("*** diisi tempat, tanggal, bulan, dan tahun");
+});
+
+test("PDF PSPP 1: penanda bintang/titik tidak tercetak, isian tampil", async () => {
+  const blank = (await pdfLines(await buildPdf("PSPP1", {}))).join("\n");
+  expect(blank).toContain("Nomor");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+
+  const sample = getPaperSample("PSPP1")!;
+  const filled = (await pdfLines(await buildPdf("PSPP1", sample.data))).join(
+    "\n",
+  );
+  expect(filled).toContain("001/PSPP/KOTA/2026");
+  expect(filled).toContain("Partai Contoh");
+  expect(filled).toContain("01/SK/2026");
+  expect(filled).toContain("10 Januari 2026");
+  expect(filled).toMatch(/Pasuruan,\s*14 Januari 2026/);
+  expect(filled).not.toContain("*");
+  expect(filled).not.toContain(".....");
+});
+
+test("PDF PSPP 2: dua halaman 210 x 294 mm, tanpa bintang/titik", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP2", {}));
+  expect(blankPages).toHaveLength(2);
+  expect(blankPages[0]).toContain("SURAT KUASA KHUSUS");
+  expect(blankPages[0]).toContain("Ketua Umum/Ketua Partai Politik");
+  expect(blankPages[0]).not.toContain("*");
+  expect(blankPages[0]).not.toContain(".....");
+
+  const sample = getPaperSample("PSPP2")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP2", sample.data));
+  const p1 = filledPages[0];
+  const p2 = filledPages[1];
+  expect(p1).toContain("001/SK/PSPP/2026");
+  expect(p1).toContain("Pemberi Kuasa Contoh");
+  expect(p1).toContain("Ketua Umum DPC Partai Contoh");
+  expect(p1).toContain("Advokat Contoh Satu, S.H.");
+  expect(p1).toContain("Jl. Advokat No. 7, Kota Pasuruan");
+  expect(p1).not.toContain("*");
+  expect(p2).toMatch(/Pasuruan,\s*14 Januari 2026/);
+  expect(p2).not.toContain("*");
+  expect(p2).not.toContain(".....");
+});
+
+test("PDF PSPP 3: tabel dokumen tanpa bintang/titik instruksi", async () => {
+  const blank = (await pdfLines(await buildPdf("PSPP3", {}))).join("\n");
+  expect(blank).toContain("TANDA TERIMA DOKUMEN");
+  expect(blank).toContain("Permohonan Pemohon / Jawaban");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain("dan seterusnya");
+  expect(blank).not.toContain("Diisi dengan penjelasan");
+
+  const sample = getPaperSample("PSPP3")!;
+  const filled = (await pdfLines(await buildPdf("PSPP3", sample.data))).join(
+    "\n",
+  );
+  expect(filled).toContain("Pemohon Contoh");
+  expect(filled).toContain("Asli dan salinan digital");
+  expect(filled).not.toContain("*");
+});

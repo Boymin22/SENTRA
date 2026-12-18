@@ -5,8 +5,15 @@ export interface LaporanField {
   label: string;
   type: "text" | "textarea" | "select";
   options?: string[];
+  /**
+   * Sumber pilihan dinamis. `"staff"` memakai daftar pegawai aktif dari
+   * Pengaturan → Pegawai; bila daftar kosong, field kembali menjadi
+   * isian teks biasa.
+   */
+  optionsSource?: "staff";
   span?: number;
   placeholder?: string;
+  hint?: string;
   rows?: number;
 }
 
@@ -180,7 +187,13 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
           type: "text",
           span: 2,
         },
-        { key: "penerima", label: "Nama Penerima Laporan", type: "text" },
+        {
+          key: "penerima",
+          label: "Nama Penerima Laporan",
+          type: "select",
+          optionsSource: "staff",
+          hint: "Pilih dari daftar pegawai di Pengaturan → Pegawai.",
+        },
       ],
     },
   ],
@@ -246,7 +259,13 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
           type: "text",
           span: 2,
         },
-        { key: "penerima", label: "Nama Penerima Laporan", type: "text" },
+        {
+          key: "penerima",
+          label: "Nama Penerima Laporan",
+          type: "select",
+          optionsSource: "staff",
+          hint: "Pilih dari daftar pegawai di Pengaturan → Pegawai.",
+        },
       ],
     },
   ],
@@ -297,8 +316,41 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
   ],
 };
 
-// B.3.1 memakai susunan isian yang sama dengan B.3.
-LAPORAN_FORM_SCHEMAS.B3_1 = LAPORAN_FORM_SCHEMAS.B3;
+// B.3.1 memakai susunan isian yang sama dengan B.3, tetapi label
+// disesuaikan dengan formulir Tanda Bukti Perbaikan Laporan.
+function cloneSections(
+  sections: LaporanSection[],
+  overrides: Record<
+    string,
+    Partial<Pick<LaporanField, "label" | "placeholder" | "hint">>
+  > = {},
+): LaporanSection[] {
+  return sections.map((section) => ({
+    title: section.title,
+    fields: section.fields.map((field) => ({
+      ...field,
+      ...(overrides[field.key] ?? {}),
+    })),
+  }));
+}
+
+LAPORAN_FORM_SCHEMAS.B3_1 = cloneSections(LAPORAN_FORM_SCHEMAS.B3, {
+  nomor: {
+    label: "Nomor Tanda Bukti Penyampaian Laporan",
+    placeholder: "Nomor sama dengan Tanda Bukti Penyampaian Laporan (B.3)",
+    hint: "* diberi nomor yang sama dengan Tanda Bukti Penyampaian Laporan",
+  },
+  dok1: {
+    label: "Dokumen 1 — Bentuk",
+    placeholder: "Dokumen Perbaikan Kelengkapan Laporan",
+  },
+  dok1_jml: { placeholder: "1 (satu) berkas" },
+  bukti_a: { placeholder: "Alat Bukti Tambahan" },
+}).map((section) =>
+  section.title === "Dokumen yang Disampaikan"
+    ? { ...section, title: "Dokumen Perbaikan yang Disampaikan" }
+    : section,
+);
 
 // ---------------------------------------------------------------------
 // Formulir Sengketa (PSPP 1–3)
@@ -313,7 +365,8 @@ LAPORAN_FORM_SCHEMAS.PSPP1 = [
         label: "Nomor Permohonan",
         type: "text",
         span: 2,
-        placeholder: "Contoh: 001/PSPP/2026",
+        placeholder: "Contoh: 001/PSPP/KOTA/2026",
+        hint: "Diisi sesuai nomor permohonan Pemohon.",
       },
       {
         key: "lampiran",
@@ -333,24 +386,29 @@ LAPORAN_FORM_SCHEMAS.PSPP1 = [
     title: "1. Identitas Pemohon",
     fields: [
       {
-        key: "pelapor",
-        label: "Nama Pemohon (Nama Pekerjaan)",
+        key: "pspp1_id_1",
+        label: "a. Nama Pekerjaan",
         type: "text",
         span: 2,
-        placeholder: "Nama pemohon",
+        placeholder: "Nama lengkap / pekerjaan pemohon",
       },
-      { key: "pspp1_id_2", label: "Kewarganegaraan", type: "text" },
-      { key: "pspp1_id_4", label: "Nomor Telepon/HP", type: "text" },
+      {
+        key: "pspp1_id_2",
+        label: "b. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp1_id_4", label: "d. Nomor Telepen/HP", type: "text" },
       {
         key: "pspp1_id_3",
-        label: "Alamat",
+        label: "c. Alamat",
         type: "textarea",
         span: 2,
         rows: 2,
       },
       {
         key: "pspp1_id_5",
-        label: "Alamat e-mail",
+        label: "e. Alamat e-mail",
         type: "text",
         span: 2,
       },
@@ -361,22 +419,23 @@ LAPORAN_FORM_SCHEMAS.PSPP1 = [
     fields: [
       {
         key: "pspp1_id_6",
-        label: "Nama Termohon (Nama Pekerjaan)",
+        label: "a. Nama Pekerjaan",
         type: "text",
         span: 2,
+        placeholder: "Contoh: KPU Kota Pasuruan",
       },
-      { key: "pspp1_id_7", label: "Kewarganegaraan", type: "text" },
-      { key: "pspp1_id_9", label: "Nomor Telepon/HP", type: "text" },
+      { key: "pspp1_id_7", label: "b. Kewarganegaraan", type: "text" },
+      { key: "pspp1_id_9", label: "d. Nomor Telepon/HP", type: "text" },
       {
         key: "pspp1_id_8",
-        label: "Alamat",
+        label: "c. Alamat",
         type: "textarea",
         span: 2,
         rows: 2,
       },
       {
         key: "pspp1_id_10",
-        label: "Alamat e-mail",
+        label: "e. Alamat e-mail",
         type: "text",
         span: 2,
       },
@@ -512,7 +571,8 @@ LAPORAN_FORM_SCHEMAS.PSPP2 = [
         label: "Nomor Surat Kuasa",
         type: "text",
         span: 2,
-        placeholder: "Contoh: 002/SK/2026",
+        placeholder: "Contoh: 001/SK/PSPP/2026",
+        hint: "Diisi sesuai nomor surat kuasa khusus.",
       },
       {
         key: "pspp2_kota_tanggal",
@@ -526,16 +586,27 @@ LAPORAN_FORM_SCHEMAS.PSPP2 = [
   {
     title: "Pemberi Kuasa 1",
     fields: [
-      { key: "pelapor", label: "Nama", type: "text", span: 2 },
+      {
+        key: "pspp2_p1_nama",
+        label: "Nama",
+        type: "text",
+        span: 2,
+        placeholder: "Nama lengkap Pemberi Kuasa 1",
+      },
       {
         key: "pspp2_p1_jabatan",
         label: "Jabatan",
         type: "text",
         span: 2,
-        placeholder: "Ketua Umum/Ketua Partai Politik",
+        placeholder: "Contoh: Ketua Umum DPC Partai …",
       },
       { key: "pspp2_p1_ttl", label: "Tempat/Tgl Lahir", type: "text" },
-      { key: "pspp2_p1_wn", label: "Warga Negara", type: "text" },
+      {
+        key: "pspp2_p1_wn",
+        label: "Warga Negara",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
       { key: "pspp2_p1_pekerjaan", label: "Pekerjaan", type: "text" },
       {
         key: "pspp2_p1_alamat",
@@ -549,16 +620,27 @@ LAPORAN_FORM_SCHEMAS.PSPP2 = [
   {
     title: "Pemberi Kuasa 2",
     fields: [
-      { key: "pspp2_p2_nama", label: "Nama", type: "text", span: 2 },
+      {
+        key: "pspp2_p2_nama",
+        label: "Nama",
+        type: "text",
+        span: 2,
+        placeholder: "Nama lengkap Pemberi Kuasa 2",
+      },
       {
         key: "pspp2_p2_jabatan",
         label: "Jabatan",
         type: "text",
         span: 2,
-        placeholder: "Ketua Umum/Ketua Partai Politik",
+        placeholder: "Contoh: Sekretaris DPC Partai …",
       },
       { key: "pspp2_p2_ttl", label: "Tempat/Tgl Lahir", type: "text" },
-      { key: "pspp2_p2_wn", label: "Warga Negara", type: "text" },
+      {
+        key: "pspp2_p2_wn",
+        label: "Warga Negara",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
       { key: "pspp2_p2_pekerjaan", label: "Pekerjaan", type: "text" },
       {
         key: "pspp2_p2_alamat",

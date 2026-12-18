@@ -21,7 +21,7 @@ export const SENGKETA_MODELS: LaporanModelOption[] = [
 
 export function getLaporanModel(code: string) {
   return (
-    PELANGGARAN_MODELS.find((model) => model.code === code) ||
+    PELANGGARAN_MODELS.find((model) => model.code === code) ??
     SENGKETA_MODELS.find((model) => model.code === code)
   );
 }

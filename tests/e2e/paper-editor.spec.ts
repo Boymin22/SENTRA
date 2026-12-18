@@ -100,3 +100,33 @@ test("editor template pdfme memuat B1 dua halaman", async ({ page }) => {
 
   expect(pageErrors).toEqual([]);
 });
+
+test("editor template pdfme memuat B3.1 Tanda Bukti Perbaikan Laporan", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await page.getByLabel("Email atau username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto("/dev/paper-editor?model=B3_1");
+  const editor = page.getByTestId("paper-template-editor");
+  await expect(editor).toHaveAttribute("data-ready", "true", {
+    timeout: 60_000,
+  });
+
+  await expect(editor.getByText("Template bawaan")).toBeVisible();
+  await expect(editor.getByText("35 field")).toBeVisible();
+  await expect(
+    page.getByTestId("paper-template-designer").locator("canvas").first(),
+  ).toBeVisible();
+  await expect(page.locator(".pdfme-designer-plugin-table")).toBeVisible();
+
+  expect(pageErrors).toEqual([]);
+});

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import fs from "node:fs";
 import { PDFDocument } from "@pdfme/pdf-lib";
 
-for (const model of ["B3", "B4"]) {
+for (const model of ["B3", "B3_1", "B4"]) {
   test(`pdfme ${model} menghasilkan PDF F4 vektor`, async ({ page }) => {
     test.setTimeout(90_000);
     const pageErrors: string[] = [];

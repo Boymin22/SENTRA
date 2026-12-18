@@ -61,5 +61,7 @@ test("pengaturan bisa menambah dan menghapus penerima email", async ({ page }) =
     .filter({ hasText: email })
     .getByRole("button", { name: "Hapus" })
     .click();
-  await expect(page.getByText(email)).toHaveCount(0);
+  await expect(
+    page.getByRole("listitem").filter({ hasText: email }),
+  ).toHaveCount(0);
 });

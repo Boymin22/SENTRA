@@ -13,6 +13,7 @@ import SaveAnimationOverlay, {
 import { cn } from "@/lib/utils/cn";
 import { playSaveSound } from "@/lib/utils/save-sound";
 import { createDocument } from "@/lib/api/documents";
+import { listStaffSigners } from "@/lib/api/staff";
 import { hasPdfmeTemplate } from "@/features/paper/engines/pdfme/generate";
 import { usePdfmePaper } from "@/features/paper/hooks/use-pdfme-paper";
 import { LaporanForm } from "./LaporanForm";
@@ -45,14 +46,34 @@ export function InputView() {
   const [saveError, setSaveError] = useState("");
   const [message, setMessage] = useState("");
   const [savedId, setSavedId] = useState<string | null>(null);
+  const [staffOptions, setStaffOptions] = useState<string[] | null>(null);
 
   const finishSaveOverlay = useCallback(() => setSaveStatus("idle"), []);
 
   const { schemas, error: schemaError } = useLaporanSchema();
   const sections = schemas?.[model] ?? [];
+  const modelOptions =
+    category === "pelanggaran" ? PELANGGARAN_MODELS : SENGKETA_MODELS;
 
   useEffect(() => {
     setTanggal(formatTanggal(new Date()));
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    void listStaffSigners()
+      .then((signers) => {
+        if (!active) return;
+        setStaffOptions(signers.map((signer) => signer.nama));
+      })
+      .catch(() => {
+        // Daftar pegawai opsional: bila gagal dimuat, field penerima
+        // tetap bisa diisi sebagai teks biasa.
+        if (active) setStaffOptions([]);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const paperData = useMemo(() => {
@@ -64,18 +85,13 @@ export function InputView() {
       hari_tgl: data.hari_tgl || tanggal,
       tempat_tgl_ttd: data.tempat_tgl_ttd || tanggal,
     };
-    if (!merged.pspp1_kota_tanggal) {
-      merged.pspp1_kota_tanggal = tanggal.replace(/^[^,]+,\s*/, "");
-    }
-    if (!merged.pspp2_kota_tanggal) {
-      merged.pspp2_kota_tanggal = tanggal.replace(/^[^,]+,\s*/, "");
-    }
+    const tanggalSurat = tanggal.replace(/^[^,]+,\s*/, "");
+    if (!merged.pspp1_kota_tanggal) merged.pspp1_kota_tanggal = tanggalSurat;
+    if (!merged.pspp2_kota_tanggal) merged.pspp2_kota_tanggal = tanggalSurat;
     return merged;
   }, [data, tanggal]);
 
   const livePaper = usePdfmePaper(model, paperData);
-  const modelOptions =
-    category === "pelanggaran" ? PELANGGARAN_MODELS : SENGKETA_MODELS;
 
   function resetDocument() {
     setData({});
@@ -86,9 +102,13 @@ export function InputView() {
 
   function handleCategory(next: Category) {
     setCategory(next);
-    const list = next === "pelanggaran" ? PELANGGARAN_MODELS : SENGKETA_MODELS;
-    if (!list.some((item) => item.code === model)) {
-      setModel(next === "pelanggaran" ? "B3" : "PSPP1");
+    const options = next === "pelanggaran" ? PELANGGARAN_MODELS : SENGKETA_MODELS;
+    if (!options.some((option) => option.code === model && hasPdfmeTemplate(option.code))) {
+      const fallback =
+        options.find((option) => hasPdfmeTemplate(option.code))?.code ??
+        options[0]?.code ??
+        model;
+      setModel(fallback);
     }
     resetDocument();
   }
@@ -106,8 +126,14 @@ export function InputView() {
 
     const nomor = String(data.nomor || data.nomor_tbpl || "").trim();
     const pelapor = String(
-      data.pelapor_nama || data.pelapor || data.nama || "",
+      data.pelapor_nama ||
+        data.pelapor ||
+        data.nama ||
+        data.pspp1_id_1 ||
+        data.pspp2_p1_nama ||
+        "",
     ).trim();
+    const penerima = String(data.penerima || data.ttd_penerima || "").trim();
 
     if (!nomor) {
       setSaveError("Nomor Formulir / Surat wajib diisi.");
@@ -132,6 +158,7 @@ export function InputView() {
         modelLabel: getLaporanModel(model)?.label || model,
         nomor,
         pelapor,
+        penerima: penerima || undefined,
         tanggal,
         data: paperData,
         snapshotHtml: null,
@@ -200,11 +227,7 @@ export function InputView() {
               </select>
             </Field>
 
-            <Field
-              label={category === "pelanggaran" ? "Tanggal Laporan" : "Tanggal Surat"}
-              htmlFor="inputTanggal"
-              className="min-w-[220px] flex-1"
-            >
+            <Field label="Tanggal Laporan" htmlFor="inputTanggal" className="min-w-[220px] flex-1">
               <Input
                 id="inputTanggal"
                 value={tanggal}
@@ -245,6 +268,8 @@ export function InputView() {
                 sections={sections}
                 data={data}
                 disabled={saving}
+                staffOptions={staffOptions ?? []}
+                staffLoading={staffOptions === null}
                 onChange={(key, value) =>
                   setData((current) => ({ ...current, [key]: value }))
                 }

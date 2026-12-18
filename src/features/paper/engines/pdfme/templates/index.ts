@@ -1,5 +1,6 @@
 import { B1_BLANK_TEMPLATE } from "./b1-blank";
 import { B3_BLANK_TEMPLATE } from "./b3-blank";
+import { B3_1_BLANK_TEMPLATE } from "./b3-1-blank";
 import { B4_BLANK_TEMPLATE } from "./b4-blank";
 import { PSPP1_BLANK_TEMPLATE } from "./pspp1-blank";
 import { PSPP2_BLANK_TEMPLATE } from "./pspp2-blank";
@@ -12,6 +13,7 @@ export type { PdfmeDocumentTemplate };
 export const PDFME_TEMPLATES: Record<string, PdfmeDocumentTemplate> = {
   B1: B1_BLANK_TEMPLATE,
   B3: B3_BLANK_TEMPLATE,
+  B3_1: B3_1_BLANK_TEMPLATE,
   B4: B4_BLANK_TEMPLATE,
   PSPP1: PSPP1_BLANK_TEMPLATE,
   PSPP2: PSPP2_BLANK_TEMPLATE,
