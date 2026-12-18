@@ -377,6 +377,92 @@ test("aturan bintang: field kosong mempertahankan bintang, terisi menghilangkann
   expect(JSON.parse(p16Filled.paragraf_penutup).pspp16_janji_noun).toBe(
     "janji",
   );
+
+  // PSPP 17 — daftar hadir dan blok catatan/hasil kesepakatan.
+  const p17Blank = mapped("PSPP17", {});
+  expect(JSON.parse(p17Blank.paragraf_status).pspp17_status).toBe(
+    "tidak/telah",
+  );
+  expect(p17Blank.pspp17_pemohon_list).toBe("");
+  expect(p17Blank.pspp17_catatan_block).toBe("");
+  expect(p17Blank.pspp17_hasil_block).toBe("");
+  const p17Filled = mapped("PSPP17", {
+    pelapor: "Pemohon Contoh",
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp17_pemohon: "Pemohon Contoh\nKuasa Hukum Contoh",
+    pspp17_status: "telah",
+    pspp17_hasil: "Satu\nDua",
+  });
+  expect(p17Filled.pspp17_pemohon_list).toBe(
+    "a. Pemohon Contoh\nb. Kuasa Hukum Contoh",
+  );
+  expect(JSON.parse(p17Filled.paragraf_status).pspp17_status).toBe("telah");
+  expect(p17Filled.pspp17_hasil_block).toContain(
+    "dengan hasil kesepakatan para pihak sebagai berikut:",
+  );
+  expect(p17Filled.pspp17_hasil_block).toContain("1. Satu");
+  expect(p17Filled.pspp17_hasil_block).toContain("2. Dua");
+
+  // PSPP 18 — daftar pihak dan saksi/ahli.
+  const p18Blank = mapped("PSPP18", {});
+  expect(JSON.parse(p18Blank.s18_nomor_register).nomor).toBe("");
+  expect(p18Blank.pspp18_saksi_pemohon_list).toBe("");
+  const p18Filled = mapped("PSPP18", {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp18_ketua: "Ketua Majelis Contoh",
+    pspp18_hari: "Senin",
+    pspp18_pemohon: "A\nB",
+    pspp18_saksi_pemohon: "S1\nS2",
+  });
+  expect(p18Filled.pspp18_ketua).toBe("Ketua Majelis Contoh");
+  expect(p18Filled.pspp18_pemohon_list).toBe("a. A\nb. B");
+  expect(p18Filled.pspp18_saksi_pemohon_list).toBe("a. S1\nb. S2");
+  expect(JSON.parse(p18Filled.paragraf_pembuka)).toMatchObject({
+    pspp18_hari: "Senin",
+  });
+
+  // PSPP 19 — putusan kesepakatan dengan daftar kuasa dan kesepakatan.
+  const p19Blank = mapped("PSPP19", {});
+  expect(JSON.parse(p19Blank.paragraf_mediasi).pspp19_berita_acara_nomor).toBe(
+    "",
+  );
+  const p19Filled = mapped("PSPP19", {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp19_pemohon_kuasa: "A\nB",
+    pspp19_kesepakatan: "K1\nK2",
+    pspp19_majelis_pengganti: "Majelis Pengganti",
+    pspp19_pleno_hari: "Kamis",
+    pspp19_pleno_anggota: "1) A",
+  });
+  expect(p19Filled.pspp19_pemohon_kuasa_list).toBe("1. A\n2. B");
+  expect(p19Filled.pspp19_kesepakatan_list).toBe("1. K1\n2. K2");
+  expect(JSON.parse(p19Filled.paragraf_mediasi).pspp19_berita_acara_nomor).toBe(
+    "001/PS.REG/Kota Pasuruan/I/2026",
+  );
+  expect(JSON.parse(p19Filled.paragraf_keputusan_pengganti)).toMatchObject({
+    pspp19_majelis_pengganti: "Majelis Pengganti",
+    pspp19_pleno_hari: "Kamis",
+  });
+
+  // PSPP 20 — alasan dan kesimpulan tambahan.
+  const p20Blank = mapped("PSPP20", {});
+  expect(p20Blank.pspp20_alasan_list).toBe("1) pemohon mencabut permohonannya");
+  expect(p20Blank.pspp20_kesimpulan_list).toContain(
+    "1. permohonan penyelesaian Sengketa Proses Pemilu dinyatakan Gugur",
+  );
+  const p20Filled = mapped("PSPP20", {
+    nomor: "001/PS.REG/K.I/2023",
+    pspp20_alasan_tambahan: "Alasan dua",
+    pspp20_kesimpulan_tambahan: "Kesimpulan dua",
+    pspp20_sekretaris: "Sekretaris Bawaslu",
+  });
+  expect(p20Filled.pspp20_alasan_list).toBe(
+    "1) pemohon mencabut permohonannya\n2) Alasan dua",
+  );
+  expect(p20Filled.pspp20_kesimpulan_list).toContain("2. Kesimpulan dua");
+  expect(JSON.parse(p20Filled.paragraf_keputusan_2)).toMatchObject({
+    pspp20_sekretaris: "Sekretaris Bawaslu",
+  });
 });
 
 test("PDF B.1: bintang nomor hilang setelah diisi, bintang label tetap", async () => {
@@ -712,5 +798,96 @@ test("PDF PSPP 16: berita acara keterangan saksi bersih tanpa bintang/titik", as
   expect(filled).toContain("Saksi Contoh");
   expect(filled).toContain("001/PS.REG/Kota Pasuruan/I/2026");
   expect(filled).toContain("berita acara sumpah");
+  expect(filled).not.toContain("*");
+});
+
+test("PDF PSPP 17: berita acara mediasi dua halaman tanpa instruksi", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP17", {}));
+  expect(blankPages).toHaveLength(2);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("BERITA ACARA MEDIASI");
+  expect(blank).toContain("Pimpinan Mediasi");
+  expect(blank).toContain("1. Pemohon dan/atau Kuasa Hukum");
+  expect(blank).toContain("tidak/telah");
+  expect(blank).toContain("Mengetahui,");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+  expect(blank).not.toContain("Jika tidak mencapai kesepakatan");
+  expect(blank).not.toContain("Jika telah mencapai kesepakatan tambahkan");
+
+  const sample = getPaperSample("PSPP17")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP17", sample.data));
+  expect(filledPages).toHaveLength(2);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("Pemohon Contoh");
+  expect(filled).toContain("Pimpinan Mediasi Satu");
+  expect(filled).toContain("Pihak Pemohon dan Termohon sepakat");
+  expect(filled).not.toContain("*");
+});
+
+test("PDF PSPP 18: berita acara adjudikasi dua halaman", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP18", {}));
+  expect(blankPages).toHaveLength(2);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("BERITA ACARA ADJUDIKASI");
+  expect(blank).toContain("Ketua Majelis");
+  expect(blank).toContain("saksi/ahli yang diajukan oleh Pemohon");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+
+  const sample = getPaperSample("PSPP18")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP18", sample.data));
+  expect(filledPages).toHaveLength(2);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("Ketua Majelis Contoh");
+  expect(filled).toContain("Pemohon Contoh");
+  expect(filled).toContain("Saksi Pemohon");
+  expect(filled).toContain("Saksi Termohon");
+  expect(filled).toContain("Saksi Pihak Terkait");
+  expect(filled).not.toContain("*");
+});
+
+test("PDF PSPP 19: putusan kesepakatan empat halaman bersih", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP19", {}));
+  expect(blankPages).toHaveLength(4);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("PUTUSAN TERJADINYA KESEPAKATAN");
+  expect(blank).toContain("DEMI KEADILAN");
+  expect(blank).toContain("MEMUTUSKAN");
+  expect(blank).toContain("Majelis Adjudikasi");
+  expect(blank).toContain("Jika terdapat majelis pengganti");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+
+  const sample = getPaperSample("PSPP19")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP19", sample.data));
+  expect(filledPages).toHaveLength(4);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("Pemohon Contoh");
+  expect(filled).toContain("Kuasa Hukum Contoh, S.H.");
+  expect(filled).toContain("sepakat melaksanakan hasil mediasi");
+  expect(filled).toContain("Majelis Pengganti");
+  expect(filled).not.toContain("*");
+});
+
+test("PDF PSPP 20: putusan gugur empat halaman bersih", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP20", {}));
+  expect(blankPages).toHaveLength(4);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("PUTUSAN GUGUR PENYELESAIAN SENGKETA PROSES PEMILU");
+  expect(blank).toContain("Bawaslu Kabupaten Penanggungan");
+  expect(blank).toContain("pemohon mencabut permohonannya");
+  expect(blank).toContain("Memutuskan:");
+  expect(blank).toContain("Permohonan Pemohon Gugur");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+
+  const sample = getPaperSample("PSPP20")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP20", sample.data));
+  expect(filledPages).toHaveLength(4);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("Pemohon Contoh");
+  expect(filled).toContain("001/PS.REG/K.JI-29/05/2023");
+  expect(filled).toContain("Sekretaris Bawaslu");
   expect(filled).not.toContain("*");
 });

@@ -45,7 +45,7 @@ for (const model of ["B3", "B3_1", "B4"]) {
   });
 }
 
-test("pdfme PSPP 1–7, 10–16 menghasilkan PDF 210 x 294 mm", async ({
+test("pdfme PSPP 1–7, 10–20 menghasilkan PDF 210 x 294 mm", async ({
   page,
 }) => {
   test.setTimeout(420_000);
@@ -74,6 +74,10 @@ test("pdfme PSPP 1–7, 10–16 menghasilkan PDF 210 x 294 mm", async ({
     ["PSPP14", 1],
     ["PSPP15", 1],
     ["PSPP16", 1],
+    ["PSPP17", 2],
+    ["PSPP18", 2],
+    ["PSPP19", 4],
+    ["PSPP20", 4],
   ];
   for (const [model, expectedPages] of models) {
     await page.goto(`/dev/paper-lab?model=${model}`);

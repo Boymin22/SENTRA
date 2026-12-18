@@ -46,6 +46,16 @@ export const SENGKETA_MODELS: LaporanModelOption[] = [
   { code: "PSPP14", label: "PSPP 14 — Jadwal Pelaksanaan Penyelesaian Sengketa" },
   { code: "PSPP15", label: "PSPP 15 — Berita Acara Keterangan Ahli" },
   { code: "PSPP16", label: "PSPP 16 — Berita Acara Keterangan Saksi" },
+  { code: "PSPP17", label: "PSPP 17 — Berita Acara Mediasi" },
+  { code: "PSPP18", label: "PSPP 18 — Berita Acara Adjudikasi" },
+  {
+    code: "PSPP19",
+    label: "PSPP 19 — Putusan Terjadinya Kesepakatan Penyelesaian Sengketa",
+  },
+  {
+    code: "PSPP20",
+    label: "PSPP 20 — Putusan Gugur Penyelesaian Sengketa Proses Pemilu",
+  },
 ];
 
 export function getLaporanModel(code: string) {

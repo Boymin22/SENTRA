@@ -52,6 +52,12 @@ const MODEL_LABELS: Record<string, string> = {
   PSPP14: "PSPP 14 — Jadwal Pelaksanaan Penyelesaian Sengketa",
   PSPP15: "PSPP 15 — Berita Acara Keterangan Ahli",
   PSPP16: "PSPP 16 — Berita Acara Keterangan Saksi",
+  PSPP17: "PSPP 17 — Berita Acara Mediasi",
+  PSPP18: "PSPP 18 — Berita Acara Adjudikasi",
+  PSPP19:
+    "PSPP 19 — Putusan Terjadinya Kesepakatan Penyelesaian Sengketa",
+  PSPP20:
+    "PSPP 20 — Putusan Gugur Penyelesaian Sengketa Proses Pemilu",
 };
 
 function fieldCountOf(template: Template) {

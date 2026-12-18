@@ -1678,3 +1678,460 @@ LAPORAN_FORM_SCHEMAS.PSPP16 = [
     ],
   },
 ];
+
+LAPORAN_FORM_SCHEMAS.PSPP17 = [
+  {
+    title: "Identitas Arsip",
+    fields: [
+      {
+        key: "pelapor",
+        label: "Nama Pemohon / Kuasa Hukum (untuk arsip)",
+        type: "text",
+        span: 2,
+        hint: "Dipakai untuk pengelompokan arsip; tidak dicetak di PDF.",
+      },
+    ],
+  },
+  {
+    title: "Waktu & Nomor Register",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+      { key: "pspp17_hari", label: "Hari", type: "text", placeholder: "Senin" },
+      { key: "pspp17_tanggal", label: "Tanggal (angka)", type: "text", placeholder: "16" },
+      { key: "pspp17_bulan", label: "Bulan", type: "text", placeholder: "Januari" },
+      { key: "pspp17_tahun", label: "Tahun", type: "text", placeholder: "2026" },
+    ],
+  },
+  {
+    title: "Pimpinan Mediasi",
+    fields: [
+      { key: "pspp17_pimpinan_1", label: "Pimpinan Mediasi 1", type: "text", span: 2 },
+      { key: "pspp17_pimpinan_2", label: "Pimpinan Mediasi 2", type: "text", span: 2 },
+      { key: "pspp17_pimpinan_3", label: "Pimpinan Mediasi 3", type: "text", span: 2 },
+    ],
+  },
+  {
+    title: "Pihak yang Hadir",
+    fields: [
+      {
+        key: "pspp17_pemohon",
+        label: "Pemohon dan/atau Kuasa Hukum (satu nama per baris)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+        placeholder: "Pemohon Contoh\nKuasa Hukum Contoh",
+        hint: "Setiap baris otomatis diberi urutan a, b, c, dst.",
+      },
+      {
+        key: "pspp17_termohon",
+        label: "Termohon dan/atau Kuasa Hukum (satu nama per baris)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+        placeholder: "Termohon Contoh",
+        hint: "Setiap baris otomatis diberi urutan a, b, c, dst.",
+      },
+    ],
+  },
+  {
+    title: "Hasil Mediasi",
+    fields: [
+      {
+        key: "pspp17_status",
+        label: "Hasil Mediasi",
+        type: "select",
+        options: ["tidak", "telah"],
+      },
+      {
+        key: "pspp17_catatan",
+        label: "Catatan (bila tidak mencapai kesepakatan; satu poin per baris)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+      {
+        key: "pspp17_hasil",
+        label: "Hasil Kesepakatan (bila mencapai kesepakatan; satu poin per baris)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP18 = [
+  {
+    title: "Identitas Arsip",
+    fields: [
+      {
+        key: "pelapor",
+        label: "Nama Pemohon / Kuasa Hukum (untuk arsip)",
+        type: "text",
+        span: 2,
+        hint: "Dipakai untuk pengelompokan arsip; tidak dicetak di PDF.",
+      },
+    ],
+  },
+  {
+    title: "Waktu & Nomor Register",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+      { key: "pspp18_hari", label: "Hari", type: "text", placeholder: "Senin" },
+      { key: "pspp18_tanggal", label: "Tanggal (angka)", type: "text", placeholder: "16" },
+      { key: "pspp18_bulan", label: "Bulan", type: "text", placeholder: "Januari" },
+      { key: "pspp18_tahun", label: "Tahun", type: "text", placeholder: "2026" },
+    ],
+  },
+  {
+    title: "Majelis Adjudikasi",
+    fields: [
+      { key: "pspp18_ketua", label: "Ketua Majelis", type: "text", span: 2 },
+      { key: "pspp18_anggota_1", label: "Anggota Majelis 1", type: "text", span: 2 },
+      { key: "pspp18_anggota_2", label: "Anggota Majelis 2", type: "text", span: 2 },
+    ],
+  },
+  {
+    title: "Pihak yang Hadir",
+    fields: [
+      {
+        key: "pspp18_pemohon",
+        label: "Pemohon dan/atau Kuasa Hukum (satu nama per baris)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp18_termohon",
+        label: "Termohon dan/atau Kuasa Hukum (satu nama per baris)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Saksi/Ahli",
+    fields: [
+      {
+        key: "pspp18_saksi_pemohon",
+        label: "Saksi/Ahli dari Pemohon (satu nama per baris)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp18_saksi_termohon",
+        label: "Saksi/Ahli dari Termohon (satu nama per baris)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp18_saksi_terkait",
+        label: "Saksi/Ahli dari Pihak Terkait (satu nama per baris)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP19 = [
+  {
+    title: "Identitas Putusan",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+    ],
+  },
+  {
+    title: "1. Pemohon Pertama",
+    fields: [
+      { key: "pspp19_pemohon_1", label: "a. Nama", type: "text", span: 2 },
+      { key: "pspp19_pemohon_2", label: "b. Pekerjaan", type: "text" },
+      {
+        key: "pspp19_pemohon_3",
+        label: "c. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      {
+        key: "pspp19_pemohon_4",
+        label: "d. Alamat",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "2. Pemohon Kedua",
+    fields: [
+      { key: "pspp19_pemohon_5", label: "a. Nama", type: "text", span: 2 },
+      { key: "pspp19_pemohon_6", label: "b. Pekerjaan", type: "text" },
+      {
+        key: "pspp19_pemohon_7",
+        label: "c. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      {
+        key: "pspp19_pemohon_8",
+        label: "d. Alamat",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Kuasa Pemohon & Advokat",
+    fields: [
+      {
+        key: "pspp19_pemohon_kuasa",
+        label: "Daftar Kuasa Pemohon (satu nama per baris, opsional)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+      {
+        key: "pspp19_pemohon_kantor_hukum",
+        label: "Nama Kantor Hukum Advokat Pemohon",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp19_pemohon_alamat_kantor",
+        label: "Alamat Kantor Advokat Pemohon",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp19_pemohon_sku_nomor",
+        label: "Nomor Surat Kuasa Khusus Pemohon",
+        type: "text",
+      },
+      {
+        key: "pspp19_pemohon_sku_tanggal",
+        label: "Tanggal Surat Kuasa Khusus Pemohon",
+        type: "text",
+      },
+    ],
+  },
+  {
+    title: "Objek Sengketa (Keputusan KPU)",
+    fields: [
+      { key: "pspp19_objek_nomor", label: "Nomor Keputusan KPU", type: "text" },
+      { key: "pspp19_objek_tentang", label: "Tentang", type: "text" },
+      { key: "pspp19_objek_tanggal", label: "Tanggal Keputusan", type: "text" },
+      { key: "pspp19_termohon_kedudukan", label: "Kedudukan KPU/Termohon", type: "text" },
+    ],
+  },
+  {
+    title: "Termohon & Advokat",
+    fields: [
+      {
+        key: "pspp19_termohon_kuasa",
+        label: "Daftar Kuasa Termohon (satu nama per baris, opsional)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+      {
+        key: "pspp19_termohon_kantor_hukum",
+        label: "Nama Kantor Hukum Advokat Termohon",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp19_termohon_alamat_kantor",
+        label: "Alamat Kantor Advokat Termohon",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp19_termohon_sku_nomor",
+        label: "Nomor Surat Kuasa Khusus Termohon",
+        type: "text",
+      },
+      {
+        key: "pspp19_termohon_sku_tanggal",
+        label: "Tanggal Surat Kuasa Khusus Termohon",
+        type: "text",
+      },
+    ],
+  },
+  {
+    title: "Mediasi & Kesepakatan",
+    fields: [
+      {
+        key: "pspp19_berita_acara_nomor",
+        label: "Nomor Register Berita Acara Mediasi",
+        type: "text",
+        span: 2,
+        placeholder: "Kosongkan untuk memakai nomor register permohonan",
+      },
+      {
+        key: "pspp19_berita_acara_tanggal",
+        label: "Tanggal Berita Acara Mediasi",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp19_kesepakatan",
+        label: "Hal-hal yang Disepakati (satu poin per baris)",
+        type: "textarea",
+        span: 2,
+        rows: 4,
+      },
+      { key: "pspp19_perbawaslu_nomor", label: "Nomor Perbawaslu", type: "text" },
+      { key: "pspp19_perbawaslu_tahun", label: "Tahun Perbawaslu", type: "text" },
+    ],
+  },
+  {
+    title: "Rapat Pleno & Putusan",
+    fields: [
+      { key: "pspp19_pleno_hari", label: "Hari Rapat Pleno", type: "text", placeholder: "Kamis" },
+      { key: "pspp19_pleno_tanggal", label: "Tanggal Rapat Pleno (angka)", type: "text", placeholder: "15" },
+      { key: "pspp19_pleno_bulan", label: "Bulan Rapat Pleno", type: "text", placeholder: "Januari" },
+      { key: "pspp19_pleno_tahun", label: "Tahun Rapat Pleno", type: "text", placeholder: "2026" },
+      {
+        key: "pspp19_pleno_anggota",
+        label: "Anggota Bawaslu yang Hadir",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 1) Nama 1, 2) Nama 2, 3) Nama 3",
+      },
+      { key: "pspp19_baca_hari", label: "Hari Pembacaan Putusan", type: "text", placeholder: "Kamis" },
+      { key: "pspp19_baca_tanggal", label: "Tanggal Pembacaan (angka)", type: "text", placeholder: "15" },
+      { key: "pspp19_baca_bulan", label: "Bulan Pembacaan", type: "text", placeholder: "Januari" },
+      { key: "pspp19_baca_tahun", label: "Tahun Pembacaan", type: "text", placeholder: "2026" },
+      { key: "pspp19_majelis_1", label: "Majelis Adjudikasi 1", type: "text" },
+      { key: "pspp19_majelis_2", label: "Majelis Adjudikasi 2", type: "text" },
+      { key: "pspp19_majelis_3", label: "Majelis Adjudikasi 3", type: "text" },
+      { key: "pspp19_majelis_pengganti", label: "Majelis Pengganti", type: "text" },
+      { key: "pspp19_sekretaris", label: "Sekretaris", type: "text", span: 2 },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP20 = [
+  {
+    title: "Identitas Putusan",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/K.JI-29/05/2023",
+      },
+    ],
+  },
+  {
+    title: "1. Pemohon Pertama",
+    fields: [
+      { key: "pspp20_id_1", label: "a. Nama", type: "text", span: 2 },
+      { key: "pspp20_id_2", label: "b. Pekerjaan", type: "text" },
+      {
+        key: "pspp20_id_3",
+        label: "c. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp20_id_4", label: "d. Alamat", type: "textarea", span: 2, rows: 2 },
+    ],
+  },
+  {
+    title: "2. Pemohon Kedua",
+    fields: [
+      { key: "pspp20_id_5", label: "a. Nama", type: "text", span: 2 },
+      { key: "pspp20_id_6", label: "b. Pekerjaan", type: "text" },
+      {
+        key: "pspp20_id_7",
+        label: "c. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp20_id_8", label: "d. Alamat", type: "textarea", span: 2, rows: 2 },
+    ],
+  },
+  {
+    title: "Surat Panggilan & Tanda Terima",
+    fields: [
+      { key: "pspp20_panggilan_nomor", label: "Nomor Surat Panggilan", type: "text" },
+      { key: "pspp20_panggilan_tanggal", label: "Tanggal Surat Panggilan", type: "text" },
+      { key: "pspp20_panggilan_bulan", label: "Bulan Surat Panggilan", type: "text" },
+      { key: "pspp20_panggilan_tahun", label: "Tahun Surat Panggilan", type: "text" },
+      { key: "pspp20_terima_nomor", label: "Nomor Tanda Terima Surat", type: "text" },
+      { key: "pspp20_terima_tanggal", label: "Tanggal Tanda Terima", type: "text" },
+      { key: "pspp20_terima_bulan", label: "Bulan Tanda Terima", type: "text" },
+      { key: "pspp20_terima_tahun", label: "Tahun Tanda Terima", type: "text" },
+    ],
+  },
+  {
+    title: "Alasan & Kesimpulan",
+    fields: [
+      {
+        key: "pspp20_alasan_tambahan",
+        label: "Alasan Tambahan (satu per baris, opsional)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+        hint: "Alasan 1) pemohon mencabut permohonannya selalu dicetak.",
+      },
+      {
+        key: "pspp20_kesimpulan_tambahan",
+        label: "Kesimpulan Tambahan (satu per baris, opsional)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Rapat Pleno & Putusan",
+    fields: [
+      { key: "pspp20_pleno_hari", label: "Hari Rapat Pleno", type: "text", placeholder: "Sabtu" },
+      { key: "pspp20_pleno_tanggal", label: "Tanggal Rapat Pleno (angka)", type: "text", placeholder: "27" },
+      { key: "pspp20_pleno_bulan", label: "Bulan Rapat Pleno", type: "text", placeholder: "Mei" },
+      { key: "pspp20_pleno_tahun", label: "Tahun Rapat Pleno", type: "text", placeholder: "2023" },
+      {
+        key: "pspp20_pleno_anggota",
+        label: "Anggota Bawaslu yang Hadir",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 1) Nama 1, 2) Nama 2, 3) Nama 3",
+      },
+      { key: "pspp20_baca_hari", label: "Hari Pembacaan Putusan", type: "text", placeholder: "Sabtu" },
+      { key: "pspp20_baca_tanggal", label: "Tanggal Pembacaan (angka)", type: "text", placeholder: "27" },
+      { key: "pspp20_baca_bulan", label: "Bulan Pembacaan", type: "text", placeholder: "Mei" },
+      { key: "pspp20_baca_tahun", label: "Tahun Pembacaan", type: "text", placeholder: "2023" },
+      { key: "pspp20_majelis_1", label: "Majelis Adjudikasi 1", type: "text" },
+      { key: "pspp20_majelis_2", label: "Majelis Adjudikasi 2", type: "text" },
+      { key: "pspp20_majelis_3", label: "Majelis Adjudikasi 3", type: "text" },
+      { key: "pspp20_sekretaris", label: "Sekretaris", type: "text", span: 2 },
+    ],
+  },
+];
