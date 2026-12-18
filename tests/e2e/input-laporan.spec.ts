@@ -385,10 +385,10 @@ test("input PSPP 2 pdfme menampilkan form, pratinjau dua halaman, dan bisa disim
   }
 });
 
-test("input PSPP 3–6 pdfme menampilkan form dan pratinjau dua halaman", async ({
+test("input PSPP 3–7, 10, 11 pdfme menampilkan form dan pratinjau", async ({
   page,
 }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -402,14 +402,17 @@ test("input PSPP 3–6 pdfme menampilkan form dan pratinjau dua halaman", async 
   await page.goto("/laporan");
   await page.getByRole("button", { name: "Sengketa" }).click();
 
-  const models: Array<[string, string]> = [
-    ["PSPP3", "#laporan_pspp3_r1_cetak"],
-    ["PSPP4", "#laporan_pspp4_tanggal"],
-    ["PSPP5", "#laporan_pspp5_tanggal"],
-    ["PSPP6", "#laporan_pspp6_id_1"],
+  const models: Array<[string, string, number]> = [
+    ["PSPP3", "#laporan_pspp3_r1_cetak", 2],
+    ["PSPP4", "#laporan_pspp4_tanggal", 2],
+    ["PSPP5", "#laporan_pspp5_tanggal", 2],
+    ["PSPP6", "#laporan_pspp6_id_1", 2],
+    ["PSPP7", "#laporan_pspp7_id_1", 2],
+    ["PSPP10", "#laporan_pspp10_alat_bukti", 1],
+    ["PSPP11", "#laporan_pspp11_id_1", 4],
   ];
 
-  for (const [model, selector] of models) {
+  for (const [model, selector, expectedPages] of models) {
     await expect(
       page.locator(`#inputModel option[value="${model}"]`),
     ).toBeEnabled();
@@ -417,7 +420,94 @@ test("input PSPP 3–6 pdfme menampilkan form dan pratinjau dua halaman", async 
     await expect(page.locator(selector)).toBeVisible();
     await expect(
       page.getByTestId("paper-pdf-canvas").locator("canvas"),
-    ).toHaveCount(2, { timeout: 45_000 });
+    ).toHaveCount(expectedPages, { timeout: 45_000 });
+  }
+
+  expect(pageErrors).toEqual([]);
+});
+
+test("input PSPP 7, 10, 11 bisa disimpan ke arsip", async ({ page }) => {
+  test.setTimeout(240_000);
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await page.getByLabel("Email atau username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto("/laporan");
+  await page.getByRole("button", { name: "Sengketa" }).click();
+
+  const stamp = Date.now();
+  const cases = [
+    {
+      model: "PSPP7",
+      nomor: `TEST/PSPP7/${stamp}`,
+      pelapor: "Pemohon PSPP7 E2E",
+      fill: async () => {
+        await page.locator("#laporan_pspp7_id_1").fill("Pemohon PSPP7 E2E");
+      },
+    },
+    {
+      model: "PSPP10",
+      nomor: `TEST/PSPP10/${stamp}`,
+      pelapor: "Pemohon PSPP10 E2E",
+      fill: async () => {
+        await page.locator("#laporan_pelapor").fill("Pemohon PSPP10 E2E");
+        await page
+          .locator("#laporan_pspp10_alat_bukti")
+          .fill("Formulir Permohonan | Asli");
+      },
+    },
+    {
+      model: "PSPP11",
+      nomor: `TEST/PSPP11/${stamp}`,
+      pelapor: "Pihak Terkait PSPP11 E2E",
+      fill: async () => {
+        await page
+          .locator("#laporan_pspp11_id_1")
+          .fill("Pihak Terkait PSPP11 E2E");
+      },
+    },
+  ];
+
+  for (const item of cases) {
+    await page.locator("#inputModel").selectOption(item.model);
+    await expect(page.locator("#inputModel")).toHaveValue(item.model);
+    await page.locator("#laporan_nomor").fill(item.nomor);
+    await item.fill();
+
+    await page.getByRole("button", { name: "Simpan ke Arsip" }).click();
+    await expect(page.getByText("Data Berhasil Disimpan!")).toBeVisible({
+      timeout: 15_000,
+    });
+    await expect(page.getByText("berhasil disimpan ke arsip")).toBeVisible();
+    await expect(page.getByText("Data Berhasil Disimpan!")).toBeHidden({
+      timeout: 5_000,
+    });
+
+    const response = await page.request.get("/api/documents");
+    const payload = (await response.json()) as {
+      documents?: Array<{
+        id: string;
+        nomor: string;
+        category: string;
+        model: string;
+        pelapor: string;
+      }>;
+    };
+    const created = payload.documents?.find(
+      (doc) => doc.nomor === item.nomor,
+    );
+    expect(created?.model).toBe(item.model);
+    expect(created?.category).toBe("sengketa");
+    expect(created?.pelapor).toBe(item.pelapor);
+    if (created) {
+      await page.request.delete(`/api/documents/${created.id}`);
+    }
   }
 
   expect(pageErrors).toEqual([]);

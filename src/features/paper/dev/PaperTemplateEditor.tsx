@@ -44,6 +44,9 @@ const MODEL_LABELS: Record<string, string> = {
   PSPP4: "PSPP 4 — Berita Acara Verifikasi Permohonan",
   PSPP5: "PSPP 5 — Berita Acara Verifikasi Hasil Perbaikan",
   PSPP6: "PSPP 6 — Pemberitahuan Registrasi Permohonan",
+  PSPP7: "PSPP 7 — Pemberitahuan Permohonan Tidak Dapat Diterima",
+  PSPP10: "PSPP 10 — Daftar Alat Bukti",
+  PSPP11: "PSPP 11 — Putusan Gugur Permohonan Pihak Terkait",
 };
 
 function fieldCountOf(template: Template) {

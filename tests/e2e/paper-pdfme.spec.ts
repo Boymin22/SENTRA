@@ -45,10 +45,10 @@ for (const model of ["B3", "B3_1", "B4"]) {
   });
 }
 
-test("pdfme PSPP 1–6 menghasilkan PDF dua halaman 210 x 294 mm", async ({
+test("pdfme PSPP 1–7, 10, 11 menghasilkan PDF 210 x 294 mm", async ({
   page,
 }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(420_000);
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -59,7 +59,18 @@ test("pdfme PSPP 1–6 menghasilkan PDF dua halaman 210 x 294 mm", async ({
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
 
-  for (const model of ["PSPP1", "PSPP2", "PSPP3", "PSPP4", "PSPP5", "PSPP6"]) {
+  const models: Array<[string, number]> = [
+    ["PSPP1", 2],
+    ["PSPP2", 2],
+    ["PSPP3", 2],
+    ["PSPP4", 2],
+    ["PSPP5", 2],
+    ["PSPP6", 2],
+    ["PSPP7", 2],
+    ["PSPP10", 1],
+    ["PSPP11", 4],
+  ];
+  for (const [model, expectedPages] of models) {
     await page.goto(`/dev/paper-lab?model=${model}`);
     await expect(page.getByTestId("paper-lab-status")).toHaveAttribute(
       "data-status",
@@ -68,7 +79,7 @@ test("pdfme PSPP 1–6 menghasilkan PDF dua halaman 210 x 294 mm", async ({
     );
     await expect(
       page.getByTestId("pdfme-preview").locator("canvas"),
-    ).toHaveCount(2, { timeout: 30_000 });
+    ).toHaveCount(expectedPages, { timeout: 30_000 });
 
     const downloadPromise = page.waitForEvent("download", { timeout: 30_000 });
     await page.locator("#paperLabDownloadPdfme").click();
@@ -80,7 +91,7 @@ test("pdfme PSPP 1–6 menghasilkan PDF dua halaman 210 x 294 mm", async ({
     expect(bytes.subarray(0, 4).toString()).toBe("%PDF");
 
     const pdf = await PDFDocument.load(bytes);
-    expect(pdf.getPageCount()).toBe(2);
+    expect(pdf.getPageCount(), `${model} jumlah halaman`).toBe(expectedPages);
     for (const pageItem of pdf.getPages()) {
       const size = pageItem.getSize();
       expect(size.width).toBeCloseTo(595.28, 0);

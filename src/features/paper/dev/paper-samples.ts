@@ -320,6 +320,89 @@ const PSPP6: PaperSample = {
   },
 };
 
+const PSPP7: PaperSample = {
+  model: "PSPP7",
+  label: "PSPP 7 — Pemberitahuan Permohonan Tidak Dapat Diterima",
+  mustContain: "Pemohon Contoh",
+  data: {
+    nomor: "001/PS.PNM.(ONL/LG)/001/I/2026",
+    pspp7_tanggal: "16",
+    pspp7_bulan: "Januari",
+    pspp7_tahun: "2026",
+    pspp7_id_1: "Pemohon Contoh",
+    pspp7_id_2: "WNI",
+    pspp7_id_3: "Jl. Pemohon No. 10, Kota Pasuruan",
+    pspp7_id_4: "0812-0000-1111",
+    pspp7_id_5: "pemohon@example.com",
+    pspp7_id_6: "KPU Kota Pasuruan",
+    pspp7_id_7: "Lembaga Penyelenggara Pemilu",
+    pspp7_id_8: "Jl. Termohon No. 2, Kota Pasuruan",
+    pspp7_id_9: "0812-0000-2222",
+    pspp7_id_10: "termohon@example.com",
+    pspp7_kota_tanggal: "16 Januari 2026",
+  },
+};
+
+const PSPP10: PaperSample = {
+  model: "PSPP10",
+  label: "PSPP 10 — Daftar Alat Bukti",
+  mustContain: "Formulir Permohonan",
+  data: {
+    pelapor: "Pemohon Contoh",
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp10_di: "Kota Pasuruan",
+    pspp10_alat_bukti:
+      "Formulir Permohonan | Asli\n" +
+      "Kartu Tanda Penduduk | Fotokopi\n" +
+      "Keputusan KPU Kota Pasuruan | Salinan",
+    pspp10_kota_tanggal: "16 Januari 2026",
+  },
+};
+
+const PSPP11: PaperSample = {
+  model: "PSPP11",
+  label: "PSPP 11 — Putusan Gugur Permohonan Pihak Terkait",
+  mustContain: "Pihak Terkait Contoh",
+  data: {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp11_tanggal_permohonan: "14 Januari 2026",
+    pspp11_kuasa_nama: "Advokat Contoh, S.H.",
+    pspp11_id_1: "Pihak Terkait Contoh",
+    pspp11_id_2: "WNI",
+    pspp11_id_3: "Jl. Pihak Terkait No. 3, Kota Pasuruan",
+    pspp11_id_4: "0812-0000-3333",
+    pspp11_id_5: "pihakterkait@example.com",
+    pspp11_id_6: "Pemohon Contoh",
+    pspp11_id_7: "WNI",
+    pspp11_id_8: "Jl. Pemohon No. 10, Kota Pasuruan",
+    pspp11_id_9: "0812-0000-1111",
+    pspp11_id_10: "pemohon@example.com",
+    pspp11_panggilan_nomor: "001/SP/PSPP/2026",
+    pspp11_panggilan_tanggal: "10 Januari 2026",
+    pspp11_terima_nomor: "002/TT/PSPP/2026",
+    pspp11_terima_tanggal: "10 Januari 2026",
+    pspp11_pasal: "25",
+    pspp11_perbawaslu_nomor: "3",
+    pspp11_perbawaslu_tahun: "2022",
+    pspp11_kesimpulan_1: "Pihak Terkait tidak hadir dua kali berturut-turut.",
+    pspp11_kesimpulan_2: "Pihak Terkait dinyatakan gugur.",
+    pspp11_pleno_hari: "Kamis",
+    pspp11_pleno_tanggal: "15",
+    pspp11_pleno_bulan: "Januari",
+    pspp11_pleno_tahun: "2026",
+    pspp11_pleno_anggota: "1) Anggota Satu, 2) Anggota Dua, 3) Anggota Tiga",
+    pspp11_baca_hari: "Kamis",
+    pspp11_baca_tanggal: "15",
+    pspp11_baca_bulan: "Januari",
+    pspp11_baca_tahun: "2026",
+    pspp11_majelis_1: "Majelis Satu",
+    pspp11_majelis_2: "Majelis Dua",
+    pspp11_majelis_3: "Majelis Tiga",
+    pspp11_majelis_pengganti: "Majelis Pengganti",
+    pspp11_sekretaris: "Sekretaris Bawaslu",
+  },
+};
+
 export const PAPER_SAMPLES: PaperSample[] = [
   B1,
   B3,
@@ -331,6 +414,9 @@ export const PAPER_SAMPLES: PaperSample[] = [
   PSPP4,
   PSPP5,
   PSPP6,
+  PSPP7,
+  PSPP10,
+  PSPP11,
 ];
 
 export function getPaperSample(model: string) {

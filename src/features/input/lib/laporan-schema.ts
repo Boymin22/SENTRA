@@ -1150,3 +1150,278 @@ LAPORAN_FORM_SCHEMAS.PSPP6 = [
     ],
   },
 ];
+
+LAPORAN_FORM_SCHEMAS.PSPP7 = [
+  {
+    title: "Dasar Berita Acara & Nomor Tanda Terima",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Tanda Terima Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.PNM.(ONL/LG)/001/I/2026",
+      },
+      {
+        key: "pspp7_tanggal",
+        label: "Tanggal Berita Acara (angka)",
+        type: "text",
+        placeholder: "16",
+      },
+      { key: "pspp7_bulan", label: "Bulan Berita Acara", type: "text", placeholder: "Januari" },
+      { key: "pspp7_tahun", label: "Tahun Berita Acara", type: "text", placeholder: "2026" },
+    ],
+  },
+  {
+    title: "1. Identitas Pemohon",
+    fields: [
+      {
+        key: "pspp7_id_1",
+        label: "a. Nama Pekerjaan",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp7_id_2",
+        label: "b. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp7_id_3", label: "c. Alamat", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp7_id_4", label: "d. Nomor Telepon/HP", type: "text" },
+      { key: "pspp7_id_5", label: "e. Alamat Email", type: "text" },
+    ],
+  },
+  {
+    title: "2. Identitas Termohon",
+    fields: [
+      {
+        key: "pspp7_id_6",
+        label: "a. Nama Pekerjaan",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp7_id_7",
+        label: "d. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp7_id_8", label: "c. Alamat", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp7_id_9", label: "d. Nomor Telepon/HP", type: "text" },
+      { key: "pspp7_id_10", label: "e. Alamat Email", type: "text" },
+    ],
+  },
+  {
+    title: "Tanda Tangan & Tanggal",
+    fields: [
+      {
+        key: "pspp7_kota_tanggal",
+        label: "Tempat, Tanggal Surat (setelah \"Pasuruan,\")",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 16 Januari 2026",
+      },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP10 = [
+  {
+    title: "Identitas Arsip",
+    fields: [
+      {
+        key: "pelapor",
+        label: "Nama Pemohon / Termohon / Pihak Terkait (untuk arsip)",
+        type: "text",
+        span: 2,
+        hint: "Dipakai untuk pengelompokan arsip; tidak dicetak di PDF.",
+      },
+    ],
+  },
+  {
+    title: "Nomor Register & Tujuan Surat",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+      {
+        key: "pspp10_di",
+        label: "Tujuan Surat (setelah \"di\")",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: Kota Pasuruan",
+      },
+    ],
+  },
+  {
+    title: "Daftar Alat Bukti",
+    fields: [
+      {
+        key: "pspp10_alat_bukti",
+        label: "Alat Bukti (satu per baris)",
+        type: "textarea",
+        span: 2,
+        rows: 6,
+        placeholder: "Satu alat bukti per baris: Nama Alat Bukti | Keterangan",
+        hint: "Pisahkan nama alat bukti dan keterangan dengan tanda |.",
+      },
+    ],
+  },
+  {
+    title: "Tanda Tangan & Tanggal",
+    fields: [
+      {
+        key: "pspp10_kota_tanggal",
+        label: "Tempat, Tanggal Surat (setelah \"Pasuruan,\")",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 16 Januari 2026",
+      },
+    ],
+  },
+];
+
+LAPORAN_FORM_SCHEMAS.PSPP11 = [
+  {
+    title: "Identitas Putusan",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+      {
+        key: "pspp11_tanggal_permohonan",
+        label: "Tanggal Permohonan sebagai Pihak Terkait",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 14 Januari 2026",
+      },
+      {
+        key: "pspp11_kuasa_nama",
+        label: "Nama Kuasa Hukum / Advokat",
+        type: "text",
+        span: 2,
+      },
+    ],
+  },
+  {
+    title: "1. Identitas Pihak Terkait",
+    fields: [
+      {
+        key: "pspp11_id_1",
+        label: "a. Nama Pekerjaan",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp11_id_2",
+        label: "b. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp11_id_3", label: "c. Alamat", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp11_id_4", label: "d. Nomor Telepon/HP", type: "text" },
+      { key: "pspp11_id_5", label: "e. Alamat e-mail", type: "text" },
+    ],
+  },
+  {
+    title: "2. Identitas Pihak Kedua",
+    fields: [
+      { key: "pspp11_id_6", label: "a. Nama", type: "text", span: 2 },
+      {
+        key: "pspp11_id_7",
+        label: "b. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp11_id_8", label: "c. Alamat", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp11_id_9", label: "d. Nomor Telepon/HP", type: "text" },
+      { key: "pspp11_id_10", label: "e Alamat e-mail", type: "text" },
+    ],
+  },
+  {
+    title: "Surat Panggilan & Tanda Terima",
+    fields: [
+      {
+        key: "pspp11_panggilan_nomor",
+        label: "Nomor Surat Panggilan",
+        type: "text",
+      },
+      {
+        key: "pspp11_panggilan_tanggal",
+        label: "Tanggal Surat Panggilan",
+        type: "text",
+      },
+      {
+        key: "pspp11_terima_nomor",
+        label: "Nomor Tanda Terima Surat Panggilan",
+        type: "text",
+      },
+      {
+        key: "pspp11_terima_tanggal",
+        label: "Tanggal Tanda Terima Surat Panggilan",
+        type: "text",
+      },
+    ],
+  },
+  {
+    title: "Ketentuan Perbawaslu",
+    fields: [
+      { key: "pspp11_pasal", label: "Pasal", type: "text", placeholder: "25" },
+      { key: "pspp11_perbawaslu_nomor", label: "Nomor Perbawaslu", type: "text" },
+      { key: "pspp11_perbawaslu_tahun", label: "Tahun Perbawaslu", type: "text" },
+    ],
+  },
+  {
+    title: "Kesimpulan",
+    fields: [
+      {
+        key: "pspp11_kesimpulan_1",
+        label: "Butir Kesimpulan 1",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp11_kesimpulan_2",
+        label: "Butir Kesimpulan 2",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Rapat Pleno & Pembacaan Putusan",
+    fields: [
+      { key: "pspp11_pleno_hari", label: "Hari Rapat Pleno", type: "text", placeholder: "Kamis" },
+      { key: "pspp11_pleno_tanggal", label: "Tanggal Rapat Pleno (angka)", type: "text", placeholder: "15" },
+      { key: "pspp11_pleno_bulan", label: "Bulan Rapat Pleno", type: "text", placeholder: "Januari" },
+      { key: "pspp11_pleno_tahun", label: "Tahun Rapat Pleno", type: "text", placeholder: "2026" },
+      {
+        key: "pspp11_pleno_anggota",
+        label: "Anggota Bawaslu yang Hadir",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 1) Nama 1, 2) Nama 2, 3) Nama 3",
+      },
+      { key: "pspp11_baca_hari", label: "Hari Pembacaan Putusan", type: "text", placeholder: "Kamis" },
+      { key: "pspp11_baca_tanggal", label: "Tanggal Pembacaan (angka)", type: "text", placeholder: "15" },
+      { key: "pspp11_baca_bulan", label: "Bulan Pembacaan", type: "text", placeholder: "Januari" },
+      { key: "pspp11_baca_tahun", label: "Tahun Pembacaan", type: "text", placeholder: "2026" },
+      { key: "pspp11_majelis_1", label: "Majelis Adjudikasi 1", type: "text" },
+      { key: "pspp11_majelis_2", label: "Majelis Adjudikasi 2", type: "text" },
+      { key: "pspp11_majelis_3", label: "Majelis Adjudikasi 3", type: "text" },
+      { key: "pspp11_majelis_pengganti", label: "Majelis Pengganti", type: "text" },
+      { key: "pspp11_sekretaris", label: "Sekretaris", type: "text", span: 2 },
+    ],
+  },
+];
