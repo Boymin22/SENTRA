@@ -15,7 +15,6 @@ export default async function PengaturanPage() {
   return (
     <SettingsView
       currentUsername={user.username}
-      currentEmail={user.email}
       editorAvailable={process.env.NODE_ENV !== "production"}
     />
   );

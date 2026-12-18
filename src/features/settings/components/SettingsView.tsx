@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils/cn";
 import { AccountSettings } from "./AccountSettings";
-import { EmailNotificationSettings } from "./EmailNotificationSettings";
 import { LoginIdentitySettings } from "./LoginIdentitySettings";
 import { StaffSettings } from "./StaffSettings";
 import { StampSettings } from "./StampSettings";
@@ -16,7 +15,6 @@ type TabId =
   | "akun"
   | "identitas"
   | "pegawai"
-  | "notifikasi"
   | "tampilan"
   | "stempel";
 
@@ -24,18 +22,15 @@ const TABS: Array<{ id: TabId; label: string; icon: string }> = [
   { id: "akun", label: "Akun", icon: "fa-user-lock" },
   { id: "identitas", label: "Identitas Login", icon: "fa-id-card" },
   { id: "pegawai", label: "Pegawai", icon: "fa-users" },
-  { id: "notifikasi", label: "Notifikasi Email", icon: "fa-envelope" },
   { id: "tampilan", label: "Tampilan", icon: "fa-palette" },
   { id: "stempel", label: "Stempel & Foto", icon: "fa-stamp" },
 ];
 
 export function SettingsView({
   currentUsername,
-  currentEmail,
   editorAvailable = false,
 }: {
   currentUsername: string;
-  currentEmail: string;
   editorAvailable?: boolean;
 }) {
   const [tab, setTab] = useState<TabId>("akun");
@@ -49,11 +44,11 @@ export function SettingsView({
             Pengaturan Sistem
           </p>
           <h1 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
-            Akun, Identitas & Notifikasi
+            Pengaturan Akun & Identitas
           </h1>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
-            Kelola akun petugas, email OTP, teks halaman login, identitas resmi,
-            daftar pegawai, dan penerima notifikasi email.
+            Kelola akun petugas, teks halaman login, identitas resmi, daftar
+            pegawai, tampilan, dan stempel.
           </p>
         </div>
 
@@ -97,10 +92,7 @@ export function SettingsView({
       </div>
 
       {tab === "akun" && (
-        <AccountSettings
-          currentUsername={currentUsername}
-          currentEmail={currentEmail}
-        />
+        <AccountSettings currentUsername={currentUsername} />
       )}
 
       {tab === "identitas" &&
@@ -118,20 +110,6 @@ export function SettingsView({
         ))}
 
       {tab === "pegawai" && <StaffSettings />}
-
-      {tab === "notifikasi" &&
-        (loading ? (
-          <div className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white py-16 text-xs text-slate-500">
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-sentra-red" />
-            Memuat pengaturan email…
-          </div>
-        ) : (
-          <EmailNotificationSettings
-            settings={settings}
-            saving={saving}
-            onSave={save}
-          />
-        ))}
 
       {tab === "tampilan" && <ThemeSettings />}
 

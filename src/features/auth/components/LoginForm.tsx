@@ -1010,13 +1010,6 @@ export function LoginForm({
                               >
                                 Kata Sandi
                               </label>
-                              <button
-                                type="button"
-                                className="bwl-login-link"
-                                onClick={openReset}
-                              >
-                                Lupa sandi?
-                              </button>
                             </div>
                             <div className="bwl-login-control">
                               <span className="bwl-login-fieldicon">
