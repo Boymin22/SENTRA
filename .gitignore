@@ -36,7 +36,6 @@ Thumbs.db
 
 # TypeScript
 *.tsbuildinfo
-cloudflare-env.d.ts
 
 # Dokumentasi & aset desain (screenshot, wireframe, alat debug)
 docs/

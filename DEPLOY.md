@@ -123,9 +123,19 @@ npm run db:migrate:remote
 2. Buka dashboard Cloudflare → **Workers & Pages** → **Create** →
    **Connect to Git**.
 3. Pilih repository, lalu atur:
-   - **Build command**: `npm run deploy` **atau** gunakan build bawaan
-     (`npm ci` + `npx opennextjs-cloudflare build`)
-   - **Deploy command**: `npx opennextjs-cloudflare deploy`
+   - **Build command**: `npx @opennextjs/cloudflare build`
+   - **Deploy command**: `npx @opennextjs/cloudflare deploy`
+
+   Jangan isi Build command dengan `npm run deploy` atau `npm run build` saja.
+   `npm run deploy` menjalankan build + deploy sekaligus sehingga gagal di
+   lingkungan Workers Builds, sedangkan `npm run build` (Next.js saja) tidak
+   menghasilkan `.open-next/worker.js` yang dibutuhkan Wrangler.
+
+   File `cloudflare-env.d.ts` wajib ikut di-commit ke Git karena dipakai
+   `tsconfig.json` saat `next build` di Cloudflare. Jika binding di
+   `wrangler.jsonc` berubah, jalankan `npm run cf-typegen` lalu commit ulang
+   file tersebut.
+
 4. Pastikan binding **D1** dan **R2** terbaca. Binding diambil dari
    `wrangler.jsonc`, jadi tidak perlu diisi manual.
 
