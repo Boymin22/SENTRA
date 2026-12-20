@@ -717,6 +717,53 @@ const PSPP21: PaperSample = {
   },
 };
 
+const PSPP22: PaperSample = {
+  model: "PSPP22",
+  label: "PSPP 22 — Formulir Penyelesaian Sengketa Antarpeserta Pemilu",
+  mustContain: "Pemohon Contoh",
+  data: {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp22_tanggal: "15 Januari 2026",
+    pspp22_tempat_kejadian: "Kota Pasuruan",
+    pspp22_pemohon_nama: "Pemohon Contoh",
+    pspp22_pemohon_ktp: "Ada",
+    pspp22_pemohon_surat_kuasa: "Ada",
+    pspp22_termohon_nama: "Termohon Contoh",
+    pspp22_termohon_ktp: "Ada",
+    pspp22_termohon_surat_kuasa: "Tidak ada",
+    pspp22_permasalahan_1:
+      "Pemohon keberatan atas keputusan KPU Kota Pasuruan Nomor 123 Tahun 2026",
+    pspp22_permasalahan_2: "Permasalahan kedua",
+    pspp22_permasalahan_3: "Permasalahan ketiga",
+    pspp22_permasalahan_4: "Permasalahan keempat",
+    pspp22_permasalahan_5: "Permasalahan kelima",
+    pspp22_tanggapan_1: "Tanggapan pertama",
+    pspp22_tanggapan_2: "Tanggapan kedua",
+    pspp22_tanggapan_3: "Tanggapan ketiga",
+    pspp22_tanggapan_4: "Tanggapan keempat",
+    pspp22_tanggapan_5: "Tanggapan kelima",
+    pspp22_bukti_1: "Bukti pertama",
+    pspp22_bukti_2: "Bukti kedua",
+    pspp22_bukti_3: "Bukti ketiga",
+    pspp22_bukti_4: "Bukti keempat",
+    pspp22_bukti_5: "Bukti kelima",
+    pspp22_hasil_status: "Sepakat",
+    pspp22_kesepakatan_1: "Kesepakatan pertama",
+    pspp22_kesepakatan_2: "Kesepakatan kedua",
+    pspp22_kesepakatan_3: "Kesepakatan ketiga",
+    pspp22_kesepakatan_4: "Kesepakatan keempat",
+    pspp22_kesepakatan_5: "Kesepakatan kelima",
+    pspp22_putusan_1: "Putusan pertama",
+    pspp22_putusan_2: "Putusan kedua",
+    pspp22_putusan_3: "Putusan ketiga",
+    pspp22_putusan_4: "Putusan keempat",
+    pspp22_putusan_5: "Putusan kelima",
+    pspp22_nama_pemohon: "Pemohon Contoh",
+    pspp22_nama_termohon: "Termohon Contoh",
+    pspp22_nama_ketua: "Ketua Bawaslu Contoh",
+  },
+};
+
 export const PAPER_SAMPLES: PaperSample[] = [
   B1,
   B3,
@@ -741,6 +788,7 @@ export const PAPER_SAMPLES: PaperSample[] = [
   PSPP19,
   PSPP20,
   PSPP21,
+  PSPP22,
 ];
 
 export function getPaperSample(model: string) {

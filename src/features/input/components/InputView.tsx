@@ -146,6 +146,7 @@ export function InputView() {
         data.pspp19_pemohon_1 ||
         data.pspp20_id_1 ||
         data.pspp21_pemohon_1 ||
+        data.pspp22_pemohon_nama ||
         "",
     ).trim();
     const penerima = String(data.penerima || data.ttd_penerima || "").trim();

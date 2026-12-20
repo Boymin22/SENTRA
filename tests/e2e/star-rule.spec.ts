@@ -507,6 +507,33 @@ test("aturan bintang: field kosong mempertahankan bintang, terisi menghilangkann
   expect(JSON.parse(p21Filled.s21_nomor).nomor).toBe(
     "001/PS.REG/Kota Pasuruan/I/2026",
   );
+
+  // PSPP 22 — formulir penyelesaian sengketa antarpeserta pemilu.
+  const p22Blank = mapped("PSPP22", {});
+  expect(p22Blank.pspp22_pemohon_ktp).toBe("Ada/Tidak ada");
+  expect(p22Blank.pspp22_pemohon_surat_kuasa).toBe("Ada/Tidak ada");
+  expect(p22Blank.pspp22_termohon_ktp).toBe("Ada/Tidak ada");
+  expect(p22Blank.pspp22_termohon_surat_kuasa).toBe("Ada/Tidak ada");
+  expect(p22Blank.pspp22_hasil_status).toBe("Sepakat/ Tidak Sepakat");
+  expect(p22Blank.pspp22_pemohon_nama).toBe("");
+  expect(p22Blank.pspp22_nama_pemohon).toBe("");
+  const p22Filled = mapped("PSPP22", {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp22_pemohon_nama: "Pemohon Contoh",
+    pspp22_termohon_nama: "Termohon Contoh",
+    pspp22_pemohon_ktp: "Ada",
+    pspp22_termohon_surat_kuasa: "Tidak ada",
+    pspp22_hasil_status: "Sepakat",
+    pspp22_permasalahan_1: "Permasalahan pertama",
+  });
+  expect(p22Filled.pspp22_pemohon_ktp).toBe("Ada");
+  expect(p22Filled.pspp22_termohon_ktp).toBe("Ada/Tidak ada");
+  expect(p22Filled.pspp22_termohon_surat_kuasa).toBe("Tidak ada");
+  expect(p22Filled.pspp22_hasil_status).toBe("Sepakat");
+  expect(p22Filled.pspp22_nama_pemohon).toBe("Pemohon Contoh");
+  expect(p22Filled.pspp22_nama_termohon).toBe("Termohon Contoh");
+  expect(p22Filled.pspp22_permasalahan_1).toBe("Permasalahan pertama");
+  expect(p22Filled.nomor).toBe("001/PS.REG/Kota Pasuruan/I/2026");
 });
 
 test("PDF B.1: bintang nomor hilang setelah diisi, bintang label tetap", async () => {
@@ -961,6 +988,37 @@ test("PDF PSPP 21: putusan sengketa sepuluh halaman bersih", async () => {
   expect(filled).toContain("Saksi Pemohon Satu");
   expect(filled).toContain("Majelis Pengganti");
   expect(filled).toContain("Sekretaris Bawaslu");
+  expect(filled).not.toContain("*");
+  expect(filled).not.toContain(".....");
+});
+
+test("PDF PSPP 22: formulir sengketa dua halaman Letter landscape bersih", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP22", {}));
+  expect(blankPages).toHaveLength(2);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("FORMULIR PENYELESAIAN SENGKETA ANTARPESERTA PEMILU");
+  expect(blank).toContain("Permasalahan yang disengketakan");
+  expect(blank).toContain("Tanggapan termohon");
+  expect(blank).toContain("Bukti");
+  expect(blank).toContain("Hasil Penyelesaian Sengketa");
+  expect(blank).toContain("Sepakat/ Tidak Sepakat");
+  expect(blank).toContain("Ada/Tidak ada");
+  expect(blank).toContain("Ketua Pengawas Pemilu");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+  expect(blank).not.toContain("Jika sepakat ditambahkan kalimat");
+
+  const sample = getPaperSample("PSPP22")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP22", sample.data));
+  expect(filledPages).toHaveLength(2);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("Pemohon Contoh");
+  expect(filled).toContain("Termohon Contoh");
+  expect(filled).toContain("15 Januari 2026");
+  expect(filled).toContain("Kota Pasuruan");
+  expect(filled).toContain("Permasalahan kedua");
+  expect(filled).toContain("Kesepakatan kelima");
+  expect(filled).toContain("Putusan kelima");
   expect(filled).not.toContain("*");
   expect(filled).not.toContain(".....");
 });

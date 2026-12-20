@@ -2483,3 +2483,171 @@ LAPORAN_FORM_SCHEMAS.PSPP21 = [
     ],
   },
 ];
+
+LAPORAN_FORM_SCHEMAS.PSPP22 = [
+  {
+    title: "Identitas Surat",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+      {
+        key: "pspp22_tanggal",
+        label: "Tanggal",
+        type: "text",
+        placeholder: "Contoh: 15 Januari 2026",
+      },
+      {
+        key: "pspp22_tempat_kejadian",
+        label: "Tempat Kejadian",
+        type: "text",
+        placeholder: "Contoh: Kota Pasuruan",
+      },
+    ],
+  },
+  {
+    title: "Identitas Pemohon",
+    fields: [
+      {
+        key: "pspp22_pemohon_nama",
+        label: "Nama Pemohon",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp22_pemohon_ktp",
+        label: "KTP",
+        type: "select",
+        options: ["Ada", "Tidak ada"],
+      },
+      {
+        key: "pspp22_pemohon_surat_kuasa",
+        label: "Surat Kuasa Kampanye",
+        type: "select",
+        options: ["Ada", "Tidak ada"],
+      },
+    ],
+  },
+  {
+    title: "Identitas Termohon",
+    fields: [
+      {
+        key: "pspp22_termohon_nama",
+        label: "Nama Termohon",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp22_termohon_ktp",
+        label: "KTP",
+        type: "select",
+        options: ["Ada", "Tidak ada"],
+      },
+      {
+        key: "pspp22_termohon_surat_kuasa",
+        label: "Surat Kuasa Kampanye",
+        type: "select",
+        options: ["Ada", "Tidak ada"],
+      },
+    ],
+  },
+  {
+    title: "Permasalahan yang Disengketakan",
+    fields: [
+      { key: "pspp22_permasalahan_1", label: "Permasalahan (1)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_permasalahan_2", label: "Permasalahan (2)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_permasalahan_3", label: "Permasalahan (3)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_permasalahan_4", label: "Permasalahan (4)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_permasalahan_5", label: "Permasalahan (5)", type: "textarea", span: 2, rows: 2 },
+    ],
+  },
+  {
+    title: "Tanggapan Termohon",
+    fields: [
+      { key: "pspp22_tanggapan_1", label: "Tanggapan (1)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_tanggapan_2", label: "Tanggapan (2)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_tanggapan_3", label: "Tanggapan (3)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_tanggapan_4", label: "Tanggapan (4)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_tanggapan_5", label: "Tanggapan (5)", type: "textarea", span: 2, rows: 2 },
+    ],
+  },
+  {
+    title: "Bukti",
+    fields: [
+      { key: "pspp22_bukti_1", label: "Bukti (1)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_bukti_2", label: "Bukti (2)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_bukti_3", label: "Bukti (3)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_bukti_4", label: "Bukti (4)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_bukti_5", label: "Bukti (5)", type: "textarea", span: 2, rows: 2 },
+    ],
+  },
+  {
+    title: "Hasil Penyelesaian Sengketa",
+    fields: [
+      {
+        key: "pspp22_hasil_status",
+        label: "Hasil",
+        type: "select",
+        options: ["Sepakat", "Tidak Sepakat"],
+        span: 2,
+      },
+      {
+        key: "pspp22_kesepakatan_1",
+        label: "Hal yang Disepakati (1)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp22_kesepakatan_2",
+        label: "Hal yang Disepakati (2)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp22_kesepakatan_3",
+        label: "Hal yang Disepakati (3)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp22_kesepakatan_4",
+        label: "Hal yang Disepakati (4)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp22_kesepakatan_5",
+        label: "Hal yang Disepakati (5)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Putusan Pengawas Pemilu",
+    fields: [
+      { key: "pspp22_putusan_1", label: "Putusan (1)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_putusan_2", label: "Putusan (2)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_putusan_3", label: "Putusan (3)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_putusan_4", label: "Putusan (4)", type: "textarea", span: 2, rows: 2 },
+      { key: "pspp22_putusan_5", label: "Putusan (5)", type: "textarea", span: 2, rows: 2 },
+    ],
+  },
+  {
+    title: "Tanda Tangan",
+    fields: [
+      { key: "pspp22_nama_pemohon", label: "Nama Pemohon (tanda tangan)", type: "text", span: 2 },
+      { key: "pspp22_nama_termohon", label: "Nama Termohon (tanda tangan)", type: "text", span: 2 },
+      { key: "pspp22_nama_ketua", label: "Nama Ketua Pengawas Pemilu (tanda tangan)", type: "text", span: 2 },
+    ],
+  },
+];

@@ -21,6 +21,7 @@ import { PSPP18_BLANK_TEMPLATE } from "./pspp18-blank";
 import { PSPP19_BLANK_TEMPLATE } from "./pspp19-blank";
 import { PSPP20_BLANK_TEMPLATE } from "./pspp20-blank";
 import { PSPP21_BLANK_TEMPLATE } from "./pspp21-blank";
+import { PSPP22_BLANK_TEMPLATE } from "./pspp22-blank";
 import type { PdfmeDocumentTemplate } from "./types";
 
 export type { PdfmeDocumentTemplate };
@@ -50,6 +51,7 @@ export const PDFME_TEMPLATES: Record<string, PdfmeDocumentTemplate> = {
   PSPP19: PSPP19_BLANK_TEMPLATE,
   PSPP20: PSPP20_BLANK_TEMPLATE,
   PSPP21: PSPP21_BLANK_TEMPLATE,
+  PSPP22: PSPP22_BLANK_TEMPLATE,
 };
 
 export function getPdfmeTemplateDefinition(model: string) {
