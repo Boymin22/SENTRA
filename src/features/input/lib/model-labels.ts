@@ -70,6 +70,10 @@ export const SENGKETA_MODELS: LaporanModelOption[] = [
     code: "PSPP23",
     label: "PSPP 23 — Petikan Putusan Penyelesaian Sengketa Proses Pemilu",
   },
+  {
+    code: "PSPP24",
+    label: "PSPP 24 — Buku Penerimaan Permohonan",
+  },
 ];
 
 export function getLaporanModel(code: string) {

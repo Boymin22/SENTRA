@@ -807,6 +807,19 @@ const PSPP23: PaperSample = {
   },
 };
 
+const PSPP24: PaperSample = {
+  model: "PSPP24",
+  label: "PSPP 24 — Buku Penerimaan Permohonan",
+  mustContain: "Formulir Permohonan",
+  data: {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pelapor: "Pemohon Contoh",
+    pspp24_buku:
+      "Senin, 12 Januari 2026 | 001/PS.PNM/2026 | Pemohon Contoh | Formulir Permohonan | Termohon Contoh | Salinan Keputusan | Pihak Terkait Contoh | Surat Kuasa | Lengkap\n" +
+      "Selasa, 13 Januari 2026 | 002/PS.PNM/2026 | Pemohon Kedua | Surat Kuasa | KPU Kota Pasuruan | Berita Acara | | | Perbaikan",
+  },
+};
+
 export const PAPER_SAMPLES: PaperSample[] = [
   B1,
   B3,
@@ -833,6 +846,7 @@ export const PAPER_SAMPLES: PaperSample[] = [
   PSPP21,
   PSPP22,
   PSPP23,
+  PSPP24,
 ];
 
 export function getPaperSample(model: string) {

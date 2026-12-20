@@ -2766,3 +2766,45 @@ LAPORAN_FORM_SCHEMAS.PSPP23 = [
     ],
   },
 ];
+
+LAPORAN_FORM_SCHEMAS.PSPP24 = [
+  {
+    title: "Identitas Arsip",
+    fields: [
+      {
+        key: "pelapor",
+        label: "Nama Pemohon / Termohon / Pihak Terkait (untuk arsip)",
+        type: "text",
+        span: 2,
+        hint: "Dipakai untuk pengelompokan arsip; tidak dicetak di PDF.",
+      },
+    ],
+  },
+  {
+    title: "Nomor Register",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+    ],
+  },
+  {
+    title: "Buku Penerimaan Permohonan",
+    fields: [
+      {
+        key: "pspp24_buku",
+        label: "Baris penerimaan (satu baris per penerimaan)",
+        type: "textarea",
+        span: 2,
+        rows: 6,
+        placeholder:
+          "Satu baris: Hari, Tanggal, Bulan, Tahun | Nomor Tanda Terima Permohonan | Pemohon | Dokumen yang disampaikan | Termohon | Dokumen yang disampaikan | Pihak Terkait | Dokumen yang disampaikan | Keterangan",
+        hint: "Pisahkan kolom dengan tanda |. Nomor urut terisi otomatis; baris bertambah otomatis di tabel PDF.",
+      },
+    ],
+  },
+];
