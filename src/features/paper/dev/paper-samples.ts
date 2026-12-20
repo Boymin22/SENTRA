@@ -833,6 +833,22 @@ const PSPP25: PaperSample = {
   },
 };
 
+const PSPP26: PaperSample = {
+  model: "PSPP26",
+  label:
+    "PSPP 26 — Tanda Terima Salinan Putusan Penyelesaian Sengketa Proses Pemilu",
+  mustContain: "Petugas Contoh",
+  data: {
+    nomor: "001/PS.TT/Kota Pasuruan/I/2026",
+    pelapor: "Pemohon Contoh",
+    pspp26_nomor_register: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp26_nama_petugas: "Petugas Contoh",
+    pspp26_instansi: "Bawaslu Kota Pasuruan",
+    pspp26_kota_tanggal: "21 Desember 2026",
+    pspp26_pukul: "10.00 WIB",
+  },
+};
+
 export const PAPER_SAMPLES: PaperSample[] = [
   B1,
   B3,
@@ -861,6 +877,7 @@ export const PAPER_SAMPLES: PaperSample[] = [
   PSPP23,
   PSPP24,
   PSPP25,
+  PSPP26,
 ];
 
 export function getPaperSample(model: string) {

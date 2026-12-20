@@ -241,6 +241,48 @@ test("pdfme PSPP 25 menghasilkan PDF satu halaman 294 x 210 mm", async ({
   expect(pageErrors).toEqual([]);
 });
 
+test("pdfme PSPP 26 menghasilkan PDF satu halaman 210 x 294 mm", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await page.getByLabel("Email atau username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto("/dev/paper-lab?model=PSPP26");
+  await expect(page.getByTestId("paper-lab-status")).toHaveAttribute(
+    "data-status",
+    "ready",
+    { timeout: 60_000 },
+  );
+  await expect(
+    page.getByTestId("pdfme-preview").locator("canvas"),
+  ).toHaveCount(1, { timeout: 30_000 });
+
+  const downloadPromise = page.waitForEvent("download", { timeout: 30_000 });
+  await page.locator("#paperLabDownloadPdfme").click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("SENTRA_PSPP26_pdfme.pdf");
+  const path = await download.path();
+  expect(path).not.toBeNull();
+  const bytes = fs.readFileSync(path!);
+  expect(bytes.subarray(0, 4).toString()).toBe("%PDF");
+
+  const pdf = await PDFDocument.load(bytes);
+  expect(pdf.getPageCount()).toBe(1);
+  const [size] = pdf.getPages().map((item) => item.getSize());
+  expect(size.width).toBeCloseTo(595.28, 0);
+  expect(size.height).toBeCloseTo(833.39, 0);
+
+  expect(pageErrors).toEqual([]);
+});
+
 test("pdfme B1 menghasilkan PDF dua halaman 210 x 330 mm", async ({ page }) => {
   test.setTimeout(90_000);
   const pageErrors: string[] = [];

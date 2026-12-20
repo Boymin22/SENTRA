@@ -2850,3 +2850,75 @@ LAPORAN_FORM_SCHEMAS.PSPP25 = [
     ],
   },
 ];
+
+LAPORAN_FORM_SCHEMAS.PSPP26 = [
+  {
+    title: "Identitas Arsip",
+    fields: [
+      {
+        key: "pelapor",
+        label: "Nama Pemohon / Termohon / Pihak Terkait (untuk arsip)",
+        type: "text",
+        span: 2,
+        hint: "Dipakai untuk pengelompokan arsip; tidak dicetak di PDF.",
+      },
+    ],
+  },
+  {
+    title: "Nomor",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Tanda Terima",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.TT/Kota Pasuruan/I/2026",
+      },
+      {
+        key: "pspp26_nomor_register",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+        hint: "Bila dikosongkan, memakai nomor tanda terima.",
+      },
+    ],
+  },
+  {
+    title: "Petugas & Instansi",
+    fields: [
+      {
+        key: "pspp26_nama_petugas",
+        label: "Nama Petugas",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp26_instansi",
+        label: "Instansi",
+        type: "text",
+        span: 2,
+        placeholder: "Bawaslu Kota Pasuruan",
+        hint: 'Bila dikosongkan, dicetak "Bawaslu Kota Pasuruan".',
+      },
+    ],
+  },
+  {
+    title: "Waktu Penyerahan",
+    fields: [
+      {
+        key: "pspp26_kota_tanggal",
+        label: 'Tempat, Tanggal Surat (setelah "Pasuruan,")',
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 21 Desember 2026",
+      },
+      {
+        key: "pspp26_pukul",
+        label: "Pukul",
+        type: "text",
+        placeholder: "10.00 WIB",
+      },
+    ],
+  },
+];

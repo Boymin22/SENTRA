@@ -644,6 +644,42 @@ test("aturan bintang: field kosong mempertahankan bintang, terisi menghilangkann
     ["dst", "", "", "", "", "", "", ""],
   ]);
   expect(p25Filled.nomor).toBe("001/PS.REG/Kota Pasuruan/I/2026");
+
+  // PSPP 26 — tanda terima salinan putusan penyelesaian sengketa.
+  const p26Blank = mapped("PSPP26", {});
+  expect(p26Blank.nomor).toBe("");
+  expect(JSON.parse(p26Blank.s26_nomor)).toEqual({ nomor: "" });
+  expect(JSON.parse(p26Blank.paragraf_penerimaan)).toEqual({
+    nomor_register: "",
+  });
+  expect(p26Blank.pspp26_instansi).toBe("Bawaslu Kota Pasuruan");
+  expect(p26Blank.pspp26_kota_tanggal).toBe("");
+  const p26Filled = mapped("PSPP26", {
+    nomor: "001/PS.TT/Kota Pasuruan/I/2026",
+    pspp26_nomor_register: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp26_nama_petugas: "Petugas Contoh",
+    pspp26_instansi: "Bawaslu Kota Pasuruan",
+    pspp26_kota_tanggal: "Pasuruan, 21 Desember 2026",
+    pspp26_pukul: "10.00 WIB",
+  });
+  expect(p26Filled.nomor).toBe("001/PS.TT/Kota Pasuruan/I/2026");
+  expect(JSON.parse(p26Filled.s26_nomor)).toEqual({
+    nomor: "001/PS.TT/Kota Pasuruan/I/2026",
+  });
+  expect(JSON.parse(p26Filled.paragraf_penerimaan)).toEqual({
+    nomor_register: "001/PS.REG/Kota Pasuruan/I/2026",
+  });
+  expect(p26Filled.pspp26_nama_petugas).toBe("Petugas Contoh");
+  expect(p26Filled.pspp26_kota_tanggal).toBe("21 Desember 2026");
+  expect(p26Filled.pspp26_pukul).toBe("10.00 WIB");
+  const p26Fallback = mapped("PSPP26", {
+    nomor: "002/PS.TT/Kota Pasuruan/I/2026",
+    tanggal: "Pasuruan, 21 Desember 2026",
+  });
+  expect(JSON.parse(p26Fallback.paragraf_penerimaan).nomor_register).toBe(
+    "002/PS.TT/Kota Pasuruan/I/2026",
+  );
+  expect(p26Fallback.pspp26_kota_tanggal).toBe("21 Desember 2026");
 });
 
 test("PDF B.1: bintang nomor hilang setelah diisi, bintang label tetap", async () => {
@@ -1247,4 +1283,47 @@ test("PDF PSPP 25: buku register permohonan penyelesaian sengketa satu halaman l
   expect(filled).toContain("Berkas");
   expect(filled).not.toContain("*");
   expect(filled).not.toContain(".....");
+});
+
+test("PDF PSPP 26: tanda terima salinan putusan satu halaman portrait bersih", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP26", {}));
+  expect(blankPages).toHaveLength(1);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("TANDA TERIMA");
+  expect(blank).toContain(
+    "SALINAN PUTUSAN PENYELESAIAN SENGKETA PROSES PEMILU",
+  );
+  expect(blank).toContain("Nomor :");
+  expect(blank).toContain(
+    "Telah diterima Salinan Putusan Penyelesaian Sengketa Proses Pemilu",
+  );
+  expect(blank).toContain("Bawaslu/Bawaslu Provinsi");
+  expect(blank).toContain("Bawaslu Kabupaten/Kota dengan");
+  expect(blank).toContain("Nomor Register");
+  expect(blank).toContain("yang diserahkan oleh:");
+  expect(blank).toContain("Nama Petugas");
+  expect(blank).toContain("Instansi");
+  expect(blank).toContain("Bawaslu Kota Pasuruan");
+  expect(blank).toContain("Pasuruan,");
+  expect(blank).toContain("Pukul ,");
+  expect(blank).toContain("Yang Menyerahkan,");
+  expect(blank).toContain("Yang Menerima,");
+  expect(blank).toContain("(tanda tangan dan nama jelas)");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+  expect(blank).not.toContain("…");
+
+  const sample = getPaperSample("PSPP26")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP26", sample.data));
+  expect(filledPages).toHaveLength(1);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("001/PS.TT/Kota Pasuruan/I/2026");
+  expect(filled).toContain("001/PS.REG/Kota Pasuruan/I/2026");
+  expect(filled).toContain("Petugas Contoh");
+  expect(filled).toContain("Bawaslu Kota Pasuruan");
+  expect(filled).toMatch(/Pasuruan,\s*21 Desember 2026/);
+  expect(filled).toContain("10.00 WIB");
+  expect(filled).not.toContain("*");
+  expect(filled).not.toContain(".....");
+  expect(filled).not.toContain("…");
 });

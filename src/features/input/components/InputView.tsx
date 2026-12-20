@@ -93,6 +93,7 @@ export function InputView() {
     if (!merged.pspp10_kota_tanggal) merged.pspp10_kota_tanggal = tanggalSurat;
     if (!merged.pspp12_kota_tanggal) merged.pspp12_kota_tanggal = tanggalSurat;
     if (!merged.pspp14_kota_tanggal) merged.pspp14_kota_tanggal = tanggalSurat;
+    if (!merged.pspp26_kota_tanggal) merged.pspp26_kota_tanggal = tanggalSurat;
     return merged;
   }, [data, tanggal]);
 
