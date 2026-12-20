@@ -2651,3 +2651,118 @@ LAPORAN_FORM_SCHEMAS.PSPP22 = [
     ],
   },
 ];
+
+LAPORAN_FORM_SCHEMAS.PSPP23 = [
+  {
+    title: "Identitas Putusan",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+    ],
+  },
+  {
+    title: "1. Identitas Pemohon Pertama",
+    fields: [
+      { key: "pspp23_pemohon_1", label: "Nama", type: "text", span: 2 },
+      { key: "pspp23_pemohon_2", label: "Pekerjaan", type: "text" },
+      {
+        key: "pspp23_pemohon_3",
+        label: "Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp23_pemohon_4", label: "Alamat", type: "textarea", span: 2, rows: 2 },
+    ],
+  },
+  {
+    title: "2. Identitas Pemohon Kedua",
+    fields: [
+      { key: "pspp23_pemohon_5", label: "Nama", type: "text", span: 2 },
+      { key: "pspp23_pemohon_6", label: "Pekerjaan", type: "text" },
+      {
+        key: "pspp23_pemohon_7",
+        label: "Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp23_pemohon_8", label: "Alamat", type: "textarea", span: 2, rows: 2 },
+    ],
+  },
+  {
+    title: "Objek Sengketa (Keputusan KPU)",
+    fields: [
+      { key: "pspp23_objek_nomor", label: "Nomor Keputusan KPU", type: "text" },
+      { key: "pspp23_objek_tentang", label: "Tentang", type: "text" },
+      { key: "pspp23_objek_tanggal", label: "Tanggal Keputusan", type: "text" },
+      {
+        key: "pspp23_termohon_kedudukan",
+        label: "Kedudukan KPU/Termohon",
+        type: "text",
+      },
+    ],
+  },
+  {
+    title: "Amar Putusan",
+    fields: [
+      {
+        key: "pspp23_petitum",
+        label: "Petitum pada Putusan Butir 3 (dikabulkan seluruhnya)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+        hint: "Dicetak setelah “Memerintahkan Termohon untuk menerbitkan keputusan yang memuat …”.",
+      },
+    ],
+  },
+  {
+    title: "Rapat Pleno & Pembacaan Putusan",
+    fields: [
+      { key: "pspp23_pleno_hari", label: "Hari Rapat Pleno", type: "text", placeholder: "Kamis" },
+      { key: "pspp23_pleno_tanggal", label: "Tanggal Rapat Pleno (angka)", type: "text", placeholder: "15" },
+      { key: "pspp23_pleno_bulan", label: "Bulan Rapat Pleno", type: "text", placeholder: "Januari" },
+      { key: "pspp23_pleno_tahun", label: "Tahun Rapat Pleno", type: "text", placeholder: "2026" },
+      { key: "pspp23_pleno_anggota_1", label: "Anggota Bawaslu yang Hadir 1", type: "text" },
+      { key: "pspp23_pleno_anggota_2", label: "Anggota Bawaslu yang Hadir 2", type: "text" },
+      { key: "pspp23_pleno_anggota_3", label: "Anggota Bawaslu yang Hadir 3", type: "text" },
+      { key: "pspp23_baca_hari", label: "Hari Pembacaan Putusan", type: "text", placeholder: "Kamis" },
+      { key: "pspp23_baca_tanggal", label: "Tanggal Pembacaan (angka)", type: "text", placeholder: "15" },
+      { key: "pspp23_baca_bulan", label: "Bulan Pembacaan", type: "text", placeholder: "Januari" },
+      { key: "pspp23_baca_tahun", label: "Tahun Pembacaan", type: "text", placeholder: "2026" },
+    ],
+  },
+  {
+    title: "Majelis Adjudikasi & Sekretaris",
+    fields: [
+      { key: "pspp23_majelis_1", label: "Majelis Adjudikasi 1", type: "text" },
+      { key: "pspp23_majelis_2", label: "Majelis Adjudikasi 2", type: "text" },
+      { key: "pspp23_majelis_3", label: "Majelis Adjudikasi 3", type: "text" },
+      {
+        key: "pspp23_majelis_pengganti",
+        label: "Majelis Adjudikasi Pengganti",
+        type: "text",
+        span: 2,
+      },
+      { key: "pspp23_sekretaris", label: "Sekretaris", type: "text", span: 2 },
+      {
+        key: "pspp23_sekretaris_pengganti",
+        label: "Sekretaris Pengganti",
+        type: "text",
+        span: 2,
+      },
+    ],
+  },
+  {
+    title: "Tanda Tangan Majelis & Sekretaris",
+    fields: [
+      { key: "pspp23_nama_majelis_1", label: "Nama Majelis Adjudikasi (kiri)", type: "text", span: 2 },
+      { key: "pspp23_nama_majelis_2", label: "Nama Majelis Adjudikasi (tengah)", type: "text", span: 2 },
+      { key: "pspp23_nama_majelis_3", label: "Nama Majelis Adjudikasi (kanan)", type: "text", span: 2 },
+      { key: "pspp23_sekretaris_ttd", label: "Nama Sekretaris (tanda tangan)", type: "text", span: 2 },
+    ],
+  },
+];

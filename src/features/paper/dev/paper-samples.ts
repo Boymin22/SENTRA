@@ -764,6 +764,49 @@ const PSPP22: PaperSample = {
   },
 };
 
+const PSPP23: PaperSample = {
+  model: "PSPP23",
+  label: "PSPP 23 — Petikan Putusan Penyelesaian Sengketa Proses Pemilu",
+  mustContain: "Pemohon Contoh",
+  data: {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp23_pemohon_1: "Pemohon Contoh",
+    pspp23_pemohon_2: "Swasta",
+    pspp23_pemohon_3: "WNI",
+    pspp23_pemohon_4: "Jl. Pemohon No. 10, Kota Pasuruan",
+    pspp23_pemohon_5: "Pemohon Kedua",
+    pspp23_pemohon_6: "Wiraswasta",
+    pspp23_pemohon_7: "WNI",
+    pspp23_pemohon_8: "Jl. Pemohon No. 11, Kota Pasuruan",
+    pspp23_objek_nomor: "123/KPU/2026",
+    pspp23_objek_tentang: "Keputusan KPU",
+    pspp23_objek_tanggal: "5 Januari 2026",
+    pspp23_termohon_kedudukan: "Kota Pasuruan",
+    pspp23_petitum: "perintah penghentian tahapan",
+    pspp23_pleno_hari: "Kamis",
+    pspp23_pleno_tanggal: "15",
+    pspp23_pleno_bulan: "Januari",
+    pspp23_pleno_tahun: "2026",
+    pspp23_pleno_anggota_1: "Anggota Satu",
+    pspp23_pleno_anggota_2: "Anggota Dua",
+    pspp23_pleno_anggota_3: "Anggota Tiga",
+    pspp23_baca_hari: "Kamis",
+    pspp23_baca_tanggal: "15",
+    pspp23_baca_bulan: "Januari",
+    pspp23_baca_tahun: "2026",
+    pspp23_majelis_1: "Majelis Satu",
+    pspp23_majelis_2: "Majelis Dua",
+    pspp23_majelis_3: "Majelis Tiga",
+    pspp23_majelis_pengganti: "Majelis Pengganti",
+    pspp23_sekretaris: "Sekretaris Bawaslu",
+    pspp23_sekretaris_pengganti: "Sekretaris Pengganti",
+    pspp23_nama_majelis_1: "Anggota Satu",
+    pspp23_nama_majelis_2: "Ketua Majelis",
+    pspp23_nama_majelis_3: "Anggota Dua",
+    pspp23_sekretaris_ttd: "Sekretaris Bawaslu",
+  },
+};
+
 export const PAPER_SAMPLES: PaperSample[] = [
   B1,
   B3,
@@ -789,6 +832,7 @@ export const PAPER_SAMPLES: PaperSample[] = [
   PSPP20,
   PSPP21,
   PSPP22,
+  PSPP23,
 ];
 
 export function getPaperSample(model: string) {

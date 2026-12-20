@@ -66,6 +66,10 @@ export const SENGKETA_MODELS: LaporanModelOption[] = [
     label:
       "PSPP 22 — Formulir Penyelesaian Sengketa Antarpeserta Pemilu",
   },
+  {
+    code: "PSPP23",
+    label: "PSPP 23 — Petikan Putusan Penyelesaian Sengketa Proses Pemilu",
+  },
 ];
 
 export function getLaporanModel(code: string) {

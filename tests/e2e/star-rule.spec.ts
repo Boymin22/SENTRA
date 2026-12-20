@@ -534,6 +534,48 @@ test("aturan bintang: field kosong mempertahankan bintang, terisi menghilangkann
   expect(p22Filled.pspp22_nama_termohon).toBe("Termohon Contoh");
   expect(p22Filled.pspp22_permasalahan_1).toBe("Permasalahan pertama");
   expect(p22Filled.nomor).toBe("001/PS.REG/Kota Pasuruan/I/2026");
+
+  // PSPP 23 — petikan putusan penyelesaian sengketa proses pemilu.
+  const p23Blank = mapped("PSPP23", {});
+  expect(p23Blank.pspp23_pemohon_1).toBe("");
+  expect(p23Blank.pspp23_nama_majelis_1).toBe("");
+  expect(p23Blank.pspp23_sekretaris_ttd).toBe("");
+  expect(JSON.parse(p23Blank.paragraf_objek)).toMatchObject({
+    pspp23_objek_nomor: "",
+    pspp23_objek_tentang: "",
+    pspp23_objek_tanggal: "",
+  });
+  const p23Filled = mapped("PSPP23", {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp23_pemohon_1: "Pemohon Contoh",
+    pspp23_objek_nomor: "123/KPU/2026",
+    pspp23_petitum: "perintah penghentian tahapan",
+    pspp23_pleno_hari: "Kamis",
+    pspp23_majelis_pengganti: "Majelis Pengganti",
+    pspp23_sekretaris: "Sekretaris Bawaslu",
+    pspp23_nama_majelis_1: "Anggota Satu",
+  });
+  expect(p23Filled.pspp23_pemohon_1).toBe("Pemohon Contoh");
+  expect(p23Filled.pspp23_nama_majelis_1).toBe("Anggota Satu");
+  expect(JSON.parse(p23Filled.s23_nomor)).toEqual({
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+  });
+  expect(JSON.parse(p23Filled.paragraf_objek)).toMatchObject({
+    pspp23_objek_nomor: "123/KPU/2026",
+  });
+  expect(JSON.parse(p23Filled.paragraf_putusan_3)).toMatchObject({
+    pspp23_petitum: "perintah penghentian tahapan",
+  });
+  expect(JSON.parse(p23Filled.paragraf_pleno)).toMatchObject({
+    pspp23_pleno_hari: "Kamis",
+  });
+  expect(JSON.parse(p23Filled.paragraf_baca_lanjutan)).toMatchObject({
+    pspp23_sekretaris: "Sekretaris Bawaslu",
+  });
+  expect(JSON.parse(p23Filled.paragraf_pleno_pengganti)).toMatchObject({
+    pspp23_majelis_pengganti: "Majelis Pengganti",
+    pspp23_sekretaris: "Sekretaris Bawaslu",
+  });
 });
 
 test("PDF B.1: bintang nomor hilang setelah diisi, bintang label tetap", async () => {
@@ -1019,6 +1061,39 @@ test("PDF PSPP 22: formulir sengketa dua halaman Letter landscape bersih", async
   expect(filled).toContain("Permasalahan kedua");
   expect(filled).toContain("Kesepakatan kelima");
   expect(filled).toContain("Putusan kelima");
+  expect(filled).not.toContain("*");
+  expect(filled).not.toContain(".....");
+});
+
+test("PDF PSPP 23: petikan putusan empat halaman bersih", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP23", {}));
+  expect(blankPages).toHaveLength(4);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("PETIKAN PUTUSAN");
+  expect(blank).toContain("Nomor Register:");
+  expect(blank).toContain("DEMI KEADILAN");
+  expect(blank).toContain("MEMUTUSKAN");
+  expect(blank).toContain("Permohonan Pemohon gugur");
+  expect(blank).toContain("Menolak Permohonan Pemohon Untuk Selamanya");
+  expect(blank).toContain("Jika terdapat majelis adjudikasi pengganti");
+  expect(blank).toContain("Majelis Adjudikasi");
+  expect(blank).toContain("Sekretaris");
+  expect(blank).toContain("(nama jelas, NIP dan tanda tangan)");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+  expect(blank).not.toContain("sesuaikan dengan petitum Pemohon");
+
+  const sample = getPaperSample("PSPP23")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP23", sample.data));
+  expect(filledPages).toHaveLength(4);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("Pemohon Contoh");
+  expect(filled).toContain("001/PS.REG/Kota Pasuruan/I/2026");
+  expect(filled).toContain("berkedudukan di Kota");
+  expect(filled).toContain("sebagai Termohon");
+  expect(filled).toContain("perintah penghentian tahapan");
+  expect(filled).toContain("Majelis Pengganti");
+  expect(filled).toContain("Sekretaris Bawaslu");
   expect(filled).not.toContain("*");
   expect(filled).not.toContain(".....");
 });
