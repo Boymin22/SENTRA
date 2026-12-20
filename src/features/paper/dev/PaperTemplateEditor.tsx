@@ -62,6 +62,7 @@ const MODEL_LABELS: Record<string, string> = {
   PSPP22: "PSPP 22 — Formulir Penyelesaian Sengketa Antarpeserta Pemilu",
   PSPP23: "PSPP 23 — Petikan Putusan Penyelesaian Sengketa Proses Pemilu",
   PSPP24: "PSPP 24 — Buku Penerimaan Permohonan",
+  PSPP25: "PSPP 25 — Buku Register Permohonan Penyelesaian Sengketa",
 };
 
 function fieldCountOf(template: Template) {

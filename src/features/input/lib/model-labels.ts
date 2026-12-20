@@ -74,6 +74,10 @@ export const SENGKETA_MODELS: LaporanModelOption[] = [
     code: "PSPP24",
     label: "PSPP 24 — Buku Penerimaan Permohonan",
   },
+  {
+    code: "PSPP25",
+    label: "PSPP 25 — Buku Register Permohonan Penyelesaian Sengketa",
+  },
 ];
 
 export function getLaporanModel(code: string) {

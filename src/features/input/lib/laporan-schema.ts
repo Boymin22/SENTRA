@@ -2808,3 +2808,45 @@ LAPORAN_FORM_SCHEMAS.PSPP24 = [
     ],
   },
 ];
+
+LAPORAN_FORM_SCHEMAS.PSPP25 = [
+  {
+    title: "Identitas Arsip",
+    fields: [
+      {
+        key: "pelapor",
+        label: "Nama Pemohon / Termohon / Pihak Terkait (untuk arsip)",
+        type: "text",
+        span: 2,
+        hint: "Dipakai untuk pengelompokan arsip; tidak dicetak di PDF.",
+      },
+    ],
+  },
+  {
+    title: "Nomor Register",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+    ],
+  },
+  {
+    title: "Buku Register Permohonan Penyelesaian Sengketa",
+    fields: [
+      {
+        key: "pspp25_register",
+        label: "Baris register (satu baris per permohonan)",
+        type: "textarea",
+        span: 2,
+        rows: 6,
+        placeholder:
+          "Satu baris: Nomor Tanda Terima Permohonan | Nomor Register | Tanggal Register | Pemohon | Termohon | Pihak Terkait (jika ada) | Keterangan",
+        hint: "Pisahkan kolom dengan tanda |. Nomor urut terisi otomatis; baris bertambah otomatis di tabel PDF.",
+      },
+    ],
+  },
+];

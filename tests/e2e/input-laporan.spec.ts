@@ -385,7 +385,7 @@ test("input PSPP 2 pdfme menampilkan form, pratinjau dua halaman, dan bisa disim
   }
 });
 
-test("input PSPP 3-7, 10-24 pdfme menampilkan form dan pratinjau", async ({
+test("input PSPP 3-7, 10-25 pdfme menampilkan form dan pratinjau", async ({
   page,
 }) => {
   test.setTimeout(420_000);
@@ -423,6 +423,7 @@ test("input PSPP 3-7, 10-24 pdfme menampilkan form dan pratinjau", async ({
     ["PSPP22", "#laporan_pspp22_pemohon_nama", 2],
     ["PSPP23", "#laporan_pspp23_pemohon_1", 4],
     ["PSPP24", "#laporan_pspp24_buku", 1],
+    ["PSPP25", "#laporan_pspp25_register", 1],
   ];
 
   for (const [model, selector, expectedPages] of models) {
@@ -439,7 +440,7 @@ test("input PSPP 3-7, 10-24 pdfme menampilkan form dan pratinjau", async ({
   expect(pageErrors).toEqual([]);
 });
 
-test("input PSPP 7, 10-24 bisa disimpan ke arsip", async ({ page }) => {
+test("input PSPP 7, 10-25 bisa disimpan ke arsip", async ({ page }) => {
   test.setTimeout(600_000);
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -603,6 +604,19 @@ test("input PSPP 7, 10-24 bisa disimpan ke arsip", async ({ page }) => {
           .locator("#laporan_pspp24_buku")
           .fill(
             "Senin, 12 Januari 2026 | 001/PS.PNM/2026 | Pemohon PSPP24 E2E | Formulir Permohonan | Termohon Contoh | Salinan Keputusan | | | Lengkap",
+          );
+      },
+    },
+    {
+      model: "PSPP25",
+      nomor: `TEST/PSPP25/${stamp}`,
+      pelapor: "Pemohon PSPP25 E2E",
+      fill: async () => {
+        await page.locator("#laporan_pelapor").fill("Pemohon PSPP25 E2E");
+        await page
+          .locator("#laporan_pspp25_register")
+          .fill(
+            "001/PS.PNM/2026 | 001/PS.REG/Kota Pasuruan/I/2026 | 12 Januari 2026 | Pemohon PSPP25 E2E | Termohon Contoh | | Diterima Lengkap",
           );
       },
     },

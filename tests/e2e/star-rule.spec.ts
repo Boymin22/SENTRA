@@ -611,6 +611,39 @@ test("aturan bintang: field kosong mempertahankan bintang, terisi menghilangkann
     ["dst", "", "", "", "", "", "", "", "", ""],
   ]);
   expect(p24Filled.nomor).toBe("001/PS.REG/Kota Pasuruan/I/2026");
+
+  // PSPP 25 — buku register permohonan penyelesaian sengketa dibangun dari baris berpemisah |.
+  const p25Blank = mapped("PSPP25", {});
+  expect(JSON.parse(p25Blank.pspp25_register)).toEqual([
+    ["1", "", "", "", "", "", "", ""],
+    ["2", "", "", "", "", "", "", ""],
+    ["3", "", "", "", "", "", "", ""],
+    ["4", "", "", "", "", "", "", ""],
+    ["dst", "", "", "", "", "", "", ""],
+  ]);
+  expect(p25Blank.nomor).toBe("");
+  const p25Filled = mapped("PSPP25", {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp25_register:
+      "001/PS.PNM/2026 | 001/PS.REG/Kota Pasuruan/I/2026 | 12 Januari 2026 | Pemohon Contoh | Termohon Contoh | Pihak Terkait Contoh | Diterima Lengkap",
+  });
+  expect(JSON.parse(p25Filled.pspp25_register)).toEqual([
+    [
+      "1",
+      "001/PS.PNM/2026",
+      "001/PS.REG/Kota Pasuruan/I/2026",
+      "12 Januari 2026",
+      "Pemohon Contoh",
+      "Termohon Contoh",
+      "Pihak Terkait Contoh",
+      "Diterima Lengkap",
+    ],
+    ["2", "", "", "", "", "", "", ""],
+    ["3", "", "", "", "", "", "", ""],
+    ["4", "", "", "", "", "", "", ""],
+    ["dst", "", "", "", "", "", "", ""],
+  ]);
+  expect(p25Filled.nomor).toBe("001/PS.REG/Kota Pasuruan/I/2026");
 });
 
 test("PDF B.1: bintang nomor hilang setelah diisi, bintang label tetap", async () => {
@@ -1172,6 +1205,46 @@ test("PDF PSPP 24: buku penerimaan permohonan satu halaman landscape bersih", as
   expect(filled).toContain("Perbaikan");
   expect(filled).toContain("Berita");
   expect(filled).toContain("Acara");
+  expect(filled).not.toContain("*");
+  expect(filled).not.toContain(".....");
+});
+
+test("PDF PSPP 25: buku register permohonan penyelesaian sengketa satu halaman landscape bersih", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP25", {}));
+  expect(blankPages).toHaveLength(1);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain(
+    "BUKU REGISTER PERMOHONAN PENYELESAIAN SENGKETA",
+  );
+  expect(blank).toContain("Nomor Tanda");
+  expect(blank).toContain("Terima");
+  expect(blank).toContain("Permohonan");
+  expect(blank).toContain("Nomor");
+  expect(blank).toContain("Register");
+  expect(blank).toContain("Tanggal");
+  expect(blank).toContain("Pemohon");
+  expect(blank).toContain("Termohon");
+  expect(blank).toContain("Pihak");
+  expect(blank).toContain("Terkait (Jika");
+  expect(blank).toContain("ada)");
+  expect(blank).toContain("Keterangan");
+  expect(blank).toContain("dst");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+
+  const sample = getPaperSample("PSPP25")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP25", sample.data));
+  expect(filledPages).toHaveLength(1);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("PS.PNM/2026");
+  expect(filled).toContain("PS.REG/");
+  expect(filled).toContain("Januari");
+  expect(filled).toContain("Diterima");
+  expect(filled).toContain("Lengkap");
+  expect(filled).toContain("Kedua");
+  expect(filled).toContain("KPU Kota");
+  expect(filled).toContain("Perbaikan");
+  expect(filled).toContain("Berkas");
   expect(filled).not.toContain("*");
   expect(filled).not.toContain(".....");
 });
