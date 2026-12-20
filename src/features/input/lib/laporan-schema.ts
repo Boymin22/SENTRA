@@ -2135,3 +2135,351 @@ LAPORAN_FORM_SCHEMAS.PSPP20 = [
     ],
   },
 ];
+
+LAPORAN_FORM_SCHEMAS.PSPP21 = [
+  {
+    title: "Identitas Putusan",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+      {
+        key: "pspp21_nomor_register",
+        label: "Nomor Register (opsional, jika berbeda)",
+        type: "text",
+        span: 2,
+        placeholder: "Kosongkan untuk memakai nomor register permohonan",
+      },
+    ],
+  },
+  {
+    title: "1. Identitas Pemohon Pertama",
+    fields: [
+      { key: "pspp21_pemohon_1", label: "a. Nama", type: "text", span: 2 },
+      { key: "pspp21_pemohon_2", label: "b. Pekerjaan", type: "text" },
+      {
+        key: "pspp21_pemohon_3",
+        label: "c. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp21_pemohon_4", label: "d. Alamat", type: "textarea", span: 2, rows: 2 },
+    ],
+  },
+  {
+    title: "2. Identitas Pemohon Kedua",
+    fields: [
+      { key: "pspp21_pemohon_5", label: "a. Nama", type: "text", span: 2 },
+      { key: "pspp21_pemohon_6", label: "b. Pekerjaan", type: "text" },
+      {
+        key: "pspp21_pemohon_7",
+        label: "c. Kewarganegaraan",
+        type: "text",
+        placeholder: "WNI / WNA",
+      },
+      { key: "pspp21_pemohon_8", label: "d. Alamat", type: "textarea", span: 2, rows: 2 },
+    ],
+  },
+  {
+    title: "Kedudukan & Kuasa Pemohon",
+    fields: [
+      {
+        key: "pspp21_partai",
+        label: "Nama Partai Politik (jika bertindak atas nama partai)",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp21_pemohon_kuasa",
+        label: "Daftar Kuasa Pemohon (satu nama per baris, opsional)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+      {
+        key: "pspp21_pemohon_kantor_hukum",
+        label: "Nama Kantor Hukum Advokat Pemohon",
+        type: "text",
+        span: 2,
+      },
+      {
+        key: "pspp21_pemohon_alamat_kantor",
+        label: "Alamat Kantor Advokat Pemohon",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp21_pemohon_sku_nomor",
+        label: "Nomor Surat Kuasa Khusus Pemohon",
+        type: "text",
+      },
+      {
+        key: "pspp21_pemohon_sku_tanggal",
+        label: "Tanggal Surat Kuasa Khusus Pemohon",
+        type: "text",
+      },
+    ],
+  },
+  {
+    title: "Objek Sengketa (Keputusan KPU)",
+    fields: [
+      { key: "pspp21_objek_nomor", label: "Nomor Keputusan KPU", type: "text" },
+      { key: "pspp21_objek_tentang", label: "Tentang", type: "text" },
+      { key: "pspp21_objek_tanggal", label: "Tanggal Keputusan", type: "text" },
+      { key: "pspp21_termohon_kedudukan", label: "Kedudukan KPU/Termohon", type: "text" },
+    ],
+  },
+  {
+    title: "Termohon & Kuasa Termohon",
+    fields: [
+      {
+        key: "pspp21_termohon_kuasa",
+        label: "Daftar Kuasa Termohon (satu nama per baris, opsional)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+      },
+      {
+        key: "pspp21_termohon_kedudukan_kuasa",
+        label: "Kedudukan Penerima Kuasa Termohon",
+        type: "text",
+      },
+      {
+        key: "pspp21_termohon_alamat_kuasa",
+        label: "Alamat Penerima Kuasa Termohon",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Pengajuan Permohonan",
+    fields: [
+      {
+        key: "pspp21_permohonan_tanggal",
+        label: "Tanggal Permohonan Diajukan",
+        type: "text",
+      },
+      {
+        key: "pspp21_register_tanggal",
+        label: "Tanggal Dicatat dalam Buku Register",
+        type: "text",
+      },
+    ],
+  },
+  {
+    title: "Alat Bukti",
+    fields: [
+      {
+        key: "pspp21_bukti_p",
+        label: "Bukti Pemohon (satu baris per bukti: Nama | Keterangan)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+        hint: "Maksimal 3 baris; kolom NO diisi otomatis P-1, P-2, P-3.",
+      },
+      {
+        key: "pspp21_bukti_t",
+        label: "Bukti Termohon (satu baris per bukti: Nama | Keterangan)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+        hint: "Maksimal 3 baris; kolom NO diisi otomatis T-1, T-2, T-3.",
+      },
+      {
+        key: "pspp21_bukti_pt",
+        label: "Bukti Pihak Terkait (satu baris per bukti: Nama | Keterangan)",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+        hint: "Maksimal 3 baris; kolom NO diisi otomatis PT-1, PT-2, PT-3.",
+      },
+    ],
+  },
+  {
+    title: "Keterangan Saksi, Ahli & Lembaga",
+    fields: [
+      {
+        key: "pspp21_saksi_pemohon",
+        label: "Saksi Pemohon",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp21_ahli_pemohon",
+        label: "Ahli Pemohon",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp21_saksi_termohon",
+        label: "Saksi Termohon",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp21_ahli_termohon",
+        label: "Ahli Termohon",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp21_saksi_terkait",
+        label: "Saksi Pihak Terkait",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp21_ahli_terkait",
+        label: "Ahli Pihak Terkait",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp21_lembaga_pemberi",
+        label: "Lembaga Pemberi Keterangan",
+        type: "text",
+        span: 2,
+      },
+    ],
+  },
+  {
+    title: "Kesimpulan & Mediasi",
+    fields: [
+      {
+        key: "pspp21_tanggal_kesimpulan",
+        label: "Tanggal Pengajuan Kesimpulan Para Pihak",
+        type: "text",
+        span: 2,
+      },
+      { key: "pspp21_durasi_mediasi", label: "Durasi Mediasi (hari)", type: "text" },
+      { key: "pspp21_tanggal_mediasi", label: "Tanggal Pelaksanaan Mediasi", type: "text" },
+    ],
+  },
+  {
+    title: "Pertimbangan Hukum",
+    fields: [
+      {
+        key: "pspp21_pasal_perbawaslu",
+        label: "Pasal Perbawaslu tentang Tata Cara Penyelesaian Sengketa",
+        type: "text",
+      },
+      {
+        key: "pspp21_nomor_perbawaslu",
+        label: "Nomor Perbawaslu (tata cara)",
+        type: "text",
+      },
+      {
+        key: "pspp21_uraian_fakta_relevan",
+        label: "Uraian Fakta yang Relevan",
+        type: "textarea",
+        span: 2,
+        rows: 3,
+        hint: "Dicetak setelah kalimat “Menimbang bahwa …”.",
+      },
+      {
+        key: "pspp21_ketentuan_hukum_dasar",
+        label: "Ketentuan Hukum Dasar",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+        hint: "Dicetak setelah kalimat “Menimbang berdasarkan ketentuan …”.",
+      },
+      {
+        key: "pspp21_pertimbangan_menimbang_bahwa",
+        label: "Pertimbangan “Menimbang bahwa …”",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+      {
+        key: "pspp21_pertimbangan_dengan_demikian",
+        label: "Pertimbangan “Dengan demikian …”",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+      },
+    ],
+  },
+  {
+    title: "Mengingat & Amar Putusan",
+    fields: [
+      { key: "pspp21_perbawaslu_nomor", label: "Nomor Peraturan Bawaslu (Mengingat)", type: "text" },
+      { key: "pspp21_perbawaslu_tahun", label: "Tahun Peraturan Bawaslu (Mengingat)", type: "text" },
+      {
+        key: "pspp21_petitum",
+        label: "Petitum pada Putusan Butir 3 (dikabulkan seluruhnya)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+        hint: "Dicetak setelah “Memerintahkan Termohon untuk menerbitkan keputusan yang memuat …”.",
+      },
+      {
+        key: "pspp21_putusan_sebagian",
+        label: "Amar Putusan Butir 2 (dikabulkan sebagian)",
+        type: "textarea",
+        span: 2,
+        rows: 2,
+        hint: "Dicetak setelah angka “2.”.",
+      },
+    ],
+  },
+  {
+    title: "Rapat Pleno & Pembacaan Putusan",
+    fields: [
+      { key: "pspp21_pleno_hari", label: "Hari Rapat Pleno", type: "text", placeholder: "Kamis" },
+      { key: "pspp21_pleno_tanggal", label: "Tanggal Rapat Pleno (angka)", type: "text", placeholder: "15" },
+      { key: "pspp21_pleno_bulan", label: "Bulan Rapat Pleno", type: "text", placeholder: "Januari" },
+      { key: "pspp21_pleno_tahun", label: "Tahun Rapat Pleno", type: "text", placeholder: "2026" },
+      { key: "pspp21_pleno_anggota_1", label: "Anggota Bawaslu yang Hadir 1", type: "text" },
+      { key: "pspp21_pleno_anggota_2", label: "Anggota Bawaslu yang Hadir 2", type: "text" },
+      { key: "pspp21_pleno_anggota_3", label: "Anggota Bawaslu yang Hadir 3", type: "text" },
+      { key: "pspp21_baca_hari", label: "Hari Pembacaan Putusan", type: "text", placeholder: "Kamis" },
+      { key: "pspp21_baca_tanggal", label: "Tanggal Pembacaan (angka)", type: "text", placeholder: "15" },
+      { key: "pspp21_baca_bulan", label: "Bulan Pembacaan", type: "text", placeholder: "Januari" },
+      { key: "pspp21_baca_tahun", label: "Tahun Pembacaan", type: "text", placeholder: "2026" },
+    ],
+  },
+  {
+    title: "Majelis Adjudikasi & Sekretaris",
+    fields: [
+      { key: "pspp21_majelis_1", label: "Majelis Adjudikasi 1", type: "text" },
+      { key: "pspp21_majelis_2", label: "Majelis Adjudikasi 2", type: "text" },
+      { key: "pspp21_majelis_3", label: "Majelis Adjudikasi 3", type: "text" },
+      {
+        key: "pspp21_majelis_pengganti",
+        label: "Majelis Adjudikasi Pengganti",
+        type: "text",
+        span: 2,
+      },
+      { key: "pspp21_sekretaris", label: "Sekretaris", type: "text", span: 2 },
+      {
+        key: "pspp21_sekretaris_pengganti",
+        label: "Sekretaris Pengganti",
+        type: "text",
+        span: 2,
+      },
+    ],
+  },
+  {
+    title: "Tanda Tangan Majelis & Sekretaris",
+    fields: [
+      { key: "pspp21_nama_anggota_majelis_1", label: "Nama Anggota Majelis (kiri)", type: "text", span: 2 },
+      { key: "pspp21_nama_ketua_majelis", label: "Nama Ketua Majelis (tengah)", type: "text", span: 2 },
+      { key: "pspp21_nama_anggota_majelis_2", label: "Nama Anggota Majelis (kanan)", type: "text", span: 2 },
+      { key: "pspp21_sekretaris_ttd", label: "Nama Sekretaris (tanda tangan)", type: "text", span: 2 },
+    ],
+  },
+];

@@ -385,7 +385,7 @@ test("input PSPP 2 pdfme menampilkan form, pratinjau dua halaman, dan bisa disim
   }
 });
 
-test("input PSPP 3–7, 10–20 pdfme menampilkan form dan pratinjau", async ({
+test("input PSPP 3-7, 10-21 pdfme menampilkan form dan pratinjau", async ({
   page,
 }) => {
   test.setTimeout(420_000);
@@ -419,6 +419,7 @@ test("input PSPP 3–7, 10–20 pdfme menampilkan form dan pratinjau", async ({
     ["PSPP18", "#laporan_pspp18_ketua", 2],
     ["PSPP19", "#laporan_pspp19_pemohon_1", 4],
     ["PSPP20", "#laporan_pspp20_id_1", 4],
+    ["PSPP21", "#laporan_pspp21_pemohon_1", 10],
   ];
 
   for (const [model, selector, expectedPages] of models) {
@@ -435,7 +436,7 @@ test("input PSPP 3–7, 10–20 pdfme menampilkan form dan pratinjau", async ({
   expect(pageErrors).toEqual([]);
 });
 
-test("input PSPP 7, 10–20 bisa disimpan ke arsip", async ({ page }) => {
+test("input PSPP 7, 10-21 bisa disimpan ke arsip", async ({ page }) => {
   test.setTimeout(600_000);
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -557,6 +558,16 @@ test("input PSPP 7, 10–20 bisa disimpan ke arsip", async ({ page }) => {
       pelapor: "Pemohon PSPP20 E2E",
       fill: async () => {
         await page.locator("#laporan_pspp20_id_1").fill("Pemohon PSPP20 E2E");
+      },
+    },
+    {
+      model: "PSPP21",
+      nomor: `TEST/PSPP21/${stamp}`,
+      pelapor: "Pemohon PSPP21 E2E",
+      fill: async () => {
+        await page
+          .locator("#laporan_pspp21_pemohon_1")
+          .fill("Pemohon PSPP21 E2E");
       },
     },
   ];

@@ -463,6 +463,50 @@ test("aturan bintang: field kosong mempertahankan bintang, terisi menghilangkann
   expect(JSON.parse(p20Filled.paragraf_keputusan_2)).toMatchObject({
     pspp20_sekretaris: "Sekretaris Bawaslu",
   });
+
+  // PSPP 21 — putusan sengketa dengan tabel bukti, daftar kuasa, dan pleno.
+  const p21Blank = mapped("PSPP21", {});
+  expect(p21Blank.pspp21_pemohon_1).toBe("");
+  expect(p21Blank.pspp21_pemohon_kuasa_list).toBe("");
+  expect(JSON.parse(p21Blank.pspp21_tabel_bukti_p)).toEqual([
+    ["P-1", "", ""],
+    ["P-2", "", ""],
+    ["P-3", "", ""],
+  ]);
+  const p21Filled = mapped("PSPP21", {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp21_pemohon_1: "Pemohon Contoh",
+    pspp21_pemohon_kuasa: "A\nB",
+    pspp21_termohon_kuasa: "C\nD",
+    pspp21_bukti_p: "Surat A | Keterangan A\nSurat B | Keterangan B",
+    pspp21_bukti_t: "Surat T | Keterangan T",
+    pspp21_bukti_pt: "",
+    pspp21_majelis_pengganti: "Majelis Pengganti",
+    pspp21_pleno_hari: "Kamis",
+  });
+  expect(p21Filled.pspp21_pemohon_kuasa_list).toBe("1. A\n2. B");
+  expect(p21Filled.pspp21_termohon_kuasa_list).toBe("1. C\n2. D");
+  expect(JSON.parse(p21Filled.pspp21_tabel_bukti_p)).toEqual([
+    ["P-1", "Surat A", "Keterangan A"],
+    ["P-2", "Surat B", "Keterangan B"],
+    ["P-3", "", ""],
+  ]);
+  expect(JSON.parse(p21Filled.pspp21_tabel_bukti_t)).toEqual([
+    ["T-1", "Surat T", "Keterangan T"],
+    ["T-2", "", ""],
+    ["T-3", "", ""],
+  ]);
+  expect(JSON.parse(p21Filled.pspp21_tabel_bukti_pt)[0][0]).toBe("PT-1");
+  expect(JSON.parse(p21Filled.paragraf_pleno)).toMatchObject({
+    pspp21_pleno_hari: "Kamis",
+  });
+  expect(JSON.parse(p21Filled.paragraf_pleno_pengganti)).toMatchObject({
+    pspp21_majelis_pengganti: "Majelis Pengganti",
+    pspp21_pleno_hari: "Kamis",
+  });
+  expect(JSON.parse(p21Filled.s21_nomor).nomor).toBe(
+    "001/PS.REG/Kota Pasuruan/I/2026",
+  );
 });
 
 test("PDF B.1: bintang nomor hilang setelah diisi, bintang label tetap", async () => {
@@ -890,4 +934,33 @@ test("PDF PSPP 20: putusan gugur empat halaman bersih", async () => {
   expect(filled).toContain("001/PS.REG/K.JI-29/05/2023");
   expect(filled).toContain("Sekretaris Bawaslu");
   expect(filled).not.toContain("*");
+});
+
+test("PDF PSPP 21: putusan sengketa sepuluh halaman bersih", async () => {
+  const blankPages = await pdfLines(await buildPdf("PSPP21", {}));
+  expect(blankPages).toHaveLength(10);
+  const blank = blankPages.join("\n");
+  expect(blank).toContain("PUTUSAN");
+  expect(blank).toContain("DEMI KEADILAN");
+  expect(blank).toContain("TENTANG DUDUK SENGKETA");
+  expect(blank).toContain("MEMUTUSKAN");
+  expect(blank).toContain("Majelis Adjudikasi");
+  expect(blank).toContain("Jika terdapat majelis adjudikasi pengganti");
+  expect(blank).toContain("NAMA BUKTI");
+  expect(blank).not.toContain("*");
+  expect(blank).not.toContain(".....");
+
+  const sample = getPaperSample("PSPP21")!;
+  const filledPages = await pdfLines(await buildPdf("PSPP21", sample.data));
+  expect(filledPages).toHaveLength(10);
+  const filled = filledPages.join("\n");
+  expect(filled).toContain("Pemohon Contoh");
+  expect(filled).toContain("Kuasa Hukum Contoh, S.H.");
+  expect(filled).toContain("001/PS.REG/Kota Pasuruan/I/2026");
+  expect(filled).toContain("Surat Keputusan KPU");
+  expect(filled).toContain("Saksi Pemohon Satu");
+  expect(filled).toContain("Majelis Pengganti");
+  expect(filled).toContain("Sekretaris Bawaslu");
+  expect(filled).not.toContain("*");
+  expect(filled).not.toContain(".....");
 });

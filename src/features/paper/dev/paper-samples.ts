@@ -633,6 +633,90 @@ const PSPP20: PaperSample = {
   },
 };
 
+const PSPP21: PaperSample = {
+  model: "PSPP21",
+  label: "PSPP 21 — Putusan Penyelesaian Sengketa Proses Pemilu",
+  mustContain: "Pemohon Contoh",
+  data: {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pspp21_pemohon_1: "Pemohon Contoh",
+    pspp21_pemohon_2: "Swasta",
+    pspp21_pemohon_3: "WNI",
+    pspp21_pemohon_4: "Jl. Pemohon No. 10, Kota Pasuruan",
+    pspp21_pemohon_5: "Pemohon Kedua",
+    pspp21_pemohon_6: "Wiraswasta",
+    pspp21_pemohon_7: "WNI",
+    pspp21_pemohon_8: "Jl. Pemohon No. 11, Kota Pasuruan",
+    pspp21_partai: "Partai Contoh",
+    pspp21_pemohon_kuasa:
+      "Kuasa Hukum Contoh, S.H.\nAdvokat Kedua, S.H.",
+    pspp21_pemohon_kantor_hukum: "Kantor Hukum Contoh",
+    pspp21_pemohon_alamat_kantor: "Jl. Advokat No. 7, Kota Pasuruan",
+    pspp21_pemohon_sku_nomor: "01/SK/2026",
+    pspp21_pemohon_sku_tanggal: "10 Januari 2026",
+    pspp21_objek_nomor: "123/KPU/2026",
+    pspp21_objek_tentang: "Keputusan KPU",
+    pspp21_objek_tanggal: "5 Januari 2026",
+    pspp21_termohon_kedudukan: "Kota Pasuruan",
+    pspp21_termohon_kuasa:
+      "Kuasa Termohon Satu, S.H.\nKuasa Termohon Dua, S.H.",
+    pspp21_termohon_kedudukan_kuasa: "Kota Pasuruan",
+    pspp21_termohon_alamat_kuasa: "Jl. Termohon No. 2, Kota Pasuruan",
+    pspp21_permohonan_tanggal: "10 Januari 2026",
+    pspp21_register_tanggal: "14 Januari 2026",
+    pspp21_bukti_p:
+      "Surat Keputusan KPU | Fotokopi bermeterai\nBerita Acara Rapat | Fotokopi\nDokumen Pendukung | Fotokopi",
+    pspp21_bukti_t:
+      "Surat Tanggapan | Fotokopi bermeterai\nBerita Acara | Fotokopi\nDokumen Pendukung | Fotokopi",
+    pspp21_bukti_pt:
+      "Surat Permohonan | Fotokopi bermeterai\nBerita Acara | Fotokopi\nDokumen Pendukung | Fotokopi",
+    pspp21_saksi_pemohon: "Saksi Pemohon Satu",
+    pspp21_ahli_pemohon: "Ahli Pemohon Satu",
+    pspp21_saksi_termohon: "Saksi Termohon Satu",
+    pspp21_ahli_termohon: "Ahli Termohon Satu",
+    pspp21_saksi_terkait: "Saksi Pihak Terkait Satu",
+    pspp21_ahli_terkait: "Ahli Pihak Terkait Satu",
+    pspp21_lembaga_pemberi: "Lembaga Pemantau Pemilu",
+    pspp21_tanggal_kesimpulan: "20 Januari 2026",
+    pspp21_durasi_mediasi: "3",
+    pspp21_tanggal_mediasi: "10 Januari 2026",
+    pspp21_pasal_perbawaslu: "3",
+    pspp21_nomor_perbawaslu: "9",
+    pspp21_uraian_fakta_relevan:
+      "permohonan Pemohon telah memenuhi ketentuan pengajuan permohonan.",
+    pspp21_ketentuan_hukum_dasar: "Pasal 468 Undang-Undang Nomor 7 Tahun 2017",
+    pspp21_pertimbangan_menimbang_bahwa:
+      "permohonan Pemohon telah memenuhi syarat formil dan materiil",
+    pspp21_pertimbangan_dengan_demikian:
+      "permohonan Pemohon dapat dikabulkan",
+    pspp21_perbawaslu_nomor: "9",
+    pspp21_perbawaslu_tahun: "2022",
+    pspp21_petitum: "perintah penghentian tahapan",
+    pspp21_putusan_sebagian: "Menyatakan batal keputusan KPU/KPU Kab/Kota",
+    pspp21_pleno_hari: "Kamis",
+    pspp21_pleno_tanggal: "15",
+    pspp21_pleno_bulan: "Januari",
+    pspp21_pleno_tahun: "2026",
+    pspp21_pleno_anggota_1: "Anggota Satu",
+    pspp21_pleno_anggota_2: "Anggota Dua",
+    pspp21_pleno_anggota_3: "Anggota Tiga",
+    pspp21_baca_hari: "Kamis",
+    pspp21_baca_tanggal: "15",
+    pspp21_baca_bulan: "Januari",
+    pspp21_baca_tahun: "2026",
+    pspp21_majelis_1: "Majelis Satu",
+    pspp21_majelis_2: "Majelis Dua",
+    pspp21_majelis_3: "Majelis Tiga",
+    pspp21_majelis_pengganti: "Majelis Pengganti",
+    pspp21_sekretaris: "Sekretaris Bawaslu",
+    pspp21_sekretaris_pengganti: "Sekretaris Pengganti",
+    pspp21_nama_anggota_majelis_1: "Anggota Satu",
+    pspp21_nama_ketua_majelis: "Ketua Majelis",
+    pspp21_nama_anggota_majelis_2: "Anggota Dua",
+    pspp21_sekretaris_ttd: "Sekretaris Bawaslu",
+  },
+};
+
 export const PAPER_SAMPLES: PaperSample[] = [
   B1,
   B3,
@@ -656,6 +740,7 @@ export const PAPER_SAMPLES: PaperSample[] = [
   PSPP18,
   PSPP19,
   PSPP20,
+  PSPP21,
 ];
 
 export function getPaperSample(model: string) {
