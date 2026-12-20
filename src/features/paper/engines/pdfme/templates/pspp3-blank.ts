@@ -11,6 +11,7 @@ import {
   psppLine,
   psppParagraph,
   psppText,
+  psppTextHeight,
   str,
 } from "./pspp-layout";
 
@@ -199,7 +200,7 @@ export const PSPP3_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
         x: 30.44,
         y: baselineTop(72.83, 12, 1.4125),
         width: 153.88,
-        height: 3 * 5.98 + 0.8,
+        height: psppTextHeight(3, 12, 1.4125) + 0.02,
         lineHeight: 1.4125,
       }),
 
@@ -209,7 +210,7 @@ export const PSPP3_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
         30.44,
         baselineTop(90.77, 12, 1.4125),
         153.88,
-        12.5,
+        psppTextHeight(2, 12, 1.4125) + 0.02,
         { lineHeight: 1.4125 },
       ),
 
@@ -224,7 +225,7 @@ export const PSPP3_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
         x: 30.44,
         y: baselineTop(102.92, 12, 1.25),
         width: 153.88,
-        height: 3 * 5.3 + 0.8,
+        height: psppTextHeight(3, 12, 1.25) + 0.02,
         lineHeight: 1.25,
       }),
 

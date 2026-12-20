@@ -210,6 +210,22 @@ export function str(value: unknown) {
 }
 
 /**
+ * Tinggi terukur pdfme untuk sejumlah baris teks Bookman (mm).
+ * Baris pertama memakai tinggi ascent font, baris berikutnya 1 em.
+ * Dipakai sebagai tinggi field agar penambahan baris menggeser field
+ * berikutnya tepat satu baris.
+ */
+export function psppTextHeight(
+  lines: number,
+  fontSize = 12,
+  lineHeight = 1.2,
+) {
+  const pt =
+    (0.717 * fontSize + Math.max(0, lines - 1) * fontSize) * lineHeight;
+  return (pt * 25.4) / 72;
+}
+
+/**
  * Posisi atas field agar baseline teks jatuh di baseline target (mm).
  * Metrik ascent URW Bookman Light = 717/1000 em.
  */
