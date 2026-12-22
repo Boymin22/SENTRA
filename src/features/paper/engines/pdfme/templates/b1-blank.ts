@@ -315,7 +315,10 @@ const PAGE_1: PdfmeField[] = [
   ...sectionHeading("5", "5.", "Bukti-Bukti", 288.1, 38),
   textField("colon_bukti", ":", 74.4, rowY(288.1), 2.5, 5.6),
   textField("letter_bukti_a", "a.", 34.6, rowY(295.1), 4.5, 5.6),
-  inputField("bukti_a", 42.1, rowY(295.1), 123.4, 5.6, { lineHeight: 1.1 }),
+  inputField("bukti_a", 42.1, rowY(295.1), 123.4, 5.6, {
+    lineHeight: 1.1,
+    fontSize: 10,
+  }),
   textField("letter_bukti_b", "b.", 34.6, rowY(302.1), 4.5, 5.6),
   inputField("bukti_b", 42.1, rowY(302.1), 123.4, 5.6, { lineHeight: 1.1 }),
   textField("letter_bukti_c", "c.", 34.6, rowY(309.0), 4.5, 5.6),
@@ -469,6 +472,7 @@ const PAGE_2: PdfmeField[] = [
  */
 export const B1_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
   basePdf: blankPaper(B1_WIDTH, B1_HEIGHT, B1_PADDING),
+  pageSize: { width: B1_WIDTH, height: B1_HEIGHT },
   mapInput: (data) => {
     const value = (key: string) => str(data[key]) || " ";
     const nomor = str(data.nomor);
@@ -480,6 +484,8 @@ export const B1_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
       str(data.dilaporkan_tgl) ||
       str(data.hari_tgl) ||
       " ";
+    const buktiA = str(data.bukti_a);
+    const buktiADrive = str(data.bukti_a_drive);
 
     return {
       ...data,
@@ -510,7 +516,11 @@ export const B1_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
       saksi3_nama: value("saksi3_nama"),
       saksi3_alamat: value("saksi3_alamat"),
       saksi3_hp: value("saksi3_hp"),
-      bukti_a: value("bukti_a"),
+      bukti_a: buktiADrive
+        ? buktiA
+          ? `${buktiA} — ${buktiADrive}`
+          : buktiADrive
+        : value("bukti_a"),
       bukti_b: value("bukti_b"),
       uraian: value("uraian"),
       dilaporkan_di: value("dilaporkan_di"),

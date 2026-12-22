@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { Button } from "@/components/ui/Button";
+import type { DocumentFileDto } from "@/types/api";
 import { PaperPdfPreview } from "./PaperPdfPreview";
 import { PaperDownloadButton } from "./PaperDownloadButton";
 import { printPdfUrl } from "../lib/print-paper";
@@ -13,6 +14,7 @@ interface PaperPreviewModalProps {
   pdfUrl: string;
   loading?: boolean;
   error?: string;
+  files?: DocumentFileDto[];
   onClose: () => void;
 }
 
@@ -23,6 +25,7 @@ export function PaperPreviewModal({
   pdfUrl,
   loading = false,
   error,
+  files = [],
   onClose,
 }: PaperPreviewModalProps) {
   useEffect(() => {
@@ -81,6 +84,47 @@ export function PaperPreviewModal({
             heightClass="h-full min-h-[420px]"
           />
         </div>
+
+        {files.length > 0 && (
+          <div
+            data-testid="preview-foto-bukti"
+            className="shrink-0 border-t border-slate-200 bg-white px-4 py-3 sm:px-5"
+          >
+            <p className="mb-2 text-[11px] font-bold text-slate-700">
+              Foto Bukti ({files.length})
+            </p>
+            <div className="flex gap-3 overflow-x-auto pb-1">
+              {files.map((file) => {
+                const isImage = file.contentType.startsWith("image/");
+                return (
+                  <a
+                    key={file.id}
+                    href={file.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group w-36 shrink-0 overflow-hidden rounded border border-slate-200 bg-slate-50 transition hover:border-sentra-red"
+                  >
+                    {isImage ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={file.url}
+                        alt={file.caption || file.namaFile}
+                        className="h-24 w-full bg-slate-100 object-cover"
+                      />
+                    ) : (
+                      <span className="flex h-24 w-full items-center justify-center bg-slate-100 text-slate-400">
+                        <i className="fa-solid fa-file-lines text-xl" aria-hidden />
+                      </span>
+                    )}
+                    <span className="block truncate px-2 py-1.5 text-[10px] font-medium text-slate-600 group-hover:text-sentra-red">
+                      {file.caption || file.namaFile}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ import {
   generatePdfmeBlob,
   hasPdfmeTemplate,
 } from "../engines/pdfme/generate";
-import type { DocumentDto } from "@/types/api";
+import type { DocumentDto, DocumentFileDto } from "@/types/api";
 
 export interface PaperPreviewState {
   open: boolean;
@@ -16,6 +16,7 @@ export interface PaperPreviewState {
   pdfUrl: string;
   loading: boolean;
   error: string;
+  files: DocumentFileDto[];
 }
 
 type PreviewDocument = Pick<
@@ -30,6 +31,7 @@ const EMPTY: PaperPreviewState = {
   pdfUrl: "",
   loading: false,
   error: "",
+  files: [],
 };
 
 export function usePaperPreview() {
@@ -55,6 +57,7 @@ export function usePaperPreview() {
         pdfUrl: "",
         loading: true,
         error: "",
+        files: [],
       });
 
       try {
@@ -65,12 +68,31 @@ export function usePaperPreview() {
         }
 
         const detail = await getDocument(doc.id);
-        const blob = await generatePdfmeBlob(detail.model, detail.data ?? {});
+        const rawFoto = Array.isArray(detail.data?.bukti_foto)
+          ? (detail.data.bukti_foto as Array<{ id?: string; caption?: string }>)
+          : [];
+        const files = (detail.files ?? []).map((file) => ({
+          ...file,
+          caption:
+            rawFoto.find((meta) => meta.id === file.id)?.caption || undefined,
+        }));
+        const pdfData = {
+          ...(detail.data ?? {}),
+          bukti_foto: files
+            .filter((file) => file.contentType.startsWith("image/"))
+            .map((file) => ({
+              id: file.id,
+              namaFile: file.namaFile,
+              url: file.url,
+              caption: file.caption || "",
+            })),
+        };
+        const blob = await generatePdfmeBlob(detail.model, pdfData);
         if (requestId.current !== current) return;
 
         const pdfUrl = URL.createObjectURL(blob);
         pdfUrlRef.current = pdfUrl;
-        setState((prev) => ({ ...prev, pdfUrl, loading: false }));
+        setState((prev) => ({ ...prev, pdfUrl, loading: false, files }));
       } catch (err) {
         if (requestId.current !== current) return;
         setState((prev) => ({
@@ -89,7 +111,7 @@ export function usePaperPreview() {
   const closePreview = useCallback(() => {
     requestId.current += 1;
     releasePdfUrl();
-    setState((prev) => ({ ...prev, open: false, pdfUrl: "" }));
+    setState((prev) => ({ ...prev, open: false, pdfUrl: "", files: [] }));
   }, [releasePdfUrl]);
 
   return { ...state, openPreview, closePreview };

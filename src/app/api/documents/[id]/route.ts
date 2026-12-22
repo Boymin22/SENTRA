@@ -38,7 +38,36 @@ export const GET = withAuth<RouteContext>(async (_request, context, _auth) => {
       return fail("Dokumen tidak ditemukan.", 404);
     }
 
-    return ok({ document: mapRow(row) });
+    const { results: fileRows } = await db
+      .prepare(
+        `SELECT id, document_id, jenis, nama_file, content_type, ukuran, created_at
+           FROM document_files
+          WHERE document_id = ?
+          ORDER BY created_at, id`,
+      )
+      .bind(id)
+      .all<{
+        id: string;
+        document_id: string;
+        jenis: string;
+        nama_file: string;
+        content_type: string;
+        ukuran: number;
+        created_at: string;
+      }>();
+
+    const files = (fileRows ?? []).map((file) => ({
+      id: file.id,
+      documentId: file.document_id,
+      jenis: file.jenis,
+      namaFile: file.nama_file,
+      contentType: file.content_type,
+      ukuran: file.ukuran,
+      url: `/api/files/${file.id}`,
+      createdAt: file.created_at,
+    }));
+
+    return ok({ document: { ...mapRow(row), files } });
   } catch (error) {
     console.error("[documents:GET:id] gagal:", error);
     return fail("Gagal memuat dokumen.", 500);

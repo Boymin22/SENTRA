@@ -7,9 +7,137 @@ import {
   PDFME_TEMPLATES,
   getPdfmeTemplateDefinition,
 } from "./templates";
+import { textField, type PdfmeField } from "./layout";
 
 export function hasPdfmeTemplate(model: string) {
   return Boolean(PDFME_TEMPLATES[model]);
+}
+
+interface FotoBuktiPdfItem {
+  id?: string;
+  namaFile?: string;
+  url?: string;
+  caption?: string;
+}
+
+function str(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function readFotoBukti(data: Record<string, unknown>): FotoBuktiPdfItem[] {
+  if (!Array.isArray(data.bukti_foto)) return [];
+  return data.bukti_foto
+    .filter((item): item is FotoBuktiPdfItem => Boolean(item) && typeof item === "object")
+    .filter((item) => str(item.url).length > 0);
+}
+
+async function fetchImageDataUrl(url: string): Promise<string | null> {
+  try {
+    const response = await fetch(url, { credentials: "include" });
+    if (!response.ok) return null;
+    const blob = await response.blob();
+    if (!blob.type.startsWith("image/")) return null;
+    return await new Promise<string | null>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () =>
+        resolve(typeof reader.result === "string" ? reader.result : null);
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(blob);
+    });
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Halaman lampiran foto bukti.
+ *
+ * Satu halaman memuat maksimal empat foto (susunan 2 x 2) supaya foto cukup
+ * besar untuk dicetak. Halaman ini hanya ditambahkan bila dokumen punya foto
+ * bukti yang sudah tersimpan di R2.
+ */
+function lampiranPhotoPage(
+  items: Array<{ dataUrl: string; caption: string }>,
+  pageNumber: number,
+  startIndex: number,
+  pageWidth: number,
+  pageHeight: number,
+): { page: PdfmeField[]; input: Record<string, string> } {
+  const marginX = 22;
+  const contentWidth = pageWidth - marginX * 2;
+  const columnGap = 12;
+  const photoWidth = (contentWidth - columnGap) / 2;
+  const photoHeight = 80;
+  const secondColumnX = marginX + photoWidth + columnGap;
+
+  const page: PdfmeField[] = [
+    textField("lampiran_judul", "LAMPIRAN ALAT BUKTI", marginX, 16, contentWidth, 9, {
+      fontSize: 14,
+      bold: true,
+      align: "center",
+    }),
+    textField(
+      "lampiran_subjudul",
+      "DOKUMENTASI FOTO BUKTI",
+      marginX,
+      26,
+      contentWidth,
+      7,
+      { fontSize: 11, bold: true, align: "center" },
+    ),
+  ];
+  const input: Record<string, string> = {};
+
+  const positions = [
+    { x: marginX, y: 40 },
+    { x: secondColumnX, y: 40 },
+    { x: marginX, y: 145 },
+    { x: secondColumnX, y: 145 },
+  ];
+
+  items.forEach((item, index) => {
+    const pos = positions[index] ?? positions[0];
+    const imageName = `lampiran_foto_${index + 1}`;
+    const captionName = `lampiran_caption_${index + 1}`;
+    const captionY = pos.y + photoHeight + 3;
+    const fallbackCaption = `Foto Bukti ${startIndex + index + 1}`;
+
+    page.push({
+      name: imageName,
+      type: "image",
+      position: { x: pos.x, y: pos.y },
+      width: photoWidth,
+      height: photoHeight,
+      objectFit: "contain",
+    } as PdfmeField);
+    page.push(
+      textField(
+        captionName,
+        item.caption || fallbackCaption,
+        pos.x,
+        captionY,
+        photoWidth,
+        14,
+        { fontSize: 10, align: "center", valign: "top", lineHeight: 1.2 },
+      ),
+    );
+    input[imageName] = item.dataUrl;
+    input[captionName] = item.caption || fallbackCaption;
+  });
+
+  page.push(
+    textField(
+      "lampiran_footer",
+      `Lampiran Foto Bukti — Halaman ${pageNumber}`,
+      marginX,
+      pageHeight - 16,
+      contentWidth,
+      6,
+      { fontSize: 9, align: "center" },
+    ),
+  );
+
+  return { page, input };
 }
 
 async function loadBasePdf(definition: {
@@ -51,9 +179,52 @@ export async function generatePdfmeBlob(
     loadPdfmeFonts(),
   ]);
 
+  const schemas = [...resolved.fields];
+  const fotoBukti = readFotoBukti(data);
+  const blankBase =
+    definition.pageSize ??
+    (basePdf &&
+    typeof basePdf === "object" &&
+    "width" in basePdf &&
+    "height" in basePdf
+      ? (basePdf as { width: number; height: number })
+      : null);
+  const lampiranInput: Record<string, string> = {};
+
+  if (fotoBukti.length > 0 && blankBase) {
+    const withData = (
+      await Promise.all(
+        fotoBukti.map(async (item) => {
+          const dataUrl = await fetchImageDataUrl(str(item.url));
+          return dataUrl
+            ? {
+                dataUrl,
+                caption: str(item.caption) || str(item.namaFile),
+              }
+            : null;
+        }),
+      )
+    ).filter(
+      (item): item is { dataUrl: string; caption: string } => item !== null,
+    );
+
+    for (let index = 0; index < withData.length; index += 4) {
+      const pageNumber = Math.floor(index / 4) + 1;
+      const { page, input } = lampiranPhotoPage(
+        withData.slice(index, index + 4),
+        pageNumber,
+        index,
+        blankBase.width,
+        blankBase.height,
+      );
+      schemas.push(page);
+      Object.assign(lampiranInput, input);
+    }
+  }
+
   const template: Template = {
     basePdf,
-    schemas: resolved.fields,
+    schemas,
   };
 
   /**
@@ -80,6 +251,7 @@ export async function generatePdfmeBlob(
       {
         ...defaultContent,
         ...mappedInput,
+        ...lampiranInput,
       } as Record<string, string>,
     ],
     plugins: PDFME_PLUGINS,

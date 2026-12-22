@@ -1,5 +1,5 @@
 import { apiFetch } from "./client";
-import type { DocumentDto } from "@/types/api";
+import type { DocumentDto, DocumentFileDto } from "@/types/api";
 
 interface DocumentListResponse {
   ok: true;
@@ -38,4 +38,42 @@ export async function createDocument(input: CreateDocumentInput) {
     { method: "POST", body: input },
   );
   return result.document;
+}
+
+export interface UpdateDocumentInput {
+  data?: Record<string, unknown>;
+}
+
+export async function updateDocument(id: string, input: UpdateDocumentInput) {
+  const result = await apiFetch<{ ok: true; document: DocumentDto }>(
+    `/api/documents/${encodeURIComponent(id)}`,
+    { method: "PATCH", body: input },
+  );
+  return result.document;
+}
+
+/** Unggah satu foto/berkas bukti ke R2 dan kaitkan dengan dokumen. */
+export async function uploadDocumentFile(
+  documentId: string,
+  file: File,
+  jenis = "bukti",
+) {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("documentId", documentId);
+  form.append("jenis", jenis);
+
+  const response = await fetch("/api/upload", {
+    method: "POST",
+    credentials: "include",
+    body: form,
+  });
+  const payload = (await response.json().catch(() => null)) as
+    | { ok?: boolean; file?: DocumentFileDto; message?: string }
+    | null;
+
+  if (!response.ok || payload?.ok === false || !payload?.file) {
+    throw new Error(payload?.message || "Gagal mengunggah foto bukti.");
+  }
+  return payload.file;
 }

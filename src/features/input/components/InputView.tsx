@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
@@ -12,10 +12,15 @@ import SaveAnimationOverlay, {
 } from "@/components/SaveAnimationOverlay";
 import { cn } from "@/lib/utils/cn";
 import { playSaveSound } from "@/lib/utils/save-sound";
-import { createDocument } from "@/lib/api/documents";
+import {
+  createDocument,
+  updateDocument,
+  uploadDocumentFile,
+} from "@/lib/api/documents";
 import { listStaffSigners } from "@/lib/api/staff";
 import { hasPdfmeTemplate } from "@/features/paper/engines/pdfme/generate";
 import { usePdfmePaper } from "@/features/paper/hooks/use-pdfme-paper";
+import { FotoBuktiUploader, type FotoBuktiItem } from "./FotoBuktiUploader";
 import { LaporanForm } from "./LaporanForm";
 import { LaporanPreview } from "./LaporanPreview";
 import { useLaporanSchema } from "../hooks/use-laporan-schema";
@@ -47,6 +52,12 @@ export function InputView() {
   const [message, setMessage] = useState("");
   const [savedId, setSavedId] = useState<string | null>(null);
   const [staffOptions, setStaffOptions] = useState<string[] | null>(null);
+  const [fotoBukti, setFotoBukti] = useState<FotoBuktiItem[]>([]);
+  const [fotoError, setFotoError] = useState("");
+  const [messageTone, setMessageTone] = useState<"success" | "warning">(
+    "success",
+  );
+  const fotoBuktiRef = useRef<FotoBuktiItem[]>([]);
 
   const finishSaveOverlay = useCallback(() => setSaveStatus("idle"), []);
 
@@ -54,10 +65,32 @@ export function InputView() {
   const sections = schemas?.[model] ?? [];
   const modelOptions =
     category === "pelanggaran" ? PELANGGARAN_MODELS : SENGKETA_MODELS;
+  const fotoSectionTitle = useMemo(() => {
+    if (category !== "pelanggaran" || sections.length === 0) return null;
+    return (
+      sections.find((section) => /bukti|dokumen/i.test(section.title))?.title ??
+      sections.find((section) => /isi|pencabutan/i.test(section.title))?.title ??
+      sections[sections.length - 1]?.title ??
+      null
+    );
+  }, [category, sections]);
 
   useEffect(() => {
     setTanggal(formatTanggal(new Date()));
   }, []);
+
+  useEffect(() => {
+    fotoBuktiRef.current = fotoBukti;
+  }, [fotoBukti]);
+
+  useEffect(
+    () => () => {
+      for (const item of fotoBuktiRef.current) {
+        URL.revokeObjectURL(item.previewUrl);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     let active = true;
@@ -99,11 +132,63 @@ export function InputView() {
 
   const livePaper = usePdfmePaper(model, paperData);
 
+  function clearFotoBukti() {
+    for (const item of fotoBuktiRef.current) {
+      URL.revokeObjectURL(item.previewUrl);
+    }
+    setFotoBukti([]);
+    setFotoError("");
+  }
+
+  function handleAddFotoBukti(files: File[]) {
+    setFotoError("");
+    const accepted: FotoBuktiItem[] = [];
+    for (const file of files) {
+      if (!file.type.startsWith("image/")) {
+        setFotoError("Hanya berkas gambar yang dapat diunggah sebagai foto bukti.");
+        continue;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        setFotoError(`Ukuran ${file.name} melebihi batas 10 MB.`);
+        continue;
+      }
+      if (fotoBukti.length + accepted.length >= 8) {
+        setFotoError("Maksimal 8 foto bukti untuk satu dokumen.");
+        break;
+      }
+      accepted.push({
+        id: `foto-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        file,
+        previewUrl: URL.createObjectURL(file),
+        caption: "",
+      });
+    }
+    if (accepted.length > 0) {
+      setFotoBukti((current) => [...current, ...accepted]);
+    }
+  }
+
+  function handleRemoveFotoBukti(id: string) {
+    setFotoBukti((current) => {
+      const target = current.find((item) => item.id === id);
+      if (target) URL.revokeObjectURL(target.previewUrl);
+      return current.filter((item) => item.id !== id);
+    });
+  }
+
+  function handleFotoCaptionChange(id: string, caption: string) {
+    setFotoBukti((current) =>
+      current.map((item) => (item.id === id ? { ...item, caption } : item)),
+    );
+  }
+
   function resetDocument() {
     setData({});
     setMessage("");
+    setMessageTone("success");
     setSaveError("");
     setSavedId(null);
+    clearFotoBukti();
   }
 
   function handleCategory(next: Category) {
@@ -128,6 +213,7 @@ export function InputView() {
   async function handleSave() {
     setSaveError("");
     setMessage("");
+    setMessageTone("success");
     setSavedId(null);
 
     const nomor = String(data.nomor || data.nomor_tbpl || "").trim();
@@ -181,6 +267,40 @@ export function InputView() {
         data: paperData,
         snapshotHtml: null,
       });
+
+      if (category === "pelanggaran" && fotoBukti.length > 0) {
+        try {
+          const uploaded = [];
+          for (const item of fotoBukti) {
+            const file = await uploadDocumentFile(doc.id, item.file, "bukti");
+            uploaded.push({
+              id: file.id,
+              namaFile: file.namaFile,
+              url: file.url,
+              caption: item.caption.trim(),
+            });
+          }
+          if (uploaded.length > 0) {
+            await updateDocument(doc.id, {
+              data: { ...paperData, bukti_foto: uploaded },
+            });
+          }
+          clearFotoBukti();
+        } catch (uploadError) {
+          setSavedId(doc.id);
+          setMessageTone("warning");
+          setMessage(
+            `Dokumen ${nomor} berhasil disimpan ke arsip, tetapi foto bukti gagal diunggah: ${
+              uploadError instanceof Error
+                ? uploadError.message
+                : "kesalahan tidak diketahui"
+            }`,
+          );
+          setSaveStatus("success");
+          return;
+        }
+      }
+
       setSavedId(doc.id);
       setMessage(`Dokumen ${nomor} berhasil disimpan ke arsip.`);
       setSaveStatus("success");
@@ -259,7 +379,7 @@ export function InputView() {
         {schemaError && <Alert tone="error">{schemaError}</Alert>}
         {saveError && <Alert tone="error">{saveError}</Alert>}
         {message && (
-          <Alert tone="success">
+          <Alert tone={messageTone}>
             {message}{" "}
             {savedId && (
               <Link href="/arsip" className="font-semibold underline underline-offset-2">
@@ -288,6 +408,22 @@ export function InputView() {
                 disabled={saving}
                 staffOptions={staffOptions ?? []}
                 staffLoading={staffOptions === null}
+                sectionExtras={
+                  fotoSectionTitle
+                    ? {
+                        [fotoSectionTitle]: (
+                          <FotoBuktiUploader
+                            items={fotoBukti}
+                            disabled={saving}
+                            error={fotoError}
+                            onAdd={handleAddFotoBukti}
+                            onRemove={handleRemoveFotoBukti}
+                            onCaptionChange={handleFotoCaptionChange}
+                          />
+                        ),
+                      }
+                    : undefined
+                }
                 onChange={(key, value) =>
                   setData((current) => ({ ...current, [key]: value }))
                 }

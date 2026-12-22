@@ -86,6 +86,125 @@ test("input B.1 pdfme menampilkan form dan pratinjau dua halaman", async ({ page
   }
 });
 
+test("input B.1 pelanggaran menyimpan foto bukti dan link Google Drive Bukti a", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+
+  const nomor = `TEST/BUKTI/${Date.now()}`;
+  const driveUrl =
+    "https://drive.google.com/drive/folders/1SentraBuktiAE2E";
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=",
+    "base64",
+  );
+
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await page.getByLabel("Email atau username").fill("admin_sentra");
+  await page.locator("#password").fill("bawaslu2026");
+  await page.getByRole("button", { name: "Masuk" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+
+  await page.goto("/laporan");
+  await expect(page.locator("#inputModel")).toBeVisible();
+  await page.locator("#inputModel").selectOption("B1");
+
+  await page.locator("#laporan_nomor").fill(nomor);
+  await page.locator("#laporan_pelapor_nama").fill("Pelapor Bukti E2E");
+  await page.locator("#laporan_bukti_a").fill("Foto dokumentasi lokasi");
+  await page.locator("#laporan_bukti_a_drive").fill(driveUrl);
+
+  await page.getByTestId("laporan-foto-bukti-input").setInputFiles({
+    name: "bukti-lokasi.png",
+    mimeType: "image/png",
+    buffer: png,
+  });
+  await expect(page.getByTestId("foto-bukti-item")).toHaveCount(1);
+  await page
+    .getByLabel("Keterangan foto bukti 1")
+    .fill("Foto lokasi pemasangan APK");
+
+  await page.getByRole("button", { name: "Simpan ke Arsip" }).click();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.getByText("berhasil disimpan ke arsip")).toBeVisible();
+  await expect(page.getByText("Data Berhasil Disimpan!")).toBeHidden({
+    timeout: 5_000,
+  });
+
+  expect(pageErrors).toEqual([]);
+
+  const listResponse = await page.request.get("/api/documents");
+  const listPayload = (await listResponse.json()) as {
+    documents?: Array<{ id: string; nomor: string }>;
+  };
+  const created = listPayload.documents?.find((doc) => doc.nomor === nomor);
+  expect(created).toBeTruthy();
+  if (!created) return;
+
+  try {
+    const detailResponse = await page.request.get(
+      `/api/documents/${created.id}`,
+    );
+    const detailPayload = (await detailResponse.json()) as {
+      document?: {
+        data?: {
+          bukti_a?: string;
+          bukti_a_drive?: string;
+          bukti_foto?: Array<{ id: string; caption?: string; url: string }>;
+        };
+        files?: Array<{
+          id: string;
+          namaFile: string;
+          contentType: string;
+          url: string;
+        }>;
+      };
+    };
+
+    expect(detailPayload.document?.data?.bukti_a).toBe(
+      "Foto dokumentasi lokasi",
+    );
+    expect(detailPayload.document?.data?.bukti_a_drive).toBe(driveUrl);
+    expect(detailPayload.document?.data?.bukti_foto).toHaveLength(1);
+    expect(detailPayload.document?.data?.bukti_foto?.[0]?.caption).toBe(
+      "Foto lokasi pemasangan APK",
+    );
+    expect(detailPayload.document?.files).toHaveLength(1);
+    const file = detailPayload.document?.files?.[0];
+    expect(file?.namaFile).toBe("bukti-lokasi.png");
+    expect(file?.contentType).toBe("image/png");
+
+    if (file) {
+      const fileResponse = await page.request.get(file.url);
+      expect(fileResponse.status()).toBe(200);
+      expect(fileResponse.headers()["content-type"]).toContain("image/png");
+    }
+
+    await page.goto("/arsip");
+    const row = page.getByRole("row", { name: /Pelapor Bukti E2E/ });
+    await row.getByRole("button", { name: "Lihat" }).click();
+    await expect(page.getByTestId("preview-foto-bukti")).toBeVisible({
+      timeout: 45_000,
+    });
+    await expect(
+      page.getByTestId("preview-foto-bukti").getByText(
+        "Foto lokasi pemasangan APK",
+      ),
+    ).toBeVisible();
+    // B.1 dua halaman + satu halaman lampiran foto bukti.
+    await expect(
+      page.getByTestId("paper-pdf-canvas").locator("canvas"),
+    ).toHaveCount(3, { timeout: 30_000 });
+  } finally {
+    await page.request.delete(`/api/documents/${created.id}`);
+  }
+});
+
 test("input B.3 pdfme menampilkan pratinjau dan bisa disimpan", async ({ page }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));

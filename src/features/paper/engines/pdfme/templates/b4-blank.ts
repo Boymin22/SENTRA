@@ -1,6 +1,8 @@
 import type { PdfmeDocumentTemplate } from "./types";
 import {
   blankF4,
+  F4_HEIGHT,
+  F4_WIDTH,
   headerFields,
   textField,
   type PdfmeField,
@@ -35,6 +37,7 @@ const PARAGRAF_SAMPLE = JSON.stringify({
  */
 export const B4_BLANK_TEMPLATE: PdfmeDocumentTemplate = {
   basePdf: blankF4(),
+  pageSize: { width: F4_WIDTH, height: F4_HEIGHT },
   mapInput: (data) => {
     const tempatTanggal = str(data.tempat_tgl_ttd);
     const pelapor =

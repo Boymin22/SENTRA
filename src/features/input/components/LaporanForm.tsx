@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
@@ -104,6 +105,7 @@ export function LaporanForm({
   disabled,
   staffOptions = [],
   staffLoading = false,
+  sectionExtras,
   onChange,
 }: {
   sections: LaporanSection[];
@@ -112,6 +114,8 @@ export function LaporanForm({
   /** Nama pegawai aktif untuk field dengan `optionsSource: "staff"`. */
   staffOptions?: string[];
   staffLoading?: boolean;
+  /** Konten tambahan per judul bagian, mis. unggah foto bukti. */
+  sectionExtras?: Record<string, ReactNode>;
   onChange: (key: string, value: string) => void;
 }) {
   return (
@@ -142,6 +146,7 @@ export function LaporanForm({
                 </Field>
               ))}
             </div>
+            {sectionExtras?.[section.title]}
           </CardContent>
         </Card>
       ))}

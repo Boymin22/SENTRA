@@ -119,6 +119,19 @@ test("aturan bintang: field kosong mempertahankan bintang, terisi menghilangkann
   const b1Filled = mapped("B1", { nomor: "001/LP/2026" });
   expect(b1Filled.nomor).toBe("001/LP/2026");
   expect(b1Filled.nomor_bintang).toBe("");
+  const b1Drive = mapped("B1", {
+    bukti_a: "Foto dokumentasi",
+    bukti_a_drive: "https://drive.google.com/drive/folders/abc",
+  });
+  expect(b1Drive.bukti_a).toBe(
+    "Foto dokumentasi — https://drive.google.com/drive/folders/abc",
+  );
+  const b1DriveOnly = mapped("B1", {
+    bukti_a_drive: "https://drive.google.com/file/d/xyz/view",
+  });
+  expect(b1DriveOnly.bukti_a).toBe(
+    "https://drive.google.com/file/d/xyz/view",
+  );
 
   // B.3 — bintang menempel pada nomor dan tempat/tanggal.
   const b3Blank = mapped("B3", {});

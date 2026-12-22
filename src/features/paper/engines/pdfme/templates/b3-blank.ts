@@ -1,6 +1,8 @@
 import type { PdfmeDocumentTemplate } from "./types";
 import {
   blankF4,
+  F4_HEIGHT,
+  F4_WIDTH,
   headerFields,
   tableStyles,
   textField,
@@ -81,6 +83,7 @@ export function createB3BlankTemplate(
 ): PdfmeDocumentTemplate {
   return {
     basePdf: blankF4(),
+    pageSize: { width: F4_WIDTH, height: F4_HEIGHT },
     mapInput: (data) => {
       const nomor = str(data.nomor);
       const tempatTanggal = str(data.tempat_tgl_ttd);

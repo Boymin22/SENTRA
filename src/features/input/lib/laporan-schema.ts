@@ -160,7 +160,21 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
     {
       title: "5. Bukti-Bukti",
       fields: [
-        { key: "bukti_a", label: "Bukti a", type: "text", span: 2 },
+        {
+          key: "bukti_a",
+          label: "Bukti a",
+          type: "text",
+          span: 2,
+          placeholder: "Deskripsi bukti a, mis. Foto dokumentasi lokasi",
+        },
+        {
+          key: "bukti_a_drive",
+          label: "Link Google Drive Bukti a (opsional)",
+          type: "text",
+          span: 2,
+          placeholder: "https://drive.google.com/...",
+          hint: "Tempel tautan Google Drive untuk bukti a; tautan ikut dicetak pada baris Bukti a.",
+        },
         { key: "bukti_b", label: "Bukti b", type: "text", span: 2 },
       ],
     },

@@ -184,6 +184,7 @@ export function ArchiveView() {
         pdfUrl={preview.pdfUrl}
         loading={preview.loading}
         error={preview.error}
+        files={preview.files}
         onClose={preview.closePreview}
       />
     </div>
