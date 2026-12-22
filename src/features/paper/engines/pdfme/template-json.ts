@@ -24,9 +24,9 @@ export function pdfmeTemplateJsonUrl(model: string) {
   return `/paper-templates/${encodeURIComponent(model)}/template.json`;
 }
 
-/** Endpoint dev untuk menyimpan template hasil editor. */
-export function pdfmeTemplateSaveUrl(model: string) {
-  return `/api/dev/paper-templates/${encodeURIComponent(model)}`;
+/** Endpoint aplikasi untuk membaca/menyimpan template format dokumen. */
+export function pdfmeTemplateApiUrl(model: string) {
+  return `/api/paper-templates/${encodeURIComponent(model)}`;
 }
 
 export function isPdfmeField(value: unknown): value is PdfmeField {

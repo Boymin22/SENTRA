@@ -6,8 +6,12 @@ import { withAuth } from "@/server/http/with-auth";
 export const GET = withAuth(async (_request, _context, _auth) => {
   try {
     const db = await getDB();
+    // Template format disimpan di key khusus dan tidak perlu ikut dikirim ke
+    // halaman pengaturan umum (ukurannya bisa puluhan KB per model).
     const { results } = await db
-      .prepare("SELECT key, value FROM settings ORDER BY key")
+      .prepare(
+        "SELECT key, value FROM settings WHERE key NOT LIKE 'paper_template:%' ORDER BY key",
+      )
       .all<{ key: string; value: string }>();
 
     const settings: Record<string, string> = {};

@@ -8,6 +8,7 @@ import { LoginIdentitySettings } from "./LoginIdentitySettings";
 import { StaffSettings } from "./StaffSettings";
 import { StampSettings } from "./StampSettings";
 import { LoginBackgroundSettings } from "./LoginBackgroundSettings";
+import { PaperFormatSettings } from "./PaperFormatSettings";
 import { ThemeSettings } from "./ThemeSettings";
 import { useSettings } from "../hooks/use-settings";
 
@@ -15,6 +16,7 @@ type TabId =
   | "akun"
   | "identitas"
   | "pegawai"
+  | "format"
   | "tampilan"
   | "stempel";
 
@@ -22,6 +24,7 @@ const TABS: Array<{ id: TabId; label: string; icon: string }> = [
   { id: "akun", label: "Akun", icon: "fa-user-lock" },
   { id: "identitas", label: "Identitas Login", icon: "fa-id-card" },
   { id: "pegawai", label: "Pegawai", icon: "fa-users" },
+  { id: "format", label: "Format Formulir", icon: "fa-file-lines" },
   { id: "tampilan", label: "Tampilan", icon: "fa-palette" },
   { id: "stempel", label: "Stempel & Foto", icon: "fa-stamp" },
 ];
@@ -48,7 +51,7 @@ export function SettingsView({
           </h1>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
             Kelola akun petugas, teks halaman login, identitas resmi, daftar
-            pegawai, tampilan, dan stempel.
+            pegawai, format formulir, tampilan, dan stempel.
           </p>
         </div>
 
@@ -110,6 +113,8 @@ export function SettingsView({
         ))}
 
       {tab === "pegawai" && <StaffSettings />}
+
+      {tab === "format" && <PaperFormatSettings />}
 
       {tab === "tampilan" && <ThemeSettings />}
 

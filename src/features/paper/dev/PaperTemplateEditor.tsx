@@ -19,10 +19,10 @@ import {
   PDFME_TEMPLATE_JSON_VERSION,
   normalizePdfmePages,
   parseSavedPdfmeTemplate,
-  pdfmeTemplateSaveUrl,
+  pdfmeTemplateApiUrl,
   type SavedPdfmeTemplate,
 } from "../engines/pdfme/template-json";
-import { resolvePdfmeFields } from "../engines/pdfme/template-source";
+import { resolvePdfmeFields, type PdfmeTemplateSource } from "../engines/pdfme/template-source";
 import { loadPdfmeFonts } from "../engines/pdfme/fonts";
 
 type TemplateFields = Template["schemas"];
@@ -73,15 +73,32 @@ function fieldCountOf(template: Template) {
   return template.schemas.reduce((total, page) => total + page.length, 0);
 }
 
-export function PaperTemplateEditor({ initialModel }: { initialModel?: string }) {
+export function PaperTemplateEditor({
+  initialModel,
+  models,
+  embedded = false,
+}: {
+  initialModel?: string;
+  /** Batasi model yang bisa dipilih (dipakai di Pengaturan > Format Formulir). */
+  models?: string[];
+  /** Tampilan ringkas tanpa judul halaman untuk ditanam di halaman lain. */
+  embedded?: boolean;
+}) {
+  const availableModels =
+    models && models.length > 0
+      ? models.filter((item) => PDFME_TEMPLATES[item])
+      : MODELS;
+  const firstModel = availableModels[0] ?? "B3";
   const [model, setModel] = useState(
-    initialModel && PDFME_TEMPLATES[initialModel] ? initialModel : "B3",
+    initialModel && PDFME_TEMPLATES[initialModel] && availableModels.includes(initialModel)
+      ? initialModel
+      : firstModel,
   );
   const [ready, setReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [fieldCount, setFieldCount] = useState(0);
-  const [source, setSource] = useState<"project" | "builtin">("builtin");
+  const [source, setSource] = useState<PdfmeTemplateSource>("builtin");
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<SaveState>({ kind: "idle", text: "" });
@@ -210,6 +227,13 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
     setModel(next);
   }
 
+  useEffect(() => {
+    if (!initialModel || !PDFME_TEMPLATES[initialModel]) return;
+    if (!availableModels.includes(initialModel)) return;
+    setModel((current) => (current === initialModel ? current : initialModel));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialModel]);
+
   function handleDownload() {
     const designer = designerRef.current;
     if (!designer) return;
@@ -295,20 +319,24 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
     setStatus({ kind: "idle", text: "" });
 
     try {
-      const response = await fetch(pdfmeTemplateSaveUrl(model), {
+      const response = await fetch(pdfmeTemplateApiUrl(model), {
         method: "PUT",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fields }),
       });
       const body = (await response.json().catch(() => null)) as {
+        message?: string;
         error?: string;
       } | null;
 
       if (!response.ok) {
-        throw new Error(body?.error || "Gagal menyimpan template.");
+        throw new Error(
+          body?.message || body?.error || "Gagal menyimpan template.",
+        );
       }
 
-      setSource("project");
+      setSource("saved");
       setFieldCount(fields.flat().length);
       setDirty(false);
       setStatus({
@@ -326,20 +354,23 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
   }
 
   async function handleReset() {
-    const message =
-      source === "project"
-        ? "Hapus template tersimpan dan kembali ke template bawaan?"
-        : "Muat ulang template bawaan? Perubahan yang belum disimpan akan hilang.";
+    const hasSaved = source === "saved";
+    const message = hasSaved
+      ? "Hapus template tersimpan dan kembali ke template sebelumnya?"
+      : "Muat ulang template? Perubahan yang belum disimpan akan hilang.";
     if (!window.confirm(message)) return;
 
     try {
-      const response = await fetch(pdfmeTemplateSaveUrl(model), {
-        method: "DELETE",
-      });
-      if (!response.ok) {
-        throw new Error("Gagal menghapus template tersimpan.");
+      if (hasSaved) {
+        const response = await fetch(pdfmeTemplateApiUrl(model), {
+          method: "DELETE",
+          credentials: "include",
+        });
+        if (!response.ok) {
+          throw new Error("Gagal menghapus template tersimpan.");
+        }
       }
-      setStatus({ kind: "ok", text: "Kembali ke template bawaan." });
+      setStatus({ kind: "ok", text: "Template dimuat ulang." });
       setReloadKey((key) => key + 1);
     } catch (err) {
       setStatus({
@@ -356,31 +387,35 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
       data-model={model}
       className="space-y-3"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <Link
-            href={`/dev/paper-lab?model=${model}`}
-            className="text-[11px] font-semibold text-slate-500 hover:text-sentra-red"
-          >
-            ← Lab PDF
-          </Link>
-          <h1 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
-            Editor Template pdfme
-          </h1>
-          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
-            Semua elemen—termasuk kop logo, kotak model, label, tabel, dan
-            isian—adalah field pdfme yang bisa digeser dan diedit. Toolbar kiri
-            berisi Teks, Tabel, Gambar, Garis, Kotak, Elips, Tanda Tangan, SVG,
-            dan QR. Untuk teks panjang, aktifkan{" "}
-            <span className="font-semibold text-slate-700">Overflow: expand</span>{" "}
-            di panel kanan. Klik{" "}
-            <span className="font-semibold text-slate-700">Simpan ke proyek</span>{" "}
-            agar hasilnya dipakai generator PDF. Halaman ini hanya aktif saat
-            development.
-          </p>
+      {!embedded && (
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <Link
+              href={`/dev/paper-lab?model=${model}`}
+              className="text-[11px] font-semibold text-slate-500 hover:text-sentra-red"
+            >
+              ← Lab PDF
+            </Link>
+            <h1 className="mt-1 text-xl font-bold tracking-tight text-slate-900">
+              Editor Template pdfme
+            </h1>
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
+              Semua elemen—termasuk kop logo, kotak model, label, tabel, dan
+              isian—adalah field pdfme yang bisa digeser dan diedit. Toolbar kiri
+              berisi Teks, Tabel, Gambar, Garis, Kotak, Elips, Tanda Tangan, SVG,
+              dan QR. Untuk teks panjang, aktifkan{" "}
+              <span className="font-semibold text-slate-700">Overflow: expand</span>{" "}
+              di panel kanan. Klik{" "}
+              <span className="font-semibold text-slate-700">Simpan ke proyek</span>{" "}
+              agar hasilnya dipakai generator PDF. Halaman ini hanya aktif saat
+              development.
+            </p>
+          </div>
         </div>
+      )}
 
-        <div className="flex flex-wrap items-end gap-2">
+      <div className="flex flex-wrap items-end gap-2">
+        {!embedded && (
           <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600">
             Model
             <select
@@ -389,61 +424,61 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
               onChange={handleModelChange}
               className="h-8 min-w-[220px] rounded-md border border-slate-300 bg-white px-2.5 text-xs font-normal text-slate-800"
             >
-              {MODELS.map((item) => (
+              {availableModels.map((item) => (
                 <option key={item} value={item}>
                   {MODEL_LABELS[item] ?? item}
                 </option>
               ))}
             </select>
           </label>
+        )}
 
-          <Button
-            type="button"
-            size="sm"
-            variant="secondary"
-            onClick={handleDownload}
-            disabled={!ready}
-          >
-            Unduh JSON
-          </Button>
+        <Button
+          type="button"
+          size="sm"
+          variant="secondary"
+          onClick={handleDownload}
+          disabled={!ready}
+        >
+          Unduh JSON
+        </Button>
 
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/json,.json"
-            className="hidden"
-            onChange={handleImport}
-          />
-          <Button
-            type="button"
-            size="sm"
-            variant="secondary"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={!ready}
-          >
-            Impor
-          </Button>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="application/json,.json"
+          className="hidden"
+          onChange={handleImport}
+        />
+        <Button
+          type="button"
+          size="sm"
+          variant="secondary"
+          onClick={() => fileInputRef.current?.click()}
+          disabled={!ready}
+        >
+          Impor
+        </Button>
 
-          <Button
-            type="button"
-            size="sm"
-            onClick={handleSave}
-            loading={saving}
-            disabled={!ready || loading}
-          >
-            Simpan ke proyek
-          </Button>
+        <Button
+          type="button"
+          size="sm"
+          onClick={handleSave}
+          loading={saving}
+          disabled={!ready || loading}
+        >
+          Simpan ke proyek
+        </Button>
 
-          <Button
-            type="button"
-            size="sm"
-            variant="ghost"
-            onClick={handleReset}
-            disabled={!ready}
-          >
-            Reset
-          </Button>
-        </div>
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          onClick={handleReset}
+          disabled={!ready}
+        >
+          Reset
+        </Button>
       </div>
 
       <div
@@ -453,12 +488,18 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
         <span
           className={cn(
             "rounded-full px-2 py-0.5 font-semibold",
-            source === "project"
+            source === "saved"
               ? "bg-emerald-50 text-emerald-700"
-              : "bg-slate-100 text-slate-600",
+              : source === "project"
+                ? "bg-sky-50 text-sky-700"
+                : "bg-slate-100 text-slate-600",
           )}
         >
-          {source === "project" ? "Template proyek" : "Template bawaan"}
+          {source === "saved"
+            ? "Template tersimpan"
+            : source === "project"
+              ? "Template proyek"
+              : "Template bawaan"}
         </span>
         <span className="rounded-full bg-slate-100 px-2 py-0.5 font-semibold">
           {fieldCount} field
@@ -481,7 +522,7 @@ export function PaperTemplateEditor({ initialModel }: { initialModel?: string })
         )}
         {status.kind === "idle" && (
           <span className="ml-auto text-slate-400">
-            Hasil edit disimpan ke public/paper-templates/{model}/template.json
+            Hasil edit disimpan ke pengaturan template aplikasi
           </span>
         )}
       </div>

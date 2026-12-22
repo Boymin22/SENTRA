@@ -29,6 +29,7 @@ test("editor template pdfme memuat blangko dan field B3", async ({ page }) => {
 
     // Pastikan tidak ada template tersimpan dari sesi pengembangan sebelumnya.
     await page.request.delete("/api/dev/paper-templates/B3");
+    await page.request.delete("/api/paper-templates/B3");
 
     await page.goto("/dev/paper-editor?model=B3");
     const editor = page.getByTestId("paper-template-editor");
@@ -78,6 +79,7 @@ test("editor template pdfme memuat B1 dua halaman", async ({ page }) => {
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
 
+  await page.request.delete("/api/paper-templates/B1");
   await page.goto("/dev/paper-editor?model=B1");
   const editor = page.getByTestId("paper-template-editor");
   await expect(editor).toHaveAttribute("data-ready", "true", {
@@ -115,6 +117,7 @@ test("editor template pdfme memuat B3.1 Tanda Bukti Perbaikan Laporan", async ({
   await page.getByRole("button", { name: "Masuk" }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
 
+  await page.request.delete("/api/paper-templates/B3_1");
   await page.goto("/dev/paper-editor?model=B3_1");
   const editor = page.getByTestId("paper-template-editor");
   await expect(editor).toHaveAttribute("data-ready", "true", {
