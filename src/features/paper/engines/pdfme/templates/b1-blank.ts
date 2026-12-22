@@ -144,7 +144,6 @@ const PAGE_1: PdfmeField[] = [
   textField("judul", "FORMULIR LAPORAN", 72.5, 34.75, 70, 6.2, {
     serif: true,
     align: "center",
-    underline: true,
   }),
 
   textField("nomor_label", "Nomor", 78.6, 41.95, 14.5, 5.8, {

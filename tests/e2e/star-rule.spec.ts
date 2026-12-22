@@ -713,7 +713,15 @@ test("aturan bintang: field kosong mempertahankan bintang, terisi menghilangkann
 });
 
 test("PDF B.1: bintang nomor hilang setelah diisi, bintang label tetap", async () => {
+  const judul = PDFME_TEMPLATES.B1.fields[0].find(
+    (field) => field.name === "judul",
+  ) as { underline?: boolean } | undefined;
+  expect(judul).toBeTruthy();
+  expect(judul?.underline).toBeUndefined();
+
   const blank = (await pdfLines(await buildPdf("B1", {}))).join("\n");
+  expect(blank).toContain("FORMULIR LAPORAN");
+  expect(blank).not.toContain("SIMULASI");
   expect(blank).toContain("Nomor : *");
   expect(blank).toContain("E-Mail** :");
   expect(blank).toContain("saksi.***");
