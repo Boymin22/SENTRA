@@ -15,7 +15,7 @@ function str(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-/** Field isian dengan garis bawah; nilai kosong tetap berupa spasi agar garis tetap tercetak. */
+/** Field isian tanpa garis bawah; nilai kosong tetap berupa spasi. */
 function inputField(
   name: string,
   x: number,
@@ -27,7 +27,6 @@ function inputField(
     fontSize?: number;
     lineHeight?: number;
     overflow?: "visible" | "expand";
-    bottomBorder?: boolean;
     valign?: "top" | "middle" | "bottom";
   } = {},
 ): PdfmeField {
@@ -37,7 +36,6 @@ function inputField(
     valign: options.valign ?? "middle",
     lineHeight: options.lineHeight ?? 1.1,
     overflow: options.overflow ?? "expand",
-    bottomBorder: options.bottomBorder ?? true,
   });
 }
 
@@ -155,16 +153,7 @@ const PAGE_1: PdfmeField[] = [
     lineHeight: 1.12,
     valign: "top",
     overflow: "visible",
-    bottomBorder: false,
   }),
-  {
-    name: "nomor_garis",
-    type: "line",
-    position: { x: 96.9, y: 47.2 },
-    width: 36.2,
-    height: 0.25,
-    color: "#000000",
-  } as PdfmeField,
 
   // 1. Identitas Pelapor
   ...sectionHeading("1", "1.", "Identitas Pelapor", 64.8),
@@ -370,7 +359,6 @@ const PAGE_2: PdfmeField[] = [
     valign: "top",
     lineHeight: 1.17,
     overflow: "expand",
-    bottomBorder: false,
   }),
 
   // Dilaporkan di
@@ -378,19 +366,16 @@ const PAGE_2: PdfmeField[] = [
   textField("colon_dilaporkan_di", ":", 65.0, rowY(108.3, 0.45), 2.5, 4.6),
   inputField("dilaporkan_di", 68.0, rowY(108.3, 0.45), 120, 4.6, {
     lineHeight: 1,
-    bottomBorder: false,
   }),
   textField("label_tanggal", "Hari dan Tanggal", 22.1, rowY(113.2, 0.45), 40, 4.6),
   textField("colon_tanggal", ":", 65.0, rowY(113.2, 0.45), 2.5, 4.6),
   inputField("tanggal", 68.0, rowY(113.2, 0.45), 90, 4.6, {
     lineHeight: 1,
-    bottomBorder: false,
   }),
   textField("label_dilaporkan_pukul", "Pukul", 22.1, rowY(118.0, 0.45), 40, 4.6),
   textField("colon_dilaporkan_pukul", ":", 65.0, rowY(118.0, 0.45), 2.5, 4.6),
   inputField("dilaporkan_pukul", 68.0, rowY(118.0, 0.45), 60, 4.6, {
     lineHeight: 1,
-    bottomBorder: false,
   }),
 
   // Pernyataan

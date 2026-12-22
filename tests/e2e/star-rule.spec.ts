@@ -719,6 +719,18 @@ test("PDF B.1: bintang nomor hilang setelah diisi, bintang label tetap", async (
   expect(judul).toBeTruthy();
   expect(judul?.underline).toBeUndefined();
 
+  // B.1 tampil tanpa garis-garis: tidak ada field garis maupun garis bawah isian.
+  const b1Fields = PDFME_TEMPLATES.B1.fields.flat();
+  expect(b1Fields.filter((field) => field.type === "line")).toHaveLength(0);
+  expect(
+    b1Fields.filter(
+      (field) =>
+        field.borderWidth &&
+        typeof field.borderWidth === "object" &&
+        (field.borderWidth as { bottom?: number }).bottom,
+    ),
+  ).toHaveLength(0);
+
   const blank = (await pdfLines(await buildPdf("B1", {}))).join("\n");
   expect(blank).toContain("FORMULIR LAPORAN");
   expect(blank).not.toContain("SIMULASI");
