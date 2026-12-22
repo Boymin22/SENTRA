@@ -849,6 +849,20 @@ const PSPP26: PaperSample = {
   },
 };
 
+const PSPP27: PaperSample = {
+  model: "PSPP27",
+  label:
+    "PSPP 27 — Buku Pencatatan Penyelesaian Sengketa Antarpeserta Pemilu",
+  mustContain: "Pemohon",
+  data: {
+    nomor: "001/PS.REG/Kota Pasuruan/I/2026",
+    pelapor: "Pemohon Contoh",
+    pspp27_buku:
+      "001/CAT/2026 | 12 Januari 2026 | Sengketa kepengurusan | Pemohon Contoh | Termohon Contoh | Mediasi | Sepakat | Selesai\n" +
+      "002/CAT/2026 | 13 Februari 2026 | Sengketa pencalonan | Pemohon Kedua | KPU Kota Pasuruan | Adjudikasi | Dikabulkan | Selesai",
+  },
+};
+
 export const PAPER_SAMPLES: PaperSample[] = [
   B1,
   B3,
@@ -878,6 +892,7 @@ export const PAPER_SAMPLES: PaperSample[] = [
   PSPP24,
   PSPP25,
   PSPP26,
+  PSPP27,
 ];
 
 export function getPaperSample(model: string) {

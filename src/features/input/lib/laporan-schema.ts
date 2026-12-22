@@ -2851,6 +2851,48 @@ LAPORAN_FORM_SCHEMAS.PSPP25 = [
   },
 ];
 
+LAPORAN_FORM_SCHEMAS.PSPP27 = [
+  {
+    title: "Identitas Arsip",
+    fields: [
+      {
+        key: "pelapor",
+        label: "Nama Pemohon / Termohon / Pihak Terkait (untuk arsip)",
+        type: "text",
+        span: 2,
+        hint: "Dipakai untuk pengelompokan arsip; tidak dicetak di PDF.",
+      },
+    ],
+  },
+  {
+    title: "Nomor Register",
+    fields: [
+      {
+        key: "nomor",
+        label: "Nomor Register Permohonan",
+        type: "text",
+        span: 2,
+        placeholder: "Contoh: 001/PS.REG/Kota Pasuruan/I/2026",
+      },
+    ],
+  },
+  {
+    title: "Buku Pencatatan Penyelesaian Sengketa Antarpeserta Pemilu",
+    fields: [
+      {
+        key: "pspp27_buku",
+        label: "Baris pencatatan (satu baris per penyelesaian sengketa)",
+        type: "textarea",
+        span: 2,
+        rows: 6,
+        placeholder:
+          "Satu baris: Nomor Pencatatan | Tanggal Penerimaan | Perihal sengketa | Pemohon | Termohon | Hasil Penyelesaian | Putusan | Keterangan",
+        hint: "Pisahkan kolom dengan tanda |. Nomor urut terisi otomatis; baris bertambah otomatis di tabel PDF.",
+      },
+    ],
+  },
+];
+
 LAPORAN_FORM_SCHEMAS.PSPP26 = [
   {
     title: "Identitas Arsip",
