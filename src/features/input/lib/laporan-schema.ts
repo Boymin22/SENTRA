@@ -173,7 +173,7 @@ export const LAPORAN_FORM_SCHEMAS: LaporanSchemas = {
           type: "text",
           span: 2,
           placeholder: "https://drive.google.com/...",
-          hint: "Tempel tautan Google Drive untuk bukti a; tautan ikut dicetak pada baris Bukti a.",
+          hint: "Tempel tautan Google Drive untuk bukti a; tautan dicetak pada halaman Lampiran Alat Bukti.",
         },
         { key: "bukti_b", label: "Bukti b", type: "text", span: 2 },
       ],

@@ -123,15 +123,14 @@ test("aturan bintang: field kosong mempertahankan bintang, terisi menghilangkann
     bukti_a: "Foto dokumentasi",
     bukti_a_drive: "https://drive.google.com/drive/folders/abc",
   });
-  expect(b1Drive.bukti_a).toBe(
-    "Foto dokumentasi — https://drive.google.com/drive/folders/abc",
+  expect(b1Drive.bukti_a).toBe("Foto dokumentasi");
+  expect(b1Drive.bukti_a_drive).toBe(
+    "https://drive.google.com/drive/folders/abc",
   );
   const b1DriveOnly = mapped("B1", {
     bukti_a_drive: "https://drive.google.com/file/d/xyz/view",
   });
-  expect(b1DriveOnly.bukti_a).toBe(
-    "https://drive.google.com/file/d/xyz/view",
-  );
+  expect(b1DriveOnly.bukti_a).toBe(" ");
 
   // B.3 — bintang menempel pada nomor dan tempat/tanggal.
   const b3Blank = mapped("B3", {});

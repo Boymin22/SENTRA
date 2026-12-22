@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import fs from "node:fs";
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
 test("input B.1 pdfme menampilkan form dan pratinjau dua halaman", async ({ page }) => {
   test.setTimeout(90_000);
@@ -200,6 +202,36 @@ test("input B.1 pelanggaran menyimpan foto bukti dan link Google Drive Bukti a",
     await expect(
       page.getByTestId("paper-pdf-canvas").locator("canvas"),
     ).toHaveCount(3, { timeout: 30_000 });
+
+    const downloadPromise = page.waitForEvent("download", { timeout: 60_000 });
+    await page.getByRole("button", { name: "Unduh PDF" }).click();
+    const download = await downloadPromise;
+    const pdfPath = await download.path();
+    expect(pdfPath).not.toBeNull();
+    const pdfBytes = new Uint8Array(fs.readFileSync(pdfPath!));
+    const pdfDoc = await getDocument({
+      data: pdfBytes,
+      useSystemFonts: true,
+    }).promise;
+    expect(pdfDoc.numPages).toBe(3);
+
+    const pageTexts: string[] = [];
+    for (let pageNumber = 1; pageNumber <= pdfDoc.numPages; pageNumber += 1) {
+      const pdfPage = await pdfDoc.getPage(pageNumber);
+      const content = await pdfPage.getTextContent();
+      pageTexts.push(
+        content.items
+          .map((item) => ("str" in item ? item.str : ""))
+          .join(" "),
+      );
+    }
+    await pdfDoc.cleanup();
+
+    // Link Google Drive hanya dicetak di halaman lampiran, bukan di B.1.
+    expect(pageTexts[0]).not.toContain(driveUrl);
+    expect(pageTexts[2]).toContain("LAMPIRAN ALAT BUKTI");
+    expect(pageTexts[2]).toContain(driveUrl);
+    expect(pageTexts[2]).toContain("Foto lokasi pemasangan APK");
   } finally {
     await page.request.delete(`/api/documents/${created.id}`);
   }

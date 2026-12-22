@@ -50,11 +50,11 @@ async function fetchImageDataUrl(url: string): Promise<string | null> {
 }
 
 /**
- * Halaman lampiran foto bukti.
+ * Halaman lampiran alat bukti.
  *
- * Satu halaman memuat maksimal empat foto (susunan 2 x 2) supaya foto cukup
- * besar untuk dicetak. Halaman ini hanya ditambahkan bila dokumen punya foto
- * bukti yang sudah tersimpan di R2.
+ * Satu halaman memuat maksimal empat foto (susunan 2 x 2) dan tautan Google
+ * Drive Bukti a bila diisi. Halaman ini hanya ditambahkan bila dokumen punya
+ * foto bukti atau tautan Google Drive.
  */
 function lampiranPhotoPage(
   items: Array<{ dataUrl: string; caption: string }>,
@@ -62,23 +62,36 @@ function lampiranPhotoPage(
   startIndex: number,
   pageWidth: number,
   pageHeight: number,
+  driveUrl: string,
 ): { page: PdfmeField[]; input: Record<string, string> } {
   const marginX = 22;
   const contentWidth = pageWidth - marginX * 2;
   const columnGap = 12;
   const photoWidth = (contentWidth - columnGap) / 2;
-  const photoHeight = 80;
+  const hasDrive = driveUrl.length > 0;
+  const photoHeight = hasDrive ? 70 : 80;
+  const photosTop = hasDrive ? 66 : 40;
   const secondColumnX = marginX + photoWidth + columnGap;
+  const pageKey = `lampiran_${pageNumber}`;
+  const subjudul = hasDrive
+    ? items.length > 0
+      ? "DOKUMENTASI FOTO BUKTI & TAUTAN GOOGLE DRIVE"
+      : "TAUTAN BUKTI GOOGLE DRIVE"
+    : "DOKUMENTASI FOTO BUKTI";
 
   const page: PdfmeField[] = [
-    textField("lampiran_judul", "LAMPIRAN ALAT BUKTI", marginX, 16, contentWidth, 9, {
-      fontSize: 14,
-      bold: true,
-      align: "center",
-    }),
     textField(
-      "lampiran_subjudul",
-      "DOKUMENTASI FOTO BUKTI",
+      `${pageKey}_judul`,
+      "LAMPIRAN ALAT BUKTI",
+      marginX,
+      16,
+      contentWidth,
+      9,
+      { fontSize: 14, bold: true, align: "center" },
+    ),
+    textField(
+      `${pageKey}_subjudul`,
+      subjudul,
       marginX,
       26,
       contentWidth,
@@ -88,17 +101,42 @@ function lampiranPhotoPage(
   ];
   const input: Record<string, string> = {};
 
+  if (hasDrive) {
+    page.push(
+      textField(
+        `${pageKey}_drive_label`,
+        "Link Google Drive Bukti a:",
+        marginX,
+        38,
+        contentWidth,
+        6,
+        { fontSize: 10, bold: true },
+      ),
+    );
+    page.push(
+      textField(
+        `${pageKey}_drive_url`,
+        driveUrl,
+        marginX,
+        45,
+        contentWidth,
+        16,
+        { fontSize: 9, lineHeight: 1.2, overflow: "expand", valign: "top" },
+      ),
+    );
+  }
+
   const positions = [
-    { x: marginX, y: 40 },
-    { x: secondColumnX, y: 40 },
-    { x: marginX, y: 145 },
-    { x: secondColumnX, y: 145 },
+    { x: marginX, y: photosTop },
+    { x: secondColumnX, y: photosTop },
+    { x: marginX, y: photosTop + photoHeight + 25 },
+    { x: secondColumnX, y: photosTop + photoHeight + 25 },
   ];
 
   items.forEach((item, index) => {
     const pos = positions[index] ?? positions[0];
-    const imageName = `lampiran_foto_${index + 1}`;
-    const captionName = `lampiran_caption_${index + 1}`;
+    const imageName = `${pageKey}_foto_${index + 1}`;
+    const captionName = `${pageKey}_caption_${index + 1}`;
     const captionY = pos.y + photoHeight + 3;
     const fallbackCaption = `Foto Bukti ${startIndex + index + 1}`;
 
@@ -127,8 +165,8 @@ function lampiranPhotoPage(
 
   page.push(
     textField(
-      "lampiran_footer",
-      `Lampiran Foto Bukti — Halaman ${pageNumber}`,
+      `${pageKey}_footer`,
+      `Lampiran Alat Bukti — Halaman ${pageNumber}`,
       marginX,
       pageHeight - 16,
       contentWidth,
@@ -181,6 +219,7 @@ export async function generatePdfmeBlob(
 
   const schemas = [...resolved.fields];
   const fotoBukti = readFotoBukti(data);
+  const driveUrl = str(data.bukti_a_drive);
   const blankBase =
     definition.pageSize ??
     (basePdf &&
@@ -191,7 +230,7 @@ export async function generatePdfmeBlob(
       : null);
   const lampiranInput: Record<string, string> = {};
 
-  if (fotoBukti.length > 0 && blankBase) {
+  if ((fotoBukti.length > 0 || driveUrl) && blankBase) {
     const withData = (
       await Promise.all(
         fotoBukti.map(async (item) => {
@@ -208,14 +247,19 @@ export async function generatePdfmeBlob(
       (item): item is { dataUrl: string; caption: string } => item !== null,
     );
 
-    for (let index = 0; index < withData.length; index += 4) {
-      const pageNumber = Math.floor(index / 4) + 1;
+    const totalPages =
+      withData.length > 0 || driveUrl
+        ? Math.max(1, Math.ceil(withData.length / 4))
+        : 0;
+    for (let pageIndex = 0; pageIndex < totalPages; pageIndex += 1) {
+      const start = pageIndex * 4;
       const { page, input } = lampiranPhotoPage(
-        withData.slice(index, index + 4),
-        pageNumber,
-        index,
+        withData.slice(start, start + 4),
+        pageIndex + 1,
+        start,
         blankBase.width,
         blankBase.height,
+        pageIndex === 0 ? driveUrl : "",
       );
       schemas.push(page);
       Object.assign(lampiranInput, input);
@@ -233,7 +277,7 @@ export async function generatePdfmeBlob(
    * tetap tercetak walaupun formulir tidak mengirim nilai untuk field itu.
    */
   const defaultContent = Object.fromEntries(
-    resolved.fields
+    schemas
       .flat()
       .filter(
         (field) =>
