@@ -1,6 +1,3 @@
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { SESSION_COOKIE, getSessionUser } from "@/lib/session";
 import { getLoginAppearance } from "@/server/repositories/login-appearance";
 import {
   getActiveLoginBackgroundId,
@@ -9,14 +6,6 @@ import {
 import { LoginForm } from "@/features/auth/components/LoginForm";
 
 export default async function LoginPage() {
-  const store = await cookies();
-  const token = store.get(SESSION_COOKIE)?.value;
-  const user = await getSessionUser(token);
-
-  if (user) {
-    redirect("/dashboard");
-  }
-
   const [appearance, photos, activeId] = await Promise.all([
     getLoginAppearance(),
     getLoginBackgroundPhotos(),
