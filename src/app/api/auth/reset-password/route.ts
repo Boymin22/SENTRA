@@ -1,85 +1,82 @@
 import { getDB } from "@/lib/cloudflare";
-import { normalizeEmail } from "@/lib/email-address";
-import { hashPassword, verifyPassword } from "@/lib/password";
+import { hashPassword } from "@/lib/password";
+import { hashToken } from "@/lib/session";
 import { fail, ok } from "@/server/http/json";
 
-const MAX_ATTEMPTS = 5;
-
-/** POST /api/auth/reset-password — tukar OTP dengan sandi baru. */
+/**
+ * POST /api/auth/reset-password
+ *
+ * Mengganti sandi berdasarkan token pemulihan yang diterbitkan setelah
+ * verifikasi akun Google pemilik website. Tidak ada jalur OTP email.
+ */
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as {
-      email?: string;
-      otp?: string;
+    const body = (await request.json().catch(() => null)) as {
+      token?: string;
+      username?: string;
       password?: string;
-    };
+    } | null;
 
-    const email = normalizeEmail(body?.email);
-    const otp = String(body?.otp ?? "").trim();
+    const token = String(body?.token ?? "").trim();
+    const username = String(body?.username ?? "").trim();
     const password = String(body?.password ?? "");
 
-    if (!email || !otp || !password) {
-      return fail("Email, kode OTP, dan sandi baru wajib diisi.", 400);
-    }
-
-    if (!/^\d{6}$/.test(otp)) {
-      return fail("Kode OTP harus 6 angka.", 400);
+    if (!token || !username || !password) {
+      return fail("Token pemulihan, username, dan sandi baru wajib diisi.", 400);
     }
 
     if (password.length < 6) {
       return fail("Sandi baru minimal 6 karakter.", 400);
     }
 
-    const invalid = fail("Kode OTP tidak valid atau sudah kedaluwarsa.", 400);
-
+    const tokenHash = await hashToken(token);
     const db = await getDB();
-    const user = await db
+
+    const recovery = await db
       .prepare(
-        `SELECT u.id, ue.email
-           FROM user_emails ue
-           JOIN users u ON u.id = ue.user_id
-          WHERE ue.email = ? COLLATE NOCASE AND u.aktif = 1
+        `SELECT token_hash, email, expires_at, used_at
+           FROM recovery_tokens
+          WHERE token_hash = ?
           LIMIT 1`,
       )
-      .bind(email)
-      .first<{ id: number; email: string }>();
-
-    if (!user) return invalid;
-
-    const record = await db
-      .prepare(
-        `SELECT id, otp_hash, expires_at, attempts
-           FROM password_reset_otps
-          WHERE user_id = ? AND used_at IS NULL
-          ORDER BY id DESC LIMIT 1`,
-      )
-      .bind(user.id)
+      .bind(tokenHash)
       .first<{
-        id: number;
-        otp_hash: string;
+        token_hash: string;
+        email: string;
         expires_at: string;
-        attempts: number;
+        used_at: string | null;
       }>();
 
-    if (!record) return invalid;
+    const invalid = fail(
+      "Sesi pemulihan tidak valid atau sudah kedaluwarsa. Verifikasi ulang akun Google.",
+      400,
+    );
 
-    if (new Date(record.expires_at).getTime() < Date.now()) {
-      return fail("Kode OTP sudah kedaluwarsa. Minta kode baru.", 400);
-    }
+    if (!recovery || recovery.used_at) return invalid;
 
-    if (record.attempts >= MAX_ATTEMPTS) {
-      return fail("Terlalu banyak percobaan. Minta kode OTP baru.", 429);
-    }
-
-    const valid = await verifyPassword(otp, record.otp_hash);
-    if (!valid) {
+    if (new Date(recovery.expires_at).getTime() < Date.now()) {
       await db
-        .prepare(
-          "UPDATE password_reset_otps SET attempts = attempts + 1 WHERE id = ?",
-        )
-        .bind(record.id)
+        .prepare("DELETE FROM recovery_tokens WHERE token_hash = ?")
+        .bind(tokenHash)
         .run();
-      return invalid;
+      return fail(
+        "Sesi pemulihan sudah kedaluwarsa. Verifikasi ulang akun Google.",
+        400,
+      );
+    }
+
+    const user = await db
+      .prepare(
+        `SELECT id, username
+           FROM users
+          WHERE username = ? COLLATE NOCASE AND aktif = 1
+          LIMIT 1`,
+      )
+      .bind(username)
+      .first<{ id: number; username: string }>();
+
+    if (!user) {
+      return fail("Akun petugas yang akan direset tidak ditemukan.", 404);
     }
 
     const passwordHash = await hashPassword(password);
@@ -94,26 +91,17 @@ export async function POST(request: Request) {
       .run();
 
     await db
-      .prepare("UPDATE password_reset_otps SET used_at = ? WHERE id = ?")
-      .bind(new Date().toISOString(), record.id)
-      .run();
-
-    // Email terbukti bisa menerima OTP.
-    await db
-      .prepare(
-        "UPDATE user_emails SET verified = 1, updated_at = datetime('now') WHERE user_id = ?",
-      )
-      .bind(user.id)
+      .prepare("UPDATE recovery_tokens SET used_at = ? WHERE token_hash = ?")
+      .bind(new Date().toISOString(), tokenHash)
       .run();
 
     // Semua sesi lama dicabut setelah sandi berubah.
     await db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id).run();
-    await db
-      .prepare("DELETE FROM password_reset_otps WHERE user_id = ?")
-      .bind(user.id)
-      .run();
 
-    return ok({ message: "Sandi berhasil diperbarui. Silakan masuk kembali." });
+    return ok({
+      message: "Sandi berhasil diperbarui. Silakan masuk kembali.",
+      username: user.username,
+    });
   } catch (error) {
     console.error("[reset-password] gagal:", error);
     return fail("Gagal mengubah sandi.", 500);

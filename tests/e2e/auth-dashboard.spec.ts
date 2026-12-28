@@ -13,7 +13,18 @@ test("login React lalu dashboard memuat data", async ({ page }) => {
 
   await expect(
     page.getByRole("button", { name: "Lupa sandi?" }),
-  ).toHaveCount(0);
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "Lupa sandi?" }).click();
+  await expect(
+    page.getByText(/Hanya bawasluppps04@gmail\.com yang berhak/),
+  ).toBeVisible();
+  await expect(page.getByText(/Login Google belum dikonfigurasi/)).toBeVisible();
+
+  await page.getByRole("button", { name: "Kembali ke login" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Masuk ke SENTRA" }),
+  ).toBeVisible();
 
   await page.getByLabel("Email atau username").fill("admin_sentra");
   await page.locator("#password").fill("bawaslu2026");

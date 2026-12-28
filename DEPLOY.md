@@ -98,22 +98,37 @@ Untuk mencoba hasil build di lingkungan Workerd (mirip produksi) tanpa deploy:
 npm run preview
 ```
 
-### Secret email (OTP & notifikasi)
+### Pemulihan & penggantian sandi (akun Google pemilik website)
 
-Email memakai Web App Google Apps Script. Daftarkan dua secret berikut
-sebelum atau sesudah deploy:
+Penggantian sandi tidak memakai OTP email. Halaman **Lupa sandi?** dan menu
+**Akun Petugas** meminta verifikasi akun Google pemilik website terlebih
+dahulu. Hanya email `bawasluppps04@gmail.com` yang diizinkan.
+
+1. Buat **OAuth 2.0 Client ID** jenis *Web application* di Google Cloud
+   Console dengan akun `bawasluppps04@gmail.com`.
+2. Tambahkan *Authorized JavaScript origins*:
+   - `https://sentra.sentra-bawaslu-pasuruan.workers.dev`
+   - `http://localhost:3000` (untuk pengembangan lokal)
+3. Simpan Client ID sebagai secret Cloudflare:
 
 ```bash
-npx wrangler secret put GAS_EMAIL_URL
-npx wrangler secret put GAS_EMAIL_SECRET
+npx wrangler secret put GOOGLE_CLIENT_ID
 ```
 
-Setelah menambah tabel email/OTP di `db/schema.sql`, terapkan ulang skema
-database produksi:
+Opsional, ubah email yang diizinkan (default `bawasluppps04@gmail.com`):
+
+```bash
+npx wrangler secret put RECOVERY_ALLOWED_EMAIL
+```
+
+4. Terapkan skema database terbaru (menambah tabel `recovery_tokens`):
 
 ```bash
 npm run db:migrate:remote
 ```
+
+Catatan: `GAS_EMAIL_URL` dan `GAS_EMAIL_SECRET` hanya dipakai untuk fitur
+notifikasi email, bukan untuk reset sandi.
 
 ---
 
@@ -165,6 +180,7 @@ npm run db:migrate:remote
 | `document_files` | Metadata berkas; file fisiknya di R2 |
 | `settings` | Pengaturan aplikasi (key/value) |
 | `staff_signers` | Daftar nama penanda tangan |
+| `recovery_tokens` | Token sementara hasil verifikasi akun Google untuk ganti sandi |
 
 ---
 
@@ -180,6 +196,13 @@ npm run db:migrate:remote
 ---
 
 ## 10. Mengganti password admin
+
+Cara normal: buka halaman login → **Lupa sandi?** (atau menu **Akun Petugas**
+di Pengaturan) → verifikasi akun Google `bawasluppps04@gmail.com` → isi sandi
+baru.
+
+Jika login Google belum dikonfigurasi, pemilik akun Cloudflare masih dapat
+mengganti hash password langsung lewat D1:
 
 Jalankan hash baru lalu simpan ke D1:
 

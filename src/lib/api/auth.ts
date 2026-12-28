@@ -17,23 +17,31 @@ export async function logout() {
   return apiFetch<{ ok: true }>("/api/auth/logout", { method: "POST" });
 }
 
-export async function requestPasswordOtp(email: string) {
-  return apiFetch<{ ok: true; message?: string }>(
-    "/api/auth/forgot-password",
-    {
-      method: "POST",
-      body: { email },
-    },
-  );
+/** Verifikasi ID token Google lalu terima token pemulihan singkat. */
+export async function verifyGoogleRecovery(credential: string) {
+  return apiFetch<{
+    ok: true;
+    token: string;
+    email: string;
+    expiresAt: string;
+    message?: string;
+  }>("/api/auth/google-recovery", {
+    method: "POST",
+    body: { credential },
+  });
 }
 
+/** Ganti sandi memakai token pemulihan hasil verifikasi akun Google. */
 export async function resetPassword(input: {
-  email: string;
-  otp: string;
+  token: string;
+  username: string;
   password: string;
 }) {
-  return apiFetch<{ ok: true; message?: string }>("/api/auth/reset-password", {
-    method: "POST",
-    body: input,
-  });
+  return apiFetch<{ ok: true; message?: string; username?: string }>(
+    "/api/auth/reset-password",
+    {
+      method: "POST",
+      body: input,
+    },
+  );
 }

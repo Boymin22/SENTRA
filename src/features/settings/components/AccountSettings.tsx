@@ -1,73 +1,103 @@
 "use client";
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { useState, type FormEvent } from "react";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/Card";
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
-import { changeCredentials } from "@/lib/api/credentials";
+import { GoogleSignInButton } from "@/features/auth/components/GoogleSignInButton";
+import { resetPassword, verifyGoogleRecovery } from "@/lib/api/auth";
 
-const schema = z
-  .object({
-    username: z.string().trim().min(1, "Username wajib diisi."),
-    passwordLama: z.string().min(1, "Password lama wajib diisi."),
-    passwordBaru: z.string().min(6, "Password baru minimal 6 karakter."),
-    konfirmasi: z.string().min(1, "Konfirmasi password wajib diisi."),
-  })
-  .refine((value) => value.passwordBaru === value.konfirmasi, {
-    path: ["konfirmasi"],
-    message: "Konfirmasi password tidak sama.",
-  });
-
-type Values = z.infer<typeof schema>;
-
+/**
+ * Ganti sandi hanya dapat dilakukan setelah verifikasi akun Google
+ * pemilik website. Tidak ada lagi perubahan sandi langsung dari form.
+ */
 export function AccountSettings({
   currentUsername,
+  googleClientId = "",
+  recoveryEmail = "bawasluppps04@gmail.com",
 }: {
   currentUsername: string;
+  googleClientId?: string;
+  recoveryEmail?: string;
 }) {
+  const [token, setToken] = useState("");
+  const [verifiedEmail, setVerifiedEmail] = useState("");
+  const [passwordBaru, setPasswordBaru] = useState("");
+  const [konfirmasi, setKonfirmasi] = useState("");
+  const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm<Values>({
-    resolver: zodResolver(schema),
-    defaultValues: {
-      username: currentUsername,
-      passwordLama: "",
-      passwordBaru: "",
-      konfirmasi: "",
-    },
-  });
-
-  async function onSubmit(values: Values) {
+  async function handleCredential(credential: string) {
+    setBusy(true);
     setMessage("");
     setError("");
     try {
-      await changeCredentials({
-        username: values.username,
-        passwordLama: values.passwordLama,
-        passwordBaru: values.passwordBaru,
-      });
+      const result = await verifyGoogleRecovery(credential);
+      setToken(result.token);
+      setVerifiedEmail(result.email);
       setMessage(
-        "Username dan password berhasil diperbarui. Gunakan saat login berikutnya.",
+        `Akun Google ${result.email} terverifikasi. Masukkan sandi baru untuk ${currentUsername}.`,
       );
-      reset({
-        username: values.username,
-        passwordLama: "",
-        passwordBaru: "",
-        konfirmasi: "",
-      });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal menyimpan kredensial.");
+      setToken("");
+      setVerifiedEmail("");
+      setError(
+        err instanceof Error ? err.message : "Gagal memverifikasi akun Google.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setMessage("");
+    setError("");
+
+    if (!token) {
+      setError("Verifikasi akun Google pemilik website terlebih dahulu.");
+      return;
+    }
+
+    if (passwordBaru.length < 6) {
+      setError("Password baru minimal 6 karakter.");
+      return;
+    }
+
+    if (passwordBaru !== konfirmasi) {
+      setError("Konfirmasi password tidak sama.");
+      return;
+    }
+
+    setBusy(true);
+    try {
+      await resetPassword({
+        token,
+        username: currentUsername,
+        password: passwordBaru,
+      });
+      setToken("");
+      setVerifiedEmail("");
+      setPasswordBaru("");
+      setKonfirmasi("");
+      setMessage(
+        "Password berhasil diperbarui. Semua sesi lama dicabut, silakan login kembali.",
+      );
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Gagal menyimpan password.",
+      );
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -76,49 +106,99 @@ export function AccountSettings({
       <CardHeader>
         <CardTitle>Akun Petugas</CardTitle>
         <CardDescription>
-          Ubah username dan password akun petugas. Password lama tetap
-          diperlukan untuk verifikasi.
+          Penggantian password hanya dapat dilakukan oleh pemilik akun Google{" "}
+          <strong>{recoveryEmail}</strong> melalui verifikasi Google.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {message && <Alert tone="success">{message}</Alert>}
         {error && <Alert tone="error">{error}</Alert>}
 
-        <form className="grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit(onSubmit)} noValidate>
-          <Field label="Username" htmlFor="accountUsername" error={errors.username?.message}>
-            <Input id="accountUsername" autoComplete="username" {...register("username")} />
-          </Field>
-          <Field label="Password Lama" htmlFor="accountPasswordLama" error={errors.passwordLama?.message}>
-            <Input
-              id="accountPasswordLama"
-              type="password"
-              autoComplete="current-password"
-              {...register("passwordLama")}
-            />
-          </Field>
-          <Field label="Password Baru" htmlFor="accountPasswordBaru" error={errors.passwordBaru?.message}>
-            <Input
-              id="accountPasswordBaru"
-              type="password"
-              autoComplete="new-password"
-              {...register("passwordBaru")}
-            />
-          </Field>
-          <Field label="Ulangi Password Baru" htmlFor="accountKonfirmasi" error={errors.konfirmasi?.message}>
-            <Input
-              id="accountKonfirmasi"
-              type="password"
-              autoComplete="new-password"
-              {...register("konfirmasi")}
-            />
-          </Field>
-          <div className="sm:col-span-2">
-            <Button type="submit" loading={isSubmitting}>
-              <i className="fa-solid fa-floppy-disk text-xs" aria-hidden />
-              Simpan Akun
-            </Button>
+        <div className="rounded-md border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs text-slate-700">
+          Username aktif: <strong>{currentUsername}</strong>
+        </div>
+
+        {!token ? (
+          <div className="space-y-3">
+            <p className="text-xs leading-relaxed text-slate-600">
+              Masuk dengan akun Google pemilik website untuk membuka form
+              penggantian password.
+            </p>
+            {googleClientId ? (
+              <GoogleSignInButton
+                clientId={googleClientId}
+                onCredential={handleCredential}
+                onError={(msg) => setError(msg)}
+                disabled={busy}
+              />
+            ) : (
+              <Alert tone="warning">
+                Login Google belum dikonfigurasi. Isi secret{" "}
+                <strong>GOOGLE_CLIENT_ID</strong> di Cloudflare agar form
+                penggantian password aktif.
+              </Alert>
+            )}
+            {busy && (
+              <p className="text-[11px] text-slate-500">
+                Memverifikasi akun Google...
+              </p>
+            )}
           </div>
-        </form>
+        ) : (
+          <form
+            className="grid gap-4 sm:grid-cols-2"
+            onSubmit={onSubmit}
+            noValidate
+          >
+            <div className="sm:col-span-2">
+              <Alert tone="info">
+                Terverifikasi sebagai <strong>{verifiedEmail}</strong>. Sandi
+                baru akan diterapkan ke akun <strong>{currentUsername}</strong>.
+              </Alert>
+            </div>
+            <Field label="Password Baru" htmlFor="accountPasswordBaru">
+              <Input
+                id="accountPasswordBaru"
+                type="password"
+                autoComplete="new-password"
+                value={passwordBaru}
+                onChange={(event) => setPasswordBaru(event.target.value)}
+                disabled={busy}
+              />
+            </Field>
+            <Field label="Ulangi Password Baru" htmlFor="accountKonfirmasi">
+              <Input
+                id="accountKonfirmasi"
+                type="password"
+                autoComplete="new-password"
+                value={konfirmasi}
+                onChange={(event) => setKonfirmasi(event.target.value)}
+                disabled={busy}
+              />
+            </Field>
+            <div className="flex flex-wrap gap-2 sm:col-span-2">
+              <Button type="submit" loading={busy}>
+                <i className="fa-solid fa-floppy-disk text-xs" aria-hidden />
+                Simpan Password Baru
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={busy}
+                onClick={() => {
+                  setToken("");
+                  setVerifiedEmail("");
+                  setPasswordBaru("");
+                  setKonfirmasi("");
+                  setMessage("");
+                  setError("");
+                }}
+              >
+                Batal
+              </Button>
+            </div>
+          </form>
+        )}
       </CardContent>
     </Card>
   );

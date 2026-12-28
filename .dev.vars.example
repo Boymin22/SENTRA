@@ -6,3 +6,9 @@ GAS_EMAIL_URL="https://script.google.com/macros/s/GANTI_DEPLOYMENT_ID/exec"
 
 # Token rahasia yang harus sama dengan token di skrip Apps Script.
 GAS_EMAIL_SECRET="ganti-dengan-token-rahasia"
+
+# OAuth Client ID Google (Web) untuk verifikasi pemulihan sandi.
+GOOGLE_CLIENT_ID="ganti-dengan-client-id.apps.googleusercontent.com"
+
+# Satu-satunya email Google yang boleh mengganti/menghapus sandi.
+RECOVERY_ALLOWED_EMAIL="bawasluppps04@gmail.com"

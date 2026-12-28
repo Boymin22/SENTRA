@@ -6,7 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
 import { ApiError } from "@/lib/api/client";
-import { login, requestPasswordOtp, resetPassword } from "@/lib/api/auth";
+import { login, resetPassword, verifyGoogleRecovery } from "@/lib/api/auth";
+import { GoogleSignInButton } from "./GoogleSignInButton";
 import {
   LOGIN_SOUND_STORAGE_KEY,
   playLoginSound,
@@ -20,7 +21,7 @@ const schema = z.object({
 
 type LoginValues = z.infer<typeof schema>;
 type Mode = "login" | "reset";
-type ResetStep = "email" | "otp";
+type ResetStep = "google" | "password";
 type Phase = "idle" | "verifying" | "success" | "error";
 
 const REMEMBER_KEY = "sentra_login_identifier";
@@ -39,6 +40,8 @@ interface LoginFormProps {
   website?: string;
   backgrounds?: LoginBackgroundPhoto[];
   activeBackgroundId?: string | null;
+  googleClientId?: string;
+  recoveryEmail?: string;
 }
 
 const DEFAULT_HEADING =
@@ -312,6 +315,8 @@ export function LoginForm({
   website,
   backgrounds = [],
   activeBackgroundId,
+  googleClientId = "",
+  recoveryEmail = "bawasluppps04@gmail.com",
 }: LoginFormProps) {
   const router = useRouter();
   const slides = backgrounds.filter((photo) => Boolean(photo?.url));
@@ -331,9 +336,9 @@ export function LoginForm({
   const [soundOn, setSoundOn] = useState(true);
 
   const [mode, setMode] = useState<Mode>("login");
-  const [resetStep, setResetStep] = useState<ResetStep>("email");
-  const [resetEmail, setResetEmail] = useState("");
-  const [resetOtp, setResetOtp] = useState("");
+  const [resetStep, setResetStep] = useState<ResetStep>("google");
+  const [resetToken, setResetToken] = useState("");
+  const [resetUsername, setResetUsername] = useState("admin_sentra");
   const [resetPasswordValue, setResetPasswordValue] = useState("");
   const [resetConfirm, setResetConfirm] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
@@ -414,12 +419,7 @@ export function LoginForm({
 
   useEffect(() => {
     if (!cardOpen || isSuccess) return;
-    const target =
-      mode === "login"
-        ? "username"
-        : resetStep === "email"
-          ? "resetEmail"
-          : "resetOtp";
+    const target = mode === "login" ? "username" : "resetPassword";
     const timer = window.setTimeout(() => {
       document.getElementById(target)?.focus();
     }, 420);
@@ -497,7 +497,11 @@ export function LoginForm({
 
         reset({ identifier: remembered, password: "" });
         setMode("login");
-        setResetStep("email");
+        setResetStep("google");
+        setResetToken("");
+        setResetUsername("admin_sentra");
+        setResetPasswordValue("");
+        setResetConfirm("");
         setShowPassword(false);
         setLoginError(null);
         setPhase("idle");
@@ -555,10 +559,11 @@ export function LoginForm({
 
   function openReset() {
     setMode("reset");
-    setResetStep("email");
+    setResetStep("google");
+    setResetToken("");
+    setResetUsername("admin_sentra");
     setResetError("");
     setResetNotice("");
-    setResetOtp("");
     setResetPasswordValue("");
     setResetConfirm("");
     setNotice(null);
@@ -569,56 +574,30 @@ export function LoginForm({
 
   function closeReset() {
     setMode("login");
+    setResetStep("google");
+    setResetToken("");
     setResetError("");
     setResetNotice("");
   }
 
-  async function handleRequestOtp(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const email = resetEmail.trim();
-    if (!email) {
-      setResetError("Alamat email wajib diisi.");
-      return;
-    }
-
+  async function handleGoogleCredential(credential: string) {
     setResetBusy(true);
     setResetError("");
     setResetNotice("");
     playCue("tap");
     try {
-      const result = await requestPasswordOtp(email);
-      setResetStep("otp");
+      const result = await verifyGoogleRecovery(credential);
+      setResetToken(result.token);
+      setResetStep("password");
       setResetNotice(
-        result.message ||
-          "Kode OTP sudah dikirim. Periksa kotak masuk dan folder spam.",
+        `Akun Google ${result.email} terverifikasi. Masukkan sandi baru untuk akun yang dipilih.`,
       );
       playCue("success");
     } catch (err) {
       setResetError(
-        err instanceof ApiError ? err.message : "Gagal meminta kode OTP.",
-      );
-      triggerShake();
-      playCue("error");
-    } finally {
-      setResetBusy(false);
-    }
-  }
-
-  async function handleResendOtp() {
-    const email = resetEmail.trim();
-    if (!email) return;
-    setResetBusy(true);
-    setResetError("");
-    playCue("tap");
-    try {
-      const result = await requestPasswordOtp(email);
-      setResetNotice(
-        result.message || "Kode OTP baru sudah dikirim ke email Anda.",
-      );
-      playCue("success");
-    } catch (err) {
-      setResetError(
-        err instanceof ApiError ? err.message : "Gagal mengirim ulang OTP.",
+        err instanceof ApiError
+          ? err.message
+          : "Gagal memverifikasi akun Google pemilik website.",
       );
       triggerShake();
       playCue("error");
@@ -629,11 +608,17 @@ export function LoginForm({
 
   async function handleResetPassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const email = resetEmail.trim();
-    const otp = resetOtp.trim();
+    const username = resetUsername.trim();
 
-    if (!/^\d{6}$/.test(otp)) {
-      setResetError("Kode OTP harus 6 angka.");
+    if (!resetToken) {
+      setResetError("Verifikasi akun Google pemilik website terlebih dahulu.");
+      triggerShake();
+      playCue("error");
+      return;
+    }
+
+    if (!username) {
+      setResetError("Username akun yang akan direset wajib diisi.");
       triggerShake();
       playCue("error");
       return;
@@ -657,11 +642,16 @@ export function LoginForm({
     setResetError("");
     playCue("tap");
     try {
-      await resetPassword({ email, otp, password: resetPasswordValue });
-      setValue("identifier", email);
+      await resetPassword({
+        token: resetToken,
+        username,
+        password: resetPasswordValue,
+      });
+      setValue("identifier", username);
       setNotice("Sandi berhasil diperbarui. Silakan masuk dengan sandi baru.");
       setMode("login");
-      setResetOtp("");
+      setResetStep("google");
+      setResetToken("");
       setResetPasswordValue("");
       setResetConfirm("");
       setResetNotice("");
@@ -950,9 +940,9 @@ export function LoginForm({
                         <p className="bwl-login-sub">
                           {mode === "login"
                             ? "Gunakan email terdaftar atau username petugas untuk melanjutkan."
-                            : resetStep === "email"
-                              ? "Masukkan email akun. Kami akan mengirim kode OTP untuk membuat sandi baru."
-                              : `Masukkan kode OTP yang dikirim ke ${resetEmail}.`}
+                            : resetStep === "google"
+                              ? `Pemulihan sandi hanya dapat dilakukan dengan masuk menggunakan akun Google ${recoveryEmail}.`
+                              : `Akun Google terverifikasi. Tentukan sandi baru untuk akun petugas.`}
                         </p>
                       </div>
 
@@ -1010,6 +1000,14 @@ export function LoginForm({
                               >
                                 Kata Sandi
                               </label>
+                              <button
+                                type="button"
+                                className="bwl-login-link"
+                                onClick={openReset}
+                                disabled={isBusy}
+                              >
+                                Lupa sandi?
+                              </button>
                             </div>
                             <div className="bwl-login-control">
                               <span className="bwl-login-fieldicon">
@@ -1117,12 +1115,10 @@ export function LoginForm({
                             </div>
                           </div>
                         </form>
-                      ) : resetStep === "email" ? (
-                        <form
-                          key="reset-email-form"
+                      ) : resetStep === "google" ? (
+                        <div
+                          key="reset-google-form"
                           className="bwl-login-form bwl-login-swap"
-                          onSubmit={handleRequestOtp}
-                          noValidate
                         >
                           {resetError && (
                             <div className="bwl-login-error" role="alert">
@@ -1131,58 +1127,52 @@ export function LoginForm({
                             </div>
                           )}
 
-                          <div className="bwl-login-field">
-                            <label
-                              className="bwl-login-label"
-                              htmlFor="resetEmail"
-                            >
-                              Email akun
-                            </label>
-                            <div className="bwl-login-control">
-                              <span className="bwl-login-fieldicon">
-                                <MailIcon />
-                              </span>
-                              <input
-                                id="resetEmail"
-                                type="email"
-                                autoComplete="email"
-                                placeholder="nama@bawaslu.go.id"
-                                className="bwl-login-input"
-                                value={resetEmail}
-                                onChange={(event) =>
-                                  setResetEmail(event.target.value)
-                                }
-                                disabled={resetBusy}
-                              />
-                            </div>
+                          <div className="bwl-login-notice" role="status">
+                            <ShieldIcon />
+                            <span>
+                              Masuk dengan akun Google pemilik website. Hanya{" "}
+                              <strong>{recoveryEmail}</strong> yang berhak
+                              mengganti atau mereset sandi.
+                            </span>
                           </div>
 
-                          <button
-                            type="submit"
-                            className="bwl-login-submit"
-                            disabled={resetBusy}
-                            aria-busy={resetBusy || undefined}
-                          >
-                            {resetBusy && (
-                              <span
-                                className="bwl-login-btnspinner"
-                                aria-hidden
-                              />
-                            )}
-                            <span>
-                              {resetBusy ? "Mengirim..." : "Kirim Kode OTP"}
-                            </span>
-                            {!resetBusy && <ArrowIcon />}
-                          </button>
+                          {googleClientId ? (
+                            <GoogleSignInButton
+                              clientId={googleClientId}
+                              onCredential={handleGoogleCredential}
+                              onError={(message) => {
+                                setResetError(message);
+                                triggerShake();
+                                playCue("error");
+                              }}
+                              disabled={resetBusy}
+                            />
+                          ) : (
+                            <div className="bwl-login-error" role="alert">
+                              <AlertIcon />
+                              <span>
+                                Login Google belum dikonfigurasi. Pemilik
+                                website perlu mengisi secret{" "}
+                                <strong>GOOGLE_CLIENT_ID</strong> di Cloudflare.
+                              </span>
+                            </div>
+                          )}
+
+                          {resetBusy && (
+                            <div className="bwl-login-notice" role="status">
+                              <span>Memverifikasi akun Google...</span>
+                            </div>
+                          )}
 
                           <button
                             type="button"
                             className="bwl-login-back"
                             onClick={closeReset}
+                            disabled={resetBusy}
                           >
                             Kembali ke login
                           </button>
-                        </form>
+                        </div>
                       ) : (
                         <form
                           key="reset-password-form"
@@ -1206,35 +1196,27 @@ export function LoginForm({
                           <div className="bwl-login-field">
                             <label
                               className="bwl-login-label"
-                              htmlFor="resetOtp"
+                              htmlFor="resetUsername"
                             >
-                              Kode OTP
+                              Username akun petugas
                             </label>
                             <div className="bwl-login-control">
                               <span className="bwl-login-fieldicon">
-                                <ShieldIcon />
+                                <UserIcon />
                               </span>
                               <input
-                                id="resetOtp"
-                                inputMode="numeric"
-                                autoComplete="one-time-code"
-                                maxLength={6}
-                                placeholder="000000"
-                                className="bwl-login-input bwl-login-input--otp"
-                                value={resetOtp}
+                                id="resetUsername"
+                                type="text"
+                                autoComplete="username"
+                                placeholder="admin_sentra"
+                                className="bwl-login-input"
+                                value={resetUsername}
                                 onChange={(event) =>
-                                  setResetOtp(
-                                    event.target.value
-                                      .replace(/\D/g, "")
-                                      .slice(0, 6),
-                                  )
+                                  setResetUsername(event.target.value)
                                 }
                                 disabled={resetBusy}
                               />
                             </div>
-                            <p className="bwl-login-hint">
-                              6 angka dari email. Berlaku 10 menit.
-                            </p>
                           </div>
 
                           <div className="bwl-login-field">
@@ -1322,27 +1304,19 @@ export function LoginForm({
                             {!resetBusy && <ArrowIcon />}
                           </button>
 
-                          <div className="bwl-login-resetlinks">
-                            <button
-                              type="button"
-                              className="bwl-login-back"
-                              onClick={() => {
-                                setResetStep("email");
-                                setResetError("");
-                                setResetNotice("");
-                              }}
-                            >
-                              Ganti email
-                            </button>
-                            <button
-                              type="button"
-                              className="bwl-login-link"
-                              onClick={handleResendOtp}
-                              disabled={resetBusy}
-                            >
-                              Kirim ulang OTP
-                            </button>
-                          </div>
+                          <button
+                            type="button"
+                            className="bwl-login-back"
+                            onClick={() => {
+                              setResetStep("google");
+                              setResetToken("");
+                              setResetError("");
+                              setResetNotice("");
+                            }}
+                            disabled={resetBusy}
+                          >
+                            Kembali ke verifikasi Google
+                          </button>
                         </form>
                       )}
 

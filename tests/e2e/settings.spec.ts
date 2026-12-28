@@ -18,6 +18,11 @@ test("pengaturan menampilkan akun, identitas, dan pegawai", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "Akun Petugas" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Notifikasi Email" })).toHaveCount(0);
   await expect(page.locator("#accountEmail")).toHaveCount(0);
+  await expect(page.locator("#accountPasswordLama")).toHaveCount(0);
+  await expect(page.locator("#accountPasswordBaru")).toHaveCount(0);
+  await expect(
+    page.getByText(/Login Google belum dikonfigurasi/),
+  ).toBeVisible();
 
   await page.getByRole("button", { name: "Identitas Login" }).click();
   await expect(page.getByRole("heading", { name: "Identitas Halaman Login" })).toBeVisible();

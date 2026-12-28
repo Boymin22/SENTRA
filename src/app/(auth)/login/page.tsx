@@ -1,3 +1,4 @@
+import { getRecoveryConfig } from "@/lib/google-auth";
 import { getLoginAppearance } from "@/server/repositories/login-appearance";
 import {
   getActiveLoginBackgroundId,
@@ -6,10 +7,11 @@ import {
 import { LoginForm } from "@/features/auth/components/LoginForm";
 
 export default async function LoginPage() {
-  const [appearance, photos, activeId] = await Promise.all([
+  const [appearance, photos, activeId, recovery] = await Promise.all([
     getLoginAppearance(),
     getLoginBackgroundPhotos(),
     getActiveLoginBackgroundId(),
+    getRecoveryConfig(),
   ]);
 
   return (
@@ -21,6 +23,8 @@ export default async function LoginPage() {
       website={appearance.website}
       backgrounds={photos}
       activeBackgroundId={activeId ?? photos[0]?.id ?? null}
+      googleClientId={recovery.clientId}
+      recoveryEmail={recovery.allowedEmail}
     />
   );
 }

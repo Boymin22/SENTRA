@@ -143,6 +143,21 @@ CREATE INDEX IF NOT EXISTS idx_reset_otps_user
   ON password_reset_otps (user_id, created_at DESC);
 
 -- ---------------------------------------------------------------------
+-- 8b. RECOVERY_TOKENS — token sementara setelah verifikasi akun Google
+--     Hanya hash token yang disimpan; berlaku singkat dan sekali pakai.
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS recovery_tokens (
+  token_hash TEXT PRIMARY KEY,
+  email      TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  used_at    TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_recovery_tokens_expires
+  ON recovery_tokens (expires_at);
+
+-- ---------------------------------------------------------------------
 -- 9. EMAIL_RECIPIENTS — daftar penerima notifikasi email
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS email_recipients (

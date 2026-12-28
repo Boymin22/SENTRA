@@ -15,6 +15,10 @@ export interface CloudflareEnv {
   GAS_EMAIL_URL?: string;
   /** Token rahasia yang dicocokkan oleh Google Apps Script. */
   GAS_EMAIL_SECRET?: string;
+  /** OAuth Client ID Google untuk verifikasi pemulihan sandi. */
+  GOOGLE_CLIENT_ID?: string;
+  /** Satu-satunya email Google yang boleh mengganti/menghapus sandi. */
+  RECOVERY_ALLOWED_EMAIL?: string;
 }
 
 export async function getEnv(): Promise<CloudflareEnv> {

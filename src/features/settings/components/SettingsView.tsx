@@ -32,9 +32,13 @@ const TABS: Array<{ id: TabId; label: string; icon: string }> = [
 export function SettingsView({
   currentUsername,
   editorAvailable = false,
+  googleClientId = "",
+  recoveryEmail = "bawasluppps04@gmail.com",
 }: {
   currentUsername: string;
   editorAvailable?: boolean;
+  googleClientId?: string;
+  recoveryEmail?: string;
 }) {
   const [tab, setTab] = useState<TabId>("akun");
   const { settings, loading, saving, error, save } = useSettings();
@@ -95,7 +99,11 @@ export function SettingsView({
       </div>
 
       {tab === "akun" && (
-        <AccountSettings currentUsername={currentUsername} />
+        <AccountSettings
+          currentUsername={currentUsername}
+          googleClientId={googleClientId}
+          recoveryEmail={recoveryEmail}
+        />
       )}
 
       {tab === "identitas" &&
