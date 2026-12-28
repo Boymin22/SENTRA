@@ -31,17 +31,21 @@ export async function verifyGoogleRecovery(credential: string) {
   });
 }
 
-/** Ganti sandi memakai token pemulihan hasil verifikasi akun Google. */
+/** Ganti sandi dan/atau username memakai token pemulihan hasil verifikasi Google. */
 export async function resetPassword(input: {
   token: string;
   username: string;
-  password: string;
+  newUsername?: string;
+  password?: string;
 }) {
-  return apiFetch<{ ok: true; message?: string; username?: string }>(
-    "/api/auth/reset-password",
-    {
-      method: "POST",
-      body: input,
-    },
-  );
+  return apiFetch<{
+    ok: true;
+    message?: string;
+    username?: string;
+    usernameChanged?: boolean;
+    passwordChanged?: boolean;
+  }>("/api/auth/reset-password", {
+    method: "POST",
+    body: input,
+  });
 }

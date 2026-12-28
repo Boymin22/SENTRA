@@ -16,6 +16,9 @@ test("pengaturan menampilkan akun, identitas, dan pegawai", async ({ page }) => 
     page.getByRole("heading", { name: "Pengaturan Akun & Identitas" }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Akun Petugas" })).toBeVisible();
+  await expect(
+    page.getByText(/Penggantian username dan\/atau password/),
+  ).toBeVisible();
   await expect(page.getByRole("button", { name: "Notifikasi Email" })).toHaveCount(0);
   await expect(page.locator("#accountEmail")).toHaveCount(0);
   await expect(page.locator("#accountPasswordLama")).toHaveCount(0);
